@@ -13,7 +13,7 @@ namespace ShinobiArts
     /// pattern, so a thin disc with its own 16x16 texture goes in front of each pupil. The disc is a child
     /// of the pupil, so it follows the eyes, and the eyelids sit in front of it, so blinking covers it.</item>
     /// <item>Byakugan veins. A see-through 64x32 sheet lies just in front of the skin around the eyes,
-    /// behind the eyes, brows and lids, with raised veins toward the temples and up the nose.</item>
+    /// behind the eyes, brows and lids, with raised veins toward the temples.</item>
     /// </list>
     /// <see cref="DoujutsuEyes"/> adds this behaviour to a player while a doujutsu is on, sets
     /// <see cref="Tomoe"/> and <see cref="Veins"/>, and asks the game to rebuild the model when they change.

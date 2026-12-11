@@ -3,8 +3,8 @@
 Run from the repository root:  python3 tools/byakugan_veins.py
 Writes resources/assets/shinobiarts/textures/doujutsu/byakugan-veins.png.
 The texture covers the face band around the eyes (5 model units wide, 2.5 tall).
-Raised veins run out from the outer eye corners toward the temples and from the inner
-corners up the bridge of the nose. The left half is drawn and mirrored. They are a translucent dark line with a lighter
+Raised veins run out from the outer eye corners toward the temples, with a short one
+under each eye; the centre of the face between the eyes stays clear. The left half is drawn and mirrored. They are a translucent dark line with a lighter
 highlight beside it, so they read on any skin tone.
 """
 import math
@@ -63,18 +63,12 @@ def draw():
     lines = []
     for side, (z0, z1, y0, y1) in enumerate(EYES[:1]):  # left half; the right is its mirror
         outer = z0 if side == 0 else z1
-        inner = z1 if side == 0 else z0
         out_dir = math.pi if side == 0 else 0.0
         mid = (y0 + y1) / 2
         # Temples: three veins fanning out from the outer corner.
         for tilt in (-1.1, -0.2, 0.9):
             sx, sy = to_px(outer, mid + (0.25 if tilt < 0 else -0.25 if tilt > 0.5 else 0.0))
             lines += collect([(sx, sy)], rng, 8, out_dir - tilt * (1 if side == 0 else -1), 0.22, 1.4, 0.3)
-        # Nose bridge: two veins climbing from the inner corner.
-        for tilt in (0.25, 0.75):
-            sx, sy = to_px(inner, mid + 0.2)
-            up = -math.pi / 2 + (tilt if side == 0 else -tilt)
-            lines += collect([(sx, sy)], rng, 9, up, 0.25, 1.4, 0.25)
         # Under the eye: one short vein toward the cheek.
         sx, sy = to_px((z0 + z1) / 2 + (-0.4 if side == 0 else 0.4), y0)
         lines += collect([(sx, sy)], rng, 5, math.pi / 2 + (0.6 if side == 0 else -0.6), 0.3, 1.2, 0.0)
