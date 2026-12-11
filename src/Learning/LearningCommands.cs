@@ -347,7 +347,8 @@ namespace ShinobiArts
         {
             string playerName = a[0] as string;
             string op = (a[1] as string)?.ToLowerInvariant();
-            string rest = ((a.ArgCount > 2) ? (a[2] as string) : null)?.Trim();
+            // Read the optional "args" parser directly: ArgCount is -1 whenever an All parser is present.
+            string rest = (a[2] as string)?.Trim();
             if (rest == "")
             {
                 rest = null;
@@ -370,7 +371,7 @@ namespace ShinobiArts
                         string skill = ((rest == null) ? null : SkillSystem.Skills.FirstOrDefault(s => s.Code == rest.ToLowerInvariant())?.Code);
                         if (rest != null && skill == null)
                         {
-                            return TextCommandResult.Error("Skill must be ninjutsu, taijutsu, genjutsu or chakracontrol.");
+                            return TextCommandResult.Error("Skill must be " + string.Join(", ", SkillSystem.Skills.Select(s => s.Code)) + ".");
                         }
                         if (!sys.TryOffer(target, skill, force: true))
                         {
@@ -384,7 +385,7 @@ namespace ShinobiArts
                         string code = JutsuLearning.ResolveJutsu(rest);
                         if (code == null)
                         {
-                            return TextCommandResult.Error("Name a jutsu (code or name; see /sa info <player> jutsu).");
+                            return TextCommandResult.Error(rest == null ? "Name a jutsu (code or name; see /sa info <player> jutsu)." : $"Unknown jutsu '{rest}' (code or name; see /sa info <player> jutsu).");
                         }
                         if (op == "teach")
                         {

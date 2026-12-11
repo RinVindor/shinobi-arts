@@ -34,6 +34,10 @@ namespace ShinobiArts
             GlKeys.Number7, GlKeys.Number8, GlKeys.Number9, GlKeys.Number0, GlKeys.Minus, GlKeys.Plus
         };
 
+        static readonly AssetLocation SealSound = new("shinobiarts", "sounds/seal");
+        const float SoundRange = 8f;
+        const float CompleteVolume = 0.8f;
+
         public SealWeaving(ICoreClientAPI capi, ShinobiConfig config)
         {
             this.capi = capi;
@@ -99,7 +103,7 @@ namespace ShinobiArts
                 if (step >= jutsu.Seals.Length)
                 {
                     // Sequence complete: the seal sound plays once, as the jutsu goes off.
-                    capi.World.PlaySoundAt(new AssetLocation("shinobiarts", "sounds/seal"), capi.World.Player.Entity, null, false, 8, 0.8f);
+                    PlaySealSound(capi);
                     End(onSuccess, 220);
                 }
                 else hud.Refresh();
@@ -109,6 +113,15 @@ namespace ShinobiArts
                 capi.TriggerIngameError(this, "shinobiarts-seals", $"Wrong seal ({HandSeals.Names[seal]}). The jutsu fizzled.");
                 End(onFail);
             }
+        }
+
+        /// <summary>
+        /// The seal sound, played once when a jutsu with hand seals goes off:
+        /// at the last woven seal, or at once when the seals are formed automatically.
+        /// </summary>
+        public static void PlaySealSound(ICoreClientAPI capi)
+        {
+            capi.World.PlaySoundAt(SealSound, capi.World.Player.Entity, null, false, SoundRange, CompleteVolume);
         }
 
         void OnTick(float dt)
