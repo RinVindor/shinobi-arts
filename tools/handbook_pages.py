@@ -288,7 +288,7 @@ PAGES = [
      "<strong>Doujutsu are the clan</strong>: anyone born with the Byakugan counts as Hyuga, and the Sharingan as Uchiha.<br><br>"
      "<strong>Uchiha</strong> (Sharingan). While the Sharingan is on, everyone can see it in your eyes: a red iris with black tomoe around the pupil. The tomoe grow with your Sharingan mastery: <strong>1</strong> at Beginner and Novice, <strong>2</strong> at Apprentice and Adept, <strong>3</strong> at Expert and Master. Admins can check each look with /sa jutsu &lt;player&gt; sharingan settier 0-5.<br><br>"
      + img("chakra-network", 260) + "<br>"
-     "<strong>Hyuga</strong> (Byakugan, Gentle Fist). Joining gives the Byakugan. All Gentle Fist techniques need a Gentle Fist stance on, and the Byakugan on for the stance.<br>"
+     "<strong>Hyuga</strong> (Byakugan, Gentle Fist). Joining gives the Byakugan. While it is on, veins stand out on your face around the eyes, for everyone to see. All Gentle Fist techniques need a Gentle Fist stance on, and the Byakugan on for the stance.<br>"
      "Taijutsu 3: Juken, first stance. 5: Hakke Kusho (Vacuum Palm). 6: Kaiten. 9: Sixty-Four Palms.<br>"
      "Taijutsu 6: <strong>Juken Nidan Dachi</strong>, the second stance: harder palms, more chakra knocked out (needs Juken at Apprentice). Every Gentle Fist technique works from either stance.<br>"
      "Taijutsu 6: <strong>Keiketsu Kyujo</strong> (Needle Point Relief): touch another player; their chakra returns 50% faster while they meditate, for 5 minutes.<br>"
