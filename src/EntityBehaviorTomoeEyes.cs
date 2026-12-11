@@ -41,7 +41,10 @@ namespace ShinobiArts
         /// <summary>Disc thickness in model units; only its front face is drawn.</summary>
         const double DiscDepth = 0.01;
 
-        /// <summary>Vanilla seraph face pupil elements (shapes/entity/humanoid/seraphskinparts/face/*.json, 1.22.7 and 1.23.0-pre3).</summary>
+        /// <summary>
+        /// Vanilla seraph face pupil elements (shapes/entity/humanoid/seraphskinparts/face/*.json). On 1.23 the game
+        /// prefixes skin part element names with "skinpart-" when it adds them to the model; 1.22 keeps them as written.
+        /// </summary>
         static readonly string[] PupilElements = { "R pupil", "L pupil" };
 
         /// <summary>How many tomoe to draw; 0 draws nothing.</summary>
@@ -69,9 +72,25 @@ namespace ShinobiArts
             entityShape.TextureSizes[textureCode] = new[] { TextureSize, TextureSize };
             foreach (string name in PupilElements)
             {
-                ShapeElement pupil = entityShape.GetElementByName(name);
+                ShapeElement pupil = FindElement(entityShape.Elements, name);
                 if (pupil != null) AddDisc(pupil, textureCode);
             }
+        }
+
+        /// <summary>Finds an element named <paramref name="name"/>, or ending in "-" + name (a prefixed skin part element).</summary>
+        static ShapeElement FindElement(ShapeElement[] elements, string name)
+        {
+            if (elements == null) return null;
+            string suffix = "-" + name;
+            foreach (ShapeElement element in elements)
+            {
+                string elementName = element.Name;
+                if (elementName != null && (elementName.Equals(name, StringComparison.OrdinalIgnoreCase)
+                    || elementName.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))) return element;
+                ShapeElement found = FindElement(element.Children, name);
+                if (found != null) return found;
+            }
+            return null;
         }
 
         /// <summary>Puts the tomoe texture into the entity atlas and the entity's texture list, as vanilla does for skin parts.</summary>
