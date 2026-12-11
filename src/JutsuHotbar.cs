@@ -4,6 +4,7 @@ using System.Linq;
 using Cairo;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
+using Vintagestory.API.Config;
 using Vintagestory.API.Common.Entities;
 
 namespace ShinobiArts
@@ -315,8 +316,23 @@ namespace ShinobiArts
         /// <summary>Space between the panel edge and the slots, as on the vanilla hotbar (HudHotbar places its grid 10 px in).</summary>
         const double Pad = 10;
 
-        /// <summary>Gap between the bar and the left edge of the screen.</summary>
+        /// <summary>Gap between the bar and the left edge of the screen, and its smallest gap to the top edge.</summary>
         const double ScreenEdgeOffset = 8;
+
+        /// <summary>Client setting holding the chat window's inner height, set with /chatsize (vanilla default 200).</summary>
+        const string ChatHeightSetting = "chatWindowHeight";
+
+        /// <summary>Vanilla chat window height when the setting is missing.</summary>
+        const int DefaultChatHeight = 200;
+
+        /// <summary>
+        /// Height the vanilla chat window adds around its text area, and how far it sits above the screen bottom
+        /// (HudDialogChat: tabs 23 + input 25 + three 3 px paddings, placed 100 px up). Same in 1.22.7 and 1.23.0-pre3.
+        /// </summary>
+        const double ChatChromeHeight = 23 + 25 + 3 * 3, ChatBottomOffset = 100;
+
+        /// <summary>Space kept between the bottom of the bar and the top of the chat tabs.</summary>
+        const double ChatClearance = 8;
 
         /// <summary>Outline width of the vanilla dialog panel behind the hotbar (AddShadedDialogBG default).</summary>
         const double PanelStrokeWidth = 5;
@@ -396,9 +412,32 @@ namespace ShinobiArts
             return readied != "" && readied == a.Code;
         }
 
+        /// <summary>Screen height in unscaled GUI pixels.</summary>
+        double ScreenHeight => capi.Render.FrameHeight / Math.Max(0.01, RuntimeEnv.GUIScale);
+
+        /// <summary>Top of the vanilla chat tabs, in unscaled GUI pixels from the top of the screen.</summary>
+        double ChatTop()
+        {
+            int inner = capi.Settings.Int.Get(ChatHeightSetting, DefaultChatHeight);
+            return ScreenHeight - ChatBottomOffset - ChatChromeHeight - inner;
+        }
+
+        /// <summary>
+        /// Distance from the top of the screen to the top of the bar: centred on the screen as before, but raised
+        /// until its bottom clears the chat tabs. On a screen too short for both it stops at the top edge.
+        /// </summary>
+        double TopOffset(double height)
+        {
+            double centred = (ScreenHeight - height) / 2;
+            double aboveChat = ChatTop() - ChatClearance - height;
+            return Math.Max(ScreenEdgeOffset, Math.Min(centred, aboveChat));
+        }
+
         string Signature(Entity e)
         {
-            var parts = new List<string> { string.Join(",", NatureSystem.GetKnown(e)), HengeSystem.IsDisguised(e) ? "H" : "" };
+            // Screen size, GUI scale and chat size move the bar, so a change to any of them recomposes it.
+            var parts = new List<string> { string.Join(",", NatureSystem.GetKnown(e)), HengeSystem.IsDisguised(e) ? "H" : "",
+                $"{capi.Render.FrameHeight}x{RuntimeEnv.GUIScale}x{capi.Settings.Int.Get(ChatHeightSetting, DefaultChatHeight)}" };
             for (int s = 1; s <= JutsuLoadout.SlotCount; s++)
             {
                 var a = JutsuLoadout.InSlot(s);
@@ -431,11 +470,11 @@ namespace ShinobiArts
 
             var dialogBounds = new ElementBounds
             {
-                Alignment = EnumDialogArea.LeftMiddle,
+                Alignment = EnumDialogArea.LeftTop,
                 BothSizing = ElementSizing.Fixed,
                 fixedWidth = width,
                 fixedHeight = height
-            }.WithFixedAlignmentOffset(ScreenEdgeOffset, 0);
+            }.WithFixedAlignmentOffset(ScreenEdgeOffset, TopOffset(height));
 
             var slots = Enumerable.Range(1, n).Select(s =>
             {
