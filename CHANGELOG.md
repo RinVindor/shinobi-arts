@@ -10,7 +10,6 @@ Player-facing changes per version, newest first. Versions before 0.84.0 were bui
 ## 0.84.3 (2026-12-11)
 
 - The hand-seal sound is back in the mod. 0.84.1 and 0.84.2 were missing the file, so finishing a seal sequence was silent.
-- Each correct hand seal now plays a short tap that rises in pitch with each step; the full seal sound still plays on the last seal. Config `SealTapVolume` (default 0.5, 0 turns it off).
 
 ## 0.84.2 (2026-12-11)
 

@@ -139,9 +139,6 @@ namespace ShinobiArts
 
         public int AutoSealTier = 3;
 
-        /// <summary>Volume of the short tap on each correct hand seal before the last (0 turns it off).</summary>
-        public float SealTapVolume = 0.5f;
-
         public float FizzleCostShare = 0.5f;
 
         public float SealDisplayRange = 24f;

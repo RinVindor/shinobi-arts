@@ -121,7 +121,7 @@ PAGES = [
      "<strong>Weaving seals</strong><br>"
      "A strip of seals appears across the screen. Press the key for each seal, in order, before the timer runs out:<br>"
      "1 Rat, 2 Ox, 3 Tiger, 4 Hare, 5 Dragon, 6 Snake, 7 Horse, 8 Ram, 9 Monkey, 0 Bird, - Dog, = Boar.<br>"
-     "Each correct seal makes a short tap, rising a little in pitch, and the last seal plays the full seal sound as the jutsu goes off. The tap volume is SealTapVolume in ModConfig/shinobiarts.json (0 turns it off).<br>"
+     "When the last seal is formed, the seal sound plays once as the jutsu goes off.<br>"
      "A wrong seal or a slow hand makes the jutsu <strong>fizzle</strong> and you lose half its chakra. Press <strong>Escape</strong> to cancel for free.<br><br>"
      "<strong>How many seals?</strong><br>"
      "By rank: E 3, D 3, C 5, B 6, A 8, S 10. Each jutsu has a fixed sequence, shown in its tooltip in the Ninja Arts window. Seals are always the same, so you can memorise them.<br><br>"
