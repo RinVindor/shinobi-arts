@@ -5,6 +5,12 @@ A Vintage Story code mod (mod id `shinobiarts`): become a shinobi of shōnen ins
 - Game: Vintage Story 1.22.x and 1.23.x, from one mod zip.
 - In game, press **H** for the handbook guide pages.
 
+## Other mods
+
+Shinobi Arts carries optional support for some other mods. Each fix is a JSON patch in `resources/assets/shinobiarts/patches/compat/<modid>/` guarded by `dependsOn`, plus any helper code in `src/Compat/<ModName>/`; nothing applies unless that mod is installed, and no file or asset of the other mod is copied.
+
+- **Japanese Architecture** (`japanesearchitecture`, 0.9.7): room sealing for the tall thin walls, Toro recipe yield, tatami-from-rush-mat recipe, the unfinished offset Shoji double door recipe switched off, lacquer names in containers.
+
 ## Building
 
 Requires the .NET 10 SDK and a Vintage Story install.

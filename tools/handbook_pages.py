@@ -69,6 +69,7 @@ PAGES = [
      + link("clans", "Clans and land parcels") + "<br>"
      + link("headband", "Headbands and emblems") + "<br>"
      + link("kagehat", "The Kage hat") + "<br>"
+     + link("compat", "Other mods") + "<br>"
      + link("commands", "Command cheat sheet")),
 
     ("01", "class", "Shinobi Arts: Shinobi class",
@@ -426,6 +427,18 @@ PAGES = [
      "<strong>See Chakra and See Through Chakra</strong><br>"
      "The Byakugan and the Sharingan see chakra: everyone glows in their own colour, and a coloured mist hangs where jutsu were used. The Byakugan also sees through chakra: look at a creature to tell clones, summons, transformations and illusions, and whether someone is using a bloodline ability or a speed or strength technique."),
 
+    ("20", "compat", "Shinobi Arts: Other mods",
+     "<strong>Mods Shinobi Arts supports</strong><br>"
+     "Shinobi Arts carries small fixes for some other mods. They switch on by themselves when that mod is installed and do nothing when it isn't. Nothing in the other mod's files is changed.<br><br>"
+     "<strong>Japanese Architecture</strong> (0.9.7)<br>"
+     "Shoji, Garasu, plaster and Yakimatsu-ito walls, Torii gates, Toro lanterns, tatami and more for a Japanese-style village. With Shinobi Arts installed:<br>"
+     "\u2022 The tall thin walls (Shoji, Garasu, plaster and Yakimatsu-ito walls) now <strong>seal a room</strong>. Before, heat leaked through their upper half, so a house built with them never counted as a room: no cellar, no greenhouse, no warm room.<br>"
+     "\u2022 A <strong>Toro</strong> (stone lantern) recipe makes 1 lantern, not 8.<br>"
+     "\u2022 <strong>Half tatami from a rush mat</strong> (rush mat over a plank) can be crafted. The recipe asked for a plank block that doesn't exist, so it never showed.<br>"
+     "\u2022 The unfinished <strong>offset Shoji double door</strong> recipe is switched off. It made a door that isn't in the mod and only filled the log with warnings.<br>"
+     "\u2022 Resin Lacquer and Dark Resin Lacquer show their names in barrels and buckets.<br><br>"
+     "<i>Admins: /shinobi compat lists what is active. Stand inside a building and use /shinobi compat room to see whether it counts as an enclosed room.</i>"),
+
     ("15", "commands", "Shinobi Arts: Command cheat sheet",
      "<strong>Jutsu and learning</strong><br>"
      "/jutsu offer | status | check &lt;jutsu&gt; | teach &lt;player&gt; &lt;jutsu&gt; | ask &lt;player&gt; &lt;jutsu&gt; | accept | decline | stop | abandon [jutsu] | write &lt;jutsu&gt; | library ...<br>"
@@ -441,6 +454,7 @@ PAGES = [
      "/sa and /hvadmin hold the test and admin commands. Type /sa for the list. /shinobi bloodline &lt;player&gt; grant|revoke &lt;bloodline&gt; gives or takes a Kekkei Genkai (byakugan, sharingan, ice, wood, lava, boil, storm, scorch, dust).<br>"
      "/sa descriptors &lt;jutsu&gt; | &lt;descriptor&gt; | list shows subtypes, descriptors and their rules. /sa xpcurve [player] [resync] shows the experience curve per line, or a player's levels, and can level them up to what their experience is worth. /sa beatdownprompt &lt;player&gt; [reset] shows or resets the Elemental Beatdown unlock messages.<br>"
      "/shinobi clan list | info &lt;clan&gt; | &lt;player&gt; &lt;clan|none&gt; lists heritage clans, shows a clan's jutsu, or puts a player in one (Hyuga gives the Byakugan, Yuki gives Ice Release). /shinobi prereqs &lt;player&gt; [jutsu] shows technique requirements (like Juken at Apprentice) and whether they are met. /shinobi tenketsu &lt;player|looked&gt; [amount] shows or sets tenketsu damage for testing Igeki Hissatsu. /shinobi keiketsu &lt;player&gt; shows Needle Point Relief time left. /shinobi snowfields clear ends Avalanche Wave snow effects.<br>"
+     "/sa compat [room] shows which other-mod fixes are active (see " + link("compat", "Other mods") + ").<br>"
      "/sa mask styles | give &lt;player&gt; &lt;shape&gt; [raw|blank|old] | convert [player] | info | eyes &lt;template|none|list&gt; [both|left|right] tests clay masks. /sa paintkit &lt;player&gt; [charges] gives a fude brush and a full pigment palette. /sa dye &lt;player&gt; list | &lt;slot|all|offhand&gt; &lt;pigment|clear&gt; dyes worn gear for free."),
 ]
 
