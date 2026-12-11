@@ -7,6 +7,15 @@ Player-facing changes per version, newest first. Versions before 0.84.0 were bui
 - Level-up jutsu offers no longer pop up a window during play. Chat mentions the offer, and it waits under **New technique** at the bottom of the Ninja Arts window's Overview tab with a **Decide** button. Decide later, Escape or the close button keep it waiting there. Joining the world reminds you in chat instead of opening the window.
 - The offer window's **Later** button is now **Decide later**, and its note no longer says you can develop only one jutsu at a time (you can develop several).
 - Handbook: Learning jutsu and Jutsu bar and Ninja Arts window pages describe the above.
+## 0.85.0 (2026-12-11)
+
+- Support for the Japanese Architecture mod (0.9.7). The fixes switch on only when that mod is installed and leave its files untouched:
+  - Shoji, Garasu, plaster and Yakimatsu-ito walls seal a room. Their upper half let heat through, so buildings made with them never counted as rooms (cellars, greenhouses, warm rooms).
+  - The Toro (stone lantern) recipe makes 1 lantern instead of 8.
+  - Half tatami from a rush mat over a plank can be crafted (the recipe asked for a plank block, which doesn't exist).
+  - The unfinished offset Shoji double door recipe is switched off; it named a door the mod doesn't have.
+  - Resin Lacquer and Dark Resin Lacquer show their names inside barrels and buckets.
+- New handbook page "Other mods" and admin command `/shinobi compat`: lists the active fixes.
 
 ## 0.84.4 (2026-12-11)
 

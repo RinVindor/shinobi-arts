@@ -1,0 +1,54 @@
+[
+	{
+		"file": "japanesearchitecture:blocktypes/walls/shojiwall.json",
+		"op": "add",
+		"path": "/behaviors/0",
+		"value": {
+			"name": "ShinobiThinWallRetention"
+		},
+		"dependsOn": [
+			{
+				"modid": "japanesearchitecture"
+			}
+		]
+	},
+	{
+		"file": "japanesearchitecture:blocktypes/walls/garasuwall.json",
+		"op": "add",
+		"path": "/behaviors/0",
+		"value": {
+			"name": "ShinobiThinWallRetention"
+		},
+		"dependsOn": [
+			{
+				"modid": "japanesearchitecture"
+			}
+		]
+	},
+	{
+		"file": "japanesearchitecture:blocktypes/walls/plasterwall.json",
+		"op": "add",
+		"path": "/behaviors/0",
+		"value": {
+			"name": "ShinobiThinWallRetention"
+		},
+		"dependsOn": [
+			{
+				"modid": "japanesearchitecture"
+			}
+		]
+	},
+	{
+		"file": "japanesearchitecture:blocktypes/walls/yakimatsuitowall.json",
+		"op": "add",
+		"path": "/behaviors/0",
+		"value": {
+			"name": "ShinobiThinWallRetention"
+		},
+		"dependsOn": [
+			{
+				"modid": "japanesearchitecture"
+			}
+		]
+	}
+]
