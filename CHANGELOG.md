@@ -2,6 +2,11 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.84.3 (2026-12-11)
+
+- The hand-seal sound is back in the mod. 0.84.1 and 0.84.2 were missing the file, so finishing a seal sequence was silent.
+- Each correct hand seal now plays a short tap that rises in pitch with each step; the full seal sound still plays on the last seal. Config `SealTapVolume` (default 0.5, 0 turns it off).
+
 ## 0.84.2 (2026-12-11)
 
 - Jutsu bar slots now match the vanilla hotbar: same 48 px slots, 3 px spacing, slot look and shaded panel.
@@ -16,7 +21,6 @@ Player-facing changes per version, newest first. Versions before 0.84.0 were bui
 - Code cleanup to `standards.md`: real names and comments in every source file, one code style, no warning suppression. No gameplay change.
 - Jutsu icons have a coloured ring per skill line (teal Chakra Control, gold Ninjutsu, green Taijutsu, purple Genjutsu, red Fūinjutsu), on the jutsu bar and in the Ninja Arts window.
 - Cooldown sweep on the jutsu bar: a 40% dark shade over a jutsu's slot clears clockwise until it is ready again.
-- The hand-seal sound is back in the mod (builds made straight from this repository were missing it, so seals played silently).
 - Removed 4 unused icon files (old Enhanced Leap, old Switch Nature, and two held Beatdown variants).
 
 ## 0.83.0 (2026-12-10)

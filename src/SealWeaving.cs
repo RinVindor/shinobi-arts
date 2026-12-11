@@ -34,6 +34,14 @@ namespace ShinobiArts
             GlKeys.Number7, GlKeys.Number8, GlKeys.Number9, GlKeys.Number0, GlKeys.Minus, GlKeys.Plus
         };
 
+        static readonly AssetLocation SealSound = new("shinobiarts", "sounds/seal");
+        static readonly AssetLocation SealTapSound = new("shinobiarts", "sounds/seal-tap");
+        const float SoundRange = 8f;
+        const float CompleteVolume = 0.8f;
+        const float TapBasePitch = 0.95f;
+        const float TapPitchPerStep = 0.04f;
+        const float TapMaxPitch = 1.3f;
+
         public SealWeaving(ICoreClientAPI capi, ShinobiConfig config)
         {
             this.capi = capi;
@@ -98,17 +106,29 @@ namespace ShinobiArts
                 ReportSeals(step >= jutsu.Seals.Length ? SealDisplay.Done : SealDisplay.Weaving);
                 if (step >= jutsu.Seals.Length)
                 {
-                    // Sequence complete: the seal sound plays once, as the jutsu goes off.
-                    capi.World.PlaySoundAt(new AssetLocation("shinobiarts", "sounds/seal"), capi.World.Player.Entity, null, false, 8, 0.8f);
+                    // Sequence complete: the full seal sound plays as the jutsu goes off.
+                    capi.World.PlaySoundAt(SealSound, capi.World.Player.Entity, null, false, SoundRange, CompleteVolume);
                     End(onSuccess, 220);
                 }
-                else hud.Refresh();
+                else
+                {
+                    // Every other correct seal gets a short tap, a little higher with each step.
+                    PlaySealTap();
+                    hud.Refresh();
+                }
             }
             else
             {
                 capi.TriggerIngameError(this, "shinobiarts-seals", $"Wrong seal ({HandSeals.Names[seal]}). The jutsu fizzled.");
                 End(onFail);
             }
+        }
+
+        void PlaySealTap()
+        {
+            if (config.SealTapVolume <= 0) return;
+            float pitch = Math.Min(TapMaxPitch, TapBasePitch + TapPitchPerStep * (step - 1));
+            capi.World.PlaySoundAt(SealTapSound, capi.World.Player.Entity, null, pitch, SoundRange, config.SealTapVolume);
         }
 
         void OnTick(float dt)
