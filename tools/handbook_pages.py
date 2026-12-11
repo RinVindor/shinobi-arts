@@ -135,7 +135,7 @@ PAGES = [
 
     ("04", "window", "Shinobi Arts: Jutsu bar and Ninja Arts window",
      "<strong>The jutsu bar</strong><br>"
-     "Ten slots on the HUD, bound to <strong>Shift + 1</strong> to <strong>Shift + 0</strong>. A slot lights gold while its jutsu is switched on, and also while Earth Shield holds, a Taijutsu strike is readied or Body Replacement is primed. This is the only on/off sign: no message pops up when a jutsu starts or stops, or when you begin meditating. It is always shown; <strong>F4</strong> hides it with the rest of the HUD. You can rebind the keys in the game's controls.<br><br>"
+     "Ten slots down the left side of the screen, the same size and look as the vanilla hotbar, bound to <strong>Shift + 1</strong> to <strong>Shift + 0</strong>. A slot lights gold while its jutsu is switched on, and also while Earth Shield holds, a Taijutsu strike is readied or Body Replacement is primed. This is the only on/off sign: no message pops up when a jutsu starts or stops, or when you begin meditating. It is always shown; <strong>F4</strong> hides it with the rest of the HUD. You can rebind the keys in the game's controls.<br><br>"
      "<strong>Icon borders</strong>: every jutsu icon has a coloured ring that shows its skill line: <strong>teal</strong> Chakra Control, <strong>gold</strong> Ninjutsu, <strong>green</strong> Taijutsu, <strong>purple</strong> Genjutsu, <strong>red</strong> Fūinjutsu. The same rings show in the Ninja Arts window.<br>"
      "<strong>Cooldowns</strong>: after you use a jutsu, a dark shade covers its slot and clears clockwise from the top, like a clock hand. When the whole icon is clear, the jutsu is ready again.<br><br>"
      "<strong>The Ninja Arts window</strong><br>"

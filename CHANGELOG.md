@@ -2,6 +2,10 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.84.2 (2026-12-11)
+
+- Jutsu bar slots now match the vanilla hotbar: same 48 px slots, 3 px spacing, slot look and shaded panel.
+
 ## 0.84.1 (2026-12-11)
 
 - Parchment and books now fit in the offhand slot, so the fude brush can paint Fūinjutsu seals on them as the handbook describes.
