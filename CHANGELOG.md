@@ -10,7 +10,7 @@ Player-facing changes per version, newest first. Versions before 0.84.0 were bui
   - Half tatami from a rush mat over a plank can be crafted (the recipe asked for a plank block, which doesn't exist).
   - The unfinished offset Shoji double door recipe is switched off; it named a door the mod doesn't have.
   - Resin Lacquer and Dark Resin Lacquer show their names inside barrels and buckets.
-- New handbook page "Other mods" and admin command `/shinobi compat [room]`: lists the active fixes, and tells whether the building you stand in counts as an enclosed room.
+- New handbook page "Other mods" and admin command `/shinobi compat`: lists the active fixes.
 
 ## 0.84.4 (2026-12-11)
 

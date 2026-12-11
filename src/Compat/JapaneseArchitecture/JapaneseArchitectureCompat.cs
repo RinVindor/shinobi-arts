@@ -1,7 +1,6 @@
 using System.Linq;
 using System.Text;
 using Vintagestory.API.Common;
-using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
 using Vintagestory.GameContent;
 
@@ -39,24 +38,13 @@ namespace ShinobiArts
                 return;
             }
             root.BeginSubCommand("compat")
-                .WithDescription("compat: which supported mods are installed and which Shinobi Arts fixes are active for them. compat room: the room you stand in (exits, walls, small room), to check that Japanese Architecture walls seal a room.")
-                .WithArgs(api.ChatCommands.Parsers.OptionalWord("room"))
+                .WithDescription("compat: which supported mods are installed and which Shinobi Arts fixes are active for them.")
                 .HandleWith(OnCompat)
                 .EndSubCommand();
         }
 
         private TextCommandResult OnCompat(TextCommandCallingArgs args)
         {
-            string mode = (args[0] as string)?.Trim().ToLowerInvariant();
-            if (mode == "room")
-            {
-                return DescribeRoom(args.Caller.Player as IServerPlayer);
-            }
-            if (!string.IsNullOrEmpty(mode))
-            {
-                return TextCommandResult.Error("Use /shinobi compat or /shinobi compat room.");
-            }
-
             var sb = new StringBuilder();
             Mod mod = sapi.ModLoader.GetMod(ModId);
             if (mod == null)
@@ -93,29 +81,6 @@ namespace ShinobiArts
                 && r.Output.Code.Path.StartsWith(outputStart + "-")
                 && r.ResolvedIngredients != null
                 && r.ResolvedIngredients.Any(i => i?.Code?.Path == ingredientPath));
-        }
-
-        private TextCommandResult DescribeRoom(IServerPlayer player)
-        {
-            if (player?.Entity == null)
-            {
-                return TextCommandResult.Error("Run this in game, standing inside the room.");
-            }
-            RoomRegistry rooms = sapi.ModLoader.GetModSystem<RoomRegistry>();
-            BlockPos pos = player.Entity.Pos.AsBlockPos.UpCopy();
-            Room room = rooms?.GetRoomForPosition(pos);
-            if (room == null)
-            {
-                return TextCommandResult.Error("No room data here yet. Step out and back in, then try again.");
-            }
-            bool sealedRoom = room.ExitCount == 0;
-            var sb = new StringBuilder();
-            sb.Append(sealedRoom ? "Enclosed room." : "Not enclosed: heat escapes through " + room.ExitCount + " open face(s).");
-            sb.Append("\nSize: ").Append(room.Location == null ? "?" : $"{room.Location.SizeX} x {room.Location.SizeY} x {room.Location.SizeZ}");
-            sb.Append(room.IsSmallRoom ? " (small room: counts as a cellar)" : "");
-            sb.Append($"\nWalls: {room.CoolingWallCount} cooling (stone, soil), {room.NonCoolingWallCount} other");
-            sb.Append($"\nSkylight: {room.SkylightCount} light, {room.NonSkylightCount} dark");
-            return TextCommandResult.Success(sb.ToString());
         }
     }
 }

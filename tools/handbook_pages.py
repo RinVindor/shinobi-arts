@@ -437,7 +437,7 @@ PAGES = [
      "\u2022 <strong>Half tatami from a rush mat</strong> (rush mat over a plank) can be crafted. The recipe asked for a plank block that doesn't exist, so it never showed.<br>"
      "\u2022 The unfinished <strong>offset Shoji double door</strong> recipe is switched off. It made a door that isn't in the mod and only filled the log with warnings.<br>"
      "\u2022 Resin Lacquer and Dark Resin Lacquer show their names in barrels and buckets.<br><br>"
-     "<i>Admins: /shinobi compat lists what is active. Stand inside a building and use /shinobi compat room to see whether it counts as an enclosed room.</i>"),
+     "<i>Admins: /shinobi compat lists which of these fixes are active.</i>"),
 
     ("15", "commands", "Shinobi Arts: Command cheat sheet",
      "<strong>Jutsu and learning</strong><br>"
@@ -454,7 +454,7 @@ PAGES = [
      "/sa and /hvadmin hold the test and admin commands. Type /sa for the list. /shinobi bloodline &lt;player&gt; grant|revoke &lt;bloodline&gt; gives or takes a Kekkei Genkai (byakugan, sharingan, ice, wood, lava, boil, storm, scorch, dust).<br>"
      "/sa descriptors &lt;jutsu&gt; | &lt;descriptor&gt; | list shows subtypes, descriptors and their rules. /sa xpcurve [player] [resync] shows the experience curve per line, or a player's levels, and can level them up to what their experience is worth. /sa beatdownprompt &lt;player&gt; [reset] shows or resets the Elemental Beatdown unlock messages.<br>"
      "/shinobi clan list | info &lt;clan&gt; | &lt;player&gt; &lt;clan|none&gt; lists heritage clans, shows a clan's jutsu, or puts a player in one (Hyuga gives the Byakugan, Yuki gives Ice Release). /shinobi prereqs &lt;player&gt; [jutsu] shows technique requirements (like Juken at Apprentice) and whether they are met. /shinobi tenketsu &lt;player|looked&gt; [amount] shows or sets tenketsu damage for testing Igeki Hissatsu. /shinobi keiketsu &lt;player&gt; shows Needle Point Relief time left. /shinobi snowfields clear ends Avalanche Wave snow effects.<br>"
-     "/sa compat [room] shows which other-mod fixes are active (see " + link("compat", "Other mods") + ").<br>"
+     "/sa compat shows which other-mod fixes are active (see " + link("compat", "Other mods") + ").<br>"
      "/sa mask styles | give &lt;player&gt; &lt;shape&gt; [raw|blank|old] | convert [player] | info | eyes &lt;template|none|list&gt; [both|left|right] tests clay masks. /sa paintkit &lt;player&gt; [charges] gives a fude brush and a full pigment palette. /sa dye &lt;player&gt; list | &lt;slot|all|offhand&gt; &lt;pigment|clear&gt; dyes worn gear for free."),
 ]
 
