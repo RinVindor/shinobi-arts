@@ -1,0 +1,35 @@
+[
+	{
+		"file": "japanesearchitecture:recipes/grid/furniture/toro.json",
+		"op": "replace",
+		"path": "/0/output/stackSize",
+		"value": 1,
+		"dependsOn": [
+			{
+				"modid": "japanesearchitecture"
+			}
+		]
+	},
+	{
+		"file": "japanesearchitecture:recipes/grid/flooring/tatamihalf.json",
+		"op": "replace",
+		"path": "/2/ingredients/P/type",
+		"value": "item",
+		"dependsOn": [
+			{
+				"modid": "japanesearchitecture"
+			}
+		]
+	},
+	{
+		"file": "japanesearchitecture:recipes/grid/building/shojidooroffset.json",
+		"op": "add",
+		"path": "/enabled",
+		"value": false,
+		"dependsOn": [
+			{
+				"modid": "japanesearchitecture"
+			}
+		]
+	}
+]

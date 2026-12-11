@@ -2,6 +2,16 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.85.0 (2026-12-11)
+
+- Support for the Japanese Architecture mod (0.9.7). The fixes switch on only when that mod is installed and leave its files untouched:
+  - Shoji, Garasu, plaster and Yakimatsu-ito walls seal a room. Their upper half let heat through, so buildings made with them never counted as rooms (cellars, greenhouses, warm rooms).
+  - The Toro (stone lantern) recipe makes 1 lantern instead of 8.
+  - Half tatami from a rush mat over a plank can be crafted (the recipe asked for a plank block, which doesn't exist).
+  - The unfinished offset Shoji double door recipe is switched off; it named a door the mod doesn't have.
+  - Resin Lacquer and Dark Resin Lacquer show their names inside barrels and buckets.
+- New handbook page "Other mods" and admin command `/shinobi compat`: lists the active fixes.
+
 ## 0.84.4 (2026-12-11)
 
 - The jutsu bar moves up to clear the chat window's tabs (General, Damage log and so on). It stays centred on the left edge when there is room and follows /chatsize and screen size changes.
