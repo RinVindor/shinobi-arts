@@ -164,6 +164,22 @@ namespace ShinobiArts
                 else dlg.TryOpen();
                 return true;
             });
+            api.Event.PlayerEntitySpawn += OnPlayerEntitySpawn;
+        }
+
+        /// <summary>Redraws the Overview tab when a level-up offer arrives or is answered, so its Decide button appears or goes.</summary>
+        void OnPlayerEntitySpawn(IClientPlayer player)
+        {
+            if (player?.Entity == null || player.PlayerUID != capi.World.Player?.PlayerUID) return;
+            var e = player.Entity;
+            string shownOffer = string.Join(",", JutsuLearning.GetOffer(e));
+            e.WatchedAttributes.RegisterModifiedListener(JutsuLearning.AttrKey, () =>
+            {
+                string offer = string.Join(",", JutsuLearning.GetOffer(e));
+                if (offer == shownOffer) return;
+                shownOffer = offer;
+                if (curTab == TabOverview) Recompose();
+            });
         }
 
         public override void Dispose()
@@ -344,10 +360,9 @@ namespace ShinobiArts
                 y += 36.0;
             }
 
-            // Every jutsu in development from level-up offers, then the pending offer.
+            // Every jutsu in development from level-up offers.
             var devs = JutsuLearning.GetDevelopments(e);
-            List<string> offer = JutsuLearning.GetOffer(e);
-            if (devs.Count > 0 || offer.Count > 0)
+            if (devs.Count > 0)
             {
                 compo.AddStaticText("Developing", headingFont, ElementBounds.Fixed(0.0, y, 200.0, 25.0));
                 foreach (var (devCode, devFrac) in devs)
@@ -360,15 +375,6 @@ namespace ShinobiArts
                         DrawSegmentedBar(ctx, b, frac2, 10);
                     });
                     y += 44.0;
-                }
-                if (offer.Count > 0)
-                {
-                    compo.AddSmallButton("You glimpsed a new technique: view it", () =>
-                    {
-                        capi.SendChatMessage("/jutsu offer");
-                        return true;
-                    }, ElementBounds.Fixed(280.0, y + 2.0, 250.0, 20.0).WithFixedPadding(6.0, 2.0), EnumButtonStyle.Normal, "ov-offer");
-                    y += 32.0;
                 }
             }
 
@@ -421,7 +427,38 @@ namespace ShinobiArts
             if (unspent.Count > 0)
             {
                 compo.AddStaticText("Points to spend: " + string.Join(", ", unspent) + ". See the Skills tab.", CairoFont.WhiteDetailText().WithColor(Gold), ElementBounds.Fixed(0.0, y, Width, 36.0));
+                y += 40.0;
             }
+
+            ComposePendingOffer(compo, e, y);
+        }
+
+        /// <summary>
+        /// A level-up offer waits here instead of opening a window mid-play. Decide opens the offer window;
+        /// closing that window or choosing Decide later leaves the offer here.
+        /// </summary>
+        private void ComposePendingOffer(GuiComposer compo, Entity e, double y)
+        {
+            List<string> offer = JutsuLearning.GetOffer(e);
+            if (offer.Count == 0) return;
+
+            compo.AddStaticText("New technique", CairoFont.WhiteSmallishText(), ElementBounds.Fixed(0.0, y, 300.0, 25.0));
+            compo.AddStaticText("Waiting for your decision", CairoFont.WhiteDetailText().WithOrientation(EnumTextOrientation.Right).WithColor(Grey), ElementBounds.Fixed(240.0, y + 5.0, 300.0, 18.0));
+            y += 30.0;
+
+            string skillCode = JutsuLearning.GetOfferSkill(e);
+            string skillName = SkillSystem.Skills.FirstOrDefault(s => s.Code == skillCode)?.Name ?? skillCode;
+            string names = string.Join(" or ", offer.Select(code => JutsuCatalog.Get(code)?.English ?? AbilitySystem.Get(code)?.Name ?? code));
+            bool secret = offer.Any(JutsuCategories.IsSecret);
+            string sub = "Glimpsed while training " + skillName + (secret ? ". Secret: only one player on the server can discover it." : ".");
+
+            compo.AddStaticText(names, CairoFont.WhiteSmallText().WithColor(Gold), ElementBounds.Fixed(0.0, y, 420.0, 20.0));
+            compo.AddStaticText(sub, CairoFont.WhiteDetailText().WithFontSize(12f).WithColor(Grey), ElementBounds.Fixed(0.0, y + 22.0, 420.0, 18.0));
+            compo.AddSmallButton("Decide", () =>
+            {
+                capi.ModLoader.GetModSystem<JutsuLearning>().RequestOfferWindow();
+                return true;
+            }, ElementBounds.Fixed(Width - 100.0, y + 6.0, 90.0, 24.0).WithFixedPadding(6.0, 2.0), EnumButtonStyle.Normal, "ov-offer");
         }
 
         /// <summary>Refreshes the chakra bar and text on the Overview tab (twice a second while it is open).</summary>

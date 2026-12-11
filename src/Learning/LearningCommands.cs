@@ -20,7 +20,7 @@ namespace ShinobiArts
             api.ChatCommands.Create("jutsu").WithDescription("Jutsu learning: offer | status | teach <player> <jutsu> | accept | decline | stop | abandon [jutsu] | write <jutsu> | approve|revoke <player> <jutsu> | check <jutsu>").RequiresPrivilege(Privilege.chat)
                 .RequiresPlayer()
                 .BeginSubCommand("offer")
-                .WithDescription("Reopen the window for a jutsu you were offered.")
+                .WithDescription("Open the window for your pending jutsu offer (the Overview tab's Decide button does the same).")
                 .HandleWith(a =>
                 {
                     IServerPlayer player = a.Caller.Player as IServerPlayer;
