@@ -286,6 +286,7 @@ PAGES = [
      "<strong>Heritage clans</strong><br>"
      "A heritage clan is your bloodline family: Akimichi, Aburame, Hyuga, Inuzuka, Nara, Uchiha, Yamanaka, Yuki and Hoshigaki. For now only an admin can put you in one (<strong>/shinobi clan &lt;player&gt; &lt;clan&gt;</strong>). Clan secret jutsu (Hiden, marked [Hijutsu]) can only be used by members, and they come to you on their own when you reach their level: no teacher needed. The list of clans is the file config/shinobiarts-clans.json in the mod.<br>"
      "<strong>Doujutsu are the clan</strong>: anyone born with the Byakugan counts as Hyuga, and the Sharingan as Uchiha.<br><br>"
+     "<strong>Uchiha</strong> (Sharingan). While the Sharingan is on, everyone can see it in your eyes: a red iris with black tomoe around the pupil. The tomoe grow with your Sharingan mastery: <strong>1</strong> at Beginner and Novice, <strong>2</strong> at Apprentice and Adept, <strong>3</strong> at Expert and Master. Admins can check each look with /sa jutsu &lt;player&gt; sharingan settier 0-5.<br><br>"
      + img("chakra-network", 260) + "<br>"
      "<strong>Hyuga</strong> (Byakugan, Gentle Fist). Joining gives the Byakugan. All Gentle Fist techniques need a Gentle Fist stance on, and the Byakugan on for the stance.<br>"
      "Taijutsu 3: Juken, first stance. 5: Hakke Kusho (Vacuum Palm). 6: Kaiten. 9: Sixty-Four Palms.<br>"

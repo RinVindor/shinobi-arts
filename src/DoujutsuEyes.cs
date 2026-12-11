@@ -12,8 +12,11 @@ namespace ShinobiArts
     /// are kept; only their pixels are recoloured, by drawing the vision's eye texture over the
     /// player's skin each time the game rebuilds it.
     ///
+    /// The Sharingan also shows its tomoe: <see cref="EntityBehaviorTomoeEyes"/> adds a small
+    /// disc over each pupil, with 1 to 3 tomoe by Sharingan mastery.
+    ///
     /// Checked twice a second. The skin is rebuilt only when a player's doujutsu turns on or
-    /// off; nothing runs per frame.
+    /// off, and the model only when the tomoe count changes; nothing runs per frame.
     /// </summary>
     public class DoujutsuEyes : ModSystem
     {
@@ -23,6 +26,7 @@ namespace ShinobiArts
             public EntityBehaviorTexturedClothing Clothing;
             public System.Action<LoadedTexture, TextureAtlasPosition, int> Handler;
             public string Shown;
+            public EntityBehaviorTomoeEyes TomoeEyes;
         }
 
         static ShinobiConfig cfg;
@@ -75,6 +79,15 @@ namespace ShinobiArts
                     try { t.Clothing.reloadSkin(); }
                     catch (System.Exception ex) { capi.Logger.Warning("[shinobiarts] Could not redraw eyes: {0}", ex.Message); }
                 }
+
+                int tomoe = want != null && VisionJutsu.Active(e)?.Code == VisionJutsu.Sharingan
+                    ? EntityBehaviorTomoeEyes.TomoeForTier(ProficiencySystem.GetTier(e, VisionJutsu.Sharingan))
+                    : 0;
+                if (t.TomoeEyes.Tomoe != tomoe)
+                {
+                    t.TomoeEyes.Tomoe = tomoe;
+                    e.MarkShapeModified();
+                }
             }
 
             // Players who left or went out of range.
@@ -87,7 +100,9 @@ namespace ShinobiArts
         {
             var clothing = e.GetBehavior<EntityBehaviorTexturedClothing>();
             if (clothing == null) return null;
-            var t = new Tracked { Entity = e, Clothing = clothing };
+            var t = new Tracked { Entity = e, Clothing = clothing, TomoeEyes = new EntityBehaviorTomoeEyes(e) };
+            // Last in the list, so the face (added by the skin behaviour) is already on the model.
+            e.AddBehavior(t.TomoeEyes);
             // Added after the game's own skin parts (eye colour included), so ours draws on top.
             t.Handler = (atlas, pos, subId) => Draw(t, pos);
             clothing.OnReloadSkin += t.Handler;
@@ -98,6 +113,7 @@ namespace ShinobiArts
         static void Untrack(Tracked t)
         {
             if (t?.Clothing != null && t.Handler != null) t.Clothing.OnReloadSkin -= t.Handler;
+            if (t?.TomoeEyes != null) t.Entity.RemoveBehavior(t.TomoeEyes);
         }
 
         void Draw(Tracked t, TextureAtlasPosition pos)
