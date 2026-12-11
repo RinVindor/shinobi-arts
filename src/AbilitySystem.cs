@@ -1110,6 +1110,7 @@ namespace ShinobiArts
             {
                 capi.ModLoader.GetModSystem<NinjaAnimations>()?.PlayFastSeals(info.Seals.Length);
                 capi.ModLoader.GetModSystem<SealDisplay>()?.Report(info.Code, info.Seals, info.Seals.Length, 1);
+                if (info.Seals.Length > 0) SealWeaving.PlaySealSound(capi);
             }
             if (ability.Code == Henge)
             {

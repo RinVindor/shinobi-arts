@@ -121,6 +121,7 @@ PAGES = [
      "<strong>Weaving seals</strong><br>"
      "A strip of seals appears across the screen. Press the key for each seal, in order, before the timer runs out:<br>"
      "1 Rat, 2 Ox, 3 Tiger, 4 Hare, 5 Dragon, 6 Snake, 7 Horse, 8 Ram, 9 Monkey, 0 Bird, - Dog, = Boar.<br>"
+     "When the last seal is formed, the seal sound plays once as the jutsu goes off. Jutsu you weave automatically (see below) play it as they go off too.<br>"
      "A wrong seal or a slow hand makes the jutsu <strong>fizzle</strong> and you lose half its chakra. Press <strong>Escape</strong> to cancel for free.<br><br>"
      "<strong>How many seals?</strong><br>"
      "By rank: E 3, D 3, C 5, B 6, A 8, S 10. Each jutsu has a fixed sequence, shown in its tooltip in the Ninja Arts window. Seals are always the same, so you can memorise them.<br><br>"
@@ -135,7 +136,7 @@ PAGES = [
 
     ("04", "window", "Shinobi Arts: Jutsu bar and Ninja Arts window",
      "<strong>The jutsu bar</strong><br>"
-     "Ten slots down the left side of the screen, the same size and look as the vanilla hotbar, bound to <strong>Shift + 1</strong> to <strong>Shift + 0</strong>. A slot lights gold while its jutsu is switched on, and also while Earth Shield holds, a Taijutsu strike is readied or Body Replacement is primed. This is the only on/off sign: no message pops up when a jutsu starts or stops, or when you begin meditating. It is always shown; <strong>F4</strong> hides it with the rest of the HUD. You can rebind the keys in the game's controls.<br><br>"
+     "Ten slots down the left side of the screen, the same size and look as the vanilla hotbar, bound to <strong>Shift + 1</strong> to <strong>Shift + 0</strong>. A slot lights gold while its jutsu is switched on, and also while Earth Shield holds, a Taijutsu strike is readied or Body Replacement is primed. This is the only on/off sign: no message pops up when a jutsu starts or stops, or when you begin meditating. It sits as near the middle of the left edge as it can while staying clear of the chat window and its tabs, and moves up by itself if you make the chat taller (/chatsize) or the screen smaller. It is always shown; <strong>F4</strong> hides it with the rest of the HUD. You can rebind the keys in the game's controls.<br><br>"
      "<strong>Icon borders</strong>: every jutsu icon has a coloured ring that shows its skill line: <strong>teal</strong> Chakra Control, <strong>gold</strong> Ninjutsu, <strong>green</strong> Taijutsu, <strong>purple</strong> Genjutsu, <strong>red</strong> Fūinjutsu. The same rings show in the Ninja Arts window.<br>"
      "<strong>Cooldowns</strong>: after you use a jutsu, a dark shade covers its slot and clears clockwise from the top, like a clock hand. When the whole icon is clear, the jutsu is ready again.<br><br>"
      "<strong>The Ninja Arts window</strong><br>"
