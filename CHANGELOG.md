@@ -5,6 +5,7 @@ Player-facing changes per version, newest first. Versions before 0.84.0 were bui
 ## 0.84.3 (2026-12-11)
 
 - The hand-seal sound is back in the mod. 0.84.1 and 0.84.2 were missing the file, so finishing a seal sequence was silent.
+- The seal sound now also plays when an automatically woven jutsu (Adept and up) goes off. It plays once per jutsu, never on each seal press.
 
 ## 0.84.2 (2026-12-11)
 
