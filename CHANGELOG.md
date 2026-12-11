@@ -5,7 +5,7 @@ Player-facing changes per version, newest first. Versions before 0.84.0 were bui
 ## 0.84.4 (2026-12-11)
 
 - The jutsu bar moves up to clear the chat window's tabs (General, Damage log and so on). It stays centred on the left edge when there is room and follows /chatsize and screen size changes.
-- `/sa learn <player> teach|forget|offer|progress|lesson ... <jutsu>` read no jutsu name at all, so every teach failed with "Name a jutsu". Fixed; Fūinjutsu seals such as `jounoin` (Locking Seal, Jō no In) work by code, English or romaji like any other jutsu. `offer` now accepts `fuinjutsu` too.
+- `/sa learn <player> teach|forget|offer|progress|lesson ... <jutsu>` read no jutsu name at all, so every teach failed with "Name a jutsu". Fixed; Fūinjutsu seals such as `jounoin` (Locking Seal, Jō no In) work by code, English or romaji like any other jutsu. The `offer` skill error now lists `fuinjutsu` too.
 
 ## 0.84.3 (2026-12-11)
 
