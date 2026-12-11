@@ -7,7 +7,8 @@ namespace ShinobiArts
     /// <summary>
     /// "A new technique" window: shows the offered jutsu (1 to 4) with a Develop button each, and a
     /// Decline button that switches to the reward choice (max chakra, max health or an ability point).
-    /// "Later" closes it; /jutsu offer opens it again.
+    /// Opened only from the Overview tab's Decide button or /jutsu offer. "Decide later", Escape or the close
+    /// button leave the offer pending in the Overview tab.
     /// </summary>
     public class GuiDialogJutsuOffer : GuiDialog
     {
@@ -76,11 +77,11 @@ namespace ShinobiArts
                     y += 84;
                 }
 
-                compo.AddStaticText("Developing takes skill XP in that line. You can only develop one jutsu at a time.",
-                    CairoFont.WhiteDetailText().WithFontSize(12).WithColor(Grey), ElementBounds.Fixed(0, y, width, 18));
-                y += 28;
-                compo.AddSmallButton("Later", () => { TryClose(); return true; },
-                    ElementBounds.Fixed(0, y, 90, 24).WithFixedPadding(6, 2), EnumButtonStyle.Normal, "later");
+                compo.AddStaticText("Developing takes skill XP in that line. Not sure yet? Decide later: the offer stays in the Overview tab.",
+                    CairoFont.WhiteDetailText().WithFontSize(12).WithColor(Grey), ElementBounds.Fixed(0, y, width, 36));
+                y += 42;
+                compo.AddSmallButton("Decide later", () => { TryClose(); return true; },
+                    ElementBounds.Fixed(0, y, 110, 24).WithFixedPadding(6, 2), EnumButtonStyle.Normal, "later");
                 compo.AddSmallButton("Decline for a reward", () => { declining = true; Compose(); return true; },
                     ElementBounds.Fixed(width - 180, y, 170, 24).WithFixedPadding(6, 2), EnumButtonStyle.Normal, "decline");
                 y += 34;

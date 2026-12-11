@@ -24,7 +24,7 @@ namespace ShinobiArts
         [ProtoMember(2)] public bool DiscoveryOn;
     }
 
-    /// <summary>Server to client: open the offer window.</summary>
+    /// <summary>Server to client: open the offer window (only when the player asked to see it).</summary>
     [ProtoContract]
     public class JutsuOfferPacket
     {
@@ -37,12 +37,14 @@ namespace ShinobiArts
         [ProtoMember(6)] public int DeclinePoints;
     }
 
-    /// <summary>Client to server: accept one offered jutsu, or decline and take a reward.</summary>
+    /// <summary>Client to server: accept one offered jutsu, decline and take a reward, or ask to see the offer.</summary>
     [ProtoContract]
     public class JutsuOfferAnswerPacket
     {
         [ProtoMember(1)] public string Accept;
         [ProtoMember(2)] public string DeclineReward;
+        /// <summary>The player clicked the offer in the Overview tab: send it back with Open set.</summary>
+        [ProtoMember(3)] public bool Show;
     }
 
     /// <summary>Server save data: who discovered which Secret jutsu, and what is reserved.</summary>
@@ -471,7 +473,10 @@ namespace ShinobiArts
             var offer = GetOffer(e);
             if (offer.Count > 0)
             {
-                if (offer.All(c => !JutsuCategories.IsSecret(c) || registry.Reservations.TryGetValue(c, out var rr) && rr.Uid == sp.PlayerUID)) SendOffer(sp);
+                if (offer.All(c => !JutsuCategories.IsSecret(c) || registry.Reservations.TryGetValue(c, out var rr) && rr.Uid == sp.PlayerUID))
+                {
+                    sp.SendMessage(GlobalConstants.GeneralChatGroup, OfferWaitingText(e), EnumChatType.Notification);
+                }
                 else ClearOffer(e);
             }
         }
@@ -640,7 +645,7 @@ namespace ShinobiArts
             EnsureTree(e).SetString("offerskill", skill ?? picks[0].Skill);
             e.WatchedAttributes.MarkPathDirty(AttrKey);
             Save();
-            SendOffer(sp);
+            sp.SendMessage(GlobalConstants.GeneralChatGroup, OfferWaitingText(e), EnumChatType.Notification);
             return true;
         }
 
@@ -656,6 +661,12 @@ namespace ShinobiArts
                 r == "point" && Config.DeclinePoints > 0).Distinct().ToArray();
         }
 
+        /// <summary>Chat line for a pending offer. Offers never open a window by themselves; they wait in the Overview tab.</summary>
+        string OfferWaitingText(Entity e) =>
+            $"While training you glimpsed a new technique: {string.Join(" or ", GetOffer(e).Select(NameOf))}. "
+            + "It waits in the Ninja Arts window (K), Overview tab, until you decide.";
+
+        /// <summary>Opens the offer window for this player (the Overview tab's button and /jutsu offer).</summary>
         public void SendOffer(IServerPlayer sp)
         {
             var e = sp.Entity;
@@ -670,9 +681,6 @@ namespace ShinobiArts
                 DeclineHealth = Config.DeclineHealth,
                 DeclinePoints = Config.DeclinePoints
             }, sp);
-            sp.SendMessage(GlobalConstants.GeneralChatGroup,
-                $"While training you glimpse a new technique: {string.Join(" or ", offer.Select(NameOf))}. Type /jutsu offer to see it again.",
-                EnumChatType.Notification);
         }
 
         void OnAnswer(IServerPlayer sp, JutsuOfferAnswerPacket p)
@@ -681,6 +689,11 @@ namespace ShinobiArts
             if (e == null || p == null) return;
             var offer = GetOffer(e);
             if (offer.Count == 0) return;
+            if (p.Show)
+            {
+                SendOffer(sp);
+                return;
+            }
             string skill = GetOfferSkill(e);
 
             if (p.Accept != null)
@@ -791,6 +804,12 @@ namespace ShinobiArts
         }
 
         // ================= Client =================
+
+        /// <summary>Client: asks the server for the pending offer, which comes back as an open offer window.</summary>
+        public void RequestOfferWindow()
+        {
+            capi?.Network.GetChannel(ChannelName).SendPacket(new JutsuOfferAnswerPacket { Show = true });
+        }
 
         void OnOfferPacket(JutsuOfferPacket p)
         {
