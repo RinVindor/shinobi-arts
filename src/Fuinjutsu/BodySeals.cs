@@ -230,24 +230,24 @@ namespace ShinobiArts
         public override void StartClientSide(ICoreClientAPI api)
         {
             capi = api;
-            if (!AddTab()) api.Event.LevelFinalize += () => AddTab();
+            // The game's Traits tab is added in CharacterSystem.StartClientSide with a fixed DataInt of 1, so it
+            // must already be in the list before ours. Adding ours at LevelFinalize, after every mod system's
+            // StartClientSide, keeps our handler from taking index 1 (which made the Traits tab open Seals).
+            api.Event.LevelFinalize += AddTab;
         }
 
-        bool AddTab()
+        void AddTab()
         {
+            try
             {
-                try
-                {
-                    if (charDlg != null) return true;
-                    charDlg = capi.Gui.LoadedGuis.Find(d => d is GuiDialogCharacterBase) as GuiDialogCharacterBase;
-                    if (charDlg == null) return false;
-                    int index = charDlg.RenderTabHandlers.Count;
-                    charDlg.Tabs.Add(new GuiTab { Name = Lang.Get("shinobiarts:sealtab-name"), DataInt = index });
-                    charDlg.RenderTabHandlers.Add(ComposeTab);
-                    return true;
-                }
-                catch (Exception ex) { capi.Logger.Error("[shinobiarts] Seals tab could not be added: {0}", ex); return true; }
+                if (charDlg != null) return;
+                charDlg = capi.Gui.LoadedGuis.Find(d => d is GuiDialogCharacterBase) as GuiDialogCharacterBase;
+                if (charDlg == null) { capi.Logger.Warning("[shinobiarts] Seals tab not added: no character window found."); return; }
+                int index = charDlg.RenderTabHandlers.Count;
+                charDlg.Tabs.Add(new GuiTab { Name = Lang.Get("shinobiarts:sealtab-name"), DataInt = index });
+                charDlg.RenderTabHandlers.Add(ComposeTab);
             }
+            catch (Exception ex) { capi.Logger.Error("[shinobiarts] Seals tab could not be added: {0}", ex); }
         }
 
         static readonly (string Slot, double X, double Y)[] Doll =

@@ -2,7 +2,12 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
-## Unreleased
+## 0.84.1 (2026-12-11)
+
+- Parchment and books now fit in the offhand slot, so the fude brush can paint Fūinjutsu seals on them as the handbook describes.
+- Character window (C): the Traits tab opens Traits again. The Seals tab no longer took over its click.
+
+## 0.84.0 (2026-12-11)
 
 - Code cleanup to `standards.md`: real names and comments in every source file, one code style, no warning suppression. No gameplay change.
 - Jutsu icons have a coloured ring per skill line (teal Chakra Control, gold Ninjutsu, green Taijutsu, purple Genjutsu, red Fūinjutsu), on the jutsu bar and in the Ninja Arts window.

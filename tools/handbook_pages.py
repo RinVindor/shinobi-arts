@@ -393,7 +393,7 @@ PAGES = [
      "<strong>Sealing techniques</strong><br>"
      "Most Fuinjutsu need a <strong>painted seal</strong>, made ahead of time, and use it up when cast. Each seal has its own glyph, the same for everyone on this server.<br><br>"
      "<strong>Painting a seal</strong><br>"
-     "Hold the " + find("fude brush", "fude brush") + ", put a parchment or a book in your offhand, and <strong>sneak + right-click in the air</strong>. Ink each pixel of the 32 by 32 page (left-click or drag; right-click wipes). Each new pixel uses 1 black pigment from your " + find("pigment palette", "pigment palette") + ". If you know the jutsu, pick it as a faint <strong>guide</strong>. Anyone can paint a glyph they've seen; if it's close enough it works, and if it's badly off it's just ink. A parchment holds 2 seals, a book 90. Painting a sheet off a stack takes one sheet.<br><br>"
+     "Hold the " + find("fude brush", "fude brush") + ", put a parchment or a book in your offhand (both fit in the offhand slot), and <strong>sneak + right-click in the air</strong>. Ink each pixel of the 32 by 32 page (left-click or drag; right-click wipes). Each new pixel uses 1 black pigment from your " + find("pigment palette", "pigment palette") + ". If you know the jutsu, pick it as a faint <strong>guide</strong>. Anyone can paint a glyph they've seen; if it's close enough it works, and if it's badly off it's just ink. A parchment holds 2 seals, a book 90. Painting a sheet off a stack takes one sheet.<br><br>"
      "<strong>Seals tab</strong><br>"
      "The Character window (C) has a <strong>Seals</strong> tab: six body slots (Forehead, Neck, Chest, Back, Arms, Legs) and the seals on what you wear and hold.<br><br>"
      "<strong>The starter seals</strong><br>"

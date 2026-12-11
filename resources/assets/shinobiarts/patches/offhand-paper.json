@@ -1,0 +1,14 @@
+[
+  {
+    "op": "add",
+    "path": "/storageFlags",
+    "value": 257,
+    "file": "game:itemtypes/lore/paper.json"
+  },
+  {
+    "op": "add",
+    "path": "/storageFlags",
+    "value": 257,
+    "file": "game:itemtypes/lore/book.json"
+  }
+]
