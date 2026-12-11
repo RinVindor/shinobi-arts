@@ -29,6 +29,9 @@ namespace ShinobiArts
         /// <summary>Pixel size of the tomoe textures (square).</summary>
         const int TextureSize = 16;
 
+        /// <summary>Glow level of the disc (0-255), so the eye reads in dim light.</summary>
+        const int DiscGlow = 96;
+
         /// <summary>Most tomoe a Sharingan shows.</summary>
         public const int MaxTomoe = 3;
 
@@ -130,7 +133,8 @@ namespace ShinobiArts
             disc.FacesResolved[BlockFacing.WEST.Index] = new ShapeElementFace
             {
                 Texture = textureCode,
-                Uv = new[] { 0f, 0f, TextureSize, TextureSize }
+                Uv = new[] { 0f, 0f, TextureSize, TextureSize },
+                Glow = DiscGlow
             };
 
             var children = pupil.Children ?? Array.Empty<ShapeElement>();

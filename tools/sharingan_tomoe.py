@@ -11,8 +11,8 @@ from PIL import Image
 
 SIZE = 16
 RIM = (58, 0, 4, 255)
-RED = (168, 8, 16, 255)
-HIGHLIGHT = (205, 36, 36, 255)
+RED = (190, 14, 22, 255)
+HIGHLIGHT = (226, 52, 48, 255)
 DARK = (20, 4, 6, 255)
 RING = (96, 2, 8, 255)
 OUT_DIR = os.path.join("resources", "assets", "shinobiarts", "textures", "doujutsu")

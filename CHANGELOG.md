@@ -4,7 +4,7 @@ Player-facing changes per version, newest first. Versions before 0.84.0 were bui
 
 ## 0.85.1 (2026-12-11)
 
-- The Sharingan now shows its tomoe. While it is on, a small crimson disc with black tomoe sits over each pupil, seen by everyone: 1 tomoe at Beginner and Novice, 2 at Apprentice and Adept, 3 at Expert and Master. The eye whites stay white instead of turning red.
+- The Sharingan now shows its tomoe. While it is on, a small, faintly glowing crimson disc with black tomoe sits over each pupil, seen by everyone: 1 tomoe at Beginner and Novice, 2 at Apprentice and Adept, 3 at Expert and Master. The eye whites stay white instead of turning red.
 - Handbook: the Clans page describes the Sharingan's look and how to test each stage.
 
 ## 0.84.4 (2026-12-11)
