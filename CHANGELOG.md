@@ -7,6 +7,7 @@ Player-facing changes per version, newest first. Versions before 0.84.0 were bui
 - Code cleanup to `standards.md`: real names and comments in every source file, one code style, no warning suppression. No gameplay change.
 - Jutsu icons have a coloured ring per skill line (teal Chakra Control, gold Ninjutsu, green Taijutsu, purple Genjutsu, red Fūinjutsu), on the jutsu bar and in the Ninja Arts window.
 - Cooldown sweep on the jutsu bar: a 40% dark shade over a jutsu's slot clears clockwise until it is ready again.
+- The hand-seal sound is back in the mod (builds made straight from this repository were missing it, so seals played silently).
 - Removed 4 unused icon files (old Enhanced Leap, old Switch Nature, and two held Beatdown variants).
 
 ## 0.83.0 (2026-12-10)

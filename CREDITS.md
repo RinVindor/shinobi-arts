@@ -6,4 +6,4 @@
 
 ## Sounds and textures
 
-This repository holds no third-party sounds. The hand-seal sound (`sounds/seal.ogg`) is left out of the repository until its origin is confirmed; without it the seal plays silently. Every texture was made for this mod.
+This repository holds no third-party sounds. The hand-seal sound (`sounds/seal.ogg`) was generated for this mod. Every texture was made for this mod.
