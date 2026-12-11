@@ -1,0 +1,151 @@
+{
+	"code": "shuriken",
+	"class": "ShinobiNinjaTool",
+	"variantgroups": [
+		{
+			"code": "metal",
+			"states": [
+				"copper",
+				"tinbronze",
+				"bismuthbronze",
+				"blackbronze",
+				"iron",
+				"meteoriciron",
+				"steel"
+			]
+		}
+	],
+	"maxstacksize": 32,
+	"attributes": {
+		"ninjaTool": "shuriken",
+		"thrownEntity": "shinobiarts:thrownshuriken-{metal}",
+		"thrownDamageByType": {
+			"shuriken-copper": 2.0,
+			"shuriken-tinbronze": 2.4,
+			"shuriken-bismuthbronze": 2.3,
+			"shuriken-blackbronze": 2.6,
+			"shuriken-iron": 2.8,
+			"shuriken-meteoriciron": 2.9,
+			"shuriken-steel": 3.0
+		},
+		"damageTierByType": {
+			"shuriken-copper": 2,
+			"shuriken-tinbronze": 3,
+			"shuriken-bismuthbronze": 3,
+			"shuriken-blackbronze": 3,
+			"shuriken-iron": 4,
+			"shuriken-meteoriciron": 4,
+			"shuriken-steel": 5
+		},
+		"handbook": {
+			"groupBy": [
+				"shuriken-*"
+			]
+		}
+	},
+	"behaviorsByType": {
+		"@shuriken-(iron|meteoriciron|steel)": [
+			{
+				"name": "Quenchable",
+				"properties": {
+					"metalVariantgroupCode": "metal"
+				}
+			},
+			{
+				"name": "Buffable"
+			}
+		],
+		"*": [
+			{
+				"name": "Buffable"
+			}
+		]
+	},
+	"shape": {
+		"base": "shinobiarts:item/ninjatools/shuriken"
+	},
+	"textures": {
+		"metal": {
+			"base": "game:block/metal/ingot/{metal}"
+		},
+		"edge": {
+			"base": "game:block/metal/ingot/{metal}"
+		}
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		],
+		"tools": [
+			"*"
+		]
+	},
+	"guiTransform": {
+		"rotate": true,
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 75,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.06,
+			"z": 0.5
+		},
+		"scale": 2.2
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -1.262,
+			"y": -0.172,
+			"z": -0.8
+		},
+		"rotation": {
+			"x": 90,
+			"y": -165,
+			"z": -180
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.0625,
+			"z": 0.5
+		},
+		"scale": 0.6
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0,
+			"z": 0.5
+		},
+		"scale": 3
+	},
+	"tooltierByType": {
+		"shuriken-copper": 2,
+		"shuriken-tinbronze": 3,
+		"shuriken-bismuthbronze": 3,
+		"shuriken-blackbronze": 3,
+		"shuriken-iron": 4,
+		"shuriken-meteoriciron": 4,
+		"shuriken-steel": 5
+	},
+	"storageFlags": 513
+}

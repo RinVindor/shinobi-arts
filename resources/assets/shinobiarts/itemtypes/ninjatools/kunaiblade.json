@@ -1,0 +1,154 @@
+{
+	"code": "kunaiblade",
+	"variantgroups": [
+		{
+			"code": "metal",
+			"states": [
+				"copper",
+				"tinbronze",
+				"bismuthbronze",
+				"blackbronze",
+				"iron",
+				"meteoriciron",
+				"steel"
+			]
+		}
+	],
+	"maxstacksize": 4,
+	"heldTpUseAnimation": "interactstatic",
+	"behaviorsByType": {
+		"@kunaiblade-(iron|meteoriciron|steel)": [
+			{
+				"name": "Quenchable",
+				"properties": {
+					"metalVariantgroupCode": "metal"
+				}
+			}
+		],
+		"*": []
+	},
+	"shape": {
+		"base": "shinobiarts:item/ninjatools/kunaiblade"
+	},
+	"textures": {
+		"metal": {
+			"base": "game:block/metal/ingot/{metal}"
+		},
+		"edge": {
+			"base": "game:block/metal/ingot/{metal}"
+		}
+	},
+	"particlesTextureCode": "metal",
+	"attributes": {
+		"forgable": true,
+		"handbook": {
+			"groupBy": [
+				"kunaiblade-*"
+			]
+		},
+		"inForgeTransform": {
+			"translation": {
+				"x": -0.1,
+				"y": -0.08,
+				"z": 0.2
+			},
+			"rotation": {
+				"x": -90,
+				"y": 0,
+				"z": 59
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.1,
+				"z": 0.5
+			}
+		},
+		"onTongTransform": {
+			"translation": {
+				"x": -0.6,
+				"y": -0.75,
+				"z": -0.57
+			},
+			"rotation": {
+				"x": 8,
+				"y": 6,
+				"z": 90
+			}
+		},
+		"onMetalTongTransform": {
+			"translation": {
+				"x": -1.08,
+				"y": -0.24,
+				"z": -0.5
+			},
+			"rotation": {
+				"x": 86,
+				"y": 22,
+				"z": -88
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.1,
+				"z": 0.5
+			}
+		}
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		]
+	},
+	"guiTransform": {
+		"rotate": false,
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": -158,
+			"y": 0,
+			"z": 48
+		},
+		"origin": {
+			"x": 0.48,
+			"y": 0.06,
+			"z": 0.5
+		},
+		"scale": 2.3
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -0.84,
+			"y": -0.11,
+			"z": -0.48
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": -15
+		},
+		"scale": 1
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": -90,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.5,
+			"z": 0.45
+		},
+		"scale": 3.4
+	}
+}

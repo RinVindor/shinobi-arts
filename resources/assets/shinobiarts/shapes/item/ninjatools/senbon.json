@@ -1,0 +1,221 @@
+{
+ "editor": {
+  "allAngles": false,
+  "entityTextureMode": false
+ },
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "metal": "shinobiarts:item/ninjatools/darksteel",
+  "edge": "shinobiarts:item/ninjatools/edge"
+ },
+ "elements": [
+  {
+   "name": "needle",
+   "from": [
+    5.25,
+    0.85,
+    7.85
+   ],
+   "to": [
+    10.25,
+    1.15,
+    8.15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#metal",
+     "uv": [
+      1,
+      1,
+      6.0,
+      1.5
+     ]
+    },
+    "south": {
+     "texture": "#metal",
+     "uv": [
+      1,
+      1,
+      6.0,
+      1.5
+     ]
+    },
+    "east": {
+     "texture": "#metal",
+     "uv": [
+      1,
+      1,
+      1.5,
+      1.5
+     ]
+    },
+    "west": {
+     "texture": "#metal",
+     "uv": [
+      1,
+      1,
+      1.5,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "#metal",
+     "uv": [
+      1,
+      1,
+      6.0,
+      1.5
+     ]
+    },
+    "down": {
+     "texture": "#metal",
+     "uv": [
+      1,
+      1,
+      6.0,
+      1.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "tip",
+   "from": [
+    10.25,
+    0.9,
+    7.9
+   ],
+   "to": [
+    11.0,
+    1.1,
+    8.1
+   ],
+   "faces": {
+    "north": {
+     "texture": "#edge",
+     "uv": [
+      1,
+      1,
+      1.75,
+      1.5
+     ]
+    },
+    "south": {
+     "texture": "#edge",
+     "uv": [
+      1,
+      1,
+      1.75,
+      1.5
+     ]
+    },
+    "east": {
+     "texture": "#edge",
+     "uv": [
+      1,
+      1,
+      1.5,
+      1.5
+     ]
+    },
+    "west": {
+     "texture": "#edge",
+     "uv": [
+      1,
+      1,
+      1.5,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "#edge",
+     "uv": [
+      1,
+      1,
+      1.75,
+      1.5
+     ]
+    },
+    "down": {
+     "texture": "#edge",
+     "uv": [
+      1,
+      1,
+      1.75,
+      1.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "eye",
+   "from": [
+    5.0,
+    0.8,
+    7.8
+   ],
+   "to": [
+    5.25,
+    1.2,
+    8.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#metal",
+     "uv": [
+      1,
+      1,
+      1.5,
+      1.5
+     ]
+    },
+    "south": {
+     "texture": "#metal",
+     "uv": [
+      1,
+      1,
+      1.5,
+      1.5
+     ]
+    },
+    "east": {
+     "texture": "#metal",
+     "uv": [
+      1,
+      1,
+      1.5,
+      1.5
+     ]
+    },
+    "west": {
+     "texture": "#metal",
+     "uv": [
+      1,
+      1,
+      1.5,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "#metal",
+     "uv": [
+      1,
+      1,
+      1.5,
+      1.5
+     ]
+    },
+    "down": {
+     "texture": "#metal",
+     "uv": [
+      1,
+      1,
+      1.5,
+      1.5
+     ]
+    }
+   }
+  }
+ ]
+}

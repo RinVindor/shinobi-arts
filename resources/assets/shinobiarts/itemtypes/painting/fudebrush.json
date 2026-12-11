@@ -1,0 +1,85 @@
+{
+	"code": "fudebrush",
+	"maxstacksize": 1,
+	"durability": 400,
+	"shape": {
+		"base": "shinobiarts:item/painting/fudebrush"
+	},
+	"attributes": {
+		"displaycaseable": true,
+		"shelvable": true,
+		"toolrackTransform": {
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 90
+			},
+			"scale": 1.2
+		}
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		],
+		"tools": [
+			"*"
+		]
+	},
+	"guiTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 9,
+			"y": 137,
+			"z": -143
+		},
+		"origin": {
+			"x": 0.479,
+			"y": 0.507,
+			"z": 0.471
+		},
+		"scale": 1.97
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 90,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.5,
+			"z": 0.5
+		},
+		"scale": 2.5
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -0.769,
+			"y": -0.385,
+			"z": -0.769
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": -35
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.25,
+			"z": 0.5
+		},
+		"scale": 0.65
+	}
+}

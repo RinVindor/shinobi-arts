@@ -1,0 +1,119 @@
+{
+	"code": "hitaiate",
+	"variantgroups": [
+		{
+			"code": "cloth",
+			"states": [
+				"blue",
+				"black",
+				"red"
+			]
+		},
+		{
+			"code": "symbol",
+			"states": [
+				"plain",
+				"stamped",
+				"slashed"
+			]
+		}
+	],
+	"behaviors": [
+		{
+			"name": "ShinobiHitaiateSymbol"
+		},
+		{
+			"name": "Wearable"
+		}
+	],
+	"shape": {
+		"base": "shinobiarts:entity/gear/hitaiate"
+	},
+	"textures": {
+		"band": {
+			"base": "shinobiarts:item/gear/band-{cloth}"
+		},
+		"plate": {
+			"base": "shinobiarts:item/gear/plate-plain"
+		},
+		"seraph": {
+			"base": "game:block/transparent"
+		}
+	},
+	"storageFlags": 128,
+	"attributes": {
+		"clothescategory": "head",
+		"wearableAttachment": true,
+		"warmth": 0.5,
+		"handbook": {
+			"groupBy": [
+				"hitaiate-*"
+			]
+		}
+	},
+	"creativeinventory": {
+		"general": [
+			"hitaiate-*-plain"
+		],
+		"items": [
+			"hitaiate-*-plain"
+		],
+		"clothing": [
+			"hitaiate-*-plain"
+		]
+	},
+	"guiTransform": {
+		"translation": {
+			"x": 2.47,
+			"y": -0.7,
+			"z": 0
+		},
+		"rotation": {
+			"x": 12,
+			"y": -70,
+			"z": 173
+		},
+		"origin": {
+			"x": 0.508,
+			"y": 1.702,
+			"z": 0.499
+		},
+		"scale": 3.74
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -0.8,
+			"y": -2.7,
+			"z": -0.9
+		},
+		"rotation": {
+			"x": 51,
+			"y": 149,
+			"z": 42
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 1.5,
+			"z": 0.5
+		},
+		"scale": 0.55
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": -90
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 1.9,
+			"z": 0.5
+		},
+		"scale": 3.5
+	}
+}

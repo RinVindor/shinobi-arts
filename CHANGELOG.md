@@ -1,0 +1,49 @@
+# Changelog
+
+Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
+
+## Unreleased
+
+- Code cleanup to `standards.md`: real names and comments in every source file, one code style, no warning suppression. No gameplay change.
+- Jutsu icons have a coloured ring per skill line (teal Chakra Control, gold Ninjutsu, green Taijutsu, purple Genjutsu, red Fūinjutsu), on the jutsu bar and in the Ninja Arts window.
+- Cooldown sweep on the jutsu bar: a 40% dark shade over a jutsu's slot clears clockwise until it is ready again.
+- Removed 4 unused icon files (old Enhanced Leap, old Switch Nature, and two held Beatdown variants).
+
+## 0.83.0 (2026-12-10)
+- Jutsu learning and XP pacing rework: skills cap at 50, XP curve 50 x L x L, 2 points per level, jutsu unlock by ND20 rank, several jutsu can be in progress at once. Library study removed.
+
+## 0.82.x (2026-12-10)
+- Chakra signatures, chakra traces and Sense Chakra; the last 3 starter Fūinjutsu.
+- New Legs gear slot (trousers and leg armour); Waist holds only waist gear.
+- Yoso Fūin is a Basic technique, known by everyone.
+
+## 0.81.0 / 0.80.x (2026-12-10)
+- Painted seals and 6 starter Fūinjutsu.
+- 8 starter Genjutsu and non-lethal strain; rank-1 starter Genjutsu open at Genjutsu 0.
+
+## 0.79.0 (2026-12-09)
+- Enhanced Leap merged into Chakra Leaping (double-tap charged leap).
+
+## 0.76.0 to 0.78.0 (2026-12-09)
+- Dye clothing and armour, then pixel painting of gear with the fude brush.
+- Village Hall window (key L): village, clan and home tabs.
+
+## 0.73.0 to 0.75.x (2026-12-09)
+- Water Walking leaves ripple footprints with a splash sound.
+- Mod clothing no longer hides hair or facial hair.
+- No on/off popups for jutsu.
+- Admin command `/shinobi unstick <player>`.
+- Inventory icons centred.
+
+## 0.69.0 to 0.72.0 (2026-12-08)
+- Clay masks: lie flat in ground storage, cover the full face, icon fixes, shared trace image with resize and move.
+- Real burrowing Underground Displacement and Headhunter; old bare-hand mining renamed Soften Stone.
+
+## 0.57.0 to 0.68.x (2026-12-06 to 12-08)
+- Instructors, village and clan libraries, ancient scrolls; hidden villages phase 2 (player clans, land parcels, permit pass); Shinobi character class; custom village headband emblems; clay casting molds; one paintable Kage hat; in-game handbook (H); all known natures usable at once; Elemental Beatdown cone jutsu; Descriptors and faster XP; clan wave 1 (Yuki, Hoshigaki, Hyūga); nature icons; mod icon; paintable clay masks with eye holes.
+
+## 0.47.0 to 0.56.x (2026-11-28 to 12-06)
+- Wind utility jutsu, version-aware knockback, Nara Shadow Possession, Chakra Leaping, clans (Uchiha, Hyūga, Akimichi, Inuzuka, Yamanaka), shinobi clothing, snake summoning, headband wear styles, Fūinjutsu as its own skill line with perks.
+
+## Up to 0.46.x (2026-11)
+- Core systems: chakra, hand seals, Ninjutsu / Taijutsu / Genjutsu skill lines with mastery, natures, elemental jutsu, ninja tools, temporary terrain jutsu, hidden villages phase 1, one mod zip for game 1.22 and 1.23.

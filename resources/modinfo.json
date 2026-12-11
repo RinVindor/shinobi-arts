@@ -1,0 +1,16 @@
+{
+  "type": "code",
+  "modid": "shinobiarts",
+  "name": "Shinobi Arts",
+  "version": "0.84.0",
+  "description": "Become a shinobi of shonen inspiration. Create villages, clans, learn jutsus and strive to become the greatest.",
+  "authors": [
+    "RinVindor"
+  ],
+  "side": "Universal",
+  "requiredOnClient": true,
+  "requiredOnServer": true,
+  "dependencies": {
+    "game": "*"
+  }
+}

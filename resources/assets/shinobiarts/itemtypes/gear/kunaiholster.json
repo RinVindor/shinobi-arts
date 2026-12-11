@@ -1,0 +1,90 @@
+{
+	"code": "kunaiholster",
+	"maxstacksize": 1,
+	"behaviors": [
+		{
+			"name": "HeldBag"
+		}
+	],
+	"shape": {
+		"base": "shinobiarts:item/gear/holster"
+	},
+	"storageFlags": 2,
+	"attributes": {
+		"attachableToEntity": {
+			"categoryCode": "backpack",
+			"attachedShape": {
+				"base": "shinobiarts:item/gear/holster-attached"
+			}
+		},
+		"wearableAttachment": true,
+		"backpack": {
+			"quantitySlots": 8,
+			"storageFlags": 512,
+			"slotBgColor": "#4a5878"
+		}
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		]
+	},
+	"guiTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": -20,
+			"y": 30,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.3,
+			"z": 0.5
+		},
+		"scale": 3.2,
+		"rotate": true
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -0.6,
+			"y": 0,
+			"z": -0.4
+		},
+		"rotation": {
+			"x": -77,
+			"y": -37,
+			"z": 22
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0,
+			"z": 0.5
+		},
+		"scale": 1.0
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 90,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.3,
+			"z": 0.5
+		},
+		"scale": 3.5
+	}
+}

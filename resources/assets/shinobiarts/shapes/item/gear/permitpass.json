@@ -1,0 +1,23 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"face": "shinobiarts:item/gear/permitpass-blank",
+		"paper": "shinobiarts:item/gear/permitpass-blank"
+	},
+	"elements": [
+		{
+			"name": "slip",
+			"from": [ 5, 0, 3 ],
+			"to": [ 11, 0.25, 13 ],
+			"faces": {
+				"north": { "texture": "#paper", "uv": [ 0, 0, 6, 0.25 ] },
+				"east": { "texture": "#paper", "uv": [ 0, 0, 10, 0.25 ] },
+				"south": { "texture": "#paper", "uv": [ 0, 0, 6, 0.25 ] },
+				"west": { "texture": "#paper", "uv": [ 0, 0, 10, 0.25 ] },
+				"up": { "texture": "#face", "uv": [ 3, 2, 13, 14 ], "rotation": 90 },
+				"down": { "texture": "#paper", "uv": [ 3, 2, 13, 14 ] }
+			}
+		}
+	]
+}

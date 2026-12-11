@@ -1,0 +1,16 @@
+{
+	code: "elementbolt",
+	class: "ShinobiElementBolt",
+	tags: ["inanimate", "projectile"],
+	hitboxSize: { x: 0.4, y: 0.4 },
+	client: {
+		renderer: "Dummy",
+		behaviors: [
+			{ code: "interpolateposition" }
+		]
+	},
+	server: {
+		behaviors: []
+	},
+	sounds: {}
+}

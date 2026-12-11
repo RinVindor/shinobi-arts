@@ -1,0 +1,79 @@
+{
+	"code": "explosivetag",
+	"class": "ShinobiNinjaTool",
+	"maxstacksize": 32,
+	"attributes": {
+		"ninjaTool": "tag",
+		"thrownEntity": "shinobiarts:throwntag"
+	},
+	"shape": {
+		"base": "shinobiarts:item/ninjatools/explosivetag"
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		],
+		"tools": [
+			"*"
+		]
+	},
+	"guiTransform": {
+		"rotate": false,
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 80,
+			"y": 0,
+			"z": -60
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.06,
+			"z": 0.5
+		},
+		"scale": 2.2
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -0.9,
+			"y": -0.1,
+			"z": -0.6
+		},
+		"rotation": {
+			"x": 90,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.06,
+			"z": 0.5
+		},
+		"scale": 0.6
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0,
+			"z": 0.5
+		},
+		"scale": 3
+	},
+	"storageFlags": 513
+}

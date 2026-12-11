@@ -1,0 +1,13 @@
+[
+	{
+		"ingredientPattern": "SI",
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"ingredients": {
+			"S": { "type": "item", "code": "shinobiarts:techniquescroll-blank" },
+			"I": { "type": "item", "code": "game:inkandquill", "isTool": true }
+		},
+		"output": { "type": "item", "code": "shinobiarts:summoningcontract-snake", "quantity": 1 }
+	}
+]

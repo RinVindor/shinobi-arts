@@ -1,0 +1,13 @@
+[
+	{
+		"ingredientPattern": "PPS",
+		"width": 3,
+		"height": 1,
+		"shapeless": true,
+		"ingredients": {
+			"P": { "type": "item", "code": "game:paper-parchment" },
+			"S": { "type": "item", "code": "game:stick" }
+		},
+		"output": { "type": "item", "code": "shinobiarts:techniquescroll-blank", "quantity": 1 }
+	}
+]

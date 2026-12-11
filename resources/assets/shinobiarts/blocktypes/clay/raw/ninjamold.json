@@ -1,0 +1,327 @@
+{
+ "code": "ninjamold",
+ "class": "Block",
+ "behaviors": [
+  {
+   "name": "GroundStorable",
+   "properties": {
+    "layout": "SingleCenter"
+   }
+  },
+  {
+   "name": "Unplaceable"
+  },
+  {
+   "name": "RightClickPickup"
+  }
+ ],
+ "variantgroups": [
+  {
+   "code": "color",
+   "states": [
+    "blue",
+    "red",
+    "fire"
+   ]
+  },
+  {
+   "code": "materialtype",
+   "states": [
+    "raw"
+   ]
+  },
+  {
+   "code": "tooltype",
+   "states": [
+    "shuriken",
+    "kunaiblade",
+    "senbon",
+    "fumashuriken"
+   ]
+  }
+ ],
+ "shape": {
+  "base": "shinobiarts:block/clay/ninjamold/{tooltype}"
+ },
+ "textures": {
+  "all": {
+   "base": "game:block/clay/{color}clay"
+  }
+ },
+ "attributes": {
+  "reinforcable": true,
+  "onTongTransform": {
+   "translation": {
+    "x": -1.7,
+    "y": -1.3,
+    "z": -0.57
+   },
+   "rotation": {
+    "x": 98,
+    "y": 16,
+    "z": 3
+   },
+   "scale": 0.55
+  },
+  "onMetalTongTransform": {
+   "translation": {
+    "x": -2.1,
+    "y": -0.19,
+    "z": -1
+   },
+   "rotation": {
+    "x": 180,
+    "y": 7,
+    "z": 4
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0,
+    "z": 0.5
+   },
+   "scale": 0.55
+  },
+  "shelvable": false,
+  "handbook": {
+   "groupBy": [
+    "ninjamold-*-{materialtype}-{tooltype}"
+   ]
+  }
+ },
+ "attributesByType": {
+  "ninjamold-red-raw-*": {
+   "beehivekiln": {
+    "0": {
+     "type": "block",
+     "code": "shinobiarts:ninjamold-tan-fired-{tooltype}"
+    },
+    "1": {
+     "type": "block",
+     "code": "shinobiarts:ninjamold-orange-fired-{tooltype}"
+    },
+    "2": {
+     "type": "block",
+     "code": "shinobiarts:ninjamold-red-fired-{tooltype}"
+    },
+    "3": {
+     "type": "block",
+     "code": "shinobiarts:ninjamold-brown-fired-{tooltype}"
+    }
+   }
+  },
+  "ninjamold-blue-raw-*": {
+   "beehivekiln": {
+    "0": {
+     "type": "block",
+     "code": "shinobiarts:ninjamold-cream-fired-{tooltype}"
+    },
+    "1": {
+     "type": "block",
+     "code": "shinobiarts:ninjamold-gray-fired-{tooltype}"
+    },
+    "2": {
+     "type": "block",
+     "code": "shinobiarts:ninjamold-black-fired-{tooltype}"
+    },
+    "3": {
+     "type": "block",
+     "code": "shinobiarts:ninjamold-black-fired-{tooltype}"
+    }
+   }
+  },
+  "ninjamold-fire-raw-*": {
+   "beehivekiln": {
+    "0": {
+     "type": "block",
+     "code": "shinobiarts:ninjamold-fire-fired-{tooltype}"
+    },
+    "1": {
+     "type": "block",
+     "code": "shinobiarts:ninjamold-fire-fired-{tooltype}"
+    },
+    "2": {
+     "type": "block",
+     "code": "shinobiarts:ninjamold-fire-fired-{tooltype}"
+    },
+    "3": {
+     "type": "block",
+     "code": "shinobiarts:ninjamold-fire-fired-{tooltype}"
+    }
+   }
+  }
+ },
+ "combustiblePropsByType": {
+  "ninjamold-fire-raw-*": {
+   "meltingPoint": 650,
+   "meltingDuration": 45,
+   "smeltedRatio": 1,
+   "smeltingType": "fire",
+   "smeltedStack": {
+    "type": "block",
+    "code": "shinobiarts:ninjamold-fire-fired-{tooltype}"
+   },
+   "requiresContainer": false
+  },
+  "ninjamold-blue-raw-*": {
+   "meltingPoint": 650,
+   "meltingDuration": 45,
+   "smeltedRatio": 1,
+   "smeltingType": "fire",
+   "smeltedStack": {
+    "type": "block",
+    "code": "shinobiarts:ninjamold-blue-fired-{tooltype}"
+   },
+   "requiresContainer": false
+  },
+  "ninjamold-red-raw-*": {
+   "meltingPoint": 650,
+   "meltingDuration": 45,
+   "smeltedRatio": 1,
+   "smeltingType": "fire",
+   "smeltedStack": {
+    "type": "block",
+    "code": "shinobiarts:ninjamold-earthyorange-fired-{tooltype}"
+   },
+   "requiresContainer": false
+  }
+ },
+ "blockmaterial": "Ceramic",
+ "replaceable": 700,
+ "resistance": 1.5,
+ "maxStackSize": 8,
+ "lightAbsorption": 0,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "collisionboxByType": {
+  "*-shuriken": {
+   "x1": 0.125,
+   "y1": 0,
+   "z1": 0.125,
+   "x2": 0.8125,
+   "y2": 0.125,
+   "z2": 0.875
+  },
+  "*-kunaiblade": {
+   "x1": 0.25,
+   "y1": 0,
+   "z1": 0.0,
+   "x2": 0.6875,
+   "y2": 0.125,
+   "z2": 1.0
+  },
+  "*-senbon": {
+   "x1": 0.0,
+   "y1": 0,
+   "z1": 0.0,
+   "x2": 0.9375,
+   "y2": 0.125,
+   "z2": 0.9375
+  },
+  "*-fumashuriken": {
+   "x1": 0.0,
+   "y1": 0,
+   "z1": 0.0,
+   "x2": 1.0,
+   "y2": 0.125,
+   "z2": 1.0
+  }
+ },
+ "selectionboxByType": {
+  "*-shuriken": {
+   "x1": 0.125,
+   "y1": 0,
+   "z1": 0.125,
+   "x2": 0.8125,
+   "y2": 0.125,
+   "z2": 0.875
+  },
+  "*-kunaiblade": {
+   "x1": 0.25,
+   "y1": 0,
+   "z1": 0.0,
+   "x2": 0.6875,
+   "y2": 0.125,
+   "z2": 1.0
+  },
+  "*-senbon": {
+   "x1": 0.0,
+   "y1": 0,
+   "z1": 0.0,
+   "x2": 0.9375,
+   "y2": 0.125,
+   "z2": 0.9375
+  },
+  "*-fumashuriken": {
+   "x1": 0.0,
+   "y1": 0,
+   "z1": 0.0,
+   "x2": 1.0,
+   "y2": 0.125,
+   "z2": 1.0
+  }
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "guiTransform": {
+  "translation": {
+   "x": 0,
+   "y": 3,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.5,
+   "y": 0.0625,
+   "z": 0.5
+  },
+  "scale": 1.33
+ },
+ "tpHandTransform": {
+  "translation": {
+   "x": -1,
+   "y": -0.6,
+   "z": -1.05
+  },
+  "rotation": {
+   "x": -87,
+   "y": 9,
+   "z": 4
+  },
+  "origin": {
+   "x": 0.5,
+   "y": 0.125,
+   "z": 0.5
+  },
+  "scale": 0.5
+ },
+ "groundTransform": {
+  "translation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "rotation": {
+   "x": 0,
+   "y": -45,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.5,
+   "y": 0,
+   "z": 0.5
+  },
+  "scale": 2.2
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "construction": [
+   "*"
+  ]
+ }
+}

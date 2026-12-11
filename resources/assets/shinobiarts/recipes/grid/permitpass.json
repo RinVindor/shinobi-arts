@@ -1,0 +1,11 @@
+[
+	{
+		"ingredientPattern": "P",
+		"width": 1,
+		"height": 1,
+		"ingredients": {
+			"P": { "type": "item", "code": "game:paper-parchment" }
+		},
+		"output": { "type": "item", "code": "shinobiarts:permitpass-blank", "quantity": 4 }
+	}
+]

@@ -1,0 +1,79 @@
+{
+	"code": "smokebomb",
+	"class": "ShinobiNinjaTool",
+	"maxstacksize": 16,
+	"attributes": {
+		"ninjaTool": "smoke",
+		"thrownEntity": "shinobiarts:thrownsmoke"
+	},
+	"shape": {
+		"base": "shinobiarts:item/ninjatools/smokebomb"
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		],
+		"tools": [
+			"*"
+		]
+	},
+	"guiTransform": {
+		"rotate": true,
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": -22,
+			"y": 45,
+			"z": 180
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.1,
+			"z": 0.5
+		},
+		"scale": 2.6
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -0.85,
+			"y": -0.15,
+			"z": -0.55
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.06,
+			"z": 0.5
+		},
+		"scale": 0.7
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0.1,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0,
+			"z": 0.5
+		},
+		"scale": 3
+	},
+	"storageFlags": 513
+}

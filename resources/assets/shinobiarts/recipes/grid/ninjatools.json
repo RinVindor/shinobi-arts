@@ -1,0 +1,75 @@
+[
+	{
+		"ingredientPattern": "BT",
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"ingredients": {
+			"B": {
+				"type": "item",
+				"code": "shinobiarts:kunaiblade-*",
+				"name": "metal"
+			},
+			"T": {
+				"type": "item",
+				"code": "game:flaxtwine"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:kunai-{metal}",
+			"quantity": 1,
+			"recipeAttributes": {
+				"applyquenchablebuffs": true
+			}
+		}
+	},
+	{
+		"requiresTrait": "shinobiarsenal",
+		"ingredientPattern": "PB",
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "game:paper-parchment"
+			},
+			"B": {
+				"type": "item",
+				"code": "game:blastingpowder"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:explosivetag",
+			"quantity": 2
+		}
+	},
+	{
+		"requiresTrait": "shinobiarsenal",
+		"ingredientPattern": "PSC",
+		"width": 3,
+		"height": 1,
+		"shapeless": true,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "game:paper-parchment"
+			},
+			"S": {
+				"type": "item",
+				"code": "game:saltpeter"
+			},
+			"C": {
+				"type": "item",
+				"code": "game:charcoal"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:smokebomb",
+			"quantity": 2
+		}
+	}
+]

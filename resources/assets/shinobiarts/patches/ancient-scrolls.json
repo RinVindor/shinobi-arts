@@ -1,0 +1,26 @@
+[
+  {
+    "op": "add",
+    "path": "/attributes/lootListByType/*-tool/-",
+    "value": { "type": "item", "chance": 0.12, "minQuantity": 1, "maxQuantity": 1, "codes": [ "shinobiarts:techniquescroll-sealed" ] },
+    "file": "game:blocktypes/clay/lootvessel.json"
+  },
+  {
+    "op": "add",
+    "path": "/attributes/lootListByType/*-food/-",
+    "value": { "type": "item", "chance": 0.1, "minQuantity": 1, "maxQuantity": 1, "codes": [ "shinobiarts:techniquescroll-sealed" ] },
+    "file": "game:blocktypes/clay/lootvessel.json"
+  },
+  {
+    "op": "add",
+    "path": "/attributes/lootListByType/*-forage/-",
+    "value": { "type": "item", "chance": 0.1, "minQuantity": 1, "maxQuantity": 1, "codes": [ "shinobiarts:techniquescroll-sealed" ] },
+    "file": "game:blocktypes/clay/lootvessel.json"
+  },
+  {
+    "op": "add",
+    "path": "/selling/list/-",
+    "value": { "code": "shinobiarts:techniquescroll-sealed", "type": "item", "stacksize": 1, "stock": { "avg": 2, "var": 1 }, "price": { "avg": 18, "var": 4 } },
+    "file": "game:config/tradelists/trader-treasurehunter.json"
+  }
+]

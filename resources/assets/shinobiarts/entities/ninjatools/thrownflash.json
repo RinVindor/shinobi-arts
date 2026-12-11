@@ -1,0 +1,48 @@
+{
+	"code": "thrownflash",
+	"class": "ShinobiFlashBomb",
+	"tags": [
+		"inanimate",
+		"projectile"
+	],
+	"hitboxSize": {
+		"x": 0.125,
+		"y": 0.125
+	},
+	"attributes": {
+		"isProjectile": true
+	},
+	"client": {
+		"renderer": "Shape",
+		"shape": {
+			"base": "shinobiarts:item/ninjatools/smokebomb"
+		},
+		"behaviors": [
+			{
+				"code": "passivephysics",
+				"groundDragFactor": 1,
+				"airDragFactor": 0.25,
+				"gravityFactor": 1.0
+			},
+			{
+				"code": "interpolateposition"
+			}
+		],
+		"textures": {
+			"shell": {
+				"base": "shinobiarts:item/ninjatools/flashshell"
+			}
+		}
+	},
+	"server": {
+		"behaviors": [
+			{
+				"code": "passivephysics",
+				"groundDragFactor": 1,
+				"airDragFactor": 0.25,
+				"gravityFactor": 1.0
+			}
+		]
+	},
+	"sounds": {}
+}

@@ -1,0 +1,578 @@
+{
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "holster": "shinobiarts:entity/gear/holster"
+ },
+ "elements": [
+  {
+   "name": "holsterorigin",
+   "stepParentName": "UpperFootR",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0,
+    0
+   ],
+   "faces": {},
+   "children": [
+    {
+     "name": "pouch",
+     "from": [
+      0.8,
+      2.5,
+      -1.0
+     ],
+     "to": [
+      3.4,
+      6.0,
+      -0.15
+     ],
+     "faces": {
+      "north": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        2,
+        8,
+        10
+       ]
+      },
+      "east": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        2,
+        8,
+        10
+       ]
+      },
+      "south": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        2,
+        8,
+        10
+       ]
+      },
+      "west": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        2,
+        8,
+        10
+       ]
+      },
+      "up": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        2,
+        8,
+        10
+       ]
+      },
+      "down": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        2,
+        8,
+        10
+       ]
+      }
+     }
+    },
+    {
+     "name": "flap",
+     "from": [
+      0.7,
+      5.6,
+      -1.1
+     ],
+     "to": [
+      3.5,
+      6.2,
+      -0.15
+     ],
+     "faces": {
+      "north": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        8,
+        14
+       ]
+      },
+      "east": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        8,
+        14
+       ]
+      },
+      "south": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        8,
+        14
+       ]
+      },
+      "west": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        8,
+        14
+       ]
+      },
+      "up": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        8,
+        14
+       ]
+      },
+      "down": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        8,
+        14
+       ]
+      }
+     }
+    },
+    {
+     "name": "ring1",
+     "from": [
+      1.3,
+      6.2,
+      -0.8
+     ],
+     "to": [
+      1.8,
+      7.2,
+      -0.4
+     ],
+     "faces": {
+      "north": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        1,
+        14
+       ]
+      },
+      "east": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        1,
+        14
+       ]
+      },
+      "south": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        1,
+        14
+       ]
+      },
+      "west": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        1,
+        14
+       ]
+      },
+      "up": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        1,
+        14
+       ]
+      },
+      "down": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        1,
+        14
+       ]
+      }
+     }
+    },
+    {
+     "name": "ring2",
+     "from": [
+      2.4,
+      6.2,
+      -0.8
+     ],
+     "to": [
+      2.9,
+      7.2,
+      -0.4
+     ],
+     "faces": {
+      "north": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        1,
+        14
+       ]
+      },
+      "east": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        1,
+        14
+       ]
+      },
+      "south": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        1,
+        14
+       ]
+      },
+      "west": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        1,
+        14
+       ]
+      },
+      "up": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        1,
+        14
+       ]
+      },
+      "down": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        1,
+        14
+       ]
+      }
+     }
+    },
+    {
+     "name": "strapN",
+     "from": [
+      -0.15,
+      5.0,
+      -0.15
+     ],
+     "to": [
+      4.35,
+      5.6,
+      0.0
+     ],
+     "faces": {
+      "north": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        16,
+        13
+       ]
+      },
+      "east": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        16,
+        13
+       ]
+      },
+      "south": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        16,
+        13
+       ]
+      },
+      "west": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        16,
+        13
+       ]
+      },
+      "up": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        16,
+        13
+       ]
+      },
+      "down": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        16,
+        13
+       ]
+      }
+     }
+    },
+    {
+     "name": "strapS",
+     "from": [
+      -0.15,
+      5.0,
+      3.2
+     ],
+     "to": [
+      4.35,
+      5.6,
+      3.35
+     ],
+     "faces": {
+      "north": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        16,
+        13
+       ]
+      },
+      "east": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        16,
+        13
+       ]
+      },
+      "south": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        16,
+        13
+       ]
+      },
+      "west": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        16,
+        13
+       ]
+      },
+      "up": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        16,
+        13
+       ]
+      },
+      "down": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        16,
+        13
+       ]
+      }
+     }
+    },
+    {
+     "name": "strapW",
+     "from": [
+      -0.15,
+      5.0,
+      -0.15
+     ],
+     "to": [
+      0.0,
+      5.6,
+      3.35
+     ],
+     "faces": {
+      "north": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        16,
+        13
+       ]
+      },
+      "east": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        16,
+        13
+       ]
+      },
+      "south": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        16,
+        13
+       ]
+      },
+      "west": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        16,
+        13
+       ]
+      },
+      "up": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        16,
+        13
+       ]
+      },
+      "down": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        16,
+        13
+       ]
+      }
+     }
+    },
+    {
+     "name": "strapE",
+     "from": [
+      4.2,
+      5.0,
+      -0.15
+     ],
+     "to": [
+      4.35,
+      5.6,
+      3.35
+     ],
+     "faces": {
+      "north": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        16,
+        13
+       ]
+      },
+      "east": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        16,
+        13
+       ]
+      },
+      "south": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        16,
+        13
+       ]
+      },
+      "west": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        16,
+        13
+       ]
+      },
+      "up": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        16,
+        13
+       ]
+      },
+      "down": {
+       "texture": "#holster",
+       "uv": [
+        0,
+        12,
+        16,
+        13
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

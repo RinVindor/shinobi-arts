@@ -1,0 +1,70 @@
+{
+	"code": "thrownfuma",
+	"class": "EntityProjectile",
+	"variantgroups": [
+		{
+			"code": "metal",
+			"states": [
+				"copper",
+				"tinbronze",
+				"bismuthbronze",
+				"blackbronze",
+				"iron",
+				"meteoriciron",
+				"steel"
+			]
+		}
+	],
+	"tags": [
+		"inanimate",
+		"projectile"
+	],
+	"hitboxSize": {
+		"x": 0.4,
+		"y": 0.2
+	},
+	"attributes": {
+		"isProjectile": true
+	},
+	"client": {
+		"renderer": "Shape",
+		"size": 1.7,
+		"shape": {
+			"base": "shinobiarts:item/ninjatools/fumashuriken"
+		},
+		"textures": {
+			"metal": {
+				"base": "game:block/metal/ingot/{metal}"
+			},
+			"edge": {
+				"base": "game:block/metal/ingot/{metal}"
+			}
+		},
+		"behaviors": [
+			{
+				"code": "passivephysics",
+				"groundDragFactor": 1,
+				"airDragFactor": 0.15,
+				"gravityFactor": 0.6
+			},
+			{
+				"code": "interpolateposition"
+			}
+		]
+	},
+	"server": {
+		"behaviors": [
+			{
+				"code": "passivephysics",
+				"groundDragFactor": 1,
+				"airDragFactor": 0.15,
+				"gravityFactor": 0.6
+			},
+			{
+				"code": "despawn",
+				"minSeconds": 1800
+			}
+		]
+	},
+	"sounds": {}
+}

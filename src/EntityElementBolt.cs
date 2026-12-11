@@ -1,0 +1,392 @@
+using System;
+using System.Collections.Generic;
+using Vintagestory.API.Common;
+using Vintagestory.API.Common.Entities;
+using Vintagestory.API.MathTools;
+using Vintagestory.API.Server;
+
+namespace ShinobiArts
+{
+    /// <summary>Tuning for one element's bolt (saved in the config file).</summary>
+    public class BoltStats
+    {
+        public float ChakraCost;
+        public float Cooldown;
+        public float Damage;
+        public float Speed;          // blocks per second
+        public float Range;          // blocks
+        public float Gravity;        // blocks/s² pulling it down (earth arcs)
+        public float StraightSeconds; // flies dead straight this long before gravity starts
+        public float Knockback;      // push on hit
+        public bool Pierce;          // keeps flying through enemies (wind)
+        public float ChainDamage;    // jump to a second target (lightning)
+        public float ChainRange;
+        public float SlowAmount;     // 0..1 movement speed taken away on hit (1 = can't move)
+        public float SlowSeconds;
+        public bool Ignite;          // sets target burning (fire)
+        public bool Extinguish;      // puts out a burning target (water)
+
+        // Used by some of the D/C elemental jutsu (ElementalJutsu.cs).
+        public int Count;            // projectiles per cast (spread)
+        public float SpreadDegrees;  // fan half-width (spread)
+        public float Duration;       // seconds (shield)
+        public float DamageReduction;   // share of damage taken away while it lasts (shield)
+        public float FirstHitReduction; // share taken from the first hit (shield)
+        public float Radius;         // blast size in blocks (eruption)
+        public float ProneBonus;     // extra damage to slowed/stunned targets (eruption)
+
+        public BoltStats Clone() => (BoltStats)MemberwiseClone();
+    }
+
+    /// <summary>
+    /// An elemental bolt: an invisible entity drawn with particles in its element's
+    /// style. The server moves it, checks hits and clashes with other bolts.
+    /// It never sets blocks on fire or changes the world.
+    /// </summary>
+    public class EntityElementBolt : Entity
+    {
+        public const string ClassName = "ShinobiElementBolt";
+
+        public Entity Caster;
+        public Vec3d Velocity = new Vec3d();
+        public BoltStats Tuning;
+        public float PvpAdvantageBonus = 0.25f;
+        public Action<Entity> OnHitEntity;
+
+        float age;
+        bool done;
+        readonly HashSet<long> alreadyHit = new();
+        static readonly Random rand = new Random();
+
+        public string Element
+        {
+            get => WatchedAttributes.GetString("element", NatureSystem.Fire);
+            set => WatchedAttributes.SetString("element", value);
+        }
+
+        public override bool IsInteractable => false;
+        public override bool ApplyGravity => false;
+        public override bool StoreWithChunk => false;
+
+        static readonly byte[] FireLight = { 4, 6, 18 };
+        static readonly byte[] SparkLight = { 42, 3, 16 };
+        public override byte[] LightHsv
+        {
+            get => Element switch { NatureSystem.Fire => FireLight, NatureSystem.Lightning => SparkLight, _ => null };
+            set { }
+        }
+
+        public override void OnGameTick(float dt)
+        {
+            base.OnGameTick(dt);
+            if (World.Side == EnumAppSide.Client) ClientTick();
+            else ServerTick(dt);
+        }
+
+        // ---------------- Server ----------------
+
+        void ServerTick(float dt)
+        {
+            if (done || !Alive || Tuning == null) return;
+
+            age += dt;
+            if (age > Tuning.Range / Math.Max(1f, Tuning.Speed) + 0.5f)
+            {
+                Burst(Pos.XYZ, false);
+                return;
+            }
+
+            if (age > Tuning.StraightSeconds) Velocity.Y -= Tuning.Gravity * dt;
+
+            Vec3d delta = Velocity * dt;
+            int steps = Math.Max(1, (int)Math.Ceiling(delta.Length() / 0.25));
+            Vec3d step = delta / steps;
+            Vec3d p = Pos.XYZ;
+
+            for (int i = 0; i < steps; i++)
+            {
+                p.Add(step);
+
+                Entity hit = FindEntityAt(p);
+                if (hit != null)
+                {
+                    alreadyHit.Add(hit.EntityId);
+                    HitEntity(hit, Tuning.Damage, true);
+                    if (!Tuning.Pierce)
+                    {
+                        Burst(p, true);
+                        return;
+                    }
+                }
+
+                if (IsSolidAt(p))
+                {
+                    Burst(p - step, false);
+                    return;
+                }
+            }
+
+            Pos.SetPos(p);
+            Pos.Motion.Set(Velocity.X / 60, Velocity.Y / 60, Velocity.Z / 60);
+
+            CheckClash(p);
+        }
+
+        /// <summary>Two bolts meeting: the stronger element wins; equal ones cancel out.</summary>
+        void CheckClash(Vec3d p)
+        {
+            var others = World.GetEntitiesAround(p, 1.2f, 1.2f, e => e is EntityElementBolt b && b != this && !b.done && b.Caster != Caster);
+            foreach (EntityElementBolt other in others)
+            {
+                bool iWin = NatureSystem.Beats(Element, other.Element);
+                bool theyWin = NatureSystem.Beats(other.Element, Element);
+                if (!theyWin) other.Burst(other.Pos.XYZ, true);
+                if (!iWin) { Burst(p, true); return; }
+            }
+        }
+
+        bool IsSolidAt(Vec3d p)
+        {
+            var pos = new BlockPos((int)Math.Floor(p.X), (int)Math.Floor(p.Y), (int)Math.Floor(p.Z), Pos.Dimension);
+            var block = World.BlockAccessor.GetBlock(pos);
+            var boxes = block?.GetCollisionBoxes(World.BlockAccessor, pos);
+            if (boxes == null) return false;
+
+            double lx = p.X - pos.X, ly = p.Y - pos.Y, lz = p.Z - pos.Z;
+            foreach (var b in boxes)
+            {
+                if (b != null && b.Contains(lx, ly, lz)) return true;
+            }
+            return false;
+        }
+
+        bool IsTarget(Entity e) => e != this && e != Caster && e.Alive && e.IsInteractable
+            && e is not EntityElementBolt && !alreadyHit.Contains(e.EntityId);
+
+        Entity FindEntityAt(Vec3d p)
+        {
+            return World.GetNearestEntity(p, 3, 3, e =>
+            {
+                if (!IsTarget(e)) return false;
+                var box = e.SelectionBox ?? e.CollisionBox;
+                if (box == null) return false;
+                const double pad = 0.25;
+                return p.X >= e.Pos.X + box.X1 - pad && p.X <= e.Pos.X + box.X2 + pad
+                    && p.Y >= e.Pos.Y + box.Y1 - pad && p.Y <= e.Pos.Y + box.Y2 + pad
+                    && p.Z >= e.Pos.Z + box.Z1 - pad && p.Z <= e.Pos.Z + box.Z2 + pad;
+            });
+        }
+
+        void HitEntity(Entity target, float damage, bool primary)
+        {
+            // Element advantage against other ninjas.
+            if (target is EntityPlayer && NatureSystem.Beats(Element, NatureSystem.GetPrimary(target)))
+            {
+                damage *= 1f + PvpAdvantageBonus;
+            }
+
+            var src = new DamageSource
+            {
+                Source = Caster is EntityPlayer ? EnumDamageSource.Player : EnumDamageSource.Entity,
+                SourceEntity = this,
+                CauseEntity = Caster,
+                Type = Element switch
+                {
+                    NatureSystem.Fire => EnumDamageType.Fire,
+                    NatureSystem.Lightning => EnumDamageType.Electricity,
+                    NatureSystem.Earth => EnumDamageType.BluntAttack,
+                    NatureSystem.Wind => EnumDamageType.SlashingAttack,
+                    "ice" => EnumDamageType.Frost, // Hyōtan darts
+                    _ => EnumDamageType.BluntAttack
+                },
+                KnockbackStrength = KnockbackCompat.Strength(Tuning.Knockback)
+            };
+            target.ReceiveDamage(src, damage);
+
+            if (Tuning.Ignite) target.Ignite();
+            if (Tuning.Extinguish) target.IsOnFire = false;
+            if (Tuning.SlowAmount > 0 && Tuning.SlowSeconds > 0) Slow(target, Tuning.SlowAmount, Tuning.SlowSeconds);
+
+            if (primary)
+            {
+                OnHitEntity?.Invoke(target);
+                if (Tuning.ChainDamage > 0) Chain(target);
+            }
+        }
+
+        void Slow(Entity target, float amount, float seconds)
+        {
+            target.Stats.Set("walkspeed", "shinobiarts-slow", -Math.Clamp(amount, 0f, 1f), false);
+            var sapi = World.Api as ICoreServerAPI;
+            sapi?.Event.RegisterCallback(_ =>
+            {
+                if (target.Alive) target.Stats.Remove("walkspeed", "shinobiarts-slow");
+            }, (int)(seconds * 1000));
+        }
+
+        /// <summary>Lightning: jump to the nearest other enemy.</summary>
+        void Chain(Entity first)
+        {
+            var next = World.GetNearestEntity(first.Pos.XYZ, Tuning.ChainRange, Tuning.ChainRange, e => IsTarget(e) && e != first);
+            if (next == null) return;
+
+            alreadyHit.Add(next.EntityId);
+            HitEntity(next, Tuning.ChainDamage, false);
+
+            // A crackling line between the two.
+            Vec3d a = first.Pos.XYZ.Add(0, first.LocalEyePos.Y * 0.7, 0);
+            Vec3d b = next.Pos.XYZ.Add(0, next.LocalEyePos.Y * 0.7, 0);
+            int n = (int)Math.Max(4, a.DistanceTo(b) * 4);
+            for (int i = 0; i <= n; i++)
+            {
+                Vec3d q = a + (b - a) * (i / (double)n);
+                World.SpawnParticles(new SimpleParticleProperties(2, 3, ColorUtil.ToRgba(255, 210, 220, 255),
+                    q.AddCopy(-0.1, -0.1, -0.1), q.AddCopy(0.1, 0.1, 0.1), new Vec3f(-0.3f, -0.3f, -0.3f), new Vec3f(0.3f, 0.3f, 0.3f),
+                    0.25f, 0f, 0.15f, 0.3f, EnumParticleModel.Cube)
+                { VertexFlags = 255 });
+            }
+        }
+
+        /// <summary>Impact effect and sound, then remove. Never changes blocks.</summary>
+        void Burst(Vec3d at, bool hitSomething)
+        {
+            if (done) return;
+            done = true;
+
+            var (c1, c2) = Colors();
+            var burst = new SimpleParticleProperties(
+                30, 45, c1,
+                at.AddCopy(-0.4, -0.4, -0.4), at.AddCopy(0.4, 0.4, 0.4),
+                new Vec3f(-3f, -1f, -3f), new Vec3f(3f, 4f, 3f),
+                0.5f, Element == NatureSystem.Earth || Element == NatureSystem.Water ? 0.6f : -0.1f,
+                0.3f, 1.0f, Element == NatureSystem.Earth ? EnumParticleModel.Cube : EnumParticleModel.Quad)
+            {
+                VertexFlags = Glows ? 255 : 0,
+                SizeEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEAR, -0.8f),
+                OpacityEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEAR, -200f)
+            };
+            World.SpawnParticles(burst);
+
+            var puff = new SimpleParticleProperties(
+                10, 15, c2,
+                at.AddCopy(-0.3, -0.3, -0.3), at.AddCopy(0.3, 0.3, 0.3),
+                new Vec3f(-0.5f, 0.3f, -0.5f), new Vec3f(0.5f, 1.2f, 0.5f),
+                1.2f, -0.05f, 0.5f, 1.2f, EnumParticleModel.Quad)
+            {
+                SizeEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEAR, 1f),
+                OpacityEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEAR, -80f)
+            };
+            World.SpawnParticles(puff);
+
+            string sound = Element switch
+            {
+                NatureSystem.Water or "shark" => "sounds/environment/largesplash1",
+                "ice" => "sounds/block/glass",
+                NatureSystem.Wind => "sounds/effect/swoosh",
+                _ => hitSomething ? "sounds/effect/smallexplosion" : "sounds/effect/extinguish1"
+            };
+            World.PlaySoundAt(new AssetLocation("game", sound), at.X, at.Y, at.Z, null, true, 24, 0.6f);
+
+            Die(EnumDespawnReason.Removed);
+        }
+
+        // ---------------- Look (both sides use these) ----------------
+
+        bool Glows => Element == NatureSystem.Fire || Element == NatureSystem.Lightning;
+
+        /// <summary>Main and secondary colours for this element (alpha, r, g, b).</summary>
+        (int, int) Colors() => Element switch
+        {
+            NatureSystem.Water => (ColorUtil.ToRgba(220, 80, 150, 255), ColorUtil.ToRgba(120, 200, 230, 255)),
+            "shark" => (ColorUtil.ToRgba(230, 70, 130, 255), ColorUtil.ToRgba(150, 210, 235, 255)),
+            "ice" => (ColorUtil.ToRgba(240, 255, 250, 235), ColorUtil.ToRgba(160, 245, 220, 190)),
+            NatureSystem.Earth => (ColorUtil.ToRgba(255, 120, 95, 70), ColorUtil.ToRgba(110, 150, 130, 100)),
+            NatureSystem.Wind => (ColorUtil.ToRgba(140, 210, 255, 220), ColorUtil.ToRgba(70, 240, 255, 245)),
+            NatureSystem.Lightning => (ColorUtil.ToRgba(255, 200, 215, 255), ColorUtil.ToRgba(140, 160, 170, 255)),
+            _ => (ColorUtil.ToRgba(255, 255, 140, 30), ColorUtil.ToRgba(120, 50, 50, 50))
+        };
+
+        void ClientTick()
+        {
+            Vec3d p = Pos.XYZ;
+            switch (Element)
+            {
+                case NatureSystem.Water: DrawWater(p); break;
+                case "shark": DrawShark(p); break;
+                case "ice": DrawIce(p); break;
+                case NatureSystem.Earth: DrawEarth(p); break;
+                case NatureSystem.Wind: DrawWind(p); break;
+                case NatureSystem.Lightning: DrawLightning(p); break;
+                default: DrawFire(p); break;
+            }
+        }
+
+        void Spawn(int min, int max, int color, Vec3d p, double spread, float vel, float life, float grav, float minSize, float maxSize,
+            EnumParticleModel model, int glow, float sizeEvolve = -0.5f, float fade = -150f)
+        {
+            World.SpawnParticles(new SimpleParticleProperties(min, max, color,
+                p.AddCopy(-spread, -spread, -spread), p.AddCopy(spread, spread, spread),
+                new Vec3f(-vel, -vel, -vel), new Vec3f(vel, vel, vel),
+                life, grav, minSize, maxSize, model)
+            {
+                VertexFlags = glow,
+                SizeEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEAR, sizeEvolve),
+                OpacityEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEAR, fade)
+            });
+        }
+
+        void DrawFire(Vec3d p)
+        {
+            Spawn(4, 6, ColorUtil.ToRgba(255, 255, 210, 90), p, 0.12, 0.1f, 0.12f, 0f, 0.6f, 0.9f, EnumParticleModel.Quad, 255, -0.5f, 0);
+            Spawn(6, 9, ColorUtil.ToRgba(230, 255, 110 + rand.Next(40), 20), p, 0.25, 0.4f, 0.3f, -0.05f, 0.35f, 0.7f, EnumParticleModel.Quad, 220, -0.6f, -180f);
+            Spawn(1, 3, ColorUtil.ToRgba(255, 255, 170, 40), p, 0.2, 0.6f, 0.8f, 0.3f, 0.08f, 0.15f, EnumParticleModel.Cube, 255, 0, 0);
+        }
+
+        void DrawWater(Vec3d p)
+        {
+            Spawn(5, 7, ColorUtil.ToRgba(230, 90, 160, 255), p, 0.15, 0.1f, 0.15f, 0f, 0.5f, 0.8f, EnumParticleModel.Quad, 40, -0.4f, -100f);
+            Spawn(4, 6, ColorUtil.ToRgba(160, 170, 220, 255), p, 0.25, 0.3f, 0.3f, 0f, 0.3f, 0.5f, EnumParticleModel.Quad, 20, -0.5f, -200f);
+            Spawn(2, 4, ColorUtil.ToRgba(200, 120, 190, 255), p, 0.2, 0.5f, 0.6f, 1.0f, 0.06f, 0.12f, EnumParticleModel.Cube, 0, 0, 0); // dripping droplets
+        }
+
+        /// <summary>Hyōtan: a small white-blue ice dart.</summary>
+        void DrawIce(Vec3d p)
+        {
+            Spawn(2, 3, ColorUtil.ToRgba(255, 255, 250, 235), p, 0.05, 0.02f, 0.12f, 0f, 0.25f, 0.35f, EnumParticleModel.Cube, 60, -0.3f, 0);
+            Spawn(2, 4, ColorUtil.ToRgba(150, 255, 230, 200), p, 0.15, 0.2f, 0.25f, 0f, 0.15f, 0.3f, EnumParticleModel.Quad, 30, -0.5f, -200f);
+        }
+
+        /// <summary>Suikōdan: a big body of water with a dark fin and tail spray.</summary>
+        void DrawShark(Vec3d p)
+        {
+            Vec3d dir = Pos.Motion.Length() > 0.0001 ? Pos.Motion.Clone().Normalize() : new Vec3d(1, 0, 0);
+            Spawn(8, 11, ColorUtil.ToRgba(230, 70, 130, 240), p, 0.35, 0.1f, 0.15f, 0f, 0.7f, 1.0f, EnumParticleModel.Quad, 30, -0.4f, -100f); // body
+            Spawn(2, 3, ColorUtil.ToRgba(240, 50, 80, 150), p.AddCopy(0, 0.55, 0), 0.08, 0.05f, 0.12f, 0f, 0.3f, 0.45f, EnumParticleModel.Cube, 0, -0.3f, 0); // fin
+            Spawn(3, 5, ColorUtil.ToRgba(200, 255, 255, 255), p.AddCopy(0.3, 0.3, 0.3), 0.1, 0.2f, 0.1f, 0f, 0.25f, 0.4f, EnumParticleModel.Quad, 60, -0.5f, -200f); // eyes/teeth glint
+            Spawn(5, 8, ColorUtil.ToRgba(180, 140, 200, 255), p.AddCopy(-dir.X * 0.8, -dir.Y * 0.8, -dir.Z * 0.8), 0.3, 0.6f, 0.5f, 1.0f, 0.08f, 0.16f, EnumParticleModel.Cube, 0, 0, 0); // spray
+        }
+
+        void DrawEarth(Vec3d p)
+        {
+            Spawn(2, 3, ColorUtil.ToRgba(255, 110, 90, 70), p, 0.12, 0.05f, 0.1f, 0f, 0.5f, 0.6f, EnumParticleModel.Cube, 0, 0, 0);       // the stone
+            Spawn(1, 2, ColorUtil.ToRgba(255, 140, 120, 95), p, 0.2, 0.3f, 0.5f, 0.8f, 0.08f, 0.15f, EnumParticleModel.Cube, 0, 0, 0);  // chips
+            Spawn(2, 3, ColorUtil.ToRgba(90, 160, 140, 110), p, 0.25, 0.2f, 0.8f, -0.02f, 0.3f, 0.6f, EnumParticleModel.Quad, 0, 0.6f, -60f); // dust
+        }
+
+        void DrawWind(Vec3d p)
+        {
+            Spawn(5, 8, ColorUtil.ToRgba(120, 215, 255, 225), p, 0.3, 0.8f, 0.25f, 0f, 0.3f, 0.6f, EnumParticleModel.Quad, 30, -0.5f, -250f);
+            Spawn(3, 5, ColorUtil.ToRgba(80, 245, 255, 250), p, 0.45, 1.2f, 0.35f, 0f, 0.15f, 0.3f, EnumParticleModel.Quad, 0, 0.3f, -200f);
+        }
+
+        void DrawLightning(Vec3d p)
+        {
+            Spawn(4, 6, ColorUtil.ToRgba(255, 230, 235, 255), p, 0.08, 0.05f, 0.08f, 0f, 0.4f, 0.6f, EnumParticleModel.Quad, 255, -0.5f, 0);
+            Spawn(6, 10, ColorUtil.ToRgba(255, 170, 190, 255), p, 0.35, 1.5f, 0.12f, 0f, 0.05f, 0.12f, EnumParticleModel.Cube, 255, 0, 0); // crackle
+        }
+    }
+}
+
+
+
+

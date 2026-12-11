@@ -1,0 +1,147 @@
+{
+	"code": "shinobishirt",
+	"variantgroups": [
+		{
+			"code": "style",
+			"states": [
+				"shinobi",
+				"uchiha",
+				"jumpsuit",
+				"anbu",
+				"mesh"
+			]
+		}
+	],
+	"behaviors": [
+		{
+			"name": "Wearable"
+		}
+	],
+	"shapeByType": {
+		"@.*-(shinobi|uchiha)": {
+			"base": "game:entity/humanoid/seraph/clothing/upperbody/longsleeve",
+			"overlays": [
+				{
+					"base": "game:entity/humanoid/seraph/clothing/upperbody/collar-longsleeve-full"
+				}
+			]
+		},
+		"*-mesh": {
+			"base": "game:entity/humanoid/seraph/clothing/upperbody/shortsleeve"
+		},
+		"*": {
+			"base": "game:entity/humanoid/seraph/clothing/upperbody/longsleeve"
+		}
+	},
+	"textures": {
+		"seraph": {
+			"base": "game:block/transparent"
+		},
+		"shirt": {
+			"base": "shinobiarts:entity/clothing/shirt-{style}"
+		},
+		"uover": {
+			"base": "shinobiarts:entity/clothing/shirt-{style}"
+		}
+	},
+	"storageFlags": 128,
+	"renderAlphaTest": 0.25,
+	"attributes": {
+		"clothescategory": "upperbody",
+		"wearableAttachment": true,
+		"warmth": 2,
+		"handbook": {
+			"groupBy": [
+				"shinobishirt-*"
+			]
+		}
+	},
+	"attributesByType": {
+		"*-mesh": {
+			"clothescategory": "upperbody",
+			"wearableAttachment": true,
+			"warmth": 0.5,
+			"shinobiMeshArmor": true,
+			"handbook": {
+				"groupBy": [
+					"shinobishirt-*"
+				]
+			}
+		},
+		"*-anbu": {
+			"clothescategory": "upperbody",
+			"wearableAttachment": true,
+			"warmth": 0.5,
+			"handbook": {
+				"groupBy": [
+					"shinobishirt-*"
+				]
+			}
+		},
+		"*": {
+			"clothescategory": "upperbody",
+			"wearableAttachment": true,
+			"warmth": 2,
+			"handbook": {
+				"groupBy": [
+					"shinobishirt-*"
+				]
+			}
+		}
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		],
+		"clothing": [
+			"*"
+		]
+	},
+	"guiTransform": {
+		"rotation": {
+			"x": -178,
+			"y": -65,
+			"z": 10
+		},
+		"origin": {
+			"x": 0.43,
+			"y": 1.1,
+			"z": 0.5
+		},
+		"scale": 1.69
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -0.3,
+			"y": -0.9,
+			"z": -0.7
+		},
+		"rotation": {
+			"x": -71,
+			"y": 180,
+			"z": 83
+		},
+		"scale": 0.55
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0.05,
+			"y": 0.05,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": -87
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.5,
+			"z": 0.5299
+		},
+		"scale": 4
+	}
+}

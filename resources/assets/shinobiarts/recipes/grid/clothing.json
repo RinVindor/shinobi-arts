@@ -1,0 +1,504 @@
+[
+	{
+		"ingredientPattern": "C_C,CAC",
+		"width": 3,
+		"height": 2,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-blue"
+			},
+			"A": {
+				"type": "item",
+				"code": "game:cloth-red"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:shinobishirt-shinobi",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "C_C,CAC",
+		"width": 3,
+		"height": 2,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-green"
+			},
+			"A": {
+				"type": "item",
+				"code": "game:cloth-green"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:shinobishirt-jumpsuit",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "C_C,CAC",
+		"width": 3,
+		"height": 2,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-black"
+			},
+			"A": {
+				"type": "item",
+				"code": "game:cloth-black"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:shinobishirt-anbu",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "C_C,RCW",
+		"width": 3,
+		"height": 2,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-blue"
+			},
+			"R": {
+				"type": "item",
+				"code": "game:cloth-red"
+			},
+			"W": {
+				"type": "item",
+				"code": "game:cloth-white"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:shinobishirt-uchiha",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "C_C,CMC",
+		"width": 3,
+		"height": 2,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-black"
+			},
+			"M": {
+				"type": "item",
+				"code": "game:metalchain-*"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:shinobishirt-mesh",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "CAC,C_C",
+		"width": 3,
+		"height": 2,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-blue"
+			},
+			"A": {
+				"type": "item",
+				"code": "game:cloth-blue"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:shinobipants-shinobi",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "CAC,C_C",
+		"width": 3,
+		"height": 2,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-green"
+			},
+			"A": {
+				"type": "item",
+				"code": "game:cloth-orange"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:shinobipants-jumpsuit",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "CAC,C_C",
+		"width": 3,
+		"height": 2,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-black"
+			},
+			"A": {
+				"type": "item",
+				"code": "game:cloth-black"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:shinobipants-anbu",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "CAC,CCC,C_C",
+		"width": 3,
+		"height": 3,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-black"
+			},
+			"A": {
+				"type": "item",
+				"code": "game:cloth-red"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:shinobirobe-akatsuki",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "CAC,CCC,C_C",
+		"width": 3,
+		"height": 3,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-white"
+			},
+			"A": {
+				"type": "item",
+				"code": "game:cloth-red"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:shinobirobe-hokage",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "CAC,CCC,C_C",
+		"width": 3,
+		"height": 3,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-white"
+			},
+			"A": {
+				"type": "item",
+				"code": "game:cloth-green"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:shinobirobe-kazekage",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "CAC,CCC,C_C",
+		"width": 3,
+		"height": 3,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-white"
+			},
+			"A": {
+				"type": "item",
+				"code": "game:cloth-blue"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:shinobirobe-mizukage",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "CAC,CCC,C_C",
+		"width": 3,
+		"height": 3,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-white"
+			},
+			"A": {
+				"type": "item",
+				"code": "game:cloth-yellow"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:shinobirobe-raikage",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "CAC,CCC,C_C",
+		"width": 3,
+		"height": 3,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-white"
+			},
+			"A": {
+				"type": "item",
+				"code": "game:cloth-brown"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:shinobirobe-tsuchikage",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "CAC,CCC,C_C",
+		"width": 3,
+		"height": 3,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-white"
+			},
+			"A": {
+				"type": "item",
+				"code": "game:cloth-plain"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:shinobirobe-hyuuga",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "CAC,CCC,C_C",
+		"width": 3,
+		"height": 3,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-gray"
+			},
+			"A": {
+				"type": "item",
+				"code": "game:cloth-green"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:shinobirobe-aburame",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "C_C",
+		"width": 3,
+		"height": 1,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-blue"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:shinobimask-navy",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "C_C",
+		"width": 3,
+		"height": 1,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-black"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:shinobimask-black",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "T_T",
+		"width": 3,
+		"height": 1,
+		"ingredients": {
+			"T": {
+				"type": "item",
+				"code": "game:flaxtwine"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:shinobimask-wraps",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "LCL,LCL",
+		"width": 3,
+		"height": 2,
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-*"
+			},
+			"C": {
+				"type": "item",
+				"code": "game:cloth-white"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:flakjacket-white",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "LCL,LCL",
+		"width": 3,
+		"height": 2,
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-*"
+			},
+			"C": {
+				"type": "item",
+				"code": "game:cloth-red"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:flakjacket-red",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "LCL,LCL",
+		"width": 3,
+		"height": 2,
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-*"
+			},
+			"C": {
+				"type": "item",
+				"code": "game:cloth-plain"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:flakjacket-anbu",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "CM",
+		"width": 2,
+		"height": 1,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-gray"
+			},
+			"M": {
+				"type": "item",
+				"code": "game:metalbit-iron"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:armwraps-silver",
+			"quantity": 1
+		},
+		"shapeless": true
+	},
+	{
+		"ingredientPattern": "_A_,CCC",
+		"width": 3,
+		"height": 2,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-white"
+			},
+			"A": {
+				"type": "item",
+				"code": "game:cloth-*",
+				"name": "color",
+				"skipVariants": [
+					"mordant"
+				]
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:kagehat",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "H,A",
+		"width": 1,
+		"height": 2,
+		"shapeless": true,
+		"ingredients": {
+			"H": {
+				"type": "item",
+				"code": "shinobiarts:kagehat"
+			},
+			"A": {
+				"type": "item",
+				"code": "game:cloth-*",
+				"name": "color",
+				"skipVariants": [
+					"mordant"
+				]
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:kagehat",
+			"quantity": 1
+		}
+	}
+]

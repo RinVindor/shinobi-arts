@@ -1,0 +1,41 @@
+{
+	"code": "stampdie",
+	"class": "ShinobiStampDie",
+	"variantgroups": [
+		{ "code": "state", "states": [ "blank", "bound" ] },
+		{ "code": "metal", "states": [ "iron", "meteoriciron", "steel" ] }
+	],
+	"maxstacksize": 1,
+	"shape": { "base": "shinobiarts:item/gear/stampdie" },
+	"textures": {
+		"metal": { "base": "game:block/metal/ingot/{metal}" }
+	},
+	"attributes": {
+		"handbook": { "groupBy": [ "stampdie-*" ] }
+	},
+	"creativeinventory": {
+		"general": [ "*" ],
+		"items": [ "*" ]
+	},
+	"guiTransform": {
+		"rotation": { "x": -25, "y": 45, "z": 0 },
+		"origin": { "x": 0.5, "y": 0.25, "z": 0.5 },
+		"scale": 2.4
+	},
+	"fpHandTransform": {
+		"translation": { "x": 0, "y": 0.1, "z": 0 },
+		"rotation": { "x": 0, "y": 0, "z": 0 },
+		"origin": { "x": 0.5, "y": 0.2, "z": 0.5 },
+		"scale": 1.6
+	},
+	"tpHandTransform": {
+		"translation": { "x": -0.75, "y": -0.2, "z": -0.55 },
+		"rotation": { "x": 0, "y": 0, "z": -80 },
+		"origin": { "x": 0.5, "y": 0.2, "z": 0.5 },
+		"scale": 0.7
+	},
+	"groundTransform": {
+		"origin": { "x": 0.5, "y": 0, "z": 0.5 },
+		"scale": 2.5
+	}
+}

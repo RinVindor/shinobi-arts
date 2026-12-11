@@ -1,0 +1,170 @@
+{
+	"code": "kunai",
+	"class": "ShinobiNinjaTool",
+	"variantgroups": [
+		{
+			"code": "metal",
+			"states": [
+				"copper",
+				"tinbronze",
+				"bismuthbronze",
+				"blackbronze",
+				"iron",
+				"meteoriciron",
+				"steel"
+			]
+		}
+	],
+	"maxstacksize": 16,
+	"durabilityByType": {
+		"kunai-copper": 150,
+		"kunai-tinbronze": 225,
+		"kunai-bismuthbronze": 250,
+		"kunai-blackbronze": 275,
+		"kunai-iron": 450,
+		"kunai-meteoriciron": 600,
+		"kunai-steel": 1125
+	},
+	"damagedby": [
+		"attacking"
+	],
+	"attackpowerByType": {
+		"kunai-copper": 1.5,
+		"kunai-tinbronze": 2.5,
+		"kunai-bismuthbronze": 2.0,
+		"kunai-blackbronze": 3.0,
+		"kunai-iron": 3.5,
+		"kunai-meteoriciron": 3.75,
+		"kunai-steel": 4.0
+	},
+	"attackRange": 2,
+	"damageType": "PiercingAttack",
+	"heldTpHitAnimation": "knifestab",
+	"heldTpHitComboAim": {
+		"high": ["knifethreestab1high", "knifethreestab2high", "knifethreestab3high"],
+		"mid": ["knifethreestab1mid", "knifethreestab2mid", "knifethreestab3mid"],
+		"low": ["knifethreestab1low", "knifethreestab2low", "knifethreestab3low"]
+	},
+	"attributes": {
+		"ninjaTool": "kunai",
+		"thrownEntity": "shinobiarts:thrownkunai-{metal}",
+		"heldItemPitchFollow": 1,
+		"thrownDamageByType": {
+			"kunai-copper": 3.5,
+			"kunai-tinbronze": 4.2,
+			"kunai-bismuthbronze": 4.0,
+			"kunai-blackbronze": 4.6,
+			"kunai-iron": 5.0,
+			"kunai-meteoriciron": 5.1,
+			"kunai-steel": 5.3
+		},
+		"damageTierByType": {
+			"kunai-copper": 2,
+			"kunai-tinbronze": 3,
+			"kunai-bismuthbronze": 3,
+			"kunai-blackbronze": 3,
+			"kunai-iron": 4,
+			"kunai-meteoriciron": 4,
+			"kunai-steel": 5
+		},
+		"handbook": {
+			"groupBy": [
+				"kunai-*"
+			]
+		}
+	},
+	"behaviors": [
+		{
+			"name": "AnimationAuthoritative",
+			"properties": {
+				"strikeSound": "game:sounds/player/strike",
+				"isMeleeAtackMove": true
+			}
+		},
+		{
+			"name": "Buffable"
+		}
+	],
+	"shape": {
+		"base": "shinobiarts:item/ninjatools/kunai"
+	},
+	"textures": {
+		"metal": {
+			"base": "game:block/metal/ingot/{metal}"
+		},
+		"edge": {
+			"base": "game:block/metal/ingot/{metal}"
+		}
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		],
+		"tools": [
+			"*"
+		]
+	},
+	"guiTransform": {
+		"rotate": false,
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": -158,
+			"y": 0,
+			"z": 48
+		},
+		"origin": {
+			"x": 0.48,
+			"y": 0.06,
+			"z": 0.5
+		},
+		"scale": 2.3
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -0.84,
+			"y": -0.11,
+			"z": -0.48
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": -15
+		},
+		"scale": 1
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": -90,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.5,
+			"z": 0.45
+		},
+		"scale": 3.4
+	},
+	"tooltierByType": {
+		"kunai-copper": 2,
+		"kunai-tinbronze": 3,
+		"kunai-bismuthbronze": 3,
+		"kunai-blackbronze": 3,
+		"kunai-iron": 4,
+		"kunai-meteoriciron": 4,
+		"kunai-steel": 5
+	},
+	"storageFlags": 513
+}

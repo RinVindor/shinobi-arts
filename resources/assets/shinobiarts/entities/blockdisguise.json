@@ -1,0 +1,16 @@
+{
+	code: "blockdisguise",
+	class: "ShinobiDisguise",
+	tags: ["inanimate"],
+	hitboxSize: { x: 0.9, y: 0.9 },
+	client: {
+		renderer: "ShinobiBlockDisguise",
+		behaviors: [
+			{ code: "interpolateposition" }
+		]
+	},
+	server: {
+		behaviors: []
+	},
+	sounds: {}
+}

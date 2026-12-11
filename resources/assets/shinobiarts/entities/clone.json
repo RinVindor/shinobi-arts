@@ -1,0 +1,29 @@
+{
+	code: "clone",
+	class: "ShinobiClone",
+	tags: ["inanimate"],
+	hitboxSize: { x: 0.6, y: 1.85 },
+	eyeHeight: 1.7,
+	client: {
+		renderer: "Shape",
+		shape: { base: "game:entity/humanoid/trader-female" },
+		texture: { base: "game:entity/humanoid/villagerbody/skin/normal14" },
+		behaviors: [
+			{ code: "interpolateposition" }
+		],
+		animations: [
+			{ code: "idle", animation: "balanced-idle", blendMode: "Average", triggeredBy: { defaultAnim: true } },
+			{ code: "walk", animation: "balanced-walk", animationSpeed: 1.3, blendMode: "Average" },
+			{ code: "run", animation: "balanced-run", animationSpeed: 1.2, blendMode: "Average" }
+		]
+	},
+	server: {
+		behaviors: [],
+		animations: [
+			{ code: "idle", animation: "balanced-idle", blendMode: "Average", triggeredBy: { defaultAnim: true } },
+			{ code: "walk", animation: "balanced-walk", animationSpeed: 1.3, blendMode: "Average" },
+			{ code: "run", animation: "balanced-run", animationSpeed: 1.2, blendMode: "Average" }
+		]
+	},
+	sounds: {}
+}

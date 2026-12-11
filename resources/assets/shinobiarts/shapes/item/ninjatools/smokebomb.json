@@ -1,0 +1,428 @@
+{
+ "editor": {
+  "allAngles": false,
+  "entityTextureMode": false
+ },
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "shell": "shinobiarts:item/ninjatools/smokeshell",
+  "cord": "shinobiarts:item/ninjatools/cord"
+ },
+ "elements": [
+  {
+   "name": "core",
+   "from": [
+    6,
+    -1,
+    6
+   ],
+   "to": [
+    10,
+    3,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#shell",
+     "uv": [
+      1,
+      1,
+      5,
+      5
+     ]
+    },
+    "south": {
+     "texture": "#shell",
+     "uv": [
+      1,
+      1,
+      5,
+      5
+     ]
+    },
+    "east": {
+     "texture": "#shell",
+     "uv": [
+      1,
+      1,
+      5,
+      5
+     ]
+    },
+    "west": {
+     "texture": "#shell",
+     "uv": [
+      1,
+      1,
+      5,
+      5
+     ]
+    },
+    "up": {
+     "texture": "#shell",
+     "uv": [
+      1,
+      1,
+      5,
+      5
+     ]
+    },
+    "down": {
+     "texture": "#shell",
+     "uv": [
+      1,
+      1,
+      5,
+      5
+     ]
+    }
+   }
+  },
+  {
+   "name": "bulgeX",
+   "from": [
+    5.5,
+    -0.5,
+    6.5
+   ],
+   "to": [
+    10.5,
+    2.5,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#shell",
+     "uv": [
+      1,
+      1,
+      6.0,
+      4.0
+     ]
+    },
+    "south": {
+     "texture": "#shell",
+     "uv": [
+      1,
+      1,
+      6.0,
+      4.0
+     ]
+    },
+    "east": {
+     "texture": "#shell",
+     "uv": [
+      1,
+      1,
+      4.0,
+      4.0
+     ]
+    },
+    "west": {
+     "texture": "#shell",
+     "uv": [
+      1,
+      1,
+      4.0,
+      4.0
+     ]
+    },
+    "up": {
+     "texture": "#shell",
+     "uv": [
+      1,
+      1,
+      6.0,
+      4.0
+     ]
+    },
+    "down": {
+     "texture": "#shell",
+     "uv": [
+      1,
+      1,
+      6.0,
+      4.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "bulgeZ",
+   "from": [
+    6.5,
+    -0.5,
+    5.5
+   ],
+   "to": [
+    9.5,
+    2.5,
+    10.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#shell",
+     "uv": [
+      1,
+      1,
+      4.0,
+      4.0
+     ]
+    },
+    "south": {
+     "texture": "#shell",
+     "uv": [
+      1,
+      1,
+      4.0,
+      4.0
+     ]
+    },
+    "east": {
+     "texture": "#shell",
+     "uv": [
+      1,
+      1,
+      6.0,
+      4.0
+     ]
+    },
+    "west": {
+     "texture": "#shell",
+     "uv": [
+      1,
+      1,
+      6.0,
+      4.0
+     ]
+    },
+    "up": {
+     "texture": "#shell",
+     "uv": [
+      1,
+      1,
+      4.0,
+      6.0
+     ]
+    },
+    "down": {
+     "texture": "#shell",
+     "uv": [
+      1,
+      1,
+      4.0,
+      6.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "bulgeY",
+   "from": [
+    6.5,
+    -1.5,
+    6.5
+   ],
+   "to": [
+    9.5,
+    3.5,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#shell",
+     "uv": [
+      1,
+      1,
+      4.0,
+      6.0
+     ]
+    },
+    "south": {
+     "texture": "#shell",
+     "uv": [
+      1,
+      1,
+      4.0,
+      6.0
+     ]
+    },
+    "east": {
+     "texture": "#shell",
+     "uv": [
+      1,
+      1,
+      4.0,
+      6.0
+     ]
+    },
+    "west": {
+     "texture": "#shell",
+     "uv": [
+      1,
+      1,
+      4.0,
+      6.0
+     ]
+    },
+    "up": {
+     "texture": "#shell",
+     "uv": [
+      1,
+      1,
+      4.0,
+      4.0
+     ]
+    },
+    "down": {
+     "texture": "#shell",
+     "uv": [
+      1,
+      1,
+      4.0,
+      4.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "cap",
+   "from": [
+    7.25,
+    3.5,
+    7.25
+   ],
+   "to": [
+    8.75,
+    4,
+    8.75
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cord",
+     "uv": [
+      1,
+      1,
+      2.5,
+      1.5
+     ]
+    },
+    "south": {
+     "texture": "#cord",
+     "uv": [
+      1,
+      1,
+      2.5,
+      1.5
+     ]
+    },
+    "east": {
+     "texture": "#cord",
+     "uv": [
+      1,
+      1,
+      2.5,
+      1.5
+     ]
+    },
+    "west": {
+     "texture": "#cord",
+     "uv": [
+      1,
+      1,
+      2.5,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "#cord",
+     "uv": [
+      1,
+      1,
+      2.5,
+      2.5
+     ]
+    },
+    "down": {
+     "texture": "#cord",
+     "uv": [
+      1,
+      1,
+      2.5,
+      2.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "fuse",
+   "from": [
+    7.75,
+    4,
+    7.75
+   ],
+   "to": [
+    8.25,
+    5.5,
+    8.25
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cord",
+     "uv": [
+      1,
+      1,
+      1.5,
+      2.5
+     ]
+    },
+    "south": {
+     "texture": "#cord",
+     "uv": [
+      1,
+      1,
+      1.5,
+      2.5
+     ]
+    },
+    "east": {
+     "texture": "#cord",
+     "uv": [
+      1,
+      1,
+      1.5,
+      2.5
+     ]
+    },
+    "west": {
+     "texture": "#cord",
+     "uv": [
+      1,
+      1,
+      1.5,
+      2.5
+     ]
+    },
+    "up": {
+     "texture": "#cord",
+     "uv": [
+      1,
+      1,
+      1.5,
+      1.5
+     ]
+    },
+    "down": {
+     "texture": "#cord",
+     "uv": [
+      1,
+      1,
+      1.5,
+      1.5
+     ]
+    }
+   }
+  }
+ ]
+}

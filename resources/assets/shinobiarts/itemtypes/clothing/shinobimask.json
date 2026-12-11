@@ -1,0 +1,111 @@
+{
+	"code": "shinobimask",
+	"variantgroups": [
+		{
+			"code": "style",
+			"states": [
+				"navy",
+				"black",
+				"wraps"
+			]
+		}
+	],
+	"behaviors": [
+		{
+			"name": "Wearable"
+		}
+	],
+	"shape": {
+		"base": "game:entity/humanoid/seraph/clothing/face/hunter-mask"
+	},
+	"texturesByType": {
+		"*-wraps": {
+			"seraph": {
+				"base": "game:block/transparent"
+			},
+			"mask": {
+				"base": "shinobiarts:entity/clothing/facewraps"
+			}
+		},
+		"*": {
+			"seraph": {
+				"base": "game:block/transparent"
+			},
+			"mask": {
+				"base": "shinobiarts:entity/clothing/facemask-{style}"
+			}
+		}
+	},
+	"storageFlags": 128,
+	"attributes": {
+		"clothescategory": "face",
+		"wearableAttachment": true,
+		"warmth": 0.25,
+		"disableElements": [],
+		"handbook": {
+			"groupBy": [
+				"shinobimask-*"
+			]
+		}
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		],
+		"clothing": [
+			"*"
+		]
+	},
+	"guiTransform": {
+		"rotation": {
+			"x": -170,
+			"y": -90,
+			"z": 10
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 1.6,
+			"z": 0.5
+		},
+		"scale": 3
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -0.8,
+			"y": -2,
+			"z": -0.5
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 1.5,
+			"z": 0.5
+		},
+		"scale": 0.7
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 1.4,
+			"z": 0.5
+		},
+		"scale": 4
+	}
+}

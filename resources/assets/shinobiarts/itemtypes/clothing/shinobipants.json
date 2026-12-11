@@ -1,0 +1,98 @@
+{
+	"code": "shinobipants",
+	"variantgroups": [
+		{
+			"code": "style",
+			"states": [
+				"shinobi",
+				"jumpsuit",
+				"anbu"
+			]
+		}
+	],
+	"behaviors": [
+		{
+			"name": "Wearable"
+		}
+	],
+	"shape": {
+		"base": "game:entity/humanoid/seraph/clothing/lowerbody/pants7"
+	},
+	"textures": {
+		"seraph": {
+			"base": "game:block/transparent"
+		},
+		"pants": {
+			"base": "shinobiarts:entity/clothing/pants-{style}"
+		},
+		"lowerbody": {
+			"base": "shinobiarts:entity/clothing/pants-{style}"
+		}
+	},
+	"storageFlags": 128,
+	"attributes": {
+		"clothescategory": "lowerbody",
+		"wearableAttachment": true,
+		"warmth": 2,
+		"handbook": {
+			"groupBy": [
+				"shinobipants-*"
+			]
+		}
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		],
+		"clothing": [
+			"*"
+		]
+	},
+	"guiTransform": {
+		"rotation": {
+			"x": -178,
+			"y": -65,
+			"z": 10
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.6,
+			"z": 0.5
+		},
+		"scale": 1.6
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -0.3,
+			"y": -0.9,
+			"z": -0.7
+		},
+		"rotation": {
+			"x": -71,
+			"y": 180,
+			"z": 83
+		},
+		"scale": 0.55
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0.05,
+			"y": 0.05,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": -87
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.5,
+			"z": 0.5299
+		},
+		"scale": 4
+	}
+}

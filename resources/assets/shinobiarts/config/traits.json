@@ -1,0 +1,37 @@
+[
+	{
+		"code": "chakravessel",
+		"type": "positive",
+		"attributes": {
+			"shinobiChakraMax": 5,
+			"shinobiChakraRegen": 0.25
+		}
+	},
+	{
+		"code": "academytrained",
+		"type": "positive",
+		"attributes": {
+			"shinobiSkillXp": 0.05
+		}
+	},
+	{
+		"code": "shinobiarsenal",
+		"type": "positive",
+		"attributes": {
+		}
+	},
+	{
+		"code": "leanframe",
+		"type": "negative",
+		"attributes": {
+			"maxhealthExtraPoints": -2.5
+		}
+	},
+	{
+		"code": "unarmouredstyle",
+		"type": "negative",
+		"attributes": {
+			"armorWalkSpeedAffectedness": 0.25
+		}
+	}
+]

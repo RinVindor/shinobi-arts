@@ -1,0 +1,49 @@
+{
+	"code": "permitpass",
+	"class": "ShinobiPermitPass",
+	"variantgroups": [
+		{ "code": "state", "states": [ "blank", "issued" ] }
+	],
+	"maxstacksizeByType": {
+		"*-blank": 32,
+		"*": 1
+	},
+	"storageFlags": 257,
+	"attributes": {
+		"handbook": { "groupBy": [ "permitpass-*" ] }
+	},
+	"shape": { "base": "shinobiarts:item/gear/permitpass" },
+	"texturesByType": {
+		"*-issued": { "face": { "base": "shinobiarts:item/gear/permitpass-issued" } },
+		"*": { "face": { "base": "shinobiarts:item/gear/permitpass-blank" } }
+	},
+	"creativeinventory": {
+		"general": [ "*-blank" ],
+		"items": [ "*-blank" ]
+	},
+	"guiTransform": {
+		"translation": { "x": 0, "y": 0, "z": 0 },
+		"rotation": { "x": 90, "y": 0, "z": 0 },
+		"origin": { "x": 0.5, "y": 0.1, "z": 0.5 },
+		"scale": 2.2,
+		"rotate": false
+	},
+	"fpHandTransform": {
+		"translation": { "x": 0, "y": 0.2, "z": 0 },
+		"rotation": { "x": 60, "y": 90, "z": 0 },
+		"origin": { "x": 0.5, "y": 0.1, "z": 0.5 },
+		"scale": 1.6
+	},
+	"tpHandTransform": {
+		"translation": { "x": -0.75, "y": -0.1, "z": -0.6 },
+		"rotation": { "x": 0, "y": 90, "z": 0 },
+		"origin": { "x": 0.5, "y": 0.1, "z": 0.5 },
+		"scale": 0.6
+	},
+	"groundTransform": {
+		"translation": { "x": 0, "y": 0, "z": 0 },
+		"rotation": { "x": 0, "y": 0, "z": 0 },
+		"origin": { "x": 0.5, "y": 0, "z": 0.5 },
+		"scale": 2.5
+	}
+}

@@ -1,0 +1,456 @@
+{
+ "editor": {
+  "backDropShape": "entity/humanoid/seraph",
+  "allAngles": true,
+  "entityTextureMode": false
+ },
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textureSizes": {
+  "band": [
+   16,
+   16
+  ],
+  "plate": [
+   16,
+   8
+  ]
+ },
+ "textures": {
+  "band": "shinobiarts:item/gear/band-blue",
+  "plate": "shinobiarts:item/gear/plate-plain"
+ },
+ "elements": [
+  {
+   "name": "waistorigin",
+   "stepParentName": "LowerTorso",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0,
+    0
+   ],
+   "faces": {},
+   "children": [
+    {
+     "name": "waistW",
+     "from": [
+      -0.5,
+      1.2,
+      -0.5
+     ],
+     "to": [
+      -0.15,
+      2.2,
+      6.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      },
+      "east": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      },
+      "south": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      },
+      "west": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      },
+      "up": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      },
+      "down": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      }
+     }
+    },
+    {
+     "name": "waistE",
+     "from": [
+      5.15,
+      1.2,
+      -0.5
+     ],
+     "to": [
+      5.5,
+      2.2,
+      6.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      },
+      "east": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      },
+      "south": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      },
+      "west": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      },
+      "up": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      },
+      "down": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      }
+     }
+    },
+    {
+     "name": "waistN",
+     "from": [
+      -0.15,
+      1.2,
+      -0.5
+     ],
+     "to": [
+      5.15,
+      2.2,
+      -0.15
+     ],
+     "faces": {
+      "north": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      },
+      "east": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      },
+      "south": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      },
+      "west": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      },
+      "up": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      },
+      "down": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      }
+     }
+    },
+    {
+     "name": "waistS",
+     "from": [
+      -0.15,
+      1.2,
+      6.15
+     ],
+     "to": [
+      5.15,
+      2.2,
+      6.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      },
+      "east": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      },
+      "south": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      },
+      "west": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      },
+      "up": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      },
+      "down": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      }
+     }
+    },
+    {
+     "name": "plate",
+     "from": [
+      -0.85,
+      1.05,
+      1.8
+     ],
+     "to": [
+      -0.5,
+      2.35,
+      4.2
+     ],
+     "faces": {
+      "north": {
+       "texture": "#plate",
+       "uv": [
+        0,
+        0,
+        0.5,
+        0.5
+       ]
+      },
+      "east": {
+       "texture": "#plate",
+       "uv": [
+        0,
+        0,
+        0.5,
+        0.5
+       ]
+      },
+      "south": {
+       "texture": "#plate",
+       "uv": [
+        0,
+        0,
+        0.5,
+        0.5
+       ]
+      },
+      "west": {
+       "texture": "#plate",
+       "uv": [
+        0,
+        0,
+        16,
+        8
+       ]
+      },
+      "up": {
+       "texture": "#plate",
+       "uv": [
+        0,
+        0,
+        0.5,
+        0.5
+       ]
+      },
+      "down": {
+       "texture": "#plate",
+       "uv": [
+        0,
+        0,
+        0.5,
+        0.5
+       ]
+      }
+     }
+    },
+    {
+     "name": "knot",
+     "from": [
+      5.5,
+      1.2,
+      2.5
+     ],
+     "to": [
+      6.1,
+      2.2,
+      3.5
+     ],
+     "faces": {
+      "north": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      },
+      "east": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      },
+      "south": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      },
+      "west": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      },
+      "up": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      },
+      "down": {
+       "texture": "#band",
+       "uv": [
+        1,
+        7.5,
+        11,
+        8.5
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

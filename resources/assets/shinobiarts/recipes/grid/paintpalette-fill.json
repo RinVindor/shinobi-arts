@@ -1,0 +1,662 @@
+[
+	{
+		"ingredientPattern": "P,D",
+		"width": 1,
+		"height": 2,
+		"shapeless": true,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "shinobiarts:paintpalette-fired"
+			},
+			"D": {
+				"type": "block",
+				"code": "game:bowl-*-fired"
+			}
+		},
+		"attributes": {
+			"liquidContainerProps": {
+				"requiresContent": {
+					"type": "item",
+					"code": "game:dye-blue"
+				},
+				"requiresLitres": 1
+			},
+			"saPigment": "blue"
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:paintpalette-fired"
+		}
+	},
+	{
+		"ingredientPattern": "P,D",
+		"width": 1,
+		"height": 2,
+		"shapeless": true,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "shinobiarts:paintpalette-fired"
+			},
+			"D": {
+				"type": "block",
+				"code": "game:woodbucket"
+			}
+		},
+		"attributes": {
+			"liquidContainerProps": {
+				"requiresContent": {
+					"type": "item",
+					"code": "game:dye-blue"
+				},
+				"requiresLitres": 1
+			},
+			"saPigment": "blue"
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:paintpalette-fired"
+		}
+	},
+	{
+		"ingredientPattern": "P,D",
+		"width": 1,
+		"height": 2,
+		"shapeless": true,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "shinobiarts:paintpalette-fired"
+			},
+			"D": {
+				"type": "block",
+				"code": "game:bowl-*-fired"
+			}
+		},
+		"attributes": {
+			"liquidContainerProps": {
+				"requiresContent": {
+					"type": "item",
+					"code": "game:dye-red"
+				},
+				"requiresLitres": 1
+			},
+			"saPigment": "red"
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:paintpalette-fired"
+		}
+	},
+	{
+		"ingredientPattern": "P,D",
+		"width": 1,
+		"height": 2,
+		"shapeless": true,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "shinobiarts:paintpalette-fired"
+			},
+			"D": {
+				"type": "block",
+				"code": "game:woodbucket"
+			}
+		},
+		"attributes": {
+			"liquidContainerProps": {
+				"requiresContent": {
+					"type": "item",
+					"code": "game:dye-red"
+				},
+				"requiresLitres": 1
+			},
+			"saPigment": "red"
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:paintpalette-fired"
+		}
+	},
+	{
+		"ingredientPattern": "P,D",
+		"width": 1,
+		"height": 2,
+		"shapeless": true,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "shinobiarts:paintpalette-fired"
+			},
+			"D": {
+				"type": "block",
+				"code": "game:bowl-*-fired"
+			}
+		},
+		"attributes": {
+			"liquidContainerProps": {
+				"requiresContent": {
+					"type": "item",
+					"code": "game:dye-yellow"
+				},
+				"requiresLitres": 1
+			},
+			"saPigment": "yellow"
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:paintpalette-fired"
+		}
+	},
+	{
+		"ingredientPattern": "P,D",
+		"width": 1,
+		"height": 2,
+		"shapeless": true,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "shinobiarts:paintpalette-fired"
+			},
+			"D": {
+				"type": "block",
+				"code": "game:woodbucket"
+			}
+		},
+		"attributes": {
+			"liquidContainerProps": {
+				"requiresContent": {
+					"type": "item",
+					"code": "game:dye-yellow"
+				},
+				"requiresLitres": 1
+			},
+			"saPigment": "yellow"
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:paintpalette-fired"
+		}
+	},
+	{
+		"ingredientPattern": "P,D",
+		"width": 1,
+		"height": 2,
+		"shapeless": true,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "shinobiarts:paintpalette-fired"
+			},
+			"D": {
+				"type": "block",
+				"code": "game:bowl-*-fired"
+			}
+		},
+		"attributes": {
+			"liquidContainerProps": {
+				"requiresContent": {
+					"type": "item",
+					"code": "game:dye-purple"
+				},
+				"requiresLitres": 1
+			},
+			"saPigment": "purple"
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:paintpalette-fired"
+		}
+	},
+	{
+		"ingredientPattern": "P,D",
+		"width": 1,
+		"height": 2,
+		"shapeless": true,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "shinobiarts:paintpalette-fired"
+			},
+			"D": {
+				"type": "block",
+				"code": "game:woodbucket"
+			}
+		},
+		"attributes": {
+			"liquidContainerProps": {
+				"requiresContent": {
+					"type": "item",
+					"code": "game:dye-purple"
+				},
+				"requiresLitres": 1
+			},
+			"saPigment": "purple"
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:paintpalette-fired"
+		}
+	},
+	{
+		"ingredientPattern": "P,D",
+		"width": 1,
+		"height": 2,
+		"shapeless": true,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "shinobiarts:paintpalette-fired"
+			},
+			"D": {
+				"type": "block",
+				"code": "game:bowl-*-fired"
+			}
+		},
+		"attributes": {
+			"liquidContainerProps": {
+				"requiresContent": {
+					"type": "item",
+					"code": "game:dye-woad"
+				},
+				"requiresLitres": 1
+			},
+			"saPigment": "woad"
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:paintpalette-fired"
+		}
+	},
+	{
+		"ingredientPattern": "P,D",
+		"width": 1,
+		"height": 2,
+		"shapeless": true,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "shinobiarts:paintpalette-fired"
+			},
+			"D": {
+				"type": "block",
+				"code": "game:woodbucket"
+			}
+		},
+		"attributes": {
+			"liquidContainerProps": {
+				"requiresContent": {
+					"type": "item",
+					"code": "game:dye-woad"
+				},
+				"requiresLitres": 1
+			},
+			"saPigment": "woad"
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:paintpalette-fired"
+		}
+	},
+	{
+		"ingredientPattern": "P,D",
+		"width": 1,
+		"height": 2,
+		"shapeless": true,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "shinobiarts:paintpalette-fired"
+			},
+			"D": {
+				"type": "block",
+				"code": "game:bowl-*-fired"
+			}
+		},
+		"attributes": {
+			"liquidContainerProps": {
+				"requiresContent": {
+					"type": "item",
+					"code": "game:dye-green"
+				},
+				"requiresLitres": 1
+			},
+			"saPigment": "green"
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:paintpalette-fired"
+		}
+	},
+	{
+		"ingredientPattern": "P,D",
+		"width": 1,
+		"height": 2,
+		"shapeless": true,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "shinobiarts:paintpalette-fired"
+			},
+			"D": {
+				"type": "block",
+				"code": "game:woodbucket"
+			}
+		},
+		"attributes": {
+			"liquidContainerProps": {
+				"requiresContent": {
+					"type": "item",
+					"code": "game:dye-green"
+				},
+				"requiresLitres": 1
+			},
+			"saPigment": "green"
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:paintpalette-fired"
+		}
+	},
+	{
+		"ingredientPattern": "P,D",
+		"width": 1,
+		"height": 2,
+		"shapeless": true,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "shinobiarts:paintpalette-fired"
+			},
+			"D": {
+				"type": "block",
+				"code": "game:bowl-*-fired"
+			}
+		},
+		"attributes": {
+			"liquidContainerProps": {
+				"requiresContent": {
+					"type": "item",
+					"code": "game:dye-orange"
+				},
+				"requiresLitres": 1
+			},
+			"saPigment": "orange"
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:paintpalette-fired"
+		}
+	},
+	{
+		"ingredientPattern": "P,D",
+		"width": 1,
+		"height": 2,
+		"shapeless": true,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "shinobiarts:paintpalette-fired"
+			},
+			"D": {
+				"type": "block",
+				"code": "game:woodbucket"
+			}
+		},
+		"attributes": {
+			"liquidContainerProps": {
+				"requiresContent": {
+					"type": "item",
+					"code": "game:dye-orange"
+				},
+				"requiresLitres": 1
+			},
+			"saPigment": "orange"
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:paintpalette-fired"
+		}
+	},
+	{
+		"ingredientPattern": "P,D",
+		"width": 1,
+		"height": 2,
+		"shapeless": true,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "shinobiarts:paintpalette-fired"
+			},
+			"D": {
+				"type": "block",
+				"code": "game:bowl-*-fired"
+			}
+		},
+		"attributes": {
+			"liquidContainerProps": {
+				"requiresContent": {
+					"type": "item",
+					"code": "game:dye-black"
+				},
+				"requiresLitres": 1
+			},
+			"saPigment": "black"
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:paintpalette-fired"
+		}
+	},
+	{
+		"ingredientPattern": "P,D",
+		"width": 1,
+		"height": 2,
+		"shapeless": true,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "shinobiarts:paintpalette-fired"
+			},
+			"D": {
+				"type": "block",
+				"code": "game:woodbucket"
+			}
+		},
+		"attributes": {
+			"liquidContainerProps": {
+				"requiresContent": {
+					"type": "item",
+					"code": "game:dye-black"
+				},
+				"requiresLitres": 1
+			},
+			"saPigment": "black"
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:paintpalette-fired"
+		}
+	},
+	{
+		"ingredientPattern": "P,D",
+		"width": 1,
+		"height": 2,
+		"shapeless": true,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "shinobiarts:paintpalette-fired"
+			},
+			"D": {
+				"type": "block",
+				"code": "game:bowl-*-fired"
+			}
+		},
+		"attributes": {
+			"liquidContainerProps": {
+				"requiresContent": {
+					"type": "item",
+					"code": "game:dye-gray"
+				},
+				"requiresLitres": 1
+			},
+			"saPigment": "gray"
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:paintpalette-fired"
+		}
+	},
+	{
+		"ingredientPattern": "P,D",
+		"width": 1,
+		"height": 2,
+		"shapeless": true,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "shinobiarts:paintpalette-fired"
+			},
+			"D": {
+				"type": "block",
+				"code": "game:woodbucket"
+			}
+		},
+		"attributes": {
+			"liquidContainerProps": {
+				"requiresContent": {
+					"type": "item",
+					"code": "game:dye-gray"
+				},
+				"requiresLitres": 1
+			},
+			"saPigment": "gray"
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:paintpalette-fired"
+		}
+	},
+	{
+		"ingredientPattern": "P,D",
+		"width": 1,
+		"height": 2,
+		"shapeless": true,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "shinobiarts:paintpalette-fired"
+			},
+			"D": {
+				"type": "block",
+				"code": "game:bowl-*-fired"
+			}
+		},
+		"attributes": {
+			"liquidContainerProps": {
+				"requiresContent": {
+					"type": "item",
+					"code": "game:dye-pink"
+				},
+				"requiresLitres": 1
+			},
+			"saPigment": "pink"
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:paintpalette-fired"
+		}
+	},
+	{
+		"ingredientPattern": "P,D",
+		"width": 1,
+		"height": 2,
+		"shapeless": true,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "shinobiarts:paintpalette-fired"
+			},
+			"D": {
+				"type": "block",
+				"code": "game:woodbucket"
+			}
+		},
+		"attributes": {
+			"liquidContainerProps": {
+				"requiresContent": {
+					"type": "item",
+					"code": "game:dye-pink"
+				},
+				"requiresLitres": 1
+			},
+			"saPigment": "pink"
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:paintpalette-fired"
+		}
+	},
+	{
+		"ingredientPattern": "P,D",
+		"width": 1,
+		"height": 2,
+		"shapeless": true,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "shinobiarts:paintpalette-fired"
+			},
+			"D": {
+				"type": "block",
+				"code": "game:bowl-*-fired"
+			}
+		},
+		"attributes": {
+			"liquidContainerProps": {
+				"requiresContent": {
+					"type": "item",
+					"code": "game:dye-white"
+				},
+				"requiresLitres": 1
+			},
+			"saPigment": "white"
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:paintpalette-fired"
+		}
+	},
+	{
+		"ingredientPattern": "P,D",
+		"width": 1,
+		"height": 2,
+		"shapeless": true,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "shinobiarts:paintpalette-fired"
+			},
+			"D": {
+				"type": "block",
+				"code": "game:woodbucket"
+			}
+		},
+		"attributes": {
+			"liquidContainerProps": {
+				"requiresContent": {
+					"type": "item",
+					"code": "game:dye-white"
+				},
+				"requiresLitres": 1
+			},
+			"saPigment": "white"
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:paintpalette-fired"
+		}
+	}
+]

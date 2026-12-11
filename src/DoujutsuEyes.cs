@@ -1,0 +1,132 @@
+using System.Collections.Generic;
+using Vintagestory.API.Client;
+using Vintagestory.API.Common;
+using Vintagestory.API.Common.Entities;
+using Vintagestory.GameContent;
+
+namespace ShinobiArts
+{
+    /// <summary>
+    /// Client: while a player has a doujutsu on (a vision with an EyeTexture, e.g. Byakugan),
+    /// their eyes take on its look for everyone who can see them. The model's own square eyes
+    /// are kept; only their pixels are recoloured, by drawing the vision's eye texture over the
+    /// player's skin each time the game rebuilds it.
+    ///
+    /// Checked twice a second. The skin is rebuilt only when a player's doujutsu turns on or
+    /// off; nothing runs per frame.
+    /// </summary>
+    public class DoujutsuEyes : ModSystem
+    {
+        class Tracked
+        {
+            public Entity Entity;
+            public EntityBehaviorTexturedClothing Clothing;
+            public System.Action<LoadedTexture, TextureAtlasPosition, int> Handler;
+            public string Shown;
+        }
+
+        static ShinobiConfig cfg;
+        ICoreClientAPI capi;
+        readonly Dictionary<long, Tracked> tracked = new();
+        readonly Dictionary<string, LoadedTexture> textures = new();
+
+        public override double ExecuteOrder() => 0.09;
+        public override bool ShouldLoad(EnumAppSide forSide) => forSide == EnumAppSide.Client;
+
+        public override void Start(ICoreAPI api)
+        {
+            cfg = api.ModLoader.GetModSystem<ChakraSystem>().Config;
+        }
+
+        public override void StartClientSide(ICoreClientAPI api)
+        {
+            capi = api;
+            api.Event.RegisterGameTickListener(Tick, 500);
+            api.Event.LeaveWorld += Clear;
+        }
+
+        void Tick(float dt)
+        {
+            var seen = new HashSet<long>();
+            foreach (var p in capi.World.AllOnlinePlayers)
+            {
+                var e = p?.Entity;
+                if (e == null) continue;
+                seen.Add(e.EntityId);
+
+                string want = cfg.DoujutsuEyes && e.Alive ? VisionJutsu.Active(e)?.EyeTexture : null;
+
+                if (tracked.TryGetValue(e.EntityId, out var t) && t.Entity != e)
+                {
+                    Untrack(t); // same id, new entity (relog): hook the new one
+                    tracked.Remove(e.EntityId);
+                    t = null;
+                }
+                if (t == null)
+                {
+                    if (want == null) continue; // nothing to show, no need to hook
+                    t = Track(e);
+                    if (t == null) continue;
+                }
+
+                if (t.Shown != want)
+                {
+                    t.Shown = want;
+                    try { t.Clothing.reloadSkin(); }
+                    catch (System.Exception ex) { capi.Logger.Warning("[shinobiarts] Could not redraw eyes: {0}", ex.Message); }
+                }
+            }
+
+            // Players who left or went out of range.
+            List<long> gone = null;
+            foreach (var kv in tracked) if (!seen.Contains(kv.Key)) (gone ??= new()).Add(kv.Key);
+            if (gone != null) foreach (var id in gone) { Untrack(tracked[id]); tracked.Remove(id); }
+        }
+
+        Tracked Track(Entity e)
+        {
+            var clothing = e.GetBehavior<EntityBehaviorTexturedClothing>();
+            if (clothing == null) return null;
+            var t = new Tracked { Entity = e, Clothing = clothing };
+            // Added after the game's own skin parts (eye colour included), so ours draws on top.
+            t.Handler = (atlas, pos, subId) => Draw(t, pos);
+            clothing.OnReloadSkin += t.Handler;
+            tracked[e.EntityId] = t;
+            return t;
+        }
+
+        static void Untrack(Tracked t)
+        {
+            if (t?.Clothing != null && t.Handler != null) t.Clothing.OnReloadSkin -= t.Handler;
+        }
+
+        void Draw(Tracked t, TextureAtlasPosition pos)
+        {
+            if (t.Shown == null || pos == null) return;
+            var tex = Texture(t.Shown);
+            if (tex == null || tex.TextureId == 0) return;
+            var size = capi.EntityTextureAtlas.Size;
+            capi.EntityTextureAtlas.RenderTextureIntoAtlas(pos.atlasTextureId, tex, 0, 0, tex.Width, tex.Height,
+                pos.x1 * size.Width, pos.y1 * size.Height, 0.005f);
+        }
+
+        LoadedTexture Texture(string path)
+        {
+            if (textures.TryGetValue(path, out var tex)) return tex;
+            tex = new LoadedTexture(capi);
+            try { capi.Render.GetOrLoadTexture(new AssetLocation(path), ref tex); }
+            catch (System.Exception ex) { capi.Logger.Warning("[shinobiarts] Eye texture {0} failed to load: {1}", path, ex.Message); }
+            textures[path] = tex;
+            return tex;
+        }
+
+        void Clear()
+        {
+            foreach (var t in tracked.Values) Untrack(t);
+            tracked.Clear();
+            textures.Clear(); // the game owns and caches loaded textures
+        }
+
+        public override void Dispose() => Clear();
+    }
+}

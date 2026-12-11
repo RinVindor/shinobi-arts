@@ -1,0 +1,14 @@
+{
+	"_comment": "Shinobi Arts heritage clan registry (0.66.0). One entry per canon clan. code: id used by /shinobi clan and by jutsu. name: shown in menus. village: canon home village (display only). grantedBy: how players get it (admin = /shinobi clan only, for now every clan). bloodlines: Kekkei Genkai given when a player joins. doujutsu: eye bloodlines that make the holder a member (born with the Byakugan = Hyuga). Order = order in the Jutsu tab. Clan passives come in wave 2.",
+	"clans": [
+		{ "code": "akimichi", "name": "Akimichi", "village": "Konohagakure", "grantedBy": "admin", "bloodlines": [], "doujutsu": [], "description": "Body expansion and calorie control." },
+		{ "code": "aburame", "name": "Aburame", "village": "Konohagakure", "grantedBy": "admin", "bloodlines": [], "doujutsu": [], "description": "Insect hosts (insect swarm system not built yet)." },
+		{ "code": "hyuuga", "name": "Hyūga", "village": "Konohagakure", "grantedBy": "admin", "bloodlines": ["byakugan"], "doujutsu": ["byakugan"], "description": "Byakugan and the Gentle Fist." },
+		{ "code": "inuzuka", "name": "Inuzuka", "village": "Konohagakure", "grantedBy": "admin", "bloodlines": [], "doujutsu": [], "description": "Beast-like taijutsu with ninken." },
+		{ "code": "nara", "name": "Nara", "village": "Konohagakure", "grantedBy": "admin", "bloodlines": [], "doujutsu": [], "description": "Shadow techniques." },
+		{ "code": "uchiha", "name": "Uchiha", "village": "Konohagakure", "grantedBy": "admin", "bloodlines": ["sharingan"], "doujutsu": ["sharingan"], "description": "Sharingan and fire techniques." },
+		{ "code": "yamanaka", "name": "Yamanaka", "village": "Konohagakure", "grantedBy": "admin", "bloodlines": [], "doujutsu": [], "description": "Mind techniques." },
+		{ "code": "yuki", "name": "Yuki", "village": "Kirigakure", "grantedBy": "admin", "bloodlines": ["ice"], "doujutsu": [], "description": "Ice Release (Hyōton) bloodline. Members get Ice Release when they join (awakening comes later)." },
+		{ "code": "hoshigaki", "name": "Hoshigaki", "village": "Kirigakure", "grantedBy": "admin", "bloodlines": [], "doujutsu": [], "description": "Shark-like water users of the Hidden Mist." }
+	]
+}

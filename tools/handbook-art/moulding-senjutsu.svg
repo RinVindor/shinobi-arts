@@ -1,0 +1,741 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   id="svg2"
+   sodipodi:version="0.32"
+   inkscape:version="0.46"
+   width="1300"
+   height="1450"
+   sodipodi:docname="Chakra Diagram (Senjutsu).svg"
+   inkscape:output_extension="org.inkscape.output.svg.inkscape"
+   version="1.0">
+  <metadata
+     id="metadata7">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <defs
+     id="defs5">
+    <linearGradient
+       id="linearGradient3345">
+      <stop
+         style="stop-color:#000000;stop-opacity:1;"
+         offset="0"
+         id="stop3347" />
+      <stop
+         id="stop3367"
+         offset="0.5"
+         style="stop-color:#000000;stop-opacity:1;" />
+      <stop
+         style="stop-color:#000000;stop-opacity:1;"
+         offset="0.52597404"
+         id="stop3369" />
+      <stop
+         style="stop-color:#000000;stop-opacity:0;"
+         offset="1"
+         id="stop3349" />
+    </linearGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3345"
+       id="radialGradient3351"
+       cx="595.53279"
+       cy="409.67101"
+       fx="595.53279"
+       fy="409.67101"
+       r="27.105428"
+       gradientTransform="matrix(1,0,0,0.7178645,-0.6066721,115.26966)"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       id="linearGradient3318">
+      <stop
+         style="stop-color:#bd411d;stop-opacity:0;"
+         offset="0"
+         id="stop3320" />
+      <stop
+         style="stop-color:#bd411d;stop-opacity:1;"
+         offset="1"
+         id="stop3323" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient3295">
+      <stop
+         style="stop-color:#d97364;stop-opacity:1"
+         offset="0"
+         id="stop3297" />
+      <stop
+         style="stop-color:#71c837;stop-opacity:1"
+         offset="1"
+         id="stop3299" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient4430">
+      <stop
+         style="stop-color:#000200;stop-opacity:1;"
+         offset="0"
+         id="stop4432" />
+      <stop
+         id="stop4434"
+         offset="0.75"
+         style="stop-color:#71c837;stop-opacity:1;" />
+      <stop
+         style="stop-color:#71c837;stop-opacity:1;"
+         offset="1"
+         id="stop4436" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient4371">
+      <stop
+         id="stop4373"
+         offset="0"
+         style="stop-color:#00aa00;stop-opacity:1;" />
+      <stop
+         style="stop-color:#00aa00;stop-opacity:1;"
+         offset="0.75"
+         id="stop4375" />
+      <stop
+         id="stop4377"
+         offset="1"
+         style="stop-color:#005500;stop-opacity:1;" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient3963">
+      <stop
+         id="stop3965"
+         offset="0"
+         style="stop-color:#71c837;stop-opacity:1;" />
+      <stop
+         id="stop3967"
+         offset="1"
+         style="stop-color:#006f00;stop-opacity:1;" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient3955">
+      <stop
+         style="stop-color:#00aa00;stop-opacity:1;"
+         offset="0"
+         id="stop3957" />
+      <stop
+         style="stop-color:#00aa00;stop-opacity:0;"
+         offset="1"
+         id="stop3959" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient3748">
+      <stop
+         id="stop3750"
+         offset="0"
+         style="stop-color:#000200;stop-opacity:1;" />
+      <stop
+         style="stop-color:#00aa00;stop-opacity:1;"
+         offset="0.75"
+         id="stop3752" />
+      <stop
+         id="stop3754"
+         offset="1"
+         style="stop-color:#005500;stop-opacity:1;" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient3740">
+      <stop
+         id="stop3742"
+         offset="0"
+         style="stop-color:#00aa00;stop-opacity:1;" />
+      <stop
+         style="stop-color:#0000aa;stop-opacity:1;"
+         offset="0.75"
+         id="stop3744" />
+      <stop
+         id="stop3746"
+         offset="1"
+         style="stop-color:#000055;stop-opacity:1;" />
+    </linearGradient>
+    <inkscape:perspective
+       sodipodi:type="inkscape:persp3d"
+       inkscape:vp_x="0 : 650 : 1"
+       inkscape:vp_y="0 : 1000 : 0"
+       inkscape:vp_z="1300 : 650 : 1"
+       inkscape:persp3d-origin="650 : 433.33333 : 1"
+       id="perspective47" />
+    <linearGradient
+       id="linearGradient3336">
+      <stop
+         style="stop-color:#dad730;stop-opacity:1;"
+         offset="0"
+         id="stop3338" />
+      <stop
+         style="stop-color:#dad730;stop-opacity:0;"
+         offset="1"
+         id="stop3340" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient3312">
+      <stop
+         style="stop-color:#0000aa;stop-opacity:1;"
+         offset="0"
+         id="stop3314" />
+      <stop
+         id="stop3322"
+         offset="0.75"
+         style="stop-color:#0000aa;stop-opacity:1;" />
+      <stop
+         style="stop-color:#000055;stop-opacity:1;"
+         offset="1"
+         id="stop3316" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient3304">
+      <stop
+         style="stop-color:#aa0000;stop-opacity:1;"
+         offset="0"
+         id="stop3306" />
+      <stop
+         id="stop3324"
+         offset="0.75"
+         style="stop-color:#aa0000;stop-opacity:1;" />
+      <stop
+         style="stop-color:#550000;stop-opacity:1;"
+         offset="1"
+         id="stop3308" />
+    </linearGradient>
+    <filter
+       inkscape:collect="always"
+       id="filter3523">
+      <feGaussianBlur
+         inkscape:collect="always"
+         stdDeviation="5.2082833"
+         id="feGaussianBlur3525" />
+    </filter>
+    <inkscape:perspective
+       id="perspective2427"
+       inkscape:persp3d-origin="372.04724 : 350.78739 : 1"
+       inkscape:vp_z="744.09448 : 526.18109 : 1"
+       inkscape:vp_y="0 : 1000 : 0"
+       inkscape:vp_x="0 : 526.18109 : 1"
+       sodipodi:type="inkscape:persp3d" />
+    <inkscape:perspective
+       id="perspective2440"
+       inkscape:persp3d-origin="372.04724 : 350.78739 : 1"
+       inkscape:vp_z="744.09448 : 526.18109 : 1"
+       inkscape:vp_y="0 : 1000 : 0"
+       inkscape:vp_x="0 : 526.18109 : 1"
+       sodipodi:type="inkscape:persp3d" />
+    <inkscape:perspective
+       id="perspective3269"
+       inkscape:persp3d-origin="372.04724 : 350.78739 : 1"
+       inkscape:vp_z="744.09448 : 526.18109 : 1"
+       inkscape:vp_y="0 : 1000 : 0"
+       inkscape:vp_x="0 : 526.18109 : 1"
+       sodipodi:type="inkscape:persp3d" />
+    <inkscape:perspective
+       id="perspective3282"
+       inkscape:persp3d-origin="372.04724 : 350.78739 : 1"
+       inkscape:vp_z="744.09448 : 526.18109 : 1"
+       inkscape:vp_y="0 : 1000 : 0"
+       inkscape:vp_x="0 : 526.18109 : 1"
+       sodipodi:type="inkscape:persp3d" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3312"
+       id="radialGradient3696"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1,1.9179068e-7,-2.0783116e-7,1.0836354,2.0996678e-4,-103.98334)"
+       cx="635.7674"
+       cy="1010.2757"
+       fx="635.7674"
+       fy="1010.2757"
+       r="130.11755" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3304"
+       id="radialGradient3698"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1,1.9179066e-7,-2.0783115e-7,1.0836354,2.0186716e-4,-61.751843)"
+       cx="635.7674"
+       cy="971.30359"
+       fx="635.7674"
+       fy="971.30359"
+       r="130.11755" />
+    <inkscape:perspective
+       id="perspective3835"
+       inkscape:persp3d-origin="372.04724 : 350.78739 : 1"
+       inkscape:vp_z="744.09448 : 526.18109 : 1"
+       inkscape:vp_y="0 : 1000 : 0"
+       inkscape:vp_x="0 : 526.18109 : 1"
+       sodipodi:type="inkscape:persp3d" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3963"
+       id="linearGradient4196"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0,1,-1,0,360.39006,-1421.0114)"
+       x1="2411.5283"
+       y1="106.56006"
+       x2="2578.5105"
+       y2="-209.40254" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3748"
+       id="linearGradient4198"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0,1,-1,0,360.39006,-1421.0114)"
+       x1="2365.4294"
+       y1="-8.0736618"
+       x2="2579.73"
+       y2="-8.0736618" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3963"
+       id="linearGradient4206"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(-0.8660254,0.5,-0.5,-0.8660254,2610.3751,-434.53523)"
+       x1="2411.5283"
+       y1="106.56006"
+       x2="2578.5105"
+       y2="-209.40254" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3748"
+       id="linearGradient4208"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(-0.8660254,0.5,-0.5,-0.8660254,2610.3751,-434.53523)"
+       x1="2365.4294"
+       y1="-8.0736618"
+       x2="2579.73"
+       y2="-8.0736618" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3963"
+       id="linearGradient4249"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(-0.5,-0.8660254,0.8660254,-0.5,1648.6652,2317.5714)"
+       x1="300.72321"
+       y1="892.72314"
+       x2="509.85068"
+       y2="1080.8828" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3748"
+       id="linearGradient4251"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(-0.5,-0.8660254,0.8660254,-0.5,1648.6652,2317.5714)"
+       x1="208.79568"
+       y1="956.98315"
+       x2="509.85068"
+       y2="956.98315" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3963"
+       id="linearGradient4267"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(-0.5,0.8660254,-0.8660254,-0.5,3377.0554,1208.3728)"
+       x1="300.72321"
+       y1="892.72314"
+       x2="509.85068"
+       y2="1080.8828" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3748"
+       id="linearGradient4269"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(-0.5,0.8660254,-0.8660254,-0.5,3377.0554,1208.3728)"
+       x1="208.79568"
+       y1="956.98315"
+       x2="509.85068"
+       y2="956.98315" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3963"
+       id="linearGradient4271"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.5,-0.8660254,0.8660254,0.5,1213.0221,3512.5057)"
+       x1="2411.5283"
+       y1="106.56006"
+       x2="2578.5105"
+       y2="-209.40254" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3748"
+       id="linearGradient4273"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.5,-0.8660254,0.8660254,0.5,1213.0221,3512.5057)"
+       x1="2365.4294"
+       y1="-8.0736618"
+       x2="2579.73"
+       y2="-8.0736618" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3963"
+       id="linearGradient4279"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.8660254,0.5,-0.5,0.8660254,-1602.7468,36.470465)"
+       x1="2411.5283"
+       y1="106.56006"
+       x2="2578.5105"
+       y2="-209.40254" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3748"
+       id="linearGradient4281"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.8660254,0.5,-0.5,0.8660254,-1602.7468,36.470465)"
+       x1="2365.4294"
+       y1="-8.0736618"
+       x2="2579.73"
+       y2="-8.0736618" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3963"
+       id="linearGradient4289"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.8660254,-0.5,0.5,0.8660254,-1335.4464,2475.3084)"
+       x1="2411.5283"
+       y1="106.56006"
+       x2="2578.5105"
+       y2="-209.40254" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3748"
+       id="linearGradient4291"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.8660254,-0.5,0.5,0.8660254,-1335.4464,2475.3084)"
+       x1="2365.4294"
+       y1="-8.0736618"
+       x2="2579.73"
+       y2="-8.0736618" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3963"
+       id="linearGradient4295"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0,-1,1,0,911.27355,3455.7056)"
+       x1="2411.5283"
+       y1="106.56006"
+       x2="2578.5105"
+       y2="-209.40254" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3748"
+       id="linearGradient4297"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0,-1,1,0,911.27355,3455.7056)"
+       x1="2365.4294"
+       y1="-8.0736618"
+       x2="2579.73"
+       y2="-8.0736618" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3963"
+       id="linearGradient4301"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(-0.8660254,-0.5,0.5,-0.8660254,2889.6884,2001.7937)"
+       x1="2411.5283"
+       y1="106.56006"
+       x2="2578.5105"
+       y2="-209.40254" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3748"
+       id="linearGradient4303"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(-0.8660254,-0.5,0.5,-0.8660254,2889.6884,2001.7937)"
+       x1="2365.4294"
+       y1="-8.0736618"
+       x2="2579.73"
+       y2="-8.0736618" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3312"
+       id="radialGradient4305"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1.3936196,2.4600013e-4,-2.4610311e-4,1.3942022,-62.069527,-90.430073)"
+       cx="157.80042"
+       cy="178.01706"
+       fx="157.80042"
+       fy="178.01706"
+       r="96.8125" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3748"
+       id="radialGradient4307"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1.3387389,-3.434872e-6,3.4362887e-6,1.3392813,-53.453642,-30.811315)"
+       cx="157.80042"
+       cy="140.83104"
+       fx="157.80042"
+       fy="140.83104"
+       r="100.78126" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3304"
+       id="radialGradient4309"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(2.116528,3.8122124e-4,-3.8165452e-4,2.1187592,-176.12994,-165.51289)"
+       cx="157.80005"
+       cy="152.56702"
+       fx="157.80005"
+       fy="152.56702"
+       r="63.745983" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3304"
+       id="radialGradient4363"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(2.211014,3.9823972e-4,-3.9869234e-4,2.2133448,288.76183,682.03618)"
+       cx="157.80005"
+       cy="152.56702"
+       fx="157.80005"
+       fy="152.56702"
+       r="63.745983" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient4371"
+       id="radialGradient4366"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1.3985029,-3.5882116e-6,3.5896915e-6,1.3990695,416.91464,822.75111)"
+       cx="157.80042"
+       cy="140.83104"
+       fx="157.80042"
+       fy="140.83104"
+       r="100.78126" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3312"
+       id="radialGradient4369"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1.4558336,2.5698207e-4,-2.5708965e-4,1.4564422,407.91413,760.47085)"
+       cx="157.80042"
+       cy="178.01706"
+       fx="157.80042"
+       fy="178.01706"
+       r="96.8125" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient4430"
+       id="linearGradient4428"
+       x1="415.88593"
+       y1="674.62677"
+       x2="254.87006"
+       y2="500.69516"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient4430"
+       id="linearGradient4449"
+       x1="1064.7572"
+       y1="876.9729"
+       x2="1374.5902"
+       y2="876.9729"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient4430"
+       id="linearGradient4459"
+       x1="753.05811"
+       y1="618.58661"
+       x2="987.1189"
+       y2="506.29196"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient4430"
+       id="linearGradient3249"
+       x1="228.92674"
+       y1="965.75159"
+       x2="-43.839172"
+       y2="842.76337"
+       gradientUnits="userSpaceOnUse" />
+    <inkscape:perspective
+       id="perspective3258"
+       inkscape:persp3d-origin="372.04724 : 350.78739 : 1"
+       inkscape:vp_z="744.09448 : 526.18109 : 1"
+       inkscape:vp_y="0 : 1000 : 0"
+       inkscape:vp_x="0 : 526.18109 : 1"
+       sodipodi:type="inkscape:persp3d" />
+    <inkscape:perspective
+       id="perspective3273"
+       inkscape:persp3d-origin="372.04724 : 350.78739 : 1"
+       inkscape:vp_z="744.09448 : 526.18109 : 1"
+       inkscape:vp_y="0 : 1000 : 0"
+       inkscape:vp_x="0 : 526.18109 : 1"
+       sodipodi:type="inkscape:persp3d" />
+    <inkscape:perspective
+       id="perspective3312"
+       inkscape:persp3d-origin="372.04724 : 350.78739 : 1"
+       inkscape:vp_z="744.09448 : 526.18109 : 1"
+       inkscape:vp_y="0 : 1000 : 0"
+       inkscape:vp_x="0 : 526.18109 : 1"
+       sodipodi:type="inkscape:persp3d" />
+  </defs>
+  <sodipodi:namedview
+     inkscape:window-height="930"
+     inkscape:window-width="1280"
+     inkscape:pageshadow="2"
+     inkscape:pageopacity="0.0"
+     guidetolerance="10.0"
+     gridtolerance="10.0"
+     objecttolerance="50"
+     borderopacity="1.0"
+     bordercolor="#666666"
+     pagecolor="#ffffff"
+     id="base"
+     showgrid="false"
+     inkscape:snap-center="true"
+     inkscape:object-paths="false"
+     inkscape:object-nodes="true"
+     inkscape:zoom="0.24483082"
+     inkscape:cx="1407.5187"
+     inkscape:cy="401.63627"
+     inkscape:window-x="-4"
+     inkscape:window-y="-4"
+     inkscape:current-layer="svg2"
+     showguides="true"
+     inkscape:guide-bbox="true"
+     inkscape:snap-global="false"
+     inkscape:snap-intersection-grid-guide="true">
+    <inkscape:grid
+       type="xygrid"
+       id="grid3238"
+       visible="true"
+       enabled="true" />
+  </sodipodi:namedview>
+  <path
+     style="fill:#71c837;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:2.43899989;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.50196078;visibility:visible;display:inline;overflow:visible;enable-background:accumulate"
+     d="M 179.16667,1553.125 L 211.45833,1454.1667 C 210.17414,1428.8195 215.23651,1406.6887 238.54167,1378.125 C 265.02837,1345.6619 261.71579,1305.2734 226.04167,1266.6667 C 191.35357,1229.1271 174.12923,1176.5454 166.66667,1118.75 C 160.53646,1071.2733 144.44569,1034.0699 96.875,990.625 C 156.55634,1009.0367 173.30535,1077.9879 205.20833,1136.4583 C 222.38528,1167.9395 243.85772,1114.5169 240.625,1082.2917 C 238.10483,1057.1694 217.19684,1068.4568 217.70833,1017.7083 C 234.26745,944.3752 203.20838,835.28739 134.39313,799.02295 C 68.557043,771.72518 -15.337898,729.22613 13.942643,636.80265 C 35.667845,568.22746 33.472578,497.34569 4.5676426,424.30265 C 34.103215,441.06255 50.928316,479.50143 55.60931,560.76098 C 58.943849,618.64679 114.90674,641.15909 154.56764,609.71931 C 232.126,548.23765 190.94312,425.13313 88.881625,431.80788 C 121.1256,390.33202 158.44739,370.40236 200,410.41667 C 246.97572,449.55957 297.9795,470.1719 343.75,434.375 C 387.26022,400.34585 362.91497,390.91576 319.79167,366.66667 C 224.02236,312.81368 104.23977,219.96477 145.83333,89.583333 C 179.47952,-15.885855 88.194443,-97.222222 59.375,-190.625 L 272.58821,-168.94963 C 409.03672,-132.3219 377.65824,57.797775 365.29654,147.71704 C 349.91275,259.61909 345.16094,313.34318 392.37987,358.13371 C 405.92483,370.98207 431.63576,359.41537 435.08821,336.25871 C 445.87188,263.92926 414.38248,264.82997 436.54829,202.10164 C 467.87723,113.442 508.52509,106.8348 509.42573,50.794095 C 539.90138,89.732381 534.78692,79.07379 534.58263,126.05996 C 534.4397,158.93491 596.09421,157.53473 615.83263,118.76829 C 638.29823,74.64565 672.31151,31.515062 719.9993,15.643293 C 782.84652,-18.384485 830.06874,-86.787265 821.04096,-123.94004 C 862.70763,-72.898375 836.05147,-13.247974 802.29096,29.184959 C 760.35702,81.89092 787.69625,179.65958 835.31921,206.79568 C 879.71014,232.09013 942.61087,162.004 879.06921,119.29567 C 949.90257,111.30956 991.58997,206.54319 907.19417,285.96234 C 858.63393,347.92337 952.05288,379.92873 1015.625,388.54167 C 1145.7958,382.45914 1181.5972,400.69444 1129.1666,492.70833 C 1129.1666,400.34722 1053.0892,448.10899 1036.4583,484.375 C 999.26973,565.4701 1080.1728,607.20565 1123.6184,560.23362 C 1187.1173,491.58065 1239.3844,501.9119 1283.4816,517.18968 C 1220.9816,556.07857 1221.8993,612.94982 1206.3677,661.34066 C 1170.8576,771.9776 1071.875,938.19444 1022.9167,958.33333 C 975.00002,939.58333 954.24423,964.49799 963.54167,983.33333 C 994.522,1046.0952 1036.5264,1056.3623 1009.375,1165.625 C 993.47089,1229.6262 1044.6669,1266.6966 1093.75,1240.625 C 1183.903,1192.7382 1181.5972,1126.0417 1164.5833,1065.625 C 1237.5,1070.8333 1273.0453,1097.2486 1275.7932,1161.5804 C 1278.9481,1235.4431 1233.8716,1257.7864 1194.7917,1283.3333 C 1135.6077,1322.0225 1123.9584,1382.2916 1126.0417,1448.9583 L 1124.4073,1494.4909"
+     id="path4357"
+     sodipodi:nodetypes="csssscssccscssccsscscsssscsccsssscccsssssscsssccc" />
+  <path
+     style="fill:#71c837;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:2.43899989;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.50196078;visibility:visible;display:inline;overflow:visible;enable-background:accumulate"
+     d="M -14.156206,13.145048 C -1.6852624,59.321245 11.702366,67.569433 35.390516,87.970711 C 82.146345,128.23889 85.845421,168.77265 72.803347,243.68898 C 67.882241,271.95681 51.541261,297.48652 67.747559,344.80474 C 29.32357,318.8517 29.163803,268.53483 28.312413,212.3431 C 27.815593,179.55296 14.493259,175.26732 -15.167364,190.09763"
+     id="path4387"
+     sodipodi:nodetypes="csscss" />
+  <path
+     style="fill:#71c837;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:2.43899989;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.50196078;visibility:visible;display:inline;overflow:visible;enable-background:accumulate"
+     d="M -67.747559,1350.9066 C -21.571362,1310.4603 63.329035,1292.5174 70.781032,1229.5676 C 76.137032,1184.3235 101.11576,1157.7754 122.35007,1135.53 C 108.2029,1183.2162 119.49577,1214.4338 136.50628,1240.6904 C 159.06384,1275.5092 150.04849,1308.8241 132.46165,1338.7727 C 103.53524,1388.0314 78.533243,1428.7657 106.17155,1481.3459 L -34.379358,1498.5356 L -67.747559,1350.9066 z"
+     id="path4389"
+     sodipodi:nodetypes="cscsss" />
+  <path
+     style="fill:#71c837;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:2.43899989;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.50196078;visibility:visible;display:inline;overflow:visible;enable-background:accumulate"
+     d="M 1171.1641,-27.897553 C 1132.0776,5.9456114 1091.5612,25.488848 1079.6446,127.25667 C 1078.2146,181.11973 1051.7597,234.98279 989.55501,260.96099 C 1097.0428,251.18937 1137.321,204.23795 1176.8841,135.12163 C 1225.0272,71.486949 1278.8902,70.056955 1329.8933,77.206917 L 1362.7831,-50.777438 L 1171.1641,-27.897553 z"
+     id="path4391"
+     sodipodi:nodetypes="ccccccc" />
+  <path
+     style="fill:#71c837;fill-opacity:1;fill-rule:nonzero;stroke:url(#linearGradient4449);stroke-width:2.43899988999999980;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.50196081000000004;visibility:visible;display:inline;overflow:visible;enable-background:accumulate"
+     d="M 1065.9767,941.55147 C 1150.9335,989.19612 1119.6488,1071.2826 1079.7536,1098.6926 C 1124.9419,1091.4907 1136.0291,1061.365 1140.8647,1045.7304 C 1146.6373,1027.0659 1138.4631,1006.5886 1146.9153,974.27126 C 1155.7792,940.3797 1178.9156,935.66824 1227.8537,930.78837 C 1279.6582,925.62269 1337.1473,892.94281 1356.1498,824.01848 C 1371.0152,770.10004 1367.6304,711.50828 1373.3707,655.25318 C 1309.0792,671.32607 1263.7074,699.90483 1245.0747,778.38297 C 1229.8395,842.55169 1184.5841,933.19781 1119.3617,933.37151 C 1112.2337,933.39049 1107.1441,934.5941 1098.7328,935.31168 C 1086.434,936.36091 1071.709,934.54537 1065.9767,941.55147 z"
+     id="path4403"
+     sodipodi:nodetypes="ccsssscsssc" />
+  <path
+     style="opacity:1;fill:#6c6c6c;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;visibility:visible;display:inline;overflow:visible;filter:url(#filter3523);enable-background:accumulate"
+     d="M 924.03768,1335.6293 L 892.30825,1237.7213 L 853.32638,1168.8231 L 854.23294,986.15231 L 857.85916,953.51631 L 878.25665,861.95425 L 881.42959,833.85104 L 924.03768,834.30432 L 980.69737,830.22482 L 1018.7728,822.06582 L 1025.1186,819.91275 L 1039.1702,810.62057 L 1043.3631,809.14741 L 1055.1483,777.75794 L 1056.0548,768.1258 L 1030.3313,724.72447 L 1019.906,709.99295 L 1011.067,692.7684 L 990.7828,663.532 L 968.91216,633.729 L 962.11299,611.74504 L 943.75525,575.02956 L 912.70574,537.8608 L 885.96237,519.50306 L 874.40379,514.97029 L 861.5987,513.15718 L 827.60288,516.33012 L 760.40449,518.70983 L 756.43831,518.59651 L 746.01293,515.42356 L 732.64124,505.1115 L 742.16007,475.3085 L 758.36474,420.68856 L 766.97701,413.43612 L 776.72248,390.77224 L 779.66878,353.60348 L 778.08231,336.83221 L 773.09626,321.87405 L 762.2176,318.02119 L 759.72457,292.41101 L 754.73852,268.84058 L 751.33894,256.37545 L 745.89961,245.27015 L 744.31313,238.01771 L 732.52792,223.51282 L 709.18412,203.11533 L 685.61369,193.59651 L 664.53629,185.89079 L 645.04535,181.81129 L 632.12694,183.39776 L 577.73366,207.87475 L 553.70996,237.33779 L 538.75176,271.33361 L 527.87316,327.08674 L 517.90106,334.79246 L 514.27486,346.1244 L 512.00846,381.93333 L 520.62066,420.00864 L 530.13956,433.15369 L 537.84526,437.11987 L 541.81146,442.89916 L 544.87106,457.40404 L 556.65626,483.24086 L 559.98126,489.23944 L 564.46846,497.89336 L 566.15116,506.30689 L 529.85276,524.01538 L 500.92626,534.75265 L 456.85536,535.39369 L 401.56646,546.77199 L 380.73286,559.11184 L 362.46356,576.25943 L 345.15566,598.37501 L 333.61706,621.13162 L 307.33486,653.18318 L 273.36016,697.41434 L 261.18056,718.24785 L 236.50086,751.58148 L 219.19307,772.41499 L 216.30837,793.64915 L 217.75067,819.77118 L 228.56816,832.75206 L 273.03966,849.41887 L 312.11306,862.40753 L 330.01746,865.80711 L 358.57396,867.62022 L 405.94146,863.88068 L 404.80826,879.63207 L 406.62136,899.57628 L 418.63326,957.36921 L 425.31906,971.87411 L 421.91956,1006.6631 L 417.72666,1123.4954 L 417.61336,1154.9982 L 410.13426,1169.843 L 385.09076,1216.7572 L 345.20226,1341.0686 L 297.87589,1460.7285 L 963.04793,1467.0395 L 940.32858,1405.1924 L 924.03768,1335.6293 z"
+     id="path3517"
+     sodipodi:nodetypes="ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc" />
+  <path
+     style="opacity:1;fill:#bd411d;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:2.43899988999999980;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.50196078000000000;visibility:visible;display:inline;overflow:visible;enable-background:accumulate"
+     d="M 615.42471,402.82269 C 604.02228,392.18609 601.98775,387.67689 591.68382,383.67682 C 575.61131,377.43734 564.53923,378.48616 557.98709,383.42154 C 552.03059,394.73888 557.76138,408.01683 564.8796,413.54438 C 572.99299,419.84472 578.66463,422.98968 588.3652,425.79774"
+     id="path3264"
+     sodipodi:nodetypes="cscsc" />
+  <path
+     sodipodi:nodetypes="cscsc"
+     id="path3371"
+     d="M 682.63087,399.75935 C 694.0333,389.12275 696.06783,384.61355 706.37176,380.61348 C 722.44427,374.374 733.51635,375.42282 740.06849,380.3582 C 746.02499,391.67554 740.2942,404.95349 733.17598,410.48104 C 725.06259,416.78138 719.39095,419.92634 709.69038,422.7344"
+     style="opacity:1;fill:#bd411d;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:2.43899989;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.50196078;visibility:visible;display:inline;overflow:visible;enable-background:accumulate" />
+  <path
+     style="fill:#000000"
+     d="M 331.65706,1364.3875 C 350.47296,1325.9455 344.46666,1324.096 362.44336,1271.8994 C 382.91286,1212.4648 398.66506,1176.9939 407.88696,1169.5693 C 412.72816,1165.6715 411.51336,1169.718 403.55176,1184.0097 C 390.44676,1207.5342 380.02816,1235.4348 357.04306,1308.5589 C 347.68126,1338.3425 330.49596,1383.1274 318.85356,1408.0811 C 307.21106,1433.0347 300.24116,1463.7173 297.89366,1463.7585 L 291.93586,1463.8631 C 303.03756,1438.9679 317.89126,1395.5179 331.65706,1364.3875 z M 955.46224,1453.8664 C 949.98601,1443.0053 936.3382,1401.9246 932.97432,1386.1766 C 929.9363,1371.9538 898.85997,1265.4239 891.61287,1244.389 C 889.02156,1236.8676 878.59138,1216.315 868.43469,1198.7165 L 849.96795,1166.7192 L 851.15246,1060.7431 C 852.21005,966.12601 853.12767,952.25191 859.71387,931.30121 C 867.19263,907.51125 874.35825,871.28122 876.1348,848.27561 L 877.10996,835.64733 L 851.83911,833.05718 C 837.94014,831.63259 809.92159,830.00482 789.57567,829.43991 C 769.22974,828.87496 752.57805,827.19434 752.57192,825.70517 C 752.5539,821.33764 801.19065,822.57808 862.99218,828.52131 C 922.25443,834.22032 951.93399,833.29834 995.57748,824.40253 C 1023.281,818.75575 1032.6569,818.26832 1020.641,823.09949 C 1004.0308,829.77785 948.20488,837.41539 915.91877,837.42655 C 897.55228,837.43286 882.51861,838.65648 882.51063,840.14565 C 882.44868,851.69956 869.92001,917.25181 863.01857,942.13161 C 854.93677,971.26661 854.5424,977.76611 855.21576,1070.721 L 855.92501,1168.6243 L 868.5847,1188.0499 C 884.02288,1211.7389 891.66171,1228.037 901.03962,1257.2949 C 910.19637,1285.8629 915.76022,1301.9145 926.10854,1331.8956 C 934.35076,1375.6884 943.05936,1405.3142 957.92307,1442.3291 C 959.31503,1448.7594 971.76122,1468.3263 970.26445,1468.4476 L 962.74927,1469.0562 C 959.90319,1469.2867 958.47651,1459.8446 955.46224,1453.8664 z M 415.91436,1121.7369 C 418.69726,1018.4617 421.50876,971.01261 424.84506,971.01261 C 426.87916,971.01261 427.50846,974.60471 426.26806,979.13531 C 425.04496,983.60291 422.97136,1025.029 421.66016,1071.1934 C 420.34886,1117.3579 418.31716,1155.1296 417.14526,1155.1306 C 415.97326,1155.1316 415.41936,1140.1045 415.91436,1121.7369 z M 413.48716,943.93671 C 410.81116,932.02331 406.78496,910.34431 404.53996,895.76106 L 400.45826,869.24623 L 355.38956,868.68515 C 311.52546,868.13908 309.21126,867.70226 268.80446,852.34162 C 245.97046,843.66126 224.44517,833.32783 220.97037,829.37843 C 216.49007,824.28603 214.82067,816.80192 215.23047,803.64451 C 215.65567,789.9894 216.15117,788.42708 217.10747,797.72672 C 220.37297,829.48276 225.76037,833.31852 299.09856,856.10293 C 332.02446,866.33221 338.06786,867.1268 367.99286,865.16109 C 386.03416,863.976 422.99846,858.15348 450.13566,852.22213 C 477.27286,846.2908 525.14736,837.1929 556.52356,832.00458 C 627.90979,820.20024 624.40621,821.34757 633.37379,806.8377 C 640.35273,795.54556 644.48152,764.25667 639.63255,759.4077 C 637.76979,757.54491 640.67518,745.12786 646.09827,731.77467 C 648.37485,726.16901 647.53947,725.82761 639.25399,728.97773 C 634.06343,730.9512 629.81662,731.19261 629.81662,729.51423 C 629.81662,723.29131 660.02583,717.84494 674.94315,721.37842 C 686.8412,724.19677 687.63572,724.86284 679.4558,725.16165 C 671.42219,725.45508 669.52796,727.21389 669.52796,734.37973 C 669.52796,739.25022 668.00684,746.96685 666.14766,751.52781 C 664.28852,756.08877 661.76959,765.95769 660.5501,773.45873 C 657.86866,788.01446 659.77686,785.117 660.97432,797.30455 C 667.66189,806.85242 684.77788,814.25664 720.06967,822.86866 C 741.94513,828.2068 744.64001,829.54709 734.10037,829.84684 C 710.88267,830.5071 683.53224,823.3014 669.17226,812.74097 C 661.47548,807.08069 654.95244,803.11698 653.64592,800.74267 C 649.75532,799.23988 648.70177,808.43371 638.84193,817.20048 C 627.91164,826.02398 621.88569,827.72254 579.27496,833.99083 C 560.26716,836.78698 447.64196,857.77041 414.11186,864.76268 C 403.56896,866.96128 403.40936,880.15775 413.41616,922.29161 C 417.50106,939.49111 420.28276,956.27111 419.59786,959.58041 C 418.91286,962.88981 416.16306,955.85011 413.48716,943.93671 z M 1040.6411,809.08431 C 1043.2183,807.4495 1047.5278,797.76864 1050.2178,787.57127 L 1055.1088,769.03055 L 1041.0195,745.6701 C 1021.8093,713.81933 1023.3141,710.51217 1042.9527,741.4212 C 1056.3441,762.49778 1058.4793,768.3469 1056.79,779.32748 C 1054.2429,795.88426 1046.0822,812.18331 1040.3753,812.11194 C 1037.0972,812.07093 1037.1659,811.28876 1040.6411,809.08431 z M 216.93177,774.83176 C 216.93177,773.1102 219.70307,767.67838 230.28816,755.92299 C 240.87326,744.16764 254.12656,726.42681 259.74006,716.49898 C 279.20796,682.06816 293.58026,662.25571 312.11676,644.29654 C 323.33586,633.42686 334.69026,617.62879 340.65816,604.5852 C 353.56366,576.37874 381.05206,551.14258 407.12726,543.56234 C 442.78126,533.19742 464.77946,529.7689 484.91516,531.43871 C 502.62356,532.90723 508.77666,531.41367 535.34176,519.19862 C 559.65646,508.01833 565.18926,504.04718 563.51316,498.97867 C 561.61986,493.25356 561.83446,493.27165 565.83846,499.17474 C 568.26466,502.75157 580.29376,516.53429 592.56986,529.803 C 604.84596,543.07172 614.26787,554.55007 613.5075,555.31047 C 612.7471,556.07083 604.60166,548.78633 595.40646,539.12268 L 578.68786,521.5524 L 580.62986,535.99289 C 582.99396,553.57205 577.63626,545.42689 574.18286,526.19169 C 571.51666,511.34107 566.77136,506.47454 560.16366,511.8144 C 557.76866,513.74986 543.82556,520.40304 529.17896,526.59924 C 508.31696,535.4248 497.76026,537.77044 480.44226,537.42816 C 452.62676,536.87845 416.89236,543.72934 392.85196,554.22068 C 373.27006,562.76627 350.78996,588.01684 339.97826,613.61051 C 337.04246,620.55999 326.23496,634.86358 315.96136,645.39626 C 305.68786,655.92897 289.32556,677.04818 279.60076,692.32784 C 252.20836,735.36692 230.77156,762.64755 216.93177,774.83176 z M 445.70046,747.28158 C 426.83756,745.94288 405.60616,742.90767 398.51946,740.53669 C 391.43276,738.1657 365.43986,734.8636 340.75746,733.19864 C 296.40626,730.20701 296.24886,730.16546 327.32146,729.65296 C 344.61406,729.36776 371.07686,730.96593 386.12776,733.20446 C 401.17856,735.44298 414.26986,736.49754 415.21946,735.54789 C 416.16916,734.59825 415.27136,721.80098 413.22446,707.10952 C 409.04316,677.09782 395.87706,653.67203 380.64956,649.15021 C 372.30176,646.67128 372.41936,646.53864 382.37996,647.19857 C 399.86756,648.35724 412.39606,670.04061 417.45856,707.9097 L 421.61906,739.03177 L 445.39266,741.27766 C 487.87786,745.29125 559.30946,743.97742 565.84106,739.06224 C 575.33746,731.91604 591.22546,686.09738 586.27536,680.13285 C 579.66516,672.16802 594.42846,655.57687 621.23999,640.83942 C 634.37498,633.6195 645.90105,628.49157 646.85347,629.44399 C 647.8059,630.39642 639.89471,635.51727 629.27305,640.8236 C 610.89956,650.00266 586.49516,669.75523 586.49516,675.44749 C 586.49516,676.90973 589.85646,679.17295 593.96466,680.47682 C 600.29566,682.48622 600.63886,683.48615 596.21676,687.03782 C 593.34726,689.34249 587.14306,702.33878 582.42966,715.91843 C 577.71626,729.49812 571.42296,741.88073 568.44456,743.4354 C 560.31526,747.67873 484.68726,750.04853 445.70046,747.28158 z M 722.47643,741.16813 C 721.1527,739.84444 720.17263,735.37692 720.29851,731.2403 C 720.50891,724.32478 720.80581,724.41543 723.98618,732.36611 C 727.52161,741.20449 726.78825,745.47999 722.47643,741.16813 z M 743.53546,740.10387 C 749.49216,738.51166 765.21402,737.01671 778.47292,736.78176 C 807.69837,736.26396 852.04041,730.35647 878.77098,723.41947 C 889.61235,720.606 901.79652,718.43678 905.84689,718.59902 C 922.80955,719.27845 838.81834,736.08811 808.77422,738.02675 C 790.763,739.18892 766.27922,740.78308 754.36582,741.56933 C 739.05826,742.57958 735.88168,742.14976 743.53546,740.10387 z M 604.60106,730.03694 C 604.63616,726.0275 605.62546,725.2154 607.30866,727.81426 C 608.76746,730.0665 613.21006,732.72102 617.1812,733.71319 C 622.7153,735.09584 622.08299,735.6149 614.47361,735.93587 C 607.24696,736.24071 604.56086,734.63576 604.60106,730.03694 z M 613.95357,714.14496 C 617.71434,708.87913 621.51334,705.26901 622.3958,706.12248 C 623.2783,706.97595 620.20132,711.28437 615.55809,715.69674 L 607.11586,723.71922 L 613.95357,714.14496 z M 717.16334,712.88886 C 717.23691,706.93216 718.04601,704.93236 718.96132,708.4449 C 719.87663,711.95744 719.81645,716.83111 718.82757,719.27527 C 717.83865,721.71943 717.08976,718.84556 717.16334,712.88886 z M 852.20976,696.64331 C 854.15284,670.74491 865.60194,635.27124 872.0176,635.27124 C 873.69168,635.27124 871.83066,640.74689 867.88202,647.43937 C 863.93334,654.13185 858.33466,674.03265 855.44049,691.66336 L 850.17835,723.71922 L 852.20976,696.64331 z M 922.23648,714.87092 C 931.25601,711.80546 953.65938,709.88917 950.81663,712.42629 C 949.98929,713.16467 941.18962,714.70695 931.26179,715.85356 C 919.08875,717.25952 916.14996,716.93956 922.23648,714.87092 z M 963.75288,711.0838 C 954.5535,707.13068 964.04469,707.13068 976.38831,711.0838 C 983.64368,713.40738 983.99769,713.995 978.19337,714.0803 C 974.22224,714.13868 967.72402,712.79026 963.75288,711.0838 z M 1002.2083,683.87969 C 991.7058,667.14663 979.36478,650.50776 974.78383,646.90435 C 970.20287,643.30098 965.24585,634.74188 963.76823,627.88417 C 954.84917,586.49011 917.7017,537.26437 882.34962,519.99284 C 869.56102,513.74487 868.49112,512.60703 877.10996,514.42053 C 900.66268,519.3763 941.94295,559.40272 957.82799,592.68678 C 964.06501,605.75535 969.16807,619.58685 969.16807,623.42347 C 969.16807,627.26005 976.45048,639.77739 985.35119,651.23974 C 1002.4789,673.29679 1025.0469,710.56029 1022.6994,712.90777 C 1021.9318,713.67536 1012.7108,700.61271 1002.2083,683.87969 z M 626.2065,701.87427 C 626.2065,699.27585 649.8889,689.39982 655.87405,689.50234 C 658.4198,689.54595 653.4209,692.79506 644.76542,696.72259 C 627.72138,704.45651 626.2065,704.87702 626.2065,701.87427 z M 683.96845,696.1623 C 665.14672,691.03816 661.11024,689.41714 662.84722,687.68021 C 663.71231,686.81508 673.9578,688.5979 685.61488,691.64199 C 697.272,694.68608 709.79317,696.39652 713.43968,695.44294 C 717.08615,694.48933 720.06967,695.18161 720.06967,696.98129 C 720.06967,701.113 700.5245,700.6696 683.96845,696.1623 z M 706.3551,677.53663 C 697.95121,668.86598 689.40482,664.51131 674.76567,661.44072 C 655.53336,657.4067 653.87762,657.67457 635.03657,667.86797 C 624.22332,673.71813 615.37614,677.01901 615.37614,675.20319 C 615.37614,673.38741 624.71733,667.6045 636.13434,662.35228 C 654.1869,654.04748 658.59406,653.30715 669.94681,656.67244 C 677.12666,658.80075 686.13813,660.54209 689.97233,660.54209 C 693.80654,660.54209 703.28895,667.04031 711.04436,674.98258 C 718.79977,682.92485 723.50954,689.42306 721.5105,689.42306 C 719.51151,689.42306 712.69155,684.07416 706.3551,677.53663 z M 711.04436,646.1016 C 727.17587,646.1016 704.12686,619.44277 679.25883,609.33796 C 670.92851,605.95304 666.25026,603.09278 668.86276,602.98184 C 671.47526,602.8709 676.75507,604.46184 680.59566,606.51727 C 686.52232,609.68912 687.64193,609.00652 687.99735,602.00461 C 688.34709,595.11502 688.70482,594.88202 690.16706,600.59154 C 691.1301,604.3517 698.25211,614.02018 705.99384,622.07696 C 713.73553,630.13378 720.06967,637.83731 720.06967,639.19594 C 720.06967,642.70707 717.17462,648.52168 713.7218,653.00737 C 713.3843,653.44583 714.49926,658.30194 714.78047,660.97206 C 714.91011,662.20297 712.8952,668.45739 711.98462,668.36633 C 711.09344,668.2772 711.98664,657.76568 710.69747,657.26805 C 706.578,651.63174 704.32955,648.06352 711.04436,646.1016 z M 671.33302,636.73373 C 661.40519,631.91191 657.33705,629.03425 662.2927,630.33891 C 676.05773,633.96282 700.92757,645.59759 694.79882,645.54611 C 691.82046,645.52109 681.26086,641.55552 671.33302,636.73373 z M 612.04501,627.52973 C 616.19668,619.77223 618.54351,602.84122 625.44358,530.86721 C 626.85596,516.13469 629.74995,503.50645 631.87461,502.80445 C 636.26997,501.35223 653.59177,515.22616 650.83064,517.98731 C 649.83829,518.97967 646.07694,516.53253 642.47209,512.54923 C 632.33295,501.34562 629.81662,503.72173 629.81662,524.49949 C 629.81662,535.05545 628.32463,552.51941 626.50109,563.3083 C 624.67754,574.09718 622.361,592.23728 621.35324,603.61964 L 619.52095,624.31484 L 633.24884,617.31139 C 640.79919,613.45949 647.97788,607.69893 649.20153,604.51015 C 650.42518,601.3214 653.11682,599.75713 655.18293,601.03407 C 659.54208,603.72816 650.26991,611.36592 625.00025,625.89647 C 619.14946,629.26079 612.11421,635.55003 607.62096,638.52481 C 606.56156,639.22617 603.22496,646.92131 602.59206,646.51074 C 601.98066,646.11409 603.03906,639.39083 603.06466,639.13074 C 603.36856,636.05441 609.81126,631.70354 612.04501,627.52973 z M 885.23274,625.66008 C 887.71469,624.6586 891.77608,624.6586 894.25804,625.66008 C 896.74,626.66157 894.70931,627.48099 889.74539,627.48099 C 884.78147,627.48099 882.75078,626.66157 885.23274,625.66008 z M 652.79588,561.26374 C 652.80527,541.40807 653.41151,533.74589 654.14307,544.23667 C 654.87466,554.72747 654.86697,570.97302 654.12599,580.33789 C 653.38501,589.70276 652.78649,581.11941 652.79588,561.26374 z M 680.72891,569.09081 C 678.53951,556.51834 676.74821,537.11957 676.74821,525.98239 C 676.74821,504.60899 672.70209,498.17836 663.8674,505.5105 C 660.92804,507.94995 657.71084,509.13358 656.71806,508.1408 C 652.8762,504.29895 665.9577,497.61269 672.96483,499.83668 C 680.41562,502.20147 681.67685,507.23845 680.44461,529.70867 C 680.08974,536.18018 680.85717,546.29123 682.15003,552.17764 L 684.50073,562.88024 L 700.51212,547.09531 C 719.04176,528.82782 729.96292,506.69894 746.28857,454.34128 C 757.78396,417.47453 757.97595,415.70256 757.97595,346.46149 C 757.97595,293.32853 758.74046,281.1549 761.09332,296.82231 C 762.93863,309.10996 766.01673,317.58051 768.63663,317.58051 C 776.0711,317.58051 781.44174,334.78951 781.44174,358.61154 C 781.44174,385.83745 772.52257,418.66393 765.12511,418.66393 C 762.26152,418.66393 758.88718,423.13145 757.62659,428.59176 C 756.36601,434.05207 752.22816,448.26692 748.4314,460.18033 C 737.74573,493.70942 736.29446,507.44385 743.15892,510.078 C 746.34439,511.30037 748.95064,513.92504 748.95064,515.91061 C 748.95064,517.89618 746.6559,518.64016 743.8512,517.5639 C 740.85289,516.41332 738.05053,518.31932 737.04977,522.18986 C 735.80373,527.00899 735.2355,526.37188 734.92893,519.81183 C 734.54008,511.49119 733.83084,511.87806 725.00145,525.22702 C 719.77169,533.13381 708.82818,546.5539 700.68256,555.04938 C 688.99652,567.23741 686.10972,572.75862 686.99756,581.22277 C 689.0328,600.62573 684.79084,592.41606 680.72891,569.09081 z M 773.9729,389.36953 C 778.89848,366.40233 778.89638,342.51177 773.96763,329.54843 C 767.59425,312.78549 764.17691,325.90034 762.81835,372.33617 C 761.87946,404.4278 762.60131,413.61184 765.85013,410.90925 C 768.19537,408.95833 771.85062,399.26545 773.9729,389.36953 z M 579.84496,559.45868 C 579.84496,554.49476 580.66436,552.46407 581.66586,554.94603 C 582.66736,557.42798 582.66736,561.48937 581.66586,563.97133 C 580.66436,566.45329 579.84496,564.4226 579.84496,559.45868 z M 765.19619,521.73627 C 750.84484,517.28964 750.92281,517.2619 777.83161,517.24218 C 792.72337,517.23127 817.90397,516.2669 833.7885,515.09914 L 862.66947,512.97593 L 837.39862,516.12652 C 823.49965,517.85934 806.45255,521.00746 799.51617,523.12234 C 784.76922,527.61864 784.09326,527.59135 765.19619,521.73627 z M 548.63566,471.46269 C 543.64606,460.18024 539.56366,447.74636 539.56366,443.83184 C 539.56366,439.26755 537.12406,436.71453 532.76266,436.71453 C 527.90726,436.71453 523.66906,431.06579 517.94726,416.96813 C 511.31266,400.62159 510.15266,391.88394 511.21026,366.21992 C 512.29786,339.82561 513.62786,334.30988 520.15916,329.10691 C 525.52126,324.83536 528.45156,317.34969 529.89346,304.24007 C 532.68006,278.90472 547.62686,237.05205 559.40116,221.61517 C 576.47556,199.22944 615.17011,180.05962 642.12328,180.63347 C 651.0236,180.82296 649.26323,181.94639 633.42675,186.18345 C 606.42706,193.40724 577.77536,211.41783 562.89106,230.52245 C 541.89546,257.47119 535.35676,280.44194 532.45766,337.43618 C 530.79526,370.11898 529.68306,378.72953 529.31006,361.80451 C 528.87816,342.20474 527.47896,335.63112 523.73916,335.63112 C 505.24606,335.63112 515.17206,425.8896 534.47216,433.22747 C 539.56176,435.16254 543.45026,440.65981 545.08496,448.23094 C 546.50396,454.8031 550.82916,466.42983 554.69656,474.06812 C 558.56386,481.70641 560.82346,488.86049 559.71786,489.96607 C 558.61226,491.07166 553.62526,482.74513 548.63566,471.46269 z M 675.42062,422.47837 C 676.28329,412.45666 679.73898,403.31032 684.62954,398.10456 C 692.09866,390.15405 711.35426,382.62591 724.33124,382.58284 C 731.76087,382.55818 734.36189,395.56607 729.30934,407.4787 C 724.3386,419.19836 700.10053,429.95873 688.55774,425.57017 C 677.09864,421.21343 677.46261,421.0775 675.63376,430.39682 C 674.75704,434.86435 674.66112,431.30105 675.42062,422.47837 z M 534.14846,411.44368 C 532.74806,401.2616 532.36476,392.16827 533.29676,391.23628 C 534.22876,390.3043 536.10116,397.90845 537.45776,408.1344 C 538.81426,418.36036 539.19746,427.45368 538.30936,428.3418 C 537.42126,429.22991 535.54886,421.62576 534.14846,411.44368 z M 579.55196,420.14807 C 571.83286,413.65294 568.44456,407.59591 568.44456,400.2924 C 568.44456,387.85489 572.11326,387.41931 600.93566,396.43476 C 623.76296,403.57497 628.95041,413.80397 614.77827,423.73053 C 603.02126,431.96548 592.30036,430.87518 579.55196,420.14807 z M 751.49534,264.33122 C 748.85526,250.58784 750.95787,250.02642 755.56568,263.2444 C 757.67753,269.30246 758.05475,274.25905 756.40395,274.25905 C 754.75315,274.25905 752.54426,269.79153 751.49534,264.33122 z M 745.62554,245.93537 C 744.732,230.70561 708.55237,202.86805 672.16375,189.41198 L 656.89254,183.76486 L 671.20826,185.99999 C 679.08193,187.22932 690.45382,190.75527 696.47911,193.83545 C 722.69758,207.23849 751.56249,236.81496 747.71389,246.33323 C 746.38511,249.6196 745.83554,249.5149 745.62554,245.93537 z"
+     id="path3355"
+     sodipodi:nodetypes="csssssscccsscccscccsssssssscccsccssccsssscccccsssssssssssssssssccsssccsssscccccsssccssssssssssscccssssssssccsssssssscccssssssssssccssccsssssccsssccsccccssccssccccssccssccssssssssccssccssssccssssssssccsssssssssscccssccsssssscccssssssccssccssccssssscccssssssssssssssssccsssccssccscccsccsssssssssssssssssccsssssccsssccsssccsscccccssc" />
+  <path
+     sodipodi:nodetypes="csssssssssc"
+     id="path4003"
+     d="M 468.65035,678.94513 C 474.68545,668.29262 466.06719,651.33576 452.5108,650.99061 C 428.34275,650.37531 416.91164,666.17225 427.6051,694.75787 C 437.94304,722.39311 501.96485,734.70834 508.7927,685.15711 C 516.6466,628.15907 435.28094,564.73441 390.83678,633.55627 C 349.07342,698.2264 368.04387,758.02959 436.07616,798.81817 C 473.01082,820.96229 510.25809,843.22465 492.29883,906.13069 C 483.14199,938.20381 457.73938,983.66521 482.02074,1036.0679 C 478.29737,989.47671 492.84665,957.08331 520.11525,910.85761 C 567.22755,830.99264 546.11693,780.59598 484.98459,733.30807 C 478.33247,728.16245 474.46429,725.22557 471.083,719.47221"
+     style="fill:url(#linearGradient4206);fill-opacity:1;fill-rule:nonzero;stroke:url(#linearGradient4208);stroke-width:2.43893933;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.50196078;visibility:visible;display:inline;overflow:visible;enable-background:accumulate" />
+  <path
+     sodipodi:nodetypes="csssssssssc"
+     id="path4023"
+     d="M 253.82996,990.51671 C 247.62226,979.96401 228.62803,978.94921 221.55094,990.51671 C 208.93403,1011.1393 216.89906,1028.9374 247.00165,1033.9693 C 276.10346,1038.8341 318.77956,989.54711 279.28086,958.85851 C 233.84616,923.55771 138.23592,962.31011 175.61533,1035.2109 C 210.73973,1103.7141 272.01592,1117.1868 341.35603,1078.6634 C 379.00073,1057.7491 416.90416,1036.6231 462.40273,1083.6294 C 485.60044,1107.5959 512.26983,1152.326 569.79261,1157.4991 C 527.58173,1137.428 506.80295,1108.6313 480.40445,1061.903 C 434.79565,981.17021 380.59554,974.25421 309.07683,1003.5524 C 301.29454,1006.7405 296.81702,1008.622 290.14393,1008.6736"
+     style="fill:url(#linearGradient4196);fill-opacity:1;fill-rule:nonzero;stroke:url(#linearGradient4198);stroke-width:2.43893933;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.50196078;visibility:visible;display:inline;overflow:visible;enable-background:accumulate" />
+  <g
+     id="g4379">
+    <path
+       id="path3573"
+       d="M 778.54239,1019.8078 C 778.54239,1023.6738 778.3584,1027.5112 778.05271,1031.2989 C 771.88817,1015.7582 760.67335,1002.1063 745.0812,993.10417 C 730.19612,984.51026 713.60903,981.45446 697.74586,983.31065 L 697.7785,983.3433 C 687.3329,984.56112 677.93922,987.42687 668.78969,992.71243 C 659.46466,998.4535 649.26311,1001.2654 637.51572,1001.2654 C 603.71006,1001.2654 576.27357,973.82896 576.27358,940.0233 C 576.27358,906.21763 603.71005,878.78116 637.51572,878.78116 C 715.36244,878.78117 778.54236,941.96111 778.54239,1019.8078 z"
+       style="fill:url(#radialGradient4369);fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:15;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.50196078;visibility:visible;display:inline;overflow:visible;enable-background:accumulate" />
+    <path
+       style="fill:url(#radialGradient4366);fill-opacity:1.0;fill-rule:nonzero;stroke:none;stroke-width:15;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.50196078000000000;visibility:visible;display:inline;overflow:visible;enable-background:accumulate"
+       d="M 567.10612,1141.8301 C 563.75806,1139.8971 560.52683,1137.8191 557.39941,1135.6605 C 573.94031,1138.0922 591.3706,1135.2058 606.96277,1126.2037 C 621.84785,1117.6098 632.78779,1104.7729 639.11187,1090.1069 L 639.06728,1090.1188 C 643.23541,1080.4637 645.45044,1070.8957 645.44778,1060.3292 C 645.13838,1049.383 647.80394,1039.1422 653.67764,1028.9686 C 670.58048,999.69209 708.05941,989.64963 737.33596,1006.5525 C 766.61252,1023.4553 776.65497,1060.9342 759.75214,1090.2108 C 720.82877,1157.628 634.52337,1180.7535 567.10612,1141.8301 z"
+       id="path3668" />
+    <path
+       style="fill:url(#radialGradient4363);fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:15;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.50196078;visibility:visible;display:inline;overflow:visible;enable-background:accumulate"
+       d="M 567.14963,897.71039 C 570.49769,895.77738 573.9129,894.01805 577.34602,892.38893 C 566.96965,905.49792 560.75419,922.03618 560.75417,940.04046 C 560.75416,957.22826 566.40131,973.12101 575.94041,985.93083 L 575.95236,985.88623 C 582.22982,994.32348 589.40847,1001.0258 598.56067,1006.3067 C 608.1951,1011.5119 615.73109,1018.9407 621.60477,1029.1143 C 638.5076,1058.3908 628.46517,1095.8698 599.18861,1112.7726 C 569.91203,1129.6754 532.43312,1119.633 515.53029,1090.3564 C 476.60693,1022.9392 499.7324,936.63377 567.14963,897.71039 z"
+       id="path3662" />
+    <path
+       style="fill:#000000;fill-opacity:1"
+       d="M 669.96528,988.42574 C 669.48021,988.3651 668.15287,987.22655 667.68528,986.47008 C 667.49179,986.157 666.92237,985.69199 666.24713,985.29561 C 660.47186,981.90523 655.48221,976.18783 653.13227,970.26771 C 652.9557,969.82301 652.67421,969.11402 652.50674,968.69226 L 652.20218,967.92535 L 654.18352,969.85328 C 657.66538,973.2414 661.0282,975.4983 665.05203,977.14737 C 666.68907,977.81838 667.98538,978.24663 668.08324,978.14866 C 668.21009,978.02192 667.84412,955.84199 667.67463,953.38483 C 667.48058,950.57135 667.18341,947.53448 666.72863,943.71651 L 666.38697,940.84887 L 664.05796,941.19007 C 659.83091,941.80945 656.12875,942.86057 653.4298,944.20766 C 652.04548,944.8986 651.90765,945.00907 651.62065,945.65798 C 651.25523,946.48402 650.60557,949.06556 650.37629,950.60275 C 650.28754,951.19779 650.17635,951.91308 650.12928,952.19222 L 650.04366,952.69991 L 651.73535,951.8515 C 655.51299,949.95685 658.43895,948.76884 660.10608,948.45256 C 660.97386,948.28794 661.24757,948.298 662.11535,948.52646 C 663.55903,948.90639 664.18707,949.21204 664.64714,949.75885 C 665.60367,950.89562 665.02044,951.6974 662.21433,953.10353 C 658.82932,954.7998 656.70689,956.40741 654.76117,958.74902 L 653.7714,959.94004 L 654.34986,960.05408 C 654.66802,960.11679 655.58901,960.17207 656.39663,960.17678 C 657.60319,960.18392 658.19564,960.09385 659.71966,959.67134 C 661.44075,959.19419 661.64684,959.16871 662.57955,959.31867 C 664.53155,959.63251 666.01792,960.48572 666.77481,961.72694 C 667.20861,962.43828 667.14148,962.99562 666.55086,963.58624 C 665.64472,964.49239 664.98076,964.59026 659.73025,964.59205 C 655.34908,964.59355 655.02792,964.57428 654.12335,964.25659 C 652.82765,963.80154 651.76657,962.98208 651.32719,962.09709 C 650.845,961.12579 650.9797,960.70243 652.13204,959.5666 C 653.65482,958.06588 657.08672,953.77115 656.76337,953.77115 C 656.49843,953.77115 653.34481,954.74292 652.51369,955.08054 C 650.93313,955.72277 649.60622,956.53283 649.52023,956.90796 C 649.10755,958.7069 647.71503,969.99675 647.05684,976.87989 C 646.79114,979.65783 646.51824,980.68357 645.86469,981.36031 C 645.48586,981.75255 645.31011,981.81977 644.72295,981.79702 C 643.07124,981.73309 642.00758,980.3876 641.24366,977.39539 C 640.50913,974.51854 640.59399,972.61393 641.57623,969.93113 C 641.91707,969.00026 642.2054,967.5365 642.71936,964.12675 C 644.0079,955.57817 646.14662,946.8599 648.97267,938.63551 C 649.74462,936.38895 650.35718,934.50023 650.33386,934.43846 C 650.27594,934.28474 645.36171,936.25065 643.64537,937.11411 C 640.43441,938.72943 637.51729,939.72658 635.96287,939.74012 C 634.03983,939.75686 632.48521,938.60486 631.66882,936.55818 C 631.32039,935.68438 631.31676,935.63324 631.57079,935.16155 C 632.09009,934.1974 632.83558,933.98003 635.08838,934.13629 C 636.67596,934.24638 636.68555,934.24497 638.16683,933.6677 C 640.67623,932.68973 647.02111,929.4667 647.70644,928.82183 C 647.86201,928.67535 647.42244,928.44614 645.61988,927.7333 C 641.68491,926.17721 641.25149,925.84843 641.25024,924.41936 C 641.2493,923.27243 641.83591,922.86468 645.81487,921.24729 C 647.68193,920.48828 650.60062,919.26003 652.30077,918.51786 L 655.39195,917.16852 L 655.43495,915.07464 L 655.47789,912.98087 L 654.58484,913.28915 C 652.93207,913.85984 649.06261,914.96577 647.81826,915.2231 C 646.94276,915.40418 646.23838,915.44949 645.3948,915.37917 C 642.85055,915.16697 639.91644,913.36399 639.81402,911.94996 L 639.78137,911.49886 L 642.33163,911.40456 C 644.64285,911.3191 645.07018,911.25696 646.89112,910.74183 C 649.48406,910.00831 651.58047,909.37369 653.65319,908.6946 L 655.31467,908.15023 L 655.31467,904.90201 C 655.31467,902.32385 655.26653,901.55319 655.08144,901.16668 C 654.83198,900.64582 653.8463,899.53792 653.05241,898.886 C 652.78572,898.66703 652.3004,898.11599 651.97384,897.66151 C 650.94667,896.23169 651.2667,895.17493 652.8902,894.63564 C 654.0401,894.25374 656.1461,894.4084 657.47852,894.9727 C 658.67787,895.48067 660.77285,896.82776 661.41981,897.50732 C 661.87813,897.98851 661.88414,898.0169 661.93378,899.95517 C 661.98117,901.80629 662.00585,901.93913 662.37409,902.32686 C 663.23029,903.22859 665.26966,903.81178 668.77024,904.15589 C 671.92247,904.46567 672.68866,904.95316 672.69794,906.65497 C 672.70778,908.45852 671.94128,908.83628 663.15865,911.35596 L 661.65166,911.78835 L 661.65166,913.78538 C 661.65166,915.32182 661.69622,915.76426 661.8449,915.70381 C 661.95114,915.66066 662.59447,915.39459 663.2746,915.11272 C 664.29556,914.68945 664.71507,914.59929 665.68152,914.59515 C 666.69678,914.59073 666.93497,914.64498 667.47726,915.00385 C 668.2727,915.53025 669.15635,916.46 669.45533,917.08522 C 669.99593,918.2155 669.21081,919.30253 666.96204,920.53736 C 664.8064,921.72114 663.44628,922.63339 662.41865,923.58485 L 661.52894,924.40845 L 661.41887,925.65193 C 661.35832,926.33581 661.33588,926.92249 661.36898,926.95558 C 661.40207,926.98868 663.75703,926.63695 666.60227,926.1741 C 671.64756,925.35314 671.81255,925.31497 673.27777,924.63071 C 676.1581,923.28541 676.88631,923.20859 679.00697,924.02636 C 681.63458,925.03978 683.81078,926.4052 684.29723,927.34594 C 684.79164,928.30201 684.39582,929.48372 683.41321,929.98493 C 682.84033,930.27723 682.54662,930.29256 678.21803,930.25608 C 673.89335,930.21969 673.39073,930.24583 669.45702,930.71216 C 663.54895,931.4125 660.03693,932.0237 657.22655,932.84072 C 656.27572,933.11713 655.76364,933.71603 654.72098,935.77069 C 654.1305,936.93426 653.15083,939.63322 653.15083,940.09645 C 653.15083,940.23644 653.94477,939.97451 655.58519,939.29316 C 656.92407,938.73714 659.30623,937.84792 660.8789,937.31728 C 662.45156,936.78665 664.10221,936.16754 664.5471,935.94152 C 665.63971,935.38635 667.0091,935.04563 667.65846,935.16738 C 668.45197,935.31621 670.70569,936.9021 671.94629,938.1845 C 673.74053,940.03929 673.72041,939.96962 673.95101,945.11578 C 674.35077,954.03666 674.88461,977.66588 674.74182,980.12059 C 674.62123,982.19415 674.27417,983.75353 673.6301,985.11651 C 672.47944,987.55128 671.32314,988.59526 669.96528,988.42574 z M 650.38576,930.06992 C 650.97412,929.89561 651.01925,929.85396 650.72529,929.75675 C 650.50265,929.68304 650.17121,929.7543 649.75929,929.96434 C 649.10987,930.29566 648.91689,930.52168 649.41976,930.36213 C 649.57783,930.31202 650.01257,930.18039 650.38576,930.06992 z M 654.70645,928.40421 C 655.40462,928.10391 655.46924,928.0319 655.46924,927.55523 L 655.46924,927.03446 L 654.15669,927.68544 C 652.91828,928.29966 652.86369,928.34723 653.19069,928.52887 C 653.66793,928.794 653.83163,928.78056 654.70645,928.40421 z M 652.2003,925.96369 C 653.27569,925.37599 654.45053,924.73262 654.81111,924.53396 L 655.46673,924.17284 L 655.46799,922.89777 C 655.46867,922.1964 655.41709,921.62327 655.35334,921.62402 C 655.19633,921.6259 649.52919,923.62754 647.91096,924.25276 L 646.61239,924.75434 L 646.98363,925.04702 C 647.35306,925.33829 650.08791,927.03051 650.19102,927.03164 C 650.22072,927.03192 651.12493,926.5514 652.2003,925.96369 z M 662.70962,920.88034 C 663.14787,920.34462 663.50638,919.88713 663.50638,919.86363 C 663.50638,919.84012 663.08907,919.88807 662.57905,919.97024 L 661.65166,920.11964 L 661.65166,921.13381 C 661.65166,921.69848 661.70957,922.08301 661.78223,922.00122 C 661.85406,921.92055 662.27136,921.41605 662.70962,920.88034 z M 663.4046,905.74516 L 664.30741,905.47101 L 663.57565,904.93003 C 663.17318,904.63256 662.64517,904.11781 662.40237,903.7863 L 661.96079,903.18346 L 661.96079,904.68539 C 661.96079,906.0448 661.98649,906.17934 662.23131,906.10337 C 662.38004,906.05711 662.90805,905.89597 663.4046,905.74516 z M 616.86954,983.58477 C 616.28639,983.21124 615.02166,981.57636 614.37156,980.35563 C 613.11992,978.00538 612.96949,976.26116 613.76257,973.2949 L 614.2509,971.46842 L 614.31985,963.59818 L 614.38873,955.72794 L 613.32915,956.56 C 610.51727,958.76801 607.20326,961.50449 604.50607,963.84545 C 600.78366,967.07619 599.7133,967.85221 598.84439,967.95018 C 598.24418,968.01787 598.14715,967.97688 597.70069,967.46852 C 597.43243,967.16296 597.13289,966.61644 597.03504,966.254 C 596.6356,964.77407 596.4621,962.44458 596.67295,961.39064 C 596.77795,960.86564 597.91048,959.48311 599.00171,958.54782 C 600.10002,957.60642 604.98244,950.40673 611.29949,940.4131 C 612.63892,938.29413 613.71136,936.53694 613.68266,936.50817 C 613.47399,936.29954 606.27925,939.58575 603.45752,941.1785 C 600.35036,942.9324 599.1584,943.43991 597.92771,943.53318 C 596.23107,943.66161 594.5667,943.12805 592.61734,941.8307 C 591.84232,941.31483 591.59305,941.03907 591.26674,940.3362 C 590.73454,939.18984 590.50927,937.47523 590.85068,937.16892 C 591.06278,936.97863 591.21516,936.99913 592.01425,937.32528 C 592.51993,937.53164 593.35457,937.7775 593.86896,937.87152 C 594.77668,938.03746 594.87239,938.02082 597.12262,937.30638 C 602.07415,935.7344 608.69037,933.23465 613.46741,931.1311 L 615.12896,930.39945 L 615.12896,929.18643 L 615.12896,927.97342 L 614.1629,928.33952 C 613.63164,928.54091 612.99896,928.78197 612.75701,928.87542 C 612.23954,929.07512 609.63782,929.81466 609.45717,929.81344 C 609.38887,929.81297 610.07844,929.33009 610.98974,928.74041 C 611.90102,928.15074 613.25726,927.1769 614.00369,926.57631 L 615.36074,925.48439 L 615.78301,916.09596 C 616.01524,910.93231 616.1691,906.48452 616.12505,906.21205 C 616.06275,905.82696 615.66693,905.36458 614.34887,904.13652 C 611.80611,901.76774 611.21143,900.60314 612.11626,899.7646 C 612.69665,899.22672 613.6938,899.00944 615.24222,899.08344 C 616.44815,899.14116 616.74524,899.21939 617.91195,899.78725 C 620.0256,900.816 622.17283,902.9738 622.98108,904.88142 C 623.41518,905.90593 623.42284,907.16709 623.00797,909.31671 C 622.62881,911.2815 621.15199,920.89651 621.21906,920.96354 C 621.30512,921.04957 623.85093,918.17507 624.8788,916.83118 C 626.52373,914.68062 629.19396,910.19963 629.19396,909.58974 C 629.19396,909.51358 628.81244,909.02375 628.34611,908.50111 C 627.2095,907.22726 626.94085,906.69944 627.19107,906.2318 C 627.37346,905.89108 627.44015,905.87914 628.71289,905.95915 C 630.83432,906.09237 632.87375,906.5508 633.5923,907.05577 C 635.02244,908.06101 636.06948,910.06481 635.96199,911.591 C 635.87975,912.75823 635.0885,913.8495 632.49681,916.37002 C 629.9103,918.88547 626.9322,921.28095 622.70241,924.24824 C 621.80981,924.8744 621.03234,925.42657 620.97468,925.47536 C 620.85734,925.57446 620.49801,928.58886 620.59234,928.68306 C 620.73061,928.82136 622.50992,928.03481 622.97719,927.62884 C 624.29876,926.4806 625.38429,926.26399 627.96075,926.63423 C 631.1773,927.09651 632.08476,927.50164 632.5331,928.67573 C 633.17818,930.36485 632.21619,931.21948 628.73027,932.05407 C 624.53594,933.05818 623.16272,933.41705 621.83055,933.85743 L 620.41772,934.32441 L 620.31242,937.90405 C 620.2545,939.87278 620.22954,942.44135 620.25694,943.61196 L 620.30671,945.74015 L 621.68445,944.78136 C 623.45241,943.55085 626.21905,940.7982 627.65477,938.84131 C 628.27246,937.99938 628.83624,937.24489 628.90765,937.1646 C 628.97904,937.0844 628.70018,938.02336 628.28793,939.25123 C 626.82415,943.6114 624.55042,947.33262 621.61901,950.16557 L 620.15215,951.58317 L 620.15215,966.31718 C 620.15215,980.25964 620.13679,981.09659 619.86545,981.89696 C 619.48455,983.02085 618.60988,983.91148 617.89057,983.90791 C 617.60426,983.9065 617.14482,983.76105 616.86954,983.58477 z M 609.56473,952.68468 C 610.37234,952.11672 611.84931,951.12286 612.84696,950.47611 L 614.66087,949.30023 L 614.56429,946.62843 C 614.51119,945.15893 614.45473,943.93971 614.4388,943.91912 C 614.40396,943.8738 609.80931,950.66734 608.57787,952.58493 C 608.09617,953.3351 607.79075,953.89685 607.89925,953.83311 C 608.00767,953.76937 608.75718,953.25255 609.56473,952.68468 z M 605.62345,926.73257 C 603.45401,926.20212 600.92863,923.50522 599.98871,920.71524 C 598.97914,917.71833 599.36788,915.11498 601.1126,913.1878 C 601.75312,912.48041 601.76621,912.47458 602.0818,912.75757 C 602.25773,912.91534 602.73816,913.9139 603.14947,914.97649 C 603.93965,917.01799 604.73837,918.36893 605.56791,919.06692 C 605.974,919.40858 606.17238,919.4728 606.60519,919.40257 C 607.3201,919.28655 608.55391,918.44753 609.9259,917.14426 L 611.05185,916.07471 L 610.68994,917.80539 C 610.49094,918.75723 610.08227,920.23086 609.78186,921.08003 C 609.48138,921.9292 609.09765,923.21555 608.92912,923.93846 C 608.57685,925.44904 608.01231,926.52 607.45685,926.73125 C 607.0183,926.89795 606.30181,926.89851 605.62345,926.73257 z"
+       id="path3692"
+       sodipodi:nodetypes="cssscccssscccssscccsssscccsssssssssssssssssssssssssssssscccccsscccscccsssssssssscccsssssscccsssssssssssssssssssccssscccccscccccscccsccscccscccccccsccscccccsssssssssssssssscccccssscccsssssssssssssssssssssssccccccssscccsscccccsssccsssssscccsssc" />
+    <path
+       style="fill:#000000;fill-opacity:1"
+       d="M 581.8832,1105.6037 C 581.44088,1105.3832 580.8334,1104.8988 580.47745,1104.4827 C 580.13264,1104.0796 579.01345,1103.1504 577.99035,1102.4177 C 573.1564,1098.956 569.66634,1095.5144 567.20219,1091.7797 C 566.13033,1090.1551 565.10171,1088.2824 565.28122,1088.2824 C 565.33268,1088.2824 565.75219,1088.6026 566.2135,1088.994 C 568.70911,1091.1114 572.23916,1093.2182 575.33717,1094.4393 C 577.34376,1095.2301 581.85919,1096.3687 582.08671,1096.1412 C 582.25062,1095.9772 582.4609,1086.9655 582.54784,1076.377 C 582.62839,1066.564 582.6134,1065.3156 582.41754,1065.5133 C 582.2958,1065.636 581.23485,1066.8415 580.05987,1068.192 C 568.54358,1081.4288 558.69477,1090.2008 551.16708,1093.926 C 547.85421,1095.5655 542.27156,1097.3298 539.41523,1097.6402 C 538.42103,1097.7482 538.41596,1097.7468 538.24421,1097.3322 C 538.09159,1096.9636 538.11228,1096.881 538.42423,1096.6131 C 539.23541,1095.9166 541.75214,1094.1731 543.83658,1092.8636 C 547.64035,1090.4741 548.63543,1089.8081 550.50745,1088.3995 C 554.52007,1085.38 557.96395,1082.462 563.17886,1077.6629 C 566.81822,1074.3138 576.71848,1064.5951 577.74717,1063.3619 L 578.36242,1062.6243 L 576.65098,1063.5292 C 572.13167,1065.9186 570.9567,1066.5043 567.44557,1068.1178 C 563.21095,1070.0637 557.30174,1072.4377 553.0633,1073.8957 C 551.50812,1074.4307 549.19183,1075.2346 547.91589,1075.6824 C 543.09484,1077.3741 540.91589,1077.3695 539.87699,1075.6653 C 539.57776,1075.1745 539.53984,1074.9188 539.54135,1073.4006 C 539.54404,1070.5738 539.98417,1069.6801 541.37369,1069.6801 C 541.78636,1069.6801 542.52905,1069.54 543.02414,1069.3687 C 544.21522,1068.9565 548.80084,1066.2857 553.02218,1063.5456 L 554.61804,1062.5097 L 554.34614,1061.9652 C 553.75451,1060.7805 553.49289,1058.1318 553.36629,1052.0452 C 553.24049,1046 552.85671,1038.1489 552.65394,1037.4743 C 552.40348,1036.6411 551.66293,1035.8271 550.35765,1034.9505 C 549.73237,1034.5306 549.02173,1033.9394 548.77841,1033.6367 C 548.39588,1033.1608 548.33865,1032.9718 548.35552,1032.2397 C 548.38008,1031.1748 548.59601,1030.3586 548.93297,1030.0568 C 549.07657,1029.9282 549.57461,1029.7532 550.03975,1029.668 C 550.50488,1029.5828 551.35135,1029.2784 551.92079,1028.9917 C 553.01572,1028.4403 555.94544,1026.3081 558.79281,1023.9905 C 560.71064,1022.4294 564.75253,1018.4414 565.81211,1017.0646 L 566.50571,1016.1634 L 566.07818,1015.2044 C 565.54071,1013.9987 565.37311,1013.0279 565.65679,1012.7632 C 566.03142,1012.4136 567.33426,1012.0724 568.6307,1011.9844 C 569.78373,1011.9061 569.99176,1011.9342 570.7142,1012.2658 C 572.09858,1012.9012 573.73906,1014.8441 574.4138,1016.6476 C 574.77106,1017.6024 574.79225,1018.0598 574.50455,1018.6057 C 573.87896,1019.793 570.15836,1022.6697 563.59153,1027.0436 C 562.01555,1028.0933 560.74568,1028.9718 560.76968,1028.9959 C 560.84402,1029.0702 565.1538,1028.6185 567.42426,1028.2985 C 572.11174,1027.6376 577.18845,1026.5161 580.76237,1025.352 C 583.05447,1024.6054 584.85615,1024.234 585.56015,1024.3632 C 586.69657,1024.5716 588.26441,1025.9275 589.95454,1028.1635 C 591.17057,1029.7722 591.56927,1030.7863 591.64354,1032.459 C 591.69901,1033.7088 591.64811,1034.1148 591.24002,1035.6752 C 590.46061,1038.6558 589.73743,1042.6635 589.44089,1045.646 C 589.28627,1047.2011 589.15795,1048.7008 589.1557,1048.9786 L 589.1517,1049.4837 L 589.64679,1048.8298 C 591.36669,1046.5582 593.29774,1043.2073 593.75568,1041.6997 C 594.44828,1039.4194 595.22003,1038.1049 596.07642,1037.7471 C 597.40263,1037.193 600.38193,1038.9639 601.12818,1040.7499 C 601.5737,1041.8163 601.39187,1042.4084 599.96738,1044.5299 C 598.47086,1046.7587 593.84895,1052.6997 590.12641,1057.1794 L 588.82802,1058.742 L 588.90894,1067.0015 C 588.95344,1071.5441 589.0919,1077.4708 589.21657,1080.1719 C 589.34123,1082.8729 589.48871,1087.5282 589.54418,1090.5168 C 589.65324,1096.3912 589.60172,1097.0655 588.89033,1099.0718 C 587.98029,1101.6381 585.41774,1104.9285 583.71987,1105.711 C 582.93977,1106.0705 582.80401,1106.0625 581.8832,1105.6037 z M 548.52437,1068.6374 C 558.78729,1066.317 569.92376,1061.8314 580.74346,1055.6598 L 582.67815,1054.5563 L 582.76991,1048.8362 C 582.82037,1045.6902 582.94848,1040.2195 583.0546,1036.6792 C 583.16072,1033.1389 583.2118,1030.2066 583.1681,1030.1629 C 583.12448,1030.1192 579.68142,1030.6521 575.51693,1031.3471 C 566.16392,1032.9079 564.78149,1033.0913 563.70674,1032.9146 C 562.88383,1032.7792 561.36011,1032.1011 560.79144,1031.6172 C 560.40559,1031.289 560.13218,1030.5229 560.13218,1029.7701 L 560.13218,1029.1925 L 559.28664,1029.7333 C 557.93805,1030.596 555.62898,1031.733 554.36199,1032.158 C 553.71942,1032.3736 553.19674,1032.617 553.2005,1032.6988 C 553.20432,1032.7807 553.91159,1033.3404 554.77235,1033.9426 C 557.00389,1035.5038 558.12239,1036.4793 558.46506,1037.1634 C 558.84946,1037.9307 559.0904,1039.1064 559.0904,1040.2145 L 559.0904,1041.0931 L 559.87175,1041.0146 C 562.05046,1040.7959 564.15677,1040.463 565.39191,1040.1421 C 567.24939,1039.6595 571.32982,1038.295 573.1475,1037.5486 C 573.96263,1037.214 574.74242,1036.9401 574.8805,1036.9401 C 575.01852,1036.9401 575.57617,1037.0775 576.11978,1037.2454 C 577.44041,1037.6533 578.43681,1038.5645 578.43681,1039.3644 C 578.43681,1040.1712 577.81235,1040.6771 576.08111,1041.2728 C 574.51176,1041.8127 570.55267,1044.1188 567.34986,1046.3585 C 565.4418,1047.6928 561.45927,1050.6688 561.51167,1050.7212 C 561.61967,1050.8292 565.86175,1049.9499 568.15609,1049.344 C 570.48178,1048.7298 570.84062,1048.5914 571.64773,1047.9972 C 572.72348,1047.2053 573.41495,1046.8959 574.13375,1046.8848 C 576.50976,1046.8481 579.85773,1049.3667 579.16169,1050.6673 C 578.87369,1051.2054 576.98387,1051.9309 573.82343,1052.7166 C 571.72884,1053.2373 569.03635,1054.6786 563.1017,1058.4562 L 559.74646,1060.592 L 559.58399,1061.7198 C 559.39396,1063.0386 558.86438,1064.1699 558.31187,1064.4373 C 557.77709,1064.6961 556.72247,1064.4484 555.87443,1063.8649 L 555.22188,1063.416 L 550.71974,1066.2025 C 546.12773,1069.0447 545.68748,1069.3358 546.21767,1069.1794 C 546.38133,1069.1311 547.41934,1068.8872 548.52437,1068.6374 z M 561.54596,1058.1674 C 562.77026,1057.3087 566.08488,1054.5746 566.08488,1054.4232 C 566.08488,1054.4002 565.49891,1054.5105 564.78274,1054.6682 C 563.63121,1054.9219 560.09294,1055.5423 559.79729,1055.5424 C 559.73593,1055.5424 559.68572,1056.4169 559.68572,1057.4858 C 559.68572,1058.9996 559.72684,1059.4051 559.87175,1059.3201 C 559.97405,1059.26 560.72744,1058.7413 561.54596,1058.1674 z M 561.89088,1048.904 C 564.81759,1046.421 568.26741,1043.1251 567.99482,1043.0725 C 567.87053,1043.0486 566.71568,1043.1657 565.42839,1043.333 C 564.1411,1043.5001 562.4647,1043.637 561.70303,1043.637 C 560.94136,1043.637 560.09884,1043.6808 559.83076,1043.7344 L 559.34337,1043.8319 L 559.44516,1046.7918 C 559.54093,1049.5768 559.63533,1050.6315 559.78883,1050.6315 C 559.82512,1050.6315 560.77106,1049.854 561.89088,1048.904 z"
+       id="path3694"
+       sodipodi:nodetypes="cssssssssssssssssscccssssssscccssssssssscccsssssssssssssscccsssscccsssscccccssssscccsssscccssssssssssssscccscccsccsssssccssscccsc" />
+    <path
+       sodipodi:nodetypes="cssssssssssssssssssssssscccssssccccccsssssssssssssssssssssccssssssssssssssssssssscccsssssssssscccsscccsssc"
+       id="path2446"
+       d="M 725.11239,1105.8769 C 724.20012,1105.607 723.56098,1104.6865 723.12941,1103.021 C 722.93867,1102.2849 722.57922,1101.6358 721.54111,1100.1527 C 720.80314,1099.0984 719.6731,1097.3158 719.02992,1096.1914 C 718.38675,1095.0669 717.84921,1094.1322 717.83539,1094.1142 C 717.82157,1094.0963 714.44022,1094.3519 710.32129,1094.6823 C 691.52244,1096.1902 690.9131,1096.2216 690.27303,1095.7182 C 688.84937,1094.5983 687.74397,1090.6264 688.59366,1089.684 C 688.98621,1089.2486 689.71523,1088.9529 690.68787,1088.8345 C 692.16271,1088.6551 694.73021,1086.6639 699.05936,1082.3422 C 702.12624,1079.2807 705.28768,1075.8042 705.1396,1075.6561 C 705.09554,1075.6121 703.50208,1075.9272 701.59856,1076.3565 C 695.57496,1077.7148 694.72217,1077.8565 693.49633,1077.7026 C 692.12336,1077.5302 691.0048,1077.0173 690.04631,1076.1208 C 689.20428,1075.3331 688.51927,1074.1119 688.52435,1073.4074 C 688.52953,1072.6854 689.02419,1071.7691 689.73925,1071.1571 C 690.48065,1070.5225 690.64121,1070.4747 690.64121,1070.8889 C 690.64121,1071.3649 691.33366,1072.0446 692.03308,1072.2551 C 693.70009,1072.7568 697.42301,1072.5159 700.10636,1071.7326 C 700.85598,1071.5138 702.38934,1070.9353 703.5138,1070.447 C 707.48384,1068.7233 707.97518,1068.6275 709.77292,1069.2264 C 712.92883,1070.2779 715.3263,1072.2327 715.3263,1073.7545 C 715.3263,1074.7618 714.59487,1075.3894 712.63513,1076.0636 C 712.05945,1076.2617 711.50521,1076.6372 710.73481,1077.351 C 708.67482,1079.2599 704.88305,1082.3553 699.00988,1086.9225 L 695.49033,1089.6595 L 696.88969,1089.5889 C 706.45721,1089.1066 708.30998,1088.861 710.6764,1087.7613 C 711.98343,1087.1539 712.27724,1087.0737 713.14616,1087.0867 C 715.22568,1087.1179 718.24476,1088.3829 720.06521,1089.9859 C 721.37427,1091.1386 721.77639,1092.529 720.98151,1093.1542 C 720.61968,1093.4389 720.19719,1093.5876 718.53171,1094.0168 L 718.02678,1094.1469 L 719.27489,1094.9694 C 720.63486,1095.8656 721.96421,1096.4101 723.08771,1096.531 L 723.80707,1096.6085 L 723.81131,1095.9835 C 723.81364,1095.6397 723.92022,1093.2799 724.04817,1090.7394 C 724.36549,1084.4386 724.50429,1063.4739 724.27684,1056.2018 C 724.02864,1048.2657 723.53357,1040.137 723.28316,1039.8859 C 723.0491,1039.6512 717.82378,1039.6783 715.93442,1039.9241 C 711.84069,1040.4567 706.54216,1041.7621 700.33352,1043.7678 C 698.54271,1044.3462 696.89184,1044.8619 696.66492,1044.9136 C 696.43799,1044.9654 694.87549,1045.0763 693.19269,1045.1602 C 689.99922,1045.3193 688.63526,1045.5421 687.58969,1046.0755 C 687.03997,1046.356 686.9416,1046.3667 686.7431,1046.1683 C 686.10275,1045.5279 687.47019,1043.984 689.69311,1042.8375 C 693.90316,1040.6662 703.12173,1037.5244 709.49577,1036.0886 C 713.69729,1035.1422 716.45064,1034.7697 723.85319,1034.1463 C 725.08647,1034.0425 726.04864,1034.5567 727.72946,1036.2181 C 729.88424,1038.3479 731.48391,1040.4418 732.33236,1042.2431 C 732.75789,1043.1465 732.81007,1043.4022 732.79179,1044.494 C 732.78045,1045.1714 732.65522,1046.4323 732.51348,1047.296 C 732.27122,1048.7723 732.27081,1049.5561 732.5065,1060.3756 C 732.64439,1066.7057 732.79775,1076.3827 732.8473,1081.8801 C 732.92739,1090.7682 732.90877,1092.0933 732.67916,1093.844 C 731.82185,1100.3808 729.324,1105.2343 726.52573,1105.8005 C 726.23822,1105.8587 725.90075,1105.9287 725.77582,1105.9561 C 725.65088,1105.9836 725.35234,1105.9479 725.11239,1105.8769 z M 685.26501,1100.0076 C 684.1361,1099.6128 682.65961,1097.9037 681.64113,1095.8127 C 680.28068,1093.0197 680.18139,1092.2361 680.55702,1087.2563 C 681.07726,1080.3591 681.27116,1075.3495 681.35766,1066.5712 C 681.48574,1053.5755 681.29058,1051.6734 679.44779,1047.957 C 678.22928,1045.4996 678.04059,1044.9569 678.01474,1043.8356 C 677.99719,1043.0743 678.03496,1042.9796 678.52582,1042.554 C 678.81736,1042.3013 679.90774,1041.5697 680.94891,1040.9283 C 687.62537,1036.8152 692.81782,1031.3079 696.95354,1023.9534 C 697.97034,1022.1453 699.72775,1018.5501 699.72775,1018.2782 C 699.72775,1018.2073 699.00787,1017.2054 698.12801,1016.0518 C 696.38819,1013.7708 696.36945,1013.7105 697.16018,1012.9374 C 697.52532,1012.5804 697.868,1012.4506 699.00882,1012.237 C 699.77905,1012.0927 700.95443,1011.9645 701.62078,1011.952 C 702.74742,1011.9308 702.90659,1011.9684 703.89241,1012.4896 C 705.8485,1013.5236 708.39232,1016.0269 709.06798,1017.5827 C 709.4499,1018.4621 709.39582,1019.6543 708.92815,1020.6655 C 707.987,1022.7006 705.82376,1025.5678 702.23727,1029.5338 C 696.97677,1035.3509 691.88235,1039.0825 684.92456,1042.2152 C 683.48789,1042.862 682.09727,1043.5708 681.83427,1043.7904 C 681.05045,1044.4448 681.23345,1044.7494 684.10989,1047.5784 C 686.22166,1049.6554 686.73328,1050.2458 687.14059,1051.0757 C 687.76964,1052.3576 687.97612,1053.8039 687.85788,1056.0996 L 687.76608,1057.8817 L 688.10569,1057.8082 C 688.29247,1057.7677 688.99049,1057.6588 689.65684,1057.566 C 693.00359,1057.1003 696.59017,1056.18 702.25985,1054.3321 C 709.10626,1052.1007 710.54356,1051.8585 712.4265,1052.619 C 713.77853,1053.1652 714.92604,1053.8979 715.86792,1054.8165 C 716.8413,1055.7659 717.29506,1056.585 717.29506,1057.3926 C 717.29506,1058.4376 716.63459,1058.7227 713.88759,1058.8638 C 711.0358,1059.0102 710.6913,1059.1119 707.75418,1060.6733 C 704.68004,1062.3076 702.38994,1063.4055 700.2578,1064.2672 C 698.62503,1064.9271 696.28116,1065.7515 696.03775,1065.7515 C 695.95527,1065.7515 696.39397,1065.4029 697.01267,1064.9768 C 699.11965,1063.5259 700.50726,1062.2931 702.00337,1060.5428 L 702.37799,1060.1045 L 701.92366,1060.1963 C 701.67378,1060.2468 700.61747,1060.4671 699.5763,1060.686 C 696.97586,1061.2325 694.12113,1061.3514 692.59282,1060.9768 C 691.34195,1060.6703 690.14911,1060.2102 688.65743,1059.459 L 687.64659,1058.95 L 687.53862,1063.2215 C 687.47922,1065.5709 687.46132,1072.9109 687.49882,1079.5327 C 687.55732,1089.8623 687.60476,1091.8628 687.83291,1093.6168 C 688.26947,1096.9732 688.00407,1099.1602 687.0873,1099.7609 C 686.66535,1100.0374 685.71722,1100.1657 685.26501,1100.0076 z"
+       style="fill:#000000" />
+  </g>
+  <path
+     style="fill:#000000"
+     d="M 292.13286,840.9805 C 290.96976,840.69986 289.67456,839.71162 288.91176,838.52299 C 287.97646,837.06549 287.11106,835.07454 286.66186,833.3467 C 286.29406,831.9317 286.47786,826.2933 287.09536,820.04872 C 287.41636,816.80354 287.70546,810.12227 287.70576,805.94675 C 287.70596,803.42095 287.64816,802.63236 287.41956,802.04064 C 287.03546,801.04656 286.40956,800.40205 285.64546,800.21418 C 285.03516,800.06407 284.97356,800.0959 283.71306,801.21198 C 281.26036,803.38356 278.56626,805.25567 276.15586,806.46332 C 274.37126,807.35757 274.20346,807.39014 273.97466,806.88776 C 273.79806,806.50033 273.97576,806.18945 276.06726,803.22566 C 278.81936,799.32586 285.51996,789.20811 288.83936,783.94035 C 295.55876,773.2769 301.36636,762.41852 303.30076,756.90194 L 304.01536,754.86432 L 303.07956,753.32844 C 301.95396,751.48073 301.59436,750.65782 301.59436,749.92953 C 301.59436,748.64915 302.54106,748.17126 304.56826,748.42834 C 306.74276,748.70398 307.79756,749.2135 309.75126,750.93178 C 312.01106,752.91939 313.27756,755.05024 313.49196,757.22517 C 313.60496,758.37363 313.57736,758.5191 313.01476,759.73352 C 311.84366,762.26164 302.65866,776.42466 297.48036,783.68726 C 294.48776,787.88431 292.58636,790.40584 289.64036,794.08445 L 287.35446,796.93867 L 287.92086,797.27879 C 290.77076,798.99011 292.28996,800.61377 293.37356,803.10626 C 294.31716,805.27691 294.36566,805.95138 294.24426,815.23583 C 294.11786,824.91504 293.92556,824.19882 296.03806,821.91823 C 297.36296,820.48782 298.97916,818.26169 300.19946,816.18594 C 300.60656,815.49375 300.96076,814.92736 300.98666,814.92736 C 301.10666,814.92736 298.70796,822.3127 297.61596,825.30507 C 296.70066,827.81361 296.34936,829.031 296.21336,830.16601 C 295.53136,835.85645 294.81126,839.43088 294.12226,840.54557 C 293.73176,841.17746 293.32106,841.26727 292.13286,840.9805 z M 314.43646,831.65402 C 312.67126,830.47523 310.63036,827.2602 310.12206,824.85743 C 309.91866,823.89628 310.02396,821.61448 310.80196,810.12672 L 311.14476,805.06576 L 310.44386,803.85031 C 309.05416,801.43983 308.80766,800.64392 308.82006,798.60844 C 308.82926,797.10335 308.91256,796.54753 309.29806,795.41995 C 309.78416,793.99817 310.66066,792.53029 311.02086,792.53493 C 311.45596,792.5404 311.64016,792.82754 311.91026,793.92154 C 312.06356,794.54193 312.47066,795.63546 312.81506,796.35159 C 313.33996,797.443 313.62246,797.79397 314.56186,798.5216 C 316.33066,799.89161 318.40306,802.14427 318.90686,803.24458 C 319.44426,804.41856 319.41066,805.21308 318.62246,809.97958 C 318.05876,813.38804 317.81266,815.85399 317.63156,819.90622 L 317.51376,822.54149 L 321.66306,821.33773 C 327.46016,819.65591 333.57996,817.73241 338.57236,816.02284 C 343.30786,814.40123 352.27836,811.12702 352.54766,810.9218 C 352.64316,810.84907 353.18996,809.92633 353.76286,808.8711 C 354.33566,807.81597 354.84866,806.9502 354.90276,806.94714 C 354.95676,806.94398 355.18526,807.27352 355.41046,807.67932 C 355.91296,808.58452 356.45906,809.34212 357.50616,810.58716 C 359.00406,812.36798 359.31896,813.11296 359.02766,814.18618 C 358.62736,815.66139 357.35226,816.68758 354.37046,817.93447 C 348.75096,820.28427 330.25886,827.35957 323.92766,829.58217 C 317.54446,831.82306 315.39286,832.29269 314.43646,831.65402 z M 360.68546,829.65732 C 360.10136,829.37111 359.45666,827.75015 359.03906,825.51724 C 358.92286,824.89667 358.40766,823.42201 357.89416,822.24034 C 357.38066,821.05857 356.99056,820.06171 357.02716,820.02497 C 357.06396,819.98823 357.43476,820.07841 357.85116,820.22536 C 358.26756,820.37232 358.95336,820.50981 359.37516,820.53105 L 360.14196,820.56956 L 361.22106,818.0522 C 363.32246,813.15072 364.74906,807.45026 365.64836,800.3617 C 366.19616,796.04423 366.21216,796.24045 365.13466,794.08547 C 364.82696,793.46991 364.15296,792.32767 363.63706,791.54715 C 362.78476,790.25777 362.71766,790.08715 362.90276,789.68089 C 363.14826,789.14196 363.53346,789.11589 365.44516,789.50879 C 367.20356,789.87015 369.05776,790.65327 370.60466,791.68789 C 372.05826,792.66008 372.90626,793.62383 373.48746,794.96387 C 374.47426,797.23917 373.76676,803.46251 371.53486,812.13808 C 368.84106,822.60921 367.58906,825.82535 365.36696,827.98255 C 364.03356,829.27704 361.64966,830.12983 360.68546,829.65732 z M 338.99536,813.22299 C 338.21836,812.73444 337.44786,811.41778 336.81136,809.49075 C 336.26576,807.83898 336.21826,807.76504 335.00996,806.68366 C 334.32736,806.07273 332.96846,804.71154 331.98996,803.65864 L 330.21076,801.74432 L 331.48376,802.18361 C 333.01266,802.71131 335.02066,803.12212 336.07036,803.12212 L 336.83636,803.12212 L 336.84146,802.12396 C 336.84426,801.57491 336.96176,798.00076 337.10246,794.1815 C 337.24326,790.36214 337.40956,782.33414 337.47206,776.34144 L 337.58586,765.44567 L 334.86746,762.82822 C 331.61346,759.69521 331.59276,759.64214 333.14716,758.42066 C 334.76056,757.15299 335.50746,756.85166 336.95066,756.88654 C 339.17656,756.94035 341.49696,758.19123 344.02646,760.70089 C 345.66776,762.32927 346.96136,764.23561 347.25466,765.4582 C 347.50056,766.48336 347.42486,767.55009 346.81776,771.61279 C 346.23696,775.50062 345.00246,796.76528 344.99376,803.03538 C 344.98926,806.26914 344.75046,809.17652 344.39196,810.36255 C 344.04376,811.51473 343.19186,812.62728 342.30846,813.08355 C 341.32686,813.59038 339.68946,813.65931 338.99536,813.22299 z"
+     id="path2448"
+     sodipodi:nodetypes="cssssssssssscccsssssscccssssssssccscccsssssssscccsssssssssccsssscccsssssssssccssccccccscccssssssssc" />
+  <path
+     style="fill:url(#linearGradient4279);fill-opacity:1;fill-rule:nonzero;stroke:url(#linearGradient4281);stroke-width:2.43893933;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.50196078;visibility:visible;display:inline;overflow:visible;enable-background:accumulate"
+     d="M 432.41769,1334.5182 C 420.17479,1334.618 409.79885,1350.56 416.27814,1362.4728 C 427.8293,1383.7106 447.22542,1385.7117 466.63456,1362.1581 C 485.39842,1339.3876 464.05279,1277.7854 417.72624,1296.648 C 364.43755,1318.3453 350.19301,1420.5224 432.01658,1424.6012 C 508.90424,1428.4343 551.2101,1382.1038 552.5179,1302.7918 C 553.22794,1259.7334 553.88407,1216.3451 617.34193,1200.4453 C 649.69647,1192.3388 701.76849,1191.6074 735.00993,1144.3777 C 696.52239,1170.8979 661.19432,1174.4945 607.52731,1173.9921 C 514.80609,1173.1241 481.71662,1216.6048 471.33025,1293.1909 C 470.20008,1301.5246 469.59075,1306.343 466.29884,1312.148"
+     id="path4277"
+     sodipodi:nodetypes="csssssssssc" />
+  <path
+     sodipodi:nodetypes="csssssssssc"
+     id="path4283"
+     d="M 806.27812,1361.8281 C 800.2431,1372.4807 808.86131,1389.4375 822.41774,1389.7827 C 846.5858,1390.398 858.01686,1374.601 847.32341,1346.0154 C 836.98551,1318.3802 772.96363,1306.0649 766.13584,1355.6162 C 758.28191,1412.6142 839.64761,1476.0389 884.09174,1407.217 C 925.85513,1342.5469 906.88467,1282.7437 838.85236,1241.9551 C 801.91771,1219.811 764.67041,1197.5486 782.62971,1134.6426 C 791.78654,1102.5695 817.18914,1057.1081 792.90774,1004.7053 C 796.63114,1051.2966 782.08185,1083.6899 754.81325,1129.9157 C 707.70093,1209.7806 728.81159,1260.1773 789.94391,1307.4652 C 796.59602,1312.6108 800.46422,1315.5477 803.84554,1321.3011"
+     style="fill:url(#linearGradient4289);fill-opacity:1;fill-rule:nonzero;stroke:url(#linearGradient4291);stroke-width:2.43893933;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.50196078;visibility:visible;display:inline;overflow:visible;enable-background:accumulate" />
+  <path
+     style="fill:url(#linearGradient4295);fill-opacity:1;fill-rule:nonzero;stroke:url(#linearGradient4297);stroke-width:2.43893933;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.50196078;visibility:visible;display:inline;overflow:visible;enable-background:accumulate"
+     d="M 1017.8336,1044.1776 C 1024.0416,1054.7303 1043.0357,1055.7452 1050.1128,1044.1775 C 1062.7297,1023.555 1054.7647,1005.757 1024.6621,1000.725 C 995.56031,995.86031 952.88401,1045.1472 992.3828,1075.8358 C 1037.8176,1111.1366 1133.4278,1072.3841 1096.0484,999.48351 C 1060.9241,930.98021 999.64778,917.50751 930.30766,956.03091 C 892.66298,976.94521 854.75953,998.07121 809.26098,951.06491 C 786.06328,927.09831 759.39385,882.36834 701.87098,877.19524 C 744.08195,897.26634 764.86072,926.06301 791.25914,972.79121 C 836.86801,1053.5242 891.06816,1060.4401 962.58685,1031.142 C 970.36912,1027.9539 974.84665,1026.0723 981.5199,1026.0207"
+     id="path4293"
+     sodipodi:nodetypes="csssssssssc" />
+  <path
+     sodipodi:nodetypes="csssssssssc"
+     id="path4299"
+     d="M 854.52391,703.74612 C 866.76681,703.64618 877.14281,687.70426 870.66341,675.79146 C 859.11231,654.55366 839.71624,652.55255 820.3071,676.10617 C 801.54319,698.87662 822.88882,760.47888 869.21531,741.61622 C 922.50411,719.91897 936.74851,617.74185 854.92501,613.66302 C 778.03733,609.82996 735.73149,656.16042 734.42368,735.47243 C 733.71365,778.53083 733.05749,821.91916 669.59965,837.81896 C 637.24512,845.92546 585.17309,846.65686 551.93162,893.88656 C 590.41918,867.36636 625.74724,863.76976 679.41426,864.27216 C 772.13552,865.14016 805.22494,821.65946 815.61138,745.07337 C 816.74155,736.73968 817.3508,731.92123 820.64274,726.11623"
+     style="fill:url(#linearGradient4301);fill-opacity:1;fill-rule:nonzero;stroke:url(#linearGradient4303);stroke-width:2.43893933;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.50196078;visibility:visible;display:inline;overflow:visible;enable-background:accumulate" />
+  <path
+     style="opacity:1;fill:#71c837;fill-opacity:1;fill-rule:nonzero;stroke:url(#linearGradient4428);stroke-width:2.43899988999999980;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.50196078000000000;visibility:visible;display:inline;overflow:visible;enable-background:accumulate"
+     d="M 352.16842,725.85907 C 350.15931,678.50146 350.27951,640.92517 384.88822,607.89557 C 425.76468,568.8842 483.90868,595.55388 514.04534,636.31013 C 512.03623,597.85001 485.71986,576.28163 463.24354,569.14843 C 437.78821,561.06979 401.49709,571.92171 377.99984,560.53795 C 355.28754,549.53448 344.70601,518.34663 348.72423,487.34892 C 309.69008,516.62453 270.65592,545.90015 231.62177,575.17576 C 256.59215,575.46278 290.28449,582.30623 298.78347,607.89557 C 316.68994,661.80962 312.84725,702.61079 352.16842,725.85907 z"
+     id="path4412"
+     sodipodi:nodetypes="cscssccsc" />
+  <path
+     style="opacity:1;fill:#71c837;fill-opacity:1;fill-rule:nonzero;stroke:url(#linearGradient4459);stroke-width:2.43899988999999980;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.50196078000000000;visibility:visible;display:inline;overflow:visible;enable-background:accumulate"
+     d="M 875.68529,434.82503 C 861.3345,462.37854 868.83715,497.07026 849.85386,525.23501 C 824.92373,562.22285 777.81289,576.32382 754.27759,617.36709 C 824.59647,582.06414 851.33897,595.66943 903.2388,581.2031 C 951.22048,567.8289 963.22511,512.60631 979.01098,479.59949"
+     id="path4451"
+     sodipodi:nodetypes="cscsc" />
+  <path
+     style="opacity:1;fill:#71c837;fill-opacity:1;fill-rule:nonzero;stroke:url(#linearGradient3249);stroke-width:2.43899988999999980;stroke-linecap:butt;stroke-linejoin:miter;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0.50196078000000000;visibility:visible;display:inline;overflow:visible;enable-background:accumulate"
+     d="M 270.33051,932.47537 C 201.32723,925.37209 192.1816,954.57722 144.29805,970.22423 C 101.68456,984.14913 76.882337,956.83305 42.619675,937.95504 C -1.7646477,913.50022 -28.210166,880.11406 -81.586235,894.72652 C -81.586235,842.3652 -81.586235,790.00389 -81.586235,737.64257 C -21.512788,772.75307 39.552492,813.10401 84.021645,870.37242 C 104.41598,896.63672 101.63003,929.46713 138.81837,933.69308 C 181.99856,938.59992 212.48952,895.13242 270.33051,932.47537 z"
+     id="path2471"
+     sodipodi:nodetypes="cssccssc" />
+</svg>

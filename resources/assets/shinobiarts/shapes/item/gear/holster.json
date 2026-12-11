@@ -1,0 +1,285 @@
+{
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "holster": "shinobiarts:entity/gear/holster"
+ },
+ "elements": [
+  {
+   "name": "pouch",
+   "from": [
+    6.8,
+    2.5,
+    7.6
+   ],
+   "to": [
+    9.4,
+    6.0,
+    8.45
+   ],
+   "faces": {
+    "north": {
+     "texture": "#holster",
+     "uv": [
+      0,
+      2,
+      8,
+      10
+     ]
+    },
+    "east": {
+     "texture": "#holster",
+     "uv": [
+      0,
+      2,
+      8,
+      10
+     ]
+    },
+    "south": {
+     "texture": "#holster",
+     "uv": [
+      0,
+      2,
+      8,
+      10
+     ]
+    },
+    "west": {
+     "texture": "#holster",
+     "uv": [
+      0,
+      2,
+      8,
+      10
+     ]
+    },
+    "up": {
+     "texture": "#holster",
+     "uv": [
+      0,
+      2,
+      8,
+      10
+     ]
+    },
+    "down": {
+     "texture": "#holster",
+     "uv": [
+      0,
+      2,
+      8,
+      10
+     ]
+    }
+   }
+  },
+  {
+   "name": "flap",
+   "from": [
+    6.7,
+    5.6,
+    7.5
+   ],
+   "to": [
+    9.5,
+    6.2,
+    8.45
+   ],
+   "faces": {
+    "north": {
+     "texture": "#holster",
+     "uv": [
+      0,
+      12,
+      8,
+      14
+     ]
+    },
+    "east": {
+     "texture": "#holster",
+     "uv": [
+      0,
+      12,
+      8,
+      14
+     ]
+    },
+    "south": {
+     "texture": "#holster",
+     "uv": [
+      0,
+      12,
+      8,
+      14
+     ]
+    },
+    "west": {
+     "texture": "#holster",
+     "uv": [
+      0,
+      12,
+      8,
+      14
+     ]
+    },
+    "up": {
+     "texture": "#holster",
+     "uv": [
+      0,
+      12,
+      8,
+      14
+     ]
+    },
+    "down": {
+     "texture": "#holster",
+     "uv": [
+      0,
+      12,
+      8,
+      14
+     ]
+    }
+   }
+  },
+  {
+   "name": "ring1",
+   "from": [
+    7.3,
+    6.2,
+    7.8
+   ],
+   "to": [
+    7.8,
+    7.2,
+    8.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#holster",
+     "uv": [
+      0,
+      12,
+      1,
+      14
+     ]
+    },
+    "east": {
+     "texture": "#holster",
+     "uv": [
+      0,
+      12,
+      1,
+      14
+     ]
+    },
+    "south": {
+     "texture": "#holster",
+     "uv": [
+      0,
+      12,
+      1,
+      14
+     ]
+    },
+    "west": {
+     "texture": "#holster",
+     "uv": [
+      0,
+      12,
+      1,
+      14
+     ]
+    },
+    "up": {
+     "texture": "#holster",
+     "uv": [
+      0,
+      12,
+      1,
+      14
+     ]
+    },
+    "down": {
+     "texture": "#holster",
+     "uv": [
+      0,
+      12,
+      1,
+      14
+     ]
+    }
+   }
+  },
+  {
+   "name": "ring2",
+   "from": [
+    8.4,
+    6.2,
+    7.8
+   ],
+   "to": [
+    8.9,
+    7.2,
+    8.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#holster",
+     "uv": [
+      0,
+      12,
+      1,
+      14
+     ]
+    },
+    "east": {
+     "texture": "#holster",
+     "uv": [
+      0,
+      12,
+      1,
+      14
+     ]
+    },
+    "south": {
+     "texture": "#holster",
+     "uv": [
+      0,
+      12,
+      1,
+      14
+     ]
+    },
+    "west": {
+     "texture": "#holster",
+     "uv": [
+      0,
+      12,
+      1,
+      14
+     ]
+    },
+    "up": {
+     "texture": "#holster",
+     "uv": [
+      0,
+      12,
+      1,
+      14
+     ]
+    },
+    "down": {
+     "texture": "#holster",
+     "uv": [
+      0,
+      12,
+      1,
+      14
+     ]
+    }
+   }
+  }
+ ]
+}

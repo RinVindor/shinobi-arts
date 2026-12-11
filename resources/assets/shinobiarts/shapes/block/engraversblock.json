@@ -1,0 +1,149 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"bark": "game:block/wood/bark/oak",
+		"wood": "game:block/wood/debarked/oak",
+		"metal": "game:block/metal/ingot/iron"
+	},
+	"elements": [
+		{
+			"name": "stump",
+			"from": [
+				1,
+				0,
+				1
+			],
+			"to": [
+				15,
+				10,
+				15
+			],
+			"faces": {
+				"north": {
+					"texture": "#bark",
+					"uv": [
+						0,
+						0,
+						14,
+						10
+					]
+				},
+				"east": {
+					"texture": "#bark",
+					"uv": [
+						0,
+						0,
+						14,
+						10
+					]
+				},
+				"south": {
+					"texture": "#bark",
+					"uv": [
+						0,
+						0,
+						14,
+						10
+					]
+				},
+				"west": {
+					"texture": "#bark",
+					"uv": [
+						0,
+						0,
+						14,
+						10
+					]
+				},
+				"up": {
+					"texture": "#wood",
+					"uv": [
+						0,
+						0,
+						14,
+						14
+					]
+				},
+				"down": {
+					"texture": "#bark",
+					"uv": [
+						0,
+						0,
+						14,
+						14
+					]
+				}
+			}
+		},
+		{
+			"name": "face",
+			"from": [
+				3,
+				10,
+				3
+			],
+			"to": [
+				13,
+				11,
+				13
+			],
+			"faces": {
+				"north": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						10,
+						1
+					]
+				},
+				"east": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						10,
+						1
+					]
+				},
+				"south": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						10,
+						1
+					]
+				},
+				"west": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						10,
+						1
+					]
+				},
+				"up": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						10,
+						10
+					]
+				},
+				"down": {
+					"texture": "#metal",
+					"uv": [
+						0,
+						0,
+						10,
+						10
+					]
+				}
+			}
+		}
+	]
+}

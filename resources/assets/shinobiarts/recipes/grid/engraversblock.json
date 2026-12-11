@@ -1,0 +1,12 @@
+[
+	{
+		"ingredientPattern": "P,L",
+		"width": 1,
+		"height": 2,
+		"ingredients": {
+			"P": { "type": "item", "code": "game:metalplate-iron" },
+			"L": { "type": "block", "code": "game:log-placed-*-ud" }
+		},
+		"output": { "type": "block", "code": "shinobiarts:engraversblock", "quantity": 1 }
+	}
+]

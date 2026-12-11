@@ -1,0 +1,112 @@
+{
+	"code": "pill",
+	"class": "ShinobiPill",
+	"variantgroups": [
+		{
+			"code": "type",
+			"states": [
+				"soldier",
+				"blood"
+			]
+		}
+	],
+	"maxstacksize": 32,
+	"storageFlags": 513,
+	"shape": {
+		"base": "shinobiarts:item/gear/pill"
+	},
+	"textures": {
+		"pill": {
+			"base": "shinobiarts:item/gear/pill-{type}"
+		}
+	},
+	"attributes": {
+		"pill": "{type}",
+		"handbook": {
+			"groupBy": [
+				"pill-*"
+			]
+		}
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		]
+	},
+	"guiTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": -22,
+			"y": 45,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.06,
+			"z": 0.5
+		},
+		"scale": 5.0,
+		"rotate": true
+	},
+	"fpHandTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0.2,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.1,
+			"z": 0.5
+		},
+		"scale": 2.0
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -0.85,
+			"y": -0.2,
+			"z": -0.6
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.06,
+			"z": 0.5
+		},
+		"scale": 0.8
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0,
+			"z": 0.5
+		},
+		"scale": 4
+	}
+}

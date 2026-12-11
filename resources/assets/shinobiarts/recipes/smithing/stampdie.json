@@ -1,0 +1,34 @@
+[
+	{
+		"ingredient": {
+			"type": "item",
+			"code": "game:ingot-*",
+			"name": "metal",
+			"allowedVariants": [ "iron", "meteoriciron", "steel" ]
+		},
+		"pattern": [
+			[
+				"######",
+				"######",
+				"######",
+				"######",
+				"######",
+				"######"
+			],
+			[
+				"______",
+				"______",
+				"__##__",
+				"__##__",
+				"______",
+				"______"
+			]
+		],
+		"name": "Blank stamp die",
+		"code": "stampdie-{metal}",
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:stampdie-blank-{metal}"
+		}
+	}
+]

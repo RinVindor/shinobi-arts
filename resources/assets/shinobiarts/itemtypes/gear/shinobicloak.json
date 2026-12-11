@@ -1,0 +1,116 @@
+{
+	"code": "shinobicloak",
+	"variantgroups": [
+		{
+			"code": "color",
+			"states": [
+				"black",
+				"brown",
+				"gray",
+				"green"
+			]
+		}
+	],
+	"behaviors": [
+		{
+			"name": "Wearable"
+		}
+	],
+	"shape": {
+		"base": "game:entity/humanoid/seraph/clothing/shoulder/cape-hood",
+		"overlays": [
+			{
+				"base": "game:entity/humanoid/seraph/clothing/shoulder/collar-cape-hood-fancy"
+			}
+		]
+	},
+	"textures": {
+		"seraph": {
+			"base": "game:block/transparent"
+		},
+		"shouldertexture": {
+			"base": "shinobiarts:entity/gear/cloak-{color}"
+		}
+	},
+	"storageFlags": 128,
+	"attributes": {
+		"clothescategory": "shoulder",
+		"wearableAttachment": true,
+		"warmth": 2,
+		"disableElements": [],
+		"keepElements": [
+			"hoodtight"
+		],
+		"handbook": {
+			"groupBy": [
+				"shinobicloak-*"
+			]
+		}
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		],
+		"clothing": [
+			"*"
+		]
+	},
+	"guiTransform": {
+		"translation": {
+			"x": 2,
+			"y": 0,
+			"z": 17
+		},
+		"rotation": {
+			"x": -178,
+			"y": -65,
+			"z": 10
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 1.4,
+			"z": 0.5
+		},
+		"scale": 2.2,
+		"rotate": false
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": 0,
+			"y": -0.7,
+			"z": -0.7
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.5,
+			"z": 0.5
+		},
+		"scale": 0.6
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 1.2,
+			"z": 0.5
+		},
+		"scale": 3
+	}
+}

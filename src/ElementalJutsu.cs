@@ -1,0 +1,693 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using Vintagestory.API.Client;
+using Vintagestory.API.Common;
+using Vintagestory.API.Common.Entities;
+using Vintagestory.API.MathTools;
+using Vintagestory.API.Server;
+using Vintagestory.GameContent;
+
+namespace ShinobiArts
+{
+    /// <summary>How an elemental jutsu is delivered.</summary>
+    public enum ElementalKind
+    {
+        Projectile,
+        Spread,
+        Shield,
+        Eruption
+    }
+
+    /// <summary>Definition of one elemental (nature) jutsu; its tuning lives in ShinobiConfig.ElementalJutsu.</summary>
+    public class ElementalJutsuDef
+    {
+        public string Code;
+
+        public string Nature;
+
+        public string Rank;
+
+        public string English;
+
+        public string Romaji;
+
+        public bool NeedsSeals;
+
+        public ElementalKind Kind;
+
+        /// <summary>What mastery improves, as shown in the jutsu tooltip.</summary>
+        public string Improves;
+
+        /// <summary>Clan that owns the jutsu, or null when anyone can learn it.</summary>
+        public string Clan;
+
+        /// <summary>Spread jutsu: one more projectile per proficiency tier.</summary>
+        public bool ExtraPerTier;
+
+        /// <summary>Spread jutsu: most projectiles per cast (0 = no limit).</summary>
+        public int MaxCount;
+
+        /// <summary>Ninjutsu level that unlocks it: 5 for C-rank, 2 otherwise.</summary>
+        public int UnlockLevel => Rank == "C" ? 5 : 2;
+    }
+
+    /// <summary>The elemental jutsu, their default tuning and their catalog and ability entries.</summary>
+    public static class ElementalJutsu
+    {
+        public static readonly ElementalJutsuDef[] All = new[]
+        {
+            new ElementalJutsuDef
+            {
+                Code = "kaenshuriken",
+                Nature = "fire",
+                Rank = "D",
+                Kind = ElementalKind.Projectile,
+                English = "Blazing Shuriken",
+                Romaji = "Katon: Kaen Shuriken",
+                NeedsSeals = false,
+                Improves = "more damage, faster, shorter cooldown, cheaper"
+            },
+            new ElementalJutsuDef
+            {
+                Code = "hisen",
+                Nature = "fire",
+                Rank = "C",
+                Kind = ElementalKind.Projectile,
+                English = "Ray of Fire Technique",
+                Romaji = "Katon: Hisen no Jutsu",
+                NeedsSeals = true
+            },
+            new ElementalJutsuDef
+            {
+                Code = "housenka",
+                Nature = "fire",
+                Rank = "C",
+                Kind = ElementalKind.Spread,
+                English = "Mythical Phoenix Fire Technique",
+                Romaji = "Katon: Hōsenka no Jutsu",
+                NeedsSeals = true,
+                Clan = ClanJutsu.Uchiha,
+                ExtraPerTier = true,
+                MaxCount = 8,
+                Improves = "one more fireball per tier, more damage, shorter cooldown, cheaper; seals become automatic at Adept"
+            },
+            new ElementalJutsuDef
+            {
+                Code = "mizudama",
+                Nature = "water",
+                Rank = "D",
+                Kind = ElementalKind.Projectile,
+                English = "Water Sphere Technique",
+                Romaji = "Suiton: Mizudama no Jutsu",
+                NeedsSeals = true
+            },
+            new ElementalJutsuDef
+            {
+                Code = "hakisuitoge",
+                Nature = "water",
+                Rank = "C",
+                Kind = ElementalKind.Spread,
+                English = "Spitting Water Spines Technique",
+                Romaji = "Suiton: Hakisuitoge no Jutsu",
+                NeedsSeals = false,
+                Improves = "more damage, faster needles, shorter cooldown, cheaper"
+            },
+            new ElementalJutsuDef
+            {
+                Code = "toujun",
+                Nature = "earth",
+                Rank = "D",
+                Kind = ElementalKind.Shield,
+                English = "Earth Shield Technique",
+                Romaji = "Doton: Tōjun no Jutsu",
+                NeedsSeals = false,
+                Improves = "stronger armour, shorter cooldown, cheaper"
+            },
+            new ElementalJutsuDef
+            {
+                Code = "douheki",
+                Nature = "earth",
+                Rank = "C",
+                Kind = ElementalKind.Eruption,
+                English = "Earth Split Technique",
+                Romaji = "Doton: Dōheki no Jutsu",
+                NeedsSeals = true,
+                Improves = "more damage, longer reach, shorter cooldown, cheaper; seals become automatic at Adept"
+            },
+            new ElementalJutsuDef
+            {
+                Code = "kazegama",
+                Nature = "wind",
+                Rank = "D",
+                Kind = ElementalKind.Projectile,
+                English = "Wind Scythe Technique",
+                Romaji = "Fūton: Kazegama no Jutsu",
+                NeedsSeals = true
+            },
+            new ElementalJutsuDef
+            {
+                Code = "reppushou",
+                Nature = "wind",
+                Rank = "C",
+                Kind = ElementalKind.Projectile,
+                English = "Gale Crusher",
+                Romaji = "Fūton: Reppūshō",
+                NeedsSeals = true
+            },
+            new ElementalJutsuDef
+            {
+                Code = "raishuriken",
+                Nature = "lightning",
+                Rank = "D",
+                Kind = ElementalKind.Projectile,
+                English = "Lightning Shuriken Technique",
+                Romaji = "Raiton: Raishuriken no Jutsu",
+                NeedsSeals = false,
+                Improves = "more damage, faster, shorter cooldown, cheaper"
+            },
+            new ElementalJutsuDef
+            {
+                Code = "raikousen",
+                Nature = "lightning",
+                Rank = "C",
+                Kind = ElementalKind.Projectile,
+                English = "Ray of Lightning Technique",
+                Romaji = "Raiton: Raikōsen no Jutsu",
+                NeedsSeals = false,
+                Improves = "more damage, faster, shorter cooldown, cheaper"
+            }
+        };
+
+        public static ElementalJutsuDef Get(string code) => All.FirstOrDefault(j => j.Code == code);
+
+        /// <summary>Default tuning per jutsu code (the config fills missing entries from these).</summary>
+        public static Dictionary<string, BoltStats> DefaultStats()
+        {
+            return new Dictionary<string, BoltStats>
+            {
+                ["kaenshuriken"] = new BoltStats
+                {
+                    ChakraCost = 1.5f,
+                    Cooldown = 0.8f,
+                    Damage = 3f,
+                    Speed = 35f,
+                    Range = 25f,
+                    Knockback = 0.1f
+                },
+                ["housenka"] = new BoltStats
+                {
+                    ChakraCost = 4.5f,
+                    Cooldown = 3f,
+                    Damage = 2.5f,
+                    Speed = 28f,
+                    Range = 30f,
+                    Knockback = 0.1f,
+                    Ignite = true,
+                    Count = 3,
+                    SpreadDegrees = 14f
+                },
+                ["hisen"] = new BoltStats
+                {
+                    ChakraCost = 4f,
+                    Cooldown = 2f,
+                    Damage = 5f,
+                    Speed = 90f,
+                    Range = 40f,
+                    Knockback = 0.1f,
+                    Ignite = true
+                },
+                ["mizudama"] = new BoltStats
+                {
+                    ChakraCost = 1.5f,
+                    Cooldown = 1f,
+                    Damage = 2f,
+                    Speed = 18f,
+                    Range = 25f,
+                    StraightSeconds = 0.3f,
+                    Gravity = 6f,
+                    Knockback = 0.8f,
+                    Extinguish = true
+                },
+                ["hakisuitoge"] = new BoltStats
+                {
+                    ChakraCost = 3f,
+                    Cooldown = 1.8f,
+                    Damage = 1.5f,
+                    Speed = 30f,
+                    Range = 25f,
+                    Knockback = 0.2f,
+                    Count = 5,
+                    SpreadDegrees = 12f
+                },
+                ["toujun"] = new BoltStats
+                {
+                    ChakraCost = 2.5f,
+                    Cooldown = 25f,
+                    Duration = 20f,
+                    DamageReduction = 0.25f,
+                    FirstHitReduction = 0.75f
+                },
+                ["douheki"] = new BoltStats
+                {
+                    ChakraCost = 5f,
+                    Cooldown = 3f,
+                    Damage = 6f,
+                    Range = 20f,
+                    Radius = 2.5f,
+                    Knockback = 0.5f,
+                    ProneBonus = 0.5f
+                },
+                ["kazegama"] = new BoltStats
+                {
+                    ChakraCost = 1.5f,
+                    Cooldown = 0.8f,
+                    Damage = 3f,
+                    Speed = 40f,
+                    Range = 12f,
+                    Knockback = 0.2f,
+                    Pierce = true
+                },
+                ["reppushou"] = new BoltStats
+                {
+                    ChakraCost = 4f,
+                    Cooldown = 2f,
+                    Damage = 5f,
+                    Speed = 28f,
+                    Range = 35f,
+                    Knockback = 2.5f,
+                    SlowAmount = 0.8f,
+                    SlowSeconds = 1f
+                },
+                ["raishuriken"] = new BoltStats
+                {
+                    ChakraCost = 1.5f,
+                    Cooldown = 0.8f,
+                    Damage = 3f,
+                    Speed = 50f,
+                    Range = 25f
+                },
+                ["raikousen"] = new BoltStats
+                {
+                    ChakraCost = 4.5f,
+                    Cooldown = 2.5f,
+                    Damage = 5f,
+                    Speed = 100f,
+                    Range = 35f,
+                    SlowAmount = 1f,
+                    SlowSeconds = 1.2f
+                }
+            };
+        }
+
+        /// <summary>Catalog entries (names, ranks, seals) for all of them.</summary>
+        public static IEnumerable<JutsuInfo> CatalogEntries() => All.Select(j => new JutsuInfo
+        {
+            Code = j.Code,
+            English = j.English,
+            Romaji = j.Romaji,
+            Rank = j.Rank,
+            Skill = SkillSystem.Ninjutsu,
+            NeedsSeals = j.NeedsSeals,
+            Element = j.Nature
+        });
+
+        /// <summary>Ability entries (Ninjutsu, unlock level, nature and clan) for all of them.</summary>
+        public static IEnumerable<NinjaAbility> AbilityEntries()
+        {
+            return All.Select((ElementalJutsuDef j) => new NinjaAbility
+            {
+                Code = j.Code,
+                Name = j.English,
+                Skill = SkillSystem.Ninjutsu,
+                UnlockLevel = j.UnlockLevel,
+                Kind = AbilityKind.Temporary,
+                DefaultSlot = 0,
+                Nature = j.Nature,
+                Clan = j.Clan
+            });
+        }
+    }
+
+    /// <summary>
+    /// Server: casts the elemental jutsu (projectiles, spreads, the earth eruption and Earth Shield), with cooldowns,
+    /// chakra cost and XP.
+    /// </summary>
+    public class ElementalJutsuSystem : ModSystem
+    {
+        /// <summary>Watched attribute that is true while a player's Earth Shield holds (the client shows it on the hotbar).</summary>
+        public const string ShieldAttrKey = "shinobiarts:earthshield";
+
+        private ICoreServerAPI sapi;
+
+        private ChakraSystem chakra;
+
+        private SkillSystem skills;
+
+        private ProficiencySystem prof;
+
+        private readonly Dictionary<string, long> lastCastMs = new Dictionary<string, long>();
+
+        private readonly ConditionalWeakTable<EntityPlayer, object> hooked = new ConditionalWeakTable<EntityPlayer, object>();
+
+        private readonly Dictionary<long, (long untilMs, float reduction, float firstHit)> shields = new Dictionary<long, (long, float, float)>();
+
+        private static readonly object HookedMark = new object();
+        ShinobiConfig Config => chakra.Config;
+
+        public override void StartClientSide(ICoreClientAPI capi)
+        {
+            // No "Earth Shield: on" popup: the hotbar slot stays gold while the shield holds.
+        }
+        public override double ExecuteOrder() => 0.08;
+
+        public override void StartServerSide(ICoreServerAPI api)
+        {
+            sapi = api;
+            chakra = api.ModLoader.GetModSystem<ChakraSystem>();
+            skills = api.ModLoader.GetModSystem<SkillSystem>();
+            prof = api.ModLoader.GetModSystem<ProficiencySystem>();
+            api.Event.PlayerNowPlaying += p => Hook(p.Entity);
+            api.Event.PlayerRespawn += p => Hook(p.Entity);
+            api.Event.PlayerDeath += (p, ds) => EndShield(p.Entity);
+            api.Event.RegisterGameTickListener(ShieldTick, 250);
+        }
+
+        /// <summary>Configured tuning for a jutsu, before proficiency and perks; null when the config has none.</summary>
+        public BoltStats BaseStats(string code)
+            => Config.ElementalJutsu != null && Config.ElementalJutsu.TryGetValue(code, out var s) && s != null ? s : null;
+
+        /// <summary>Chakra one cast costs right now (also used for fizzles).</summary>
+        public float CostOf(Entity e, ElementalJutsuDef j)
+        {
+            var s = BaseStats(j.Code);
+            return s == null ? 0f : s.ChakraCost * ProficiencySystem.CostMul(e, j.Code) * PerkSystem.BranchCostMul(e, SkillSystem.Ninjutsu);
+        }
+
+        /// <summary>
+        /// Server: casts a jutsu toward the direction in the packet (the player's view when the packet has none),
+        /// after the cooldown and chakra checks.
+        /// </summary>
+        public void Cast(IServerPlayer player, ElementalJutsuDef j, ToggleAbilityPacket packet)
+        {
+            EntityPlayer caster = player.Entity;
+            BoltStats baseStats = BaseStats(j.Code);
+            if (baseStats == null)
+            {
+                sapi.Logger.Warning("[shinobiarts] No tuning for {0} in config", j.Code);
+                return;
+            }
+            BoltStats stats = j.Kind == ElementalKind.Shield ? ScaleShield(caster, j, baseStats) : AbilitySystem.BuildBoltStats(caster, j.Nature, j.Code, baseStats);
+            long now = sapi.World.ElapsedMilliseconds;
+            string key = player.PlayerUID + "/" + j.Code;
+            if (!TestMode.On(caster) && lastCastMs.TryGetValue(key, out var lastCast) && now - lastCast < stats.Cooldown * 1000f)
+            {
+                player.SendIngameError("shinobiarts-cooldown", j.English + " is not ready yet.");
+                return;
+            }
+            if (!chakra.TrySpendExact(caster, stats.ChakraCost, Config.BoltChakraGrowth))
+            {
+                player.SendIngameError("shinobiarts-nochakra", "Not enough chakra.");
+                return;
+            }
+            lastCastMs[key] = now;
+            JutsuCooldowns.Start(player, j.Code, stats.Cooldown);
+            Vec3d dir = new Vec3d(packet.DirX, packet.DirY, packet.DirZ);
+            if (dir.Length() < 0.5)
+            {
+                dir = caster.Pos.GetViewVector().ToVec3d();
+            }
+            dir.Normalize();
+            switch (j.Kind)
+            {
+                case ElementalKind.Projectile:
+                    SpawnBolt(caster, j, stats, dir);
+                    break;
+                case ElementalKind.Spread:
+                    {
+                        int count = SpreadCount(caster, j, stats);
+                        for (int i = 0; i < count; i++)
+                        {
+                            // Spread evenly from -1 (left edge) to 1 (right edge) of the fan; only the first plays a sound.
+                            double offset = count == 1 ? 0.0 : ((double)i / (count - 1) - 0.5) * 2.0;
+                            SpawnBolt(caster, j, stats, Fan(dir, offset * stats.SpreadDegrees * GameMath.DEG2RAD, i), i == 0);
+                        }
+                        break;
+                    }
+                case ElementalKind.Shield:
+                    StartShield(caster, stats);
+                    break;
+                case ElementalKind.Eruption:
+                    Erupt(caster, j, stats, dir);
+                    break;
+            }
+            skills.AddSkillUse(caster, SkillSystem.Ninjutsu, Config.BoltCastXp);
+            prof.Add(caster, j.Code, Config.ProficiencyPerBoltCast);
+        }
+
+        /// <summary>Projectiles per cast of a spread jutsu: its base count, plus one per tier where it grows, up to MaxCount.</summary>
+        public static int SpreadCount(Entity e, ElementalJutsuDef j, BoltStats stats)
+        {
+            int count = Math.Max(1, stats.Count);
+            if (j.ExtraPerTier)
+            {
+                count += ProficiencySystem.GetTier(e, j.Code);
+            }
+            if (j.MaxCount <= 0)
+            {
+                return count;
+            }
+            return Math.Min(count, j.MaxCount);
+        }
+
+        /// <summary>Turns `dir` sideways by `angle` (and a little up/down for odd needles).</summary>
+        static Vec3d Fan(Vec3d dir, double angle, int i)
+        {
+            double cos = Math.Cos(angle), sin = Math.Sin(angle);
+            var d = new Vec3d(dir.X * cos - dir.Z * sin, dir.Y + ((i % 2 == 0) ? 0.03 : -0.03), dir.X * sin + dir.Z * cos);
+            d.Normalize();
+            return d;
+        }
+
+        void SpawnBolt(EntityPlayer e, ElementalJutsuDef j, BoltStats stats, Vec3d dir, bool playSound = true)
+        {
+            var type = sapi.World.GetEntityType(new AssetLocation("shinobiarts", "elementbolt"));
+            if (type == null) { sapi.Logger.Error("[shinobiarts] elementbolt entity type missing"); return; }
+
+            Vec3d start = e.Pos.XYZ.Add(e.LocalEyePos).Add(dir * 0.8);
+            var bolt = (EntityElementBolt)sapi.World.ClassRegistry.CreateEntity(type);
+            bolt.Element = j.Nature;
+            bolt.Caster = e;
+            bolt.Tuning = stats;
+            bolt.PvpAdvantageBonus = Config.PvpAdvantageBonus * (PerkSystem.GetRank(e, PerkSystem.ElementalHarmony) > 0 ? 2f : 1f);
+            bolt.Velocity = dir * stats.Speed;
+            bolt.OnHitEntity = _ =>
+            {
+                skills.AddSkillUse(e, SkillSystem.Ninjutsu, Config.BoltHitXp);
+                prof.Add(e, j.Code, Config.ProficiencyPerBoltHit);
+            };
+            bolt.Pos.SetPos(start);
+            bolt.Pos.Motion.Set(bolt.Velocity.X / 60, bolt.Velocity.Y / 60, bolt.Velocity.Z / 60);
+            sapi.World.SpawnEntity(bolt);
+
+            if (!playSound) return;
+            string sound = j.Nature == NatureSystem.Fire ? "sounds/torch-ignite" : "sounds/effect/swoosh";
+            sapi.World.PlaySoundAt(new AssetLocation("game", sound), start.X, start.Y, start.Z, null, true, 16, 1f);
+        }
+
+        /// <summary>
+        /// Earth eruption: finds the spot where the view line meets the ground (or the end of the range, then drops
+        /// to the ground), and throws up every creature within the radius.
+        /// </summary>
+        private void Erupt(EntityPlayer e, ElementalJutsuDef j, BoltStats stats, Vec3d dir)
+        {
+            Vec3d eye = e.Pos.XYZ.Add(e.LocalEyePos);
+            Vec3d target = null;
+            // March along the view line in quarter blocks and stop just before the first solid block.
+            for (double distance = 1.0; distance <= stats.Range; distance += 0.25)
+            {
+                Vec3d p = eye + dir * distance;
+                if (SolidAt(p))
+                {
+                    target = eye + dir * (distance - 0.25);
+                    break;
+                }
+            }
+            if (target is null)
+            {
+                target = eye + dir * stats.Range;
+            }
+            // Drop up to 6 blocks to find ground under the spot.
+            for (int i = 0; i < 24; i++)
+            {
+                if (SolidAt(target.AddCopy(0.0, -0.3, 0.0)))
+                {
+                    break;
+                }
+                target.Y -= 0.25;
+            }
+            if (!SolidAt(target.AddCopy(0.0, -0.3, 0.0)))
+            {
+                (e.Player as IServerPlayer)?.SendIngameError("shinobiarts-noground", "There's no ground there to split.");
+                return;
+            }
+            sapi.World.BlockAccessor.GetBlock(new BlockPos((int)Math.Floor(target.X), (int)Math.Floor(target.Y - 0.3), (int)Math.Floor(target.Z), e.Pos.Dimension));
+            int color = ColorUtil.ToRgba(255, 110, 95, 70);
+            float radius = stats.Radius;
+            // Earth chunks thrown up, then a slower cloud of dust.
+            sapi.World.SpawnParticles(new SimpleParticleProperties(60f, 80f, color, target.AddCopy((0f - radius) * 0.7, 0.0, (0f - radius) * 0.7), target.AddCopy(radius * 0.7, 0.2, radius * 0.7), new Vec3f(-1.5f, 5f, -1.5f), new Vec3f(1.5f, 9f, 1.5f), 1.5f, 1.2f, 0.4f, 1.2f));
+            sapi.World.SpawnParticles(new SimpleParticleProperties(20f, 30f, ColorUtil.ToRgba(120, 150, 130, 100), target.AddCopy(0f - radius, 0f, 0f - radius), target.AddCopy(radius, 0.5, radius), new Vec3f(-0.6f, 0.4f, -0.6f), new Vec3f(0.6f, 1.6f, 0.6f), 2f, -0.02f, 0.8f, 1.6f, EnumParticleModel.Quad)
+            {
+                SizeEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEAR, 1f),
+                OpacityEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEAR, -60f)
+            });
+            sapi.World.PlaySoundAt(new AssetLocation("game", "sounds/effect/rockslide"), target.X, target.Y, target.Z);
+            bool hitAny = false;
+            Entity[] nearby = sapi.World.GetEntitiesAround(target, radius + 0.5f, 3f, (Entity x) => x != e && x.Alive && x.IsInteractable && x is not EntityElementBolt);
+            foreach (Entity victim in nearby)
+            {
+                // Inside the circle (flat distance), not just the search box.
+                if (!(victim.Pos.XYZ.HorizontalSquareDistanceTo(target) > (radius + 0.5) * (radius + 0.5)))
+                {
+                    float damage = stats.Damage;
+                    // Creatures slowed by another jutsu ("prone") take extra damage.
+                    EntityFloatStats walkSpeed = victim.Stats["walkspeed"];
+                    if (walkSpeed != null && walkSpeed.ValuesByKey.ContainsKey("shinobiarts-slow"))
+                    {
+                        damage *= 1f + stats.ProneBonus;
+                    }
+                    if (victim is EntityPlayer && NatureSystem.Beats(j.Nature, NatureSystem.GetPrimary(victim)))
+                    {
+                        damage *= 1f + Config.PvpAdvantageBonus * (PerkSystem.GetRank(e, PerkSystem.ElementalHarmony) > 0 ? 2f : 1f);
+                    }
+                    victim.ReceiveDamage(new DamageSource
+                    {
+                        Source = EnumDamageSource.Player,
+                        SourceEntity = e,
+                        CauseEntity = e,
+                        SourcePos = target.AddCopy(0f, -1f, 0f),
+                        Type = EnumDamageType.BluntAttack,
+                        KnockbackStrength = KnockbackCompat.Strength(stats.Knockback)
+                    }, damage);
+                    if (victim is not EntityPlayer)
+                    {
+                        victim.Pos.Motion.Y += 0.25 + 0.1 * stats.Knockback;
+                    }
+                    hitAny = true;
+                }
+            }
+            if (hitAny)
+            {
+                skills.AddSkillUse(e, SkillSystem.Ninjutsu, Config.BoltHitXp);
+                prof.Add(e, j.Code, Config.ProficiencyPerBoltHit);
+            }
+        }
+
+        bool SolidAt(Vec3d p)
+        {
+            var pos = new BlockPos((int)Math.Floor(p.X), (int)Math.Floor(p.Y), (int)Math.Floor(p.Z), 0);
+            var block = sapi.World.BlockAccessor.GetBlock(pos);
+            var boxes = block?.GetCollisionBoxes(sapi.World.BlockAccessor, pos);
+            if (boxes == null) return false;
+            double lx = p.X - pos.X, ly = p.Y - pos.Y, lz = p.Z - pos.Z;
+            foreach (var b in boxes) if (b != null && b.Contains(lx, ly, lz)) return true;
+            return false;
+        }
+
+        // ---------------- Earth Shield ----------------
+
+        /// <summary>Earth Shield tuning scaled by proficiency: stronger reduction, shorter cooldown, perk and proficiency cost cuts.</summary>
+        public static BoltStats ScaleShield(Entity e, ElementalJutsuDef j, BoltStats b)
+        {
+            float power = ProficiencySystem.Power(e, j.Code);
+            var s = b.Clone();
+            s.DamageReduction = Math.Min(0.6f, b.DamageReduction * power);
+            s.FirstHitReduction = Math.Min(1f, b.FirstHitReduction * power);
+            s.Cooldown *= Math.Max(0.2f, 2f - power);
+            s.ChakraCost *= ProficiencySystem.CostMul(e, j.Code) * PerkSystem.BranchCostMul(e, SkillSystem.Ninjutsu);
+            return s;
+        }
+
+        void Hook(EntityPlayer e)
+        {
+            if (e == null || hooked.TryGetValue(e, out _)) return;
+            var health = e.GetBehavior<EntityBehaviorHealth>();
+            if (health == null) return;
+            health.onDamaged += (dmg, src) => OnDamaged(e, dmg, src);
+            hooked.Add(e, HookedMark);
+        }
+
+        void StartShield(EntityPlayer e, BoltStats s)
+        {
+            Hook(e);
+            shields[e.EntityId] = (sapi.World.ElapsedMilliseconds + (long)(s.Duration * 1000), s.DamageReduction, s.FirstHitReduction);
+            e.WatchedAttributes.SetBool(ShieldAttrKey, true);
+            ShieldBurst(e, 40);
+            sapi.World.PlaySoundAt(new AssetLocation("game", "sounds/block/gravel"), e, null, true, 16, 1f);
+        }
+
+        float OnDamaged(EntityPlayer e, float dmg, DamageSource src)
+        {
+            if (!shields.TryGetValue(e.EntityId, out var sh)) return dmg;
+            if (sapi.World.ElapsedMilliseconds > sh.untilMs) { EndShield(e); return dmg; }
+            // Only attacks: not hunger, drowning, falls or healing.
+            if (src == null || (src.SourceEntity == null && src.CauseEntity == null) || src.Type == EnumDamageType.Heal) return dmg;
+
+            if (sh.firstHit > 0)
+            {
+                dmg *= 1f - sh.firstHit;
+                shields[e.EntityId] = (sh.untilMs, sh.reduction, 0f);
+                ShieldBurst(e, 15);
+                sapi.World.PlaySoundAt(new AssetLocation("game", "sounds/block/rock-hit-pickaxe"), e, null, true, 16, 1f);
+                return dmg;
+            }
+            return dmg * (1f - sh.reduction);
+        }
+
+        void ShieldTick(float dt)
+        {
+            if (shields.Count == 0) return;
+            long now = sapi.World.ElapsedMilliseconds;
+            foreach (var id in shields.Keys.ToList())
+            {
+                var ent = sapi.World.GetEntityById(id) as EntityPlayer;
+                if (ent == null || !ent.Alive || now > shields[id].untilMs) { EndShield(ent, id); continue; }
+                // A few crumbs of earth falling off while it lasts.
+                Vec3d p = ent.Pos.XYZ;
+                sapi.World.SpawnParticles(new SimpleParticleProperties(1, 3, ColorUtil.ToRgba(255, 110, 95, 70),
+                    p.AddCopy(-0.35, 0.2, -0.35), p.AddCopy(0.35, 1.6, 0.35), new Vec3f(-0.2f, 0, -0.2f), new Vec3f(0.2f, 0.3f, 0.2f),
+                    0.8f, 1f, 0.08f, 0.16f, EnumParticleModel.Cube));
+            }
+        }
+
+        /// <summary>Server (admin): drops Earth Shield and forgets this player's cooldowns.</summary>
+        public void AdminClear(IServerPlayer player)
+        {
+            var e = player.Entity;
+            EndShield(e);
+            e?.WatchedAttributes.SetBool(ShieldAttrKey, false);
+            string prefix = player.PlayerUID + "/";
+            foreach (var k in lastCastMs.Keys.Where(k => k.StartsWith(prefix)).ToList()) lastCastMs.Remove(k);
+        }
+
+        /// <summary>True while the entity's Earth Shield holds (readable on both sides).</summary>
+        public static bool HasShield(Entity e) => e?.WatchedAttributes.GetBool(ShieldAttrKey) ?? false;
+
+        void EndShield(EntityPlayer e, long id = -1)
+        {
+            if (e != null) id = e.EntityId;
+            if (id < 0 || !shields.Remove(id)) return;
+            if (e == null) return;
+            e.WatchedAttributes.SetBool(ShieldAttrKey, false);
+        }
+
+        void ShieldBurst(Entity e, int count)
+        {
+            Vec3d p = e.Pos.XYZ;
+            sapi.World.SpawnParticles(new SimpleParticleProperties(count, count + 10, ColorUtil.ToRgba(255, 110, 95, 70),
+                p.AddCopy(-0.5, 0, -0.5), p.AddCopy(0.5, 1.8, 0.5), new Vec3f(-1, 0.5f, -1), new Vec3f(1, 2, 1),
+                1f, 1f, 0.15f, 0.35f, EnumParticleModel.Cube));
+        }
+    }
+}

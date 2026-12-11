@@ -1,0 +1,272 @@
+[
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "Shinobi Arts: seal ready",
+      "code": "shinobiarts-sealready",
+      "quantityframes": 2,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Repeat",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 17,
+              "rotationY": 27,
+              "rotationZ": -30
+            },
+            "LowerArmR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -114
+            },
+            "UpperArmL": {
+              "rotationX": -17,
+              "rotationY": -27,
+              "rotationZ": -30
+            },
+            "LowerArmL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -114
+            }
+          }
+        }
+      ]
+    },
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json"
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "Shinobi Arts: seal stroke A",
+      "code": "shinobiarts-seala",
+      "quantityframes": 2,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Repeat",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 23,
+              "rotationY": 21,
+              "rotationZ": -39
+            },
+            "LowerArmR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -114
+            },
+            "UpperArmL": {
+              "rotationX": -23,
+              "rotationY": -21,
+              "rotationZ": -39
+            },
+            "LowerArmL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -114
+            }
+          }
+        }
+      ]
+    },
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json"
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "Shinobi Arts: seal stroke B",
+      "code": "shinobiarts-sealb",
+      "quantityframes": 2,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Repeat",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 17,
+              "rotationY": 33,
+              "rotationZ": -21
+            },
+            "LowerArmR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -117
+            },
+            "UpperArmL": {
+              "rotationX": -17,
+              "rotationY": -33,
+              "rotationZ": -21
+            },
+            "LowerArmL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -117
+            }
+          }
+        }
+      ]
+    },
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json"
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "Shinobi Arts: ninja run",
+      "code": "shinobiarts-ninjarun",
+      "quantityframes": 24,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Repeat",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 0,
+              "rotationY": 10,
+              "rotationZ": 70
+            },
+            "LowerArmR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -6
+            },
+            "UpperArmL": {
+              "rotationX": 0,
+              "rotationY": -10,
+              "rotationZ": 70
+            },
+            "LowerArmL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -6
+            },
+            "LowerTorso": {
+              "rotationZ": 10,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "UpperTorso": {
+              "rotationZ": 8,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "Neck": {
+              "rotationZ": -14,
+              "rotationX": 0,
+              "rotationY": 0
+            }
+          }
+        },
+        {
+          "frame": 12,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 0,
+              "rotationY": 10,
+              "rotationZ": 77
+            },
+            "LowerArmR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -6
+            },
+            "UpperArmL": {
+              "rotationX": 0,
+              "rotationY": -10,
+              "rotationZ": 77
+            },
+            "LowerArmL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -6
+            },
+            "LowerTorso": {
+              "rotationZ": 10,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "UpperTorso": {
+              "rotationZ": 8,
+              "rotationX": 0,
+              "rotationY": 0
+            },
+            "Neck": {
+              "rotationZ": -14,
+              "rotationX": 0,
+              "rotationY": 0
+            }
+          }
+        }
+      ]
+    },
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json"
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "Shinobi Arts: palm press",
+      "code": "shinobiarts-palmpress",
+      "quantityframes": 20,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Hold",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -20
+            },
+            "LowerArmR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -60
+            }
+          }
+        },
+        {
+          "frame": 8,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -80
+            },
+            "LowerArmR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -5
+            }
+          }
+        },
+        {
+          "frame": 19,
+          "elements": {
+            "UpperArmR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -75
+            },
+            "LowerArmR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -5
+            }
+          }
+        }
+      ]
+    },
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json"
+  }
+]

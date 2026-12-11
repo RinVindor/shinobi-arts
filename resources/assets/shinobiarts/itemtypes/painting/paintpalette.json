@@ -1,0 +1,160 @@
+{
+	"code": "paintpalette",
+	"class": "ShinobiPaintPalette",
+	"variantgroups": [
+		{
+			"code": "state",
+			"states": [
+				"raw",
+				"fired"
+			]
+		}
+	],
+	"behaviors": [
+		{
+			"name": "GroundStorable",
+			"properties": {
+				"layout": "Quadrants",
+				"placeRemoveSound": "game:sounds/block/ceramicplace",
+				"collisionBox": {
+					"x1": 0,
+					"y1": 0,
+					"z1": 0,
+					"x2": 1,
+					"y2": 0.125,
+					"z2": 1
+				}
+			}
+		}
+	],
+	"shape": {
+		"base": "shinobiarts:item/painting/paintpalette"
+	},
+	"texturesByType": {
+		"*-raw": {
+			"clay": {
+				"base": "game:block/clay/blueclay"
+			}
+		}
+	},
+	"maxstacksize": 1,
+	"attributes": {
+		"displaycaseable": true,
+		"shelvable": true,
+		"groundStorageTransform": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 0.65
+		}
+	},
+	"attributesByType": {
+		"*-raw": {
+			"beehivekiln": {
+				"0": {
+					"type": "item",
+					"code": "shinobiarts:paintpalette-fired"
+				},
+				"1": {
+					"type": "item",
+					"code": "shinobiarts:paintpalette-fired"
+				},
+				"2": {
+					"type": "item",
+					"code": "shinobiarts:paintpalette-fired"
+				},
+				"3": {
+					"type": "item",
+					"code": "shinobiarts:paintpalette-fired"
+				}
+			}
+		}
+	},
+	"combustiblePropsByType": {
+		"*-raw": {
+			"meltingPoint": 850,
+			"meltingDuration": 7.5,
+			"smeltingType": "fire",
+			"requiresContainer": false,
+			"smeltedStack": {
+				"type": "item",
+				"code": "shinobiarts:paintpalette-fired"
+			}
+		}
+	},
+	"materialDensity": 2000,
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		]
+	},
+	"guiTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 150,
+			"y": -40,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.457,
+			"y": 0.055,
+			"z": 0.54
+		},
+		"scale": 1.68
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0,
+			"z": 0.5
+		},
+		"scale": 2.6
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -0.6,
+			"y": -0.1,
+			"z": -0.55
+		},
+		"rotation": {
+			"x": -70,
+			"y": 90,
+			"z": 10
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.05,
+			"z": 0.5
+		},
+		"scale": 0.8
+	}
+}

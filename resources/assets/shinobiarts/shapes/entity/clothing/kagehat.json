@@ -1,0 +1,571 @@
+{
+ "editor": {
+  "backDropShape": "entity/humanoid/seraph-hairless",
+  "allAngles": false,
+  "entityTextureMode": false
+ },
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textureSizes": {
+  "kagecone": [
+   72,
+   45
+  ],
+  "kagepanel": [
+   72,
+   45
+  ],
+  "kageveil": [
+   32,
+   40
+  ],
+  "kageclip": [
+   4,
+   4
+  ]
+ },
+ "textures": {
+  "kagecone": "shinobiarts:entity/clothing/kagehat-cone",
+  "kagepanel": "shinobiarts:entity/clothing/kagehat-panel",
+  "kageveil": "shinobiarts:entity/clothing/kagehat-veil",
+  "kageclip": "shinobiarts:entity/clothing/kagehat-clip"
+ },
+ "elements": [
+  {
+   "name": "kagehat",
+   "stepParentName": "Head",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    5.5,
+    5.0,
+    5.0
+   ],
+   "rotationOrigin": [
+    2.75,
+    2.5,
+    2.5
+   ],
+   "faces": {},
+   "children": [
+    {
+     "name": "ConeFront",
+     "from": [
+      -3.25,
+      4.2,
+      -3.5
+     ],
+     "to": [
+      -3.25,
+      11.7,
+      8.5
+     ],
+     "rotationOrigin": [
+      -3.25,
+      4.2,
+      2.5
+     ],
+     "rotationZ": -53.13,
+     "faces": {
+      "west": {
+       "texture": "#kagepanel",
+       "uv": [
+        0,
+        0,
+        72,
+        45
+       ]
+      }
+     },
+     "children": [
+      {
+       "name": "Clip1Front",
+       "from": [
+        -0.3,
+        3.825,
+        7.5
+       ],
+       "to": [
+        0.0,
+        4.175,
+        8.95
+       ],
+       "rotationOrigin": [
+        0.0,
+        4.0,
+        8.8
+       ],
+       "rotationX": -38.7,
+       "faces": {
+        "north": {
+         "texture": "#kageclip",
+         "uv": [
+          0,
+          0,
+          4,
+          4
+         ]
+        },
+        "east": {
+         "texture": "#kageclip",
+         "uv": [
+          0,
+          0,
+          4,
+          4
+         ]
+        },
+        "south": {
+         "texture": "#kageclip",
+         "uv": [
+          0,
+          0,
+          4,
+          4
+         ]
+        },
+        "west": {
+         "texture": "#kageclip",
+         "uv": [
+          0,
+          0,
+          4,
+          4
+         ]
+        },
+        "up": {
+         "texture": "#kageclip",
+         "uv": [
+          0,
+          0,
+          4,
+          4
+         ]
+        },
+        "down": {
+         "texture": "#kageclip",
+         "uv": [
+          0,
+          0,
+          4,
+          4
+         ]
+        }
+       }
+      },
+      {
+       "name": "Clip2Front",
+       "from": [
+        -0.3,
+        2.725,
+        8.38
+       ],
+       "to": [
+        0.0,
+        3.075,
+        9.83
+       ],
+       "rotationOrigin": [
+        0.0,
+        2.9,
+        9.68
+       ],
+       "rotationX": -38.7,
+       "faces": {
+        "north": {
+         "texture": "#kageclip",
+         "uv": [
+          0,
+          0,
+          4,
+          4
+         ]
+        },
+        "east": {
+         "texture": "#kageclip",
+         "uv": [
+          0,
+          0,
+          4,
+          4
+         ]
+        },
+        "south": {
+         "texture": "#kageclip",
+         "uv": [
+          0,
+          0,
+          4,
+          4
+         ]
+        },
+        "west": {
+         "texture": "#kageclip",
+         "uv": [
+          0,
+          0,
+          4,
+          4
+         ]
+        },
+        "up": {
+         "texture": "#kageclip",
+         "uv": [
+          0,
+          0,
+          4,
+          4
+         ]
+        },
+        "down": {
+         "texture": "#kageclip",
+         "uv": [
+          0,
+          0,
+          4,
+          4
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "ConeBack",
+     "from": [
+      8.75,
+      4.2,
+      -3.5
+     ],
+     "to": [
+      8.75,
+      11.7,
+      8.5
+     ],
+     "rotationOrigin": [
+      8.75,
+      4.2,
+      2.5
+     ],
+     "rotationZ": 53.13,
+     "faces": {
+      "east": {
+       "texture": "#kagecone",
+       "uv": [
+        0,
+        0,
+        72,
+        45
+       ]
+      }
+     }
+    },
+    {
+     "name": "ConeLeft",
+     "from": [
+      -3.25,
+      4.2,
+      -3.5
+     ],
+     "to": [
+      8.75,
+      11.7,
+      -3.5
+     ],
+     "rotationOrigin": [
+      2.75,
+      4.2,
+      -3.5
+     ],
+     "rotationX": 53.13,
+     "faces": {
+      "north": {
+       "texture": "#kagecone",
+       "uv": [
+        0,
+        0,
+        72,
+        45
+       ]
+      }
+     }
+    },
+    {
+     "name": "ConeRight",
+     "from": [
+      -3.25,
+      4.2,
+      8.5
+     ],
+     "to": [
+      8.75,
+      11.7,
+      8.5
+     ],
+     "rotationOrigin": [
+      2.75,
+      4.2,
+      8.5
+     ],
+     "rotationX": -53.13,
+     "faces": {
+      "south": {
+       "texture": "#kagecone",
+       "uv": [
+        0,
+        0,
+        72,
+        45
+       ]
+      }
+     },
+     "children": [
+      {
+       "name": "Clip1Side",
+       "from": [
+        3.05,
+        3.825,
+        0.0
+       ],
+       "to": [
+        4.5,
+        4.175,
+        0.3
+       ],
+       "rotationOrigin": [
+        3.2,
+        4.0,
+        0.0
+       ],
+       "rotationZ": -38.7,
+       "faces": {
+        "north": {
+         "texture": "#kageclip",
+         "uv": [
+          0,
+          0,
+          4,
+          4
+         ]
+        },
+        "east": {
+         "texture": "#kageclip",
+         "uv": [
+          0,
+          0,
+          4,
+          4
+         ]
+        },
+        "south": {
+         "texture": "#kageclip",
+         "uv": [
+          0,
+          0,
+          4,
+          4
+         ]
+        },
+        "west": {
+         "texture": "#kageclip",
+         "uv": [
+          0,
+          0,
+          4,
+          4
+         ]
+        },
+        "up": {
+         "texture": "#kageclip",
+         "uv": [
+          0,
+          0,
+          4,
+          4
+         ]
+        },
+        "down": {
+         "texture": "#kageclip",
+         "uv": [
+          0,
+          0,
+          4,
+          4
+         ]
+        }
+       }
+      },
+      {
+       "name": "Clip2Side",
+       "from": [
+        2.17,
+        2.725,
+        0.0
+       ],
+       "to": [
+        3.62,
+        3.075,
+        0.3
+       ],
+       "rotationOrigin": [
+        2.32,
+        2.9,
+        0.0
+       ],
+       "rotationZ": -38.7,
+       "faces": {
+        "north": {
+         "texture": "#kageclip",
+         "uv": [
+          0,
+          0,
+          4,
+          4
+         ]
+        },
+        "east": {
+         "texture": "#kageclip",
+         "uv": [
+          0,
+          0,
+          4,
+          4
+         ]
+        },
+        "south": {
+         "texture": "#kageclip",
+         "uv": [
+          0,
+          0,
+          4,
+          4
+         ]
+        },
+        "west": {
+         "texture": "#kageclip",
+         "uv": [
+          0,
+          0,
+          4,
+          4
+         ]
+        },
+        "up": {
+         "texture": "#kageclip",
+         "uv": [
+          0,
+          0,
+          4,
+          4
+         ]
+        },
+        "down": {
+         "texture": "#kageclip",
+         "uv": [
+          0,
+          0,
+          4,
+          4
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "VeilBack",
+     "from": [
+      6.15,
+      -4.6,
+      -0.9
+     ],
+     "to": [
+      6.15,
+      4.8,
+      5.9
+     ],
+     "rotationOrigin": [
+      6.15,
+      4.8,
+      2.5
+     ],
+     "rotationZ": 6.0,
+     "faces": {
+      "east": {
+       "texture": "#kageveil",
+       "uv": [
+        0,
+        0,
+        32,
+        40
+       ]
+      }
+     }
+    },
+    {
+     "name": "VeilLeft",
+     "from": [
+      -1.25,
+      -4.6,
+      -0.9
+     ],
+     "to": [
+      6.15,
+      4.8,
+      -0.9
+     ],
+     "rotationOrigin": [
+      2.75,
+      4.8,
+      -0.9
+     ],
+     "rotationX": 6.0,
+     "faces": {
+      "north": {
+       "texture": "#kageveil",
+       "uv": [
+        0,
+        0,
+        32,
+        40
+       ]
+      }
+     }
+    },
+    {
+     "name": "VeilRight",
+     "from": [
+      -1.25,
+      -4.6,
+      5.9
+     ],
+     "to": [
+      6.15,
+      4.8,
+      5.9
+     ],
+     "rotationOrigin": [
+      2.75,
+      4.8,
+      5.9
+     ],
+     "rotationX": -6.0,
+     "faces": {
+      "south": {
+       "texture": "#kageveil",
+       "uv": [
+        0,
+        0,
+        32,
+        40
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

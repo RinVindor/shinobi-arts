@@ -1,0 +1,151 @@
+{
+	"code": "senbon",
+	"class": "ShinobiNinjaTool",
+	"variantgroups": [
+		{
+			"code": "metal",
+			"states": [
+				"copper",
+				"tinbronze",
+				"bismuthbronze",
+				"blackbronze",
+				"iron",
+				"meteoriciron",
+				"steel"
+			]
+		}
+	],
+	"maxstacksize": 64,
+	"tooltierByType": {
+		"senbon-copper": 2,
+		"senbon-tinbronze": 3,
+		"senbon-bismuthbronze": 3,
+		"senbon-blackbronze": 3,
+		"senbon-iron": 4,
+		"senbon-meteoriciron": 4,
+		"senbon-steel": 5
+	},
+	"attributes": {
+		"ninjaTool": "senbon",
+		"thrownEntity": "shinobiarts:thrownsenbon-{metal}",
+		"thrownDamageByType": {
+			"senbon-copper": 1.2,
+			"senbon-tinbronze": 1.4,
+			"senbon-bismuthbronze": 1.35,
+			"senbon-blackbronze": 1.5,
+			"senbon-iron": 1.7,
+			"senbon-meteoriciron": 1.75,
+			"senbon-steel": 1.9
+		},
+		"damageTierByType": {
+			"senbon-copper": 2,
+			"senbon-tinbronze": 3,
+			"senbon-bismuthbronze": 3,
+			"senbon-blackbronze": 3,
+			"senbon-iron": 4,
+			"senbon-meteoriciron": 4,
+			"senbon-steel": 5
+		},
+		"handbook": {
+			"groupBy": [
+				"senbon-*"
+			]
+		}
+	},
+	"behaviorsByType": {
+		"@senbon-(iron|meteoriciron|steel)": [
+			{
+				"name": "Quenchable",
+				"properties": {
+					"metalVariantgroupCode": "metal"
+				}
+			},
+			{
+				"name": "Buffable"
+			}
+		],
+		"*": [
+			{
+				"name": "Buffable"
+			}
+		]
+	},
+	"shape": {
+		"base": "shinobiarts:item/ninjatools/senbon"
+	},
+	"textures": {
+		"metal": {
+			"base": "game:block/metal/ingot/{metal}"
+		},
+		"edge": {
+			"base": "game:block/metal/ingot/{metal}"
+		}
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		],
+		"tools": [
+			"*"
+		]
+	},
+	"guiTransform": {
+		"rotate": false,
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": -158,
+			"y": 0,
+			"z": 48
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.06,
+			"z": 0.5
+		},
+		"scale": 3.0
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -0.871,
+			"y": -0.123,
+			"z": -0.533
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": -15
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.0625,
+			"z": 0.5
+		},
+		"scale": 0.9
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": -90,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.5,
+			"z": 0.45
+		},
+		"scale": 3.4
+	},
+	"storageFlags": 513
+}

@@ -1,0 +1,216 @@
+{
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "pill": "shinobiarts:item/gear/pill-soldier"
+ },
+ "elements": [
+  {
+   "name": "pill",
+   "from": [
+    7,
+    0,
+    7
+   ],
+   "to": [
+    9,
+    2,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#pill",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "east": {
+     "texture": "#pill",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "south": {
+     "texture": "#pill",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "west": {
+     "texture": "#pill",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "up": {
+     "texture": "#pill",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "down": {
+     "texture": "#pill",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "name": "pillx",
+   "from": [
+    6.6,
+    0.4,
+    7.4
+   ],
+   "to": [
+    9.4,
+    1.6,
+    8.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#pill",
+     "uv": [
+      2,
+      2,
+      4,
+      4
+     ]
+    },
+    "east": {
+     "texture": "#pill",
+     "uv": [
+      2,
+      2,
+      4,
+      4
+     ]
+    },
+    "south": {
+     "texture": "#pill",
+     "uv": [
+      2,
+      2,
+      4,
+      4
+     ]
+    },
+    "west": {
+     "texture": "#pill",
+     "uv": [
+      2,
+      2,
+      4,
+      4
+     ]
+    },
+    "up": {
+     "texture": "#pill",
+     "uv": [
+      2,
+      2,
+      4,
+      4
+     ]
+    },
+    "down": {
+     "texture": "#pill",
+     "uv": [
+      2,
+      2,
+      4,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "name": "pillz",
+   "from": [
+    7.4,
+    0.4,
+    6.6
+   ],
+   "to": [
+    8.6,
+    1.6,
+    9.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#pill",
+     "uv": [
+      4,
+      4,
+      6,
+      6
+     ]
+    },
+    "east": {
+     "texture": "#pill",
+     "uv": [
+      4,
+      4,
+      6,
+      6
+     ]
+    },
+    "south": {
+     "texture": "#pill",
+     "uv": [
+      4,
+      4,
+      6,
+      6
+     ]
+    },
+    "west": {
+     "texture": "#pill",
+     "uv": [
+      4,
+      4,
+      6,
+      6
+     ]
+    },
+    "up": {
+     "texture": "#pill",
+     "uv": [
+      4,
+      4,
+      6,
+      6
+     ]
+    },
+    "down": {
+     "texture": "#pill",
+     "uv": [
+      4,
+      4,
+      6,
+      6
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,286 @@
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"handle": "shinobiarts:item/painting/brush-handle",
+		"tip": "shinobiarts:item/painting/brush-tip"
+	},
+	"elements": [
+		{
+			"name": "handle",
+			"from": [
+				7.5,
+				0,
+				7.5
+			],
+			"to": [
+				8.5,
+				11,
+				8.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#handle",
+					"uv": [
+						0,
+						0,
+						1,
+						11
+					]
+				},
+				"east": {
+					"texture": "#handle",
+					"uv": [
+						0,
+						0,
+						1,
+						11
+					]
+				},
+				"south": {
+					"texture": "#handle",
+					"uv": [
+						0,
+						0,
+						1,
+						11
+					]
+				},
+				"west": {
+					"texture": "#handle",
+					"uv": [
+						0,
+						0,
+						1,
+						11
+					]
+				},
+				"up": {
+					"texture": "#handle",
+					"uv": [
+						0,
+						0,
+						1,
+						11
+					]
+				},
+				"down": {
+					"texture": "#handle",
+					"uv": [
+						0,
+						0,
+						1,
+						11
+					]
+				}
+			}
+		},
+		{
+			"name": "ferrule",
+			"from": [
+				7.3,
+				11,
+				7.3
+			],
+			"to": [
+				8.7,
+				12,
+				8.7
+			],
+			"faces": {
+				"north": {
+					"texture": "#tip",
+					"uv": [
+						0,
+						0,
+						2,
+						1
+					]
+				},
+				"east": {
+					"texture": "#tip",
+					"uv": [
+						0,
+						0,
+						2,
+						1
+					]
+				},
+				"south": {
+					"texture": "#tip",
+					"uv": [
+						0,
+						0,
+						2,
+						1
+					]
+				},
+				"west": {
+					"texture": "#tip",
+					"uv": [
+						0,
+						0,
+						2,
+						1
+					]
+				},
+				"up": {
+					"texture": "#tip",
+					"uv": [
+						0,
+						0,
+						2,
+						1
+					]
+				},
+				"down": {
+					"texture": "#tip",
+					"uv": [
+						0,
+						0,
+						2,
+						1
+					]
+				}
+			}
+		},
+		{
+			"name": "tip",
+			"from": [
+				7.4,
+				12,
+				7.4
+			],
+			"to": [
+				8.6,
+				14.5,
+				8.6
+			],
+			"faces": {
+				"north": {
+					"texture": "#tip",
+					"uv": [
+						0,
+						1,
+						2,
+						4
+					]
+				},
+				"east": {
+					"texture": "#tip",
+					"uv": [
+						0,
+						1,
+						2,
+						4
+					]
+				},
+				"south": {
+					"texture": "#tip",
+					"uv": [
+						0,
+						1,
+						2,
+						4
+					]
+				},
+				"west": {
+					"texture": "#tip",
+					"uv": [
+						0,
+						1,
+						2,
+						4
+					]
+				},
+				"up": {
+					"texture": "#tip",
+					"uv": [
+						0,
+						1,
+						2,
+						4
+					]
+				},
+				"down": {
+					"texture": "#tip",
+					"uv": [
+						0,
+						1,
+						2,
+						4
+					]
+				}
+			}
+		},
+		{
+			"name": "point",
+			"from": [
+				7.7,
+				14.5,
+				7.7
+			],
+			"to": [
+				8.3,
+				15.5,
+				8.3
+			],
+			"faces": {
+				"north": {
+					"texture": "#tip",
+					"uv": [
+						0,
+						4,
+						1,
+						5
+					]
+				},
+				"east": {
+					"texture": "#tip",
+					"uv": [
+						0,
+						4,
+						1,
+						5
+					]
+				},
+				"south": {
+					"texture": "#tip",
+					"uv": [
+						0,
+						4,
+						1,
+						5
+					]
+				},
+				"west": {
+					"texture": "#tip",
+					"uv": [
+						0,
+						4,
+						1,
+						5
+					]
+				},
+				"up": {
+					"texture": "#tip",
+					"uv": [
+						0,
+						4,
+						1,
+						5
+					]
+				},
+				"down": {
+					"texture": "#tip",
+					"uv": [
+						0,
+						4,
+						1,
+						5
+					]
+				}
+			}
+		}
+	]
+}

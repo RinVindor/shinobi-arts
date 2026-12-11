@@ -1,0 +1,360 @@
+{
+ "editor": {
+  "allAngles": false,
+  "entityTextureMode": false
+ },
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "paper": "shinobiarts:item/gear/scroll-paper",
+  "rod": "shinobiarts:item/gear/scroll-rod",
+  "band": "shinobiarts:item/gear/scroll-paper"
+ },
+ "elements": [
+  {
+   "name": "roll-left",
+   "from": [
+    3,
+    0,
+    6.5
+   ],
+   "to": [
+    6.5,
+    3,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      3.5,
+      3
+     ]
+    },
+    "south": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      3.5,
+      3
+     ]
+    },
+    "east": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      3.0,
+      3
+     ]
+    },
+    "west": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      3.0,
+      3
+     ]
+    },
+    "up": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      3.5,
+      3.0
+     ]
+    },
+    "down": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      3.5,
+      3.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "band",
+   "from": [
+    6.5,
+    0,
+    6.4
+   ],
+   "to": [
+    9.5,
+    3,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#band",
+     "uv": [
+      0,
+      0,
+      3.0,
+      3
+     ]
+    },
+    "south": {
+     "texture": "#band",
+     "uv": [
+      0,
+      0,
+      3.0,
+      3
+     ]
+    },
+    "east": {
+     "texture": "#band",
+     "uv": [
+      0,
+      0,
+      3.1999999999999993,
+      3
+     ]
+    },
+    "west": {
+     "texture": "#band",
+     "uv": [
+      0,
+      0,
+      3.1999999999999993,
+      3
+     ]
+    },
+    "up": {
+     "texture": "#band",
+     "uv": [
+      0,
+      0,
+      3.0,
+      3.1999999999999993
+     ]
+    },
+    "down": {
+     "texture": "#band",
+     "uv": [
+      0,
+      0,
+      3.0,
+      3.1999999999999993
+     ]
+    }
+   }
+  },
+  {
+   "name": "roll-right",
+   "from": [
+    9.5,
+    0,
+    6.5
+   ],
+   "to": [
+    13,
+    3,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      3.5,
+      3
+     ]
+    },
+    "south": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      3.5,
+      3
+     ]
+    },
+    "east": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      3.0,
+      3
+     ]
+    },
+    "west": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      3.0,
+      3
+     ]
+    },
+    "up": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      3.5,
+      3.0
+     ]
+    },
+    "down": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      3.5,
+      3.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "rod-left",
+   "from": [
+    2,
+    0.5,
+    7
+   ],
+   "to": [
+    3,
+    2.5,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#rod",
+     "uv": [
+      0,
+      0,
+      1,
+      2.0
+     ]
+    },
+    "south": {
+     "texture": "#rod",
+     "uv": [
+      0,
+      0,
+      1,
+      2.0
+     ]
+    },
+    "east": {
+     "texture": "#rod",
+     "uv": [
+      0,
+      0,
+      2,
+      2.0
+     ]
+    },
+    "west": {
+     "texture": "#rod",
+     "uv": [
+      0,
+      0,
+      2,
+      2.0
+     ]
+    },
+    "up": {
+     "texture": "#rod",
+     "uv": [
+      0,
+      0,
+      1,
+      2
+     ]
+    },
+    "down": {
+     "texture": "#rod",
+     "uv": [
+      0,
+      0,
+      1,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "name": "rod-right",
+   "from": [
+    13,
+    0.5,
+    7
+   ],
+   "to": [
+    14,
+    2.5,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#rod",
+     "uv": [
+      0,
+      0,
+      1,
+      2.0
+     ]
+    },
+    "south": {
+     "texture": "#rod",
+     "uv": [
+      0,
+      0,
+      1,
+      2.0
+     ]
+    },
+    "east": {
+     "texture": "#rod",
+     "uv": [
+      0,
+      0,
+      2,
+      2.0
+     ]
+    },
+    "west": {
+     "texture": "#rod",
+     "uv": [
+      0,
+      0,
+      2,
+      2.0
+     ]
+    },
+    "up": {
+     "texture": "#rod",
+     "uv": [
+      0,
+      0,
+      1,
+      2
+     ]
+    },
+    "down": {
+     "texture": "#rod",
+     "uv": [
+      0,
+      0,
+      1,
+      2
+     ]
+    }
+   }
+  }
+ ]
+}

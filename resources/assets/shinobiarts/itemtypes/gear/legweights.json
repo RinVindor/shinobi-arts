@@ -1,0 +1,102 @@
+{
+	"code": "legweights",
+	"heldTpIdleAnimation": "holdunderarm",
+	"behaviors": [
+		{
+			"name": "Wearable"
+		}
+	],
+	"shape": {
+		"base": "shinobiarts:entity/gear/legweights"
+	},
+	"textures": {
+		"seraph": {
+			"base": "game:block/transparent"
+		}
+	},
+	"storageFlags": 128,
+	"durability": 2000,
+	"attributes": {
+		"clothesCategory": "armorlegs",
+		"footStepSound": "wearable/leather*",
+		"shinobiLegWeights": true,
+		"attachableToEntity": {
+			"texturePrefixCode": "shinobiarts-legweights",
+			"categoryCode": "armorlegs"
+		},
+		"protectionModifiers": {
+			"relativeProtection": 0.05,
+			"flatDamageReduction": 0,
+			"protectionTier": 0
+		},
+		"statModifiers": {
+			"walkSpeed": -0.12,
+			"hungerrate": 0.1
+		}
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		],
+		"clothing": [
+			"*"
+		]
+	},
+	"guiTransform": {
+		"translation": {
+			"x": 1,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": -26,
+			"y": -46,
+			"z": -180
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.37,
+			"z": 0.53
+		},
+		"scale": 2.14
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -0.7,
+			"y": -0.6,
+			"z": -0.4
+		},
+		"rotation": {
+			"x": 95,
+			"y": -20,
+			"z": -91
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.7,
+			"z": 0.5
+		},
+		"scale": 0.74
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": 90
+		},
+		"origin": {
+			"x": 0.34,
+			"y": 0.3,
+			"z": 0.5
+		},
+		"scale": 3.1
+	}
+}

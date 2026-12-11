@@ -1,0 +1,109 @@
+{
+	"code": "kagehat",
+	"class": "ShinobiKageHat",
+	"behaviors": [
+		{
+			"name": "Wearable"
+		}
+	],
+	"shape": {
+		"base": "shinobiarts:entity/clothing/kagehat"
+	},
+	"textures": {
+		"seraph": {
+			"base": "game:block/transparent"
+		},
+		"kagecone": {
+			"base": "shinobiarts:entity/clothing/kagehat-cone"
+		},
+		"kagepanel": {
+			"base": "shinobiarts:entity/clothing/kagehat-panel"
+		},
+		"kageveil": {
+			"base": "shinobiarts:entity/clothing/kagehat-veil"
+		},
+		"kageclip": {
+			"base": "shinobiarts:entity/clothing/kagehat-clip"
+		}
+	},
+	"storageFlags": 128,
+	"maxstacksize": 1,
+	"attributes": {
+		"clothescategory": "head",
+		"wearableAttachment": true,
+		"warmth": 0.5,
+		"rainProtectionPerc": 0.9,
+		"disableElements": [
+			"hoodshoulder",
+			"hoodupperover"
+		],
+		"keepElements": [
+			"hoodtight"
+		]
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		],
+		"clothing": [
+			"*"
+		]
+	},
+	"guiTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 19
+		},
+		"rotation": {
+			"x": 174,
+			"y": -45,
+			"z": 23
+		},
+		"origin": {
+			"x": 0.52,
+			"y": 1.72,
+			"z": 0.5
+		},
+		"scale": 1.6
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -0.93,
+			"y": -3.1,
+			"z": -0.6
+		},
+		"rotation": {
+			"x": -115,
+			"y": -90,
+			"z": 26
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 1.5,
+			"z": 0.5
+		},
+		"scale": 0.55
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0,
+			"z": 0.5
+		},
+		"scale": 2.5
+	}
+}

@@ -1,0 +1,151 @@
+{
+	"code": "fumashuriken",
+	"class": "ShinobiNinjaTool",
+	"variantgroups": [
+		{
+			"code": "metal",
+			"states": [
+				"copper",
+				"tinbronze",
+				"bismuthbronze",
+				"blackbronze",
+				"iron",
+				"meteoriciron",
+				"steel"
+			]
+		}
+	],
+	"maxstacksize": 4,
+	"storageFlags": 513,
+	"attributes": {
+		"ninjaTool": "fuma",
+		"thrownEntity": "shinobiarts:thrownfuma-{metal}",
+		"thrownDamageByType": {
+			"fumashuriken-copper": 5.0,
+			"fumashuriken-tinbronze": 6.0,
+			"fumashuriken-bismuthbronze": 5.8,
+			"fumashuriken-blackbronze": 6.5,
+			"fumashuriken-iron": 7.0,
+			"fumashuriken-meteoriciron": 7.3,
+			"fumashuriken-steel": 7.5
+		},
+		"damageTierByType": {
+			"fumashuriken-copper": 2,
+			"fumashuriken-tinbronze": 3,
+			"fumashuriken-bismuthbronze": 3,
+			"fumashuriken-blackbronze": 3,
+			"fumashuriken-iron": 4,
+			"fumashuriken-meteoriciron": 4,
+			"fumashuriken-steel": 5
+		},
+		"handbook": {
+			"groupBy": [
+				"fumashuriken-*"
+			]
+		}
+	},
+	"behaviorsByType": {
+		"@fumashuriken-(iron|meteoriciron|steel)": [
+			{
+				"name": "Quenchable",
+				"properties": {
+					"metalVariantgroupCode": "metal"
+				}
+			},
+			{
+				"name": "Buffable"
+			}
+		],
+		"*": [
+			{
+				"name": "Buffable"
+			}
+		]
+	},
+	"shape": {
+		"base": "shinobiarts:item/ninjatools/fumashuriken"
+	},
+	"textures": {
+		"metal": {
+			"base": "game:block/metal/ingot/{metal}"
+		},
+		"edge": {
+			"base": "game:block/metal/ingot/{metal}"
+		}
+	},
+	"tooltierByType": {
+		"fumashuriken-copper": 2,
+		"fumashuriken-tinbronze": 3,
+		"fumashuriken-bismuthbronze": 3,
+		"fumashuriken-blackbronze": 3,
+		"fumashuriken-iron": 4,
+		"fumashuriken-meteoriciron": 4,
+		"fumashuriken-steel": 5
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		],
+		"tools": [
+			"*"
+		]
+	},
+	"guiTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 75,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.06,
+			"z": 0.5
+		},
+		"scale": 1.9,
+		"rotate": true
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -0.984,
+			"y": -0.139,
+			"z": -0.6
+		},
+		"rotation": {
+			"x": 90,
+			"y": -165,
+			"z": -180
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.0625,
+			"z": 0.5
+		},
+		"scale": 0.8
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0,
+			"z": 0.5
+		},
+		"scale": 2.8
+	}
+}

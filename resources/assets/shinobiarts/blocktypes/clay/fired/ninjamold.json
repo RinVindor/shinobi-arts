@@ -1,0 +1,336 @@
+{
+ "code": "ninjamold",
+ "class": "BlockToolMold",
+ "entityClass": "ToolMold",
+ "behaviors": [
+  {
+   "name": "Lockable"
+  },
+  {
+   "name": "UnstableFalling"
+  }
+ ],
+ "entityBehaviors": [
+  {
+   "name": "TemperatureSensitive"
+  }
+ ],
+ "variantgroups": [
+  {
+   "code": "color",
+   "states": [
+    "blue",
+    "fire",
+    "black",
+    "brown",
+    "cream",
+    "earthyorange",
+    "gray",
+    "orange",
+    "red",
+    "tan"
+   ]
+  },
+  {
+   "code": "materialtype",
+   "states": [
+    "fired"
+   ]
+  },
+  {
+   "code": "tooltype",
+   "states": [
+    "shuriken",
+    "kunaiblade",
+    "senbon",
+    "fumashuriken"
+   ]
+  }
+ ],
+ "shape": {
+  "base": "shinobiarts:block/clay/ninjamold/{tooltype}"
+ },
+ "textures": {
+  "floor": {
+   "base": "game:block/clay/hardened/{color}"
+  },
+  "other": {
+   "base": "game:block/clay/hardened/{color}"
+  }
+ },
+ "attributes": {
+  "reinforcable": true,
+  "shatteredShape": {
+   "base": "game:block/clay/mold/shattered-ingot"
+  },
+  "onTongTransform": {
+   "translation": {
+    "x": -1.7,
+    "y": -1.3,
+    "z": -0.57
+   },
+   "rotation": {
+    "x": 98,
+    "y": 16,
+    "z": 3
+   },
+   "scale": 0.55
+  },
+  "onMetalTongTransform": {
+   "translation": {
+    "x": -2.1,
+    "y": -0.19,
+    "z": -1
+   },
+   "rotation": {
+    "x": 180,
+    "y": 7,
+    "z": 4
+   },
+   "origin": {
+    "x": 0.5,
+    "y": 0,
+    "z": 0.5
+   },
+   "scale": 0.55
+  },
+  "handbook": {
+   "groupBy": [
+    "ninjamold-*-{materialtype}-{tooltype}"
+   ]
+  }
+ },
+ "attributesByType": {
+  "ninjamold-*-fired-shuriken": {
+   "requiredUnits": 100,
+   "fillHeight": 1,
+   "moldrackable": true,
+   "onmoldrackTransform": {
+    "rotation": {
+     "z": 90
+    }
+   },
+   "fillQuadsByLevel": [
+    {
+     "x1": 4,
+     "z1": 3,
+     "x2": 13,
+     "z2": 13
+    }
+   ],
+   "drop": {
+    "type": "item",
+    "code": "shinobiarts:shuriken-{metal}",
+    "quantity": 4
+   }
+  },
+  "ninjamold-*-fired-kunaiblade": {
+   "requiredUnits": 100,
+   "fillHeight": 1,
+   "moldrackable": true,
+   "onmoldrackTransform": {
+    "rotation": {
+     "z": 90
+    }
+   },
+   "fillQuadsByLevel": [
+    {
+     "x1": 6,
+     "z1": 1,
+     "x2": 11,
+     "z2": 15
+    }
+   ],
+   "drop": {
+    "type": "item",
+    "code": "shinobiarts:kunaiblade-{metal}",
+    "quantity": 1
+   }
+  },
+  "ninjamold-*-fired-senbon": {
+   "requiredUnits": 100,
+   "fillHeight": 1,
+   "moldrackable": true,
+   "onmoldrackTransform": {
+    "rotation": {
+     "z": 90
+    }
+   },
+   "fillQuadsByLevel": [
+    {
+     "x1": 2,
+     "z1": 2,
+     "x2": 15,
+     "z2": 15
+    }
+   ],
+   "drop": {
+    "type": "item",
+    "code": "shinobiarts:senbon-{metal}",
+    "quantity": 14
+   }
+  },
+  "ninjamold-*-fired-fumashuriken": {
+   "requiredUnits": 200,
+   "fillHeight": 1,
+   "moldrackable": true,
+   "onmoldrackTransform": {
+    "rotation": {
+     "z": 90
+    }
+   },
+   "fillQuadsByLevel": [
+    {
+     "x1": 1,
+     "z1": 1,
+     "x2": 15,
+     "z2": 15
+    }
+   ],
+   "drop": {
+    "type": "item",
+    "code": "shinobiarts:fumashuriken-{metal}",
+    "quantity": 1
+   }
+  }
+ },
+ "blockmaterial": "Ceramic",
+ "replaceable": 700,
+ "resistance": 1.5,
+ "maxStackSize": 8,
+ "lightAbsorption": 0,
+ "sounds": {
+  "walk": "game:walk/stone"
+ },
+ "collisionboxByType": {
+  "*-shuriken": {
+   "x1": 0.125,
+   "y1": 0,
+   "z1": 0.125,
+   "x2": 0.8125,
+   "y2": 0.125,
+   "z2": 0.875
+  },
+  "*-kunaiblade": {
+   "x1": 0.25,
+   "y1": 0,
+   "z1": 0.0,
+   "x2": 0.6875,
+   "y2": 0.125,
+   "z2": 1.0
+  },
+  "*-senbon": {
+   "x1": 0.0,
+   "y1": 0,
+   "z1": 0.0,
+   "x2": 0.9375,
+   "y2": 0.125,
+   "z2": 0.9375
+  },
+  "*-fumashuriken": {
+   "x1": 0.0,
+   "y1": 0,
+   "z1": 0.0,
+   "x2": 1.0,
+   "y2": 0.125,
+   "z2": 1.0
+  }
+ },
+ "selectionboxByType": {
+  "*-shuriken": {
+   "x1": 0.125,
+   "y1": 0,
+   "z1": 0.125,
+   "x2": 0.8125,
+   "y2": 0.125,
+   "z2": 0.875
+  },
+  "*-kunaiblade": {
+   "x1": 0.25,
+   "y1": 0,
+   "z1": 0.0,
+   "x2": 0.6875,
+   "y2": 0.125,
+   "z2": 1.0
+  },
+  "*-senbon": {
+   "x1": 0.0,
+   "y1": 0,
+   "z1": 0.0,
+   "x2": 0.9375,
+   "y2": 0.125,
+   "z2": 0.9375
+  },
+  "*-fumashuriken": {
+   "x1": 0.0,
+   "y1": 0,
+   "z1": 0.0,
+   "x2": 1.0,
+   "y2": 0.125,
+   "z2": 1.0
+  }
+ },
+ "sideopaque": {
+  "all": false
+ },
+ "sidesolid": {
+  "all": false
+ },
+ "guiTransform": {
+  "translation": {
+   "x": 0,
+   "y": 3,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.5,
+   "y": 0.0625,
+   "z": 0.5
+  },
+  "scale": 1.33
+ },
+ "tpHandTransform": {
+  "translation": {
+   "x": -1,
+   "y": -0.6,
+   "z": -1.05
+  },
+  "rotation": {
+   "x": -87,
+   "y": 9,
+   "z": 4
+  },
+  "origin": {
+   "x": 0.5,
+   "y": 0.125,
+   "z": 0.5
+  },
+  "scale": 0.5
+ },
+ "groundTransform": {
+  "translation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "rotation": {
+   "x": 0,
+   "y": -45,
+   "z": 0
+  },
+  "origin": {
+   "x": 0.5,
+   "y": 0,
+   "z": 0.5
+  },
+  "scale": 2.2
+ },
+ "creativeinventory": {
+  "general": [
+   "*"
+  ],
+  "construction": [
+   "*"
+  ]
+ }
+}

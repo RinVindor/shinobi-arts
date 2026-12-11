@@ -1,0 +1,56 @@
+{
+	code: "summonsnake",
+	class: "ShinobiSummon",
+	variantgroups: [
+		{ code: "size", states: ["small", "medium", "large"] }
+	],
+	hitboxSizeByType: {
+		"*-small": { x: 0.5, y: 0.35 },
+		"*-medium": { x: 0.9, y: 0.55 },
+		"*-large": { x: 1.8, y: 1.1 }
+	},
+	eyeHeightByType: {
+		"*-small": 0.2,
+		"*-medium": 0.4,
+		"*-large": 0.9
+	},
+	drops: [],
+	client: {
+		renderer: "Shape",
+		shape: { base: "shinobiarts:entity/summon/snake" },
+		sizeByType: {
+			"*-small": 0.5,
+			"*-medium": 1.0,
+			"*-large": 2.2
+		},
+		textures: {
+			"skin": { base: "shinobiarts:entity/summon/snake-skin" },
+			"belly": { base: "shinobiarts:entity/summon/snake-belly" },
+			"eye": { base: "shinobiarts:entity/summon/snake-eye" },
+			"tongue": { base: "shinobiarts:entity/summon/snake-tongue" }
+		},
+		behaviors: [
+			{ code: "repulseagents" },
+			{ code: "controlledphysics", stepHeight: 1.1 },
+			{ code: "interpolateposition" }
+		],
+		animations: [
+			{ code: "idle", animation: "idle", blendMode: "Average", triggeredBy: { defaultAnim: true } },
+			{ code: "move", animation: "move", animationSpeed: 1.4, blendMode: "Average" },
+			{ code: "attack", animation: "attack", animationSpeed: 1.6, blendMode: "Add", weight: 10 }
+		]
+	},
+	server: {
+		behaviors: [
+			{ code: "repulseagents" },
+			{ code: "controlledphysics", stepHeight: 1.1 },
+			{
+				code: "health",
+				currenthealth: 10,
+				maxhealth: 10
+			},
+			{ code: "floatupwhenstuck" }
+		]
+	},
+	sounds: {}
+}

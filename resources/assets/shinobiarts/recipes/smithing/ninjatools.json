@@ -1,0 +1,152 @@
+[
+	{
+		"ingredient": {
+			"type": "item",
+			"code": "game:ingot-*",
+			"name": "metal",
+			"allowedVariants": [
+				"copper",
+				"tinbronze",
+				"bismuthbronze",
+				"blackbronze",
+				"iron",
+				"meteoriciron",
+				"steel"
+			]
+		},
+		"pattern": [
+			[
+				"_________##_____",
+				"##______####____",
+				"#_##############",
+				"##______####____",
+				"_________##_____"
+			]
+		],
+		"name": "Kunai blade",
+		"code": "kunaiblade-{metal}",
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:kunaiblade-{metal}"
+		}
+	},
+	{
+		"ingredient": {
+			"type": "item",
+			"code": "game:ingot-*",
+			"name": "metal",
+			"allowedVariants": [
+				"copper",
+				"tinbronze",
+				"bismuthbronze",
+				"blackbronze",
+				"iron",
+				"meteoriciron",
+				"steel"
+			]
+		},
+		"pattern": [
+			[
+				"_#_____#__",
+				"_###___###",
+				"###___###_",
+				"__#_____#_",
+				"__________",
+				"_#_____#__",
+				"_###___###",
+				"###___###_",
+				"__#_____#_"
+			]
+		],
+		"name": "4 Shuriken",
+		"code": "4shuriken-{metal}",
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:shuriken-{metal}",
+			"stacksize": 4
+		}
+	},
+	{
+		"ingredient": {
+			"type": "item",
+			"code": "game:ingot-*",
+			"name": "metal",
+			"allowedVariants": [
+				"copper",
+				"tinbronze",
+				"bismuthbronze",
+				"blackbronze",
+				"iron",
+				"meteoriciron",
+				"steel"
+			]
+		},
+		"pattern": [
+			[
+				"#####",
+				"_____",
+				"#####",
+				"_____",
+				"#####",
+				"_____",
+				"#####",
+				"_____",
+				"#####",
+				"_____",
+				"#####",
+				"_____",
+				"#####",
+				"_____",
+				"#####"
+			]
+		],
+		"name": "16 Senbon",
+		"code": "16senbon-{metal}",
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:senbon-{metal}",
+			"stacksize": 16
+		}
+	},
+	{
+		"ingredient": {
+			"type": "item",
+			"code": "game:ingot-*",
+			"name": "metal",
+			"allowedVariants": [
+				"copper",
+				"tinbronze",
+				"bismuthbronze",
+				"blackbronze",
+				"iron",
+				"meteoriciron",
+				"steel"
+			]
+		},
+		"pattern": [
+			[
+				"________##_____",
+				"_______##______",
+				"______###______",
+				"______###______",
+				"______##_______",
+				"#______#_______",
+				"####__###_###__",
+				"_######_######_",
+				"__###_###__####",
+				"_______#______#",
+				"_______##______",
+				"______###______",
+				"______###______",
+				"______##_______",
+				"_____##________"
+			]
+		],
+		"name": "Fuma shuriken",
+		"code": "fumashuriken-{metal}",
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:fumashuriken-{metal}"
+		}
+	}
+]

@@ -1,0 +1,141 @@
+{
+	"code": "shinobirobe",
+	"variantgroups": [
+		{
+			"code": "style",
+			"states": [
+				"akatsuki",
+				"hokage",
+				"kazekage",
+				"mizukage",
+				"raikage",
+				"tsuchikage",
+				"hyuuga",
+				"aburame"
+			]
+		}
+	],
+	"behaviors": [
+		{
+			"name": "Wearable"
+		}
+	],
+	"shapeByType": {
+		"@.*-(akatsuki|aburame)": {
+			"base": "game:entity/humanoid/seraph/clothing/shoulder/longsleeve",
+			"overlays": [
+				{
+					"base": "game:entity/humanoid/seraph/clothing/shoulder/collar-cape-hood-full"
+				}
+			]
+		},
+		"*": {
+			"base": "game:entity/humanoid/seraph/clothing/shoulder/longsleeve",
+			"overlays": [
+				{
+					"base": "game:entity/humanoid/seraph/clothing/shoulder/collar-cape-hood-fancy"
+				}
+			]
+		}
+	},
+	"textures": {
+		"seraph": {
+			"base": "game:block/transparent"
+		},
+		"shouldertexture": {
+			"base": "shinobiarts:entity/clothing/robe-{style}"
+		},
+		"shirt": {
+			"base": "shinobiarts:entity/clothing/robe-{style}"
+		}
+	},
+	"storageFlags": 128,
+	"attributes": {
+		"clothescategory": "shoulder",
+		"wearableAttachment": true,
+		"warmth": 2,
+		"handbook": {
+			"groupBy": [
+				"shinobirobe-*"
+			]
+		}
+	},
+	"attributesByType": {
+		"*-akatsuki": {
+			"clothescategory": "shoulder",
+			"wearableAttachment": true,
+			"warmth": 2,
+			"rainProtectionPerc": 0.6,
+			"handbook": {
+				"groupBy": [
+					"shinobirobe-*"
+				]
+			}
+		},
+		"*": {
+			"clothescategory": "shoulder",
+			"wearableAttachment": true,
+			"warmth": 2,
+			"handbook": {
+				"groupBy": [
+					"shinobirobe-*"
+				]
+			}
+		}
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		],
+		"clothing": [
+			"*"
+		]
+	},
+	"guiTransform": {
+		"rotation": {
+			"x": -178,
+			"y": -65,
+			"z": 10
+		},
+		"origin": {
+			"x": 0.43,
+			"y": 1.1,
+			"z": 0.5
+		},
+		"scale": 1.69
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -0.3,
+			"y": -0.9,
+			"z": -0.7
+		},
+		"rotation": {
+			"x": -71,
+			"y": 180,
+			"z": 83
+		},
+		"scale": 0.55
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0.05,
+			"y": 0.05,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": -87
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.5,
+			"z": 0.5299
+		},
+		"scale": 4
+	}
+}

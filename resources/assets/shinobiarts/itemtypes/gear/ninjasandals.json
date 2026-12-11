@@ -1,0 +1,108 @@
+{
+	"code": "ninjasandals",
+	"variantgroups": [
+		{
+			"code": "color",
+			"states": [
+				"blue",
+				"black"
+			]
+		}
+	],
+	"behaviors": [
+		{
+			"name": "Wearable"
+		}
+	],
+	"shape": {
+		"base": "game:entity/humanoid/seraph/clothing/foot/strawsandals"
+	},
+	"textures": {
+		"seraph": {
+			"base": "game:block/transparent"
+		},
+		"straw-sandals": {
+			"base": "shinobiarts:entity/gear/sandals-{color}"
+		}
+	},
+	"storageFlags": 128,
+	"attributes": {
+		"clothescategory": "foot",
+		"wearableAttachment": true,
+		"warmth": 1,
+		"statModifiers": {
+			"walkSpeed": 0.03
+		},
+		"handbook": {
+			"groupBy": [
+				"ninjasandals-*"
+			]
+		}
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		],
+		"clothing": [
+			"*"
+		]
+	},
+	"guiTransform": {
+		"translation": {
+			"x": 2,
+			"y": 0,
+			"z": 18
+		},
+		"rotation": {
+			"x": 152,
+			"y": -118,
+			"z": -3
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.29,
+			"z": 0.55
+		},
+		"scale": 2.2,
+		"rotate": false
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -0.61,
+			"y": -0.67,
+			"z": -0.92
+		},
+		"rotation": {
+			"x": 48,
+			"y": 88,
+			"z": 133
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.5,
+			"z": 0.5
+		},
+		"scale": 0.83
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0.05,
+			"y": 0.02,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0,
+			"z": 0.5
+		},
+		"scale": 3.11
+	}
+}

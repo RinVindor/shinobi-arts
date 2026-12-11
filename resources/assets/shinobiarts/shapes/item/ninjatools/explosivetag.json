@@ -1,0 +1,82 @@
+{
+ "editor": {
+  "allAngles": false,
+  "entityTextureMode": false
+ },
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "paper": "shinobiarts:item/ninjatools/tag"
+ },
+ "elements": [
+  {
+   "name": "paper",
+   "from": [
+    3,
+    0.95,
+    6.25
+   ],
+   "to": [
+    13,
+    1.05,
+    9.75
+   ],
+   "faces": {
+    "up": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      16,
+      6
+     ]
+    },
+    "down": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      16,
+      6
+     ]
+    },
+    "north": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      10,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      10,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      3.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "#paper",
+     "uv": [
+      0,
+      0,
+      3.5,
+      0.5
+     ]
+    }
+   }
+  }
+ ]
+}

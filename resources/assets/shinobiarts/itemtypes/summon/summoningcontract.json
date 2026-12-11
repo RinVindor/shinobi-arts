@@ -1,0 +1,42 @@
+{
+	"code": "summoningcontract",
+	"class": "ShinobiSummoningContract",
+	"variantgroups": [
+		{ "code": "animal", "states": [ "snake" ] }
+	],
+	"maxstacksize": 1,
+	"storageFlags": 257,
+	"shape": { "base": "shinobiarts:item/gear/techniquescroll" },
+	"texturesByType": {
+		"*-snake": { "band": { "base": "shinobiarts:item/gear/band-contract-snake" } }
+	},
+	"creativeinventory": {
+		"general": [ "*" ],
+		"items": [ "*" ]
+	},
+	"guiTransform": {
+		"translation": { "x": 0, "y": 0, "z": 0 },
+		"rotation": { "x": -22, "y": 45, "z": 0 },
+		"origin": { "x": 0.5, "y": 0.1, "z": 0.5 },
+		"scale": 2.6,
+		"rotate": true
+	},
+	"fpHandTransform": {
+		"translation": { "x": 0, "y": 0.2, "z": 0 },
+		"rotation": { "x": 0, "y": 90, "z": 0 },
+		"origin": { "x": 0.5, "y": 0.1, "z": 0.5 },
+		"scale": 1.6
+	},
+	"tpHandTransform": {
+		"translation": { "x": -0.8, "y": -0.15, "z": -0.6 },
+		"rotation": { "x": 0, "y": 90, "z": 0 },
+		"origin": { "x": 0.5, "y": 0.1, "z": 0.5 },
+		"scale": 0.7
+	},
+	"groundTransform": {
+		"translation": { "x": 0, "y": 0, "z": 0 },
+		"rotation": { "x": 0, "y": 0, "z": 0 },
+		"origin": { "x": 0.5, "y": 0, "z": 0.5 },
+		"scale": 3
+	}
+}

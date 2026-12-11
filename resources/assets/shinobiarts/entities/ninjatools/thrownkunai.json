@@ -1,0 +1,69 @@
+{
+	"code": "thrownkunai",
+	"class": "EntityProjectile",
+	"variantgroups": [
+		{
+			"code": "metal",
+			"states": [
+				"copper",
+				"tinbronze",
+				"bismuthbronze",
+				"blackbronze",
+				"iron",
+				"meteoriciron",
+				"steel"
+			]
+		}
+	],
+	"tags": [
+		"inanimate",
+		"projectile"
+	],
+	"hitboxSize": {
+		"x": 0.125,
+		"y": 0.125
+	},
+	"attributes": {
+		"isProjectile": true
+	},
+	"client": {
+		"renderer": "Shape",
+		"shape": {
+			"base": "shinobiarts:item/ninjatools/kunai"
+		},
+		"textures": {
+			"metal": {
+				"base": "game:block/metal/ingot/{metal}"
+			},
+			"edge": {
+				"base": "game:block/metal/ingot/{metal}"
+			}
+		},
+		"behaviors": [
+			{
+				"code": "passivephysics",
+				"groundDragFactor": 1,
+				"airDragFactor": 0.25,
+				"gravityFactor": 0.75
+			},
+			{
+				"code": "interpolateposition"
+			}
+		]
+	},
+	"server": {
+		"behaviors": [
+			{
+				"code": "passivephysics",
+				"groundDragFactor": 1,
+				"airDragFactor": 0.25,
+				"gravityFactor": 0.75
+			},
+			{
+				"code": "despawn",
+				"minSeconds": 1800
+			}
+		]
+	},
+	"sounds": {}
+}

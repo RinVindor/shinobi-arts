@@ -1,0 +1,355 @@
+{
+	"code": "claymask",
+	"class": "ShinobiClayMask",
+	"variantgroups": [
+		{
+			"code": "state",
+			"states": [
+				"raw",
+				"fired"
+			]
+		},
+		{
+			"code": "style",
+			"states": [
+				"faceless",
+				"boar",
+				"dog",
+				"hunterweasel",
+				"kirakitsune",
+				"owl",
+				"root",
+				"sparrow",
+				"weasel",
+				"wolf"
+			]
+		}
+	],
+	"behaviorsByType": {
+		"*-fired-*": [
+			{
+				"name": "Wearable"
+			},
+			{
+				"name": "GroundStorable",
+				"properties": {
+					"layout": "Quadrants",
+					"placeRemoveSound": "game:sounds/block/ceramicplace",
+					"collisionBox": {
+						"x1": 0,
+						"y1": 0,
+						"z1": 0,
+						"x2": 1,
+						"y2": 0.125,
+						"z2": 1
+					}
+				}
+			}
+		],
+		"*-raw-*": [
+			{
+				"name": "GroundStorable",
+				"properties": {
+					"layout": "Quadrants",
+					"placeRemoveSound": "game:sounds/block/ceramicplace",
+					"collisionBox": {
+						"x1": 0,
+						"y1": 0,
+						"z1": 0,
+						"x2": 1,
+						"y2": 0.125,
+						"z2": 1
+					}
+				}
+			}
+		]
+	},
+	"texturesByType": {
+		"*-raw-*": {
+			"mask": {
+				"base": "shinobiarts:entity/gear/claymask-raw"
+			}
+		},
+		"*-fired-*": {
+			"seraph": {
+				"base": "game:block/transparent"
+			},
+			"mask": {
+				"base": "shinobiarts:entity/gear/claymask-blank"
+			},
+			"back": {
+				"base": "shinobiarts:entity/gear/claymask-back"
+			}
+		}
+	},
+	"storageFlags": 128,
+	"maxstacksize": 1,
+	"attributesByType": {
+		"*-fired-*": {
+			"clothescategory": "face",
+			"wearableAttachment": true,
+			"warmth": 0.25,
+			"disableElements": [],
+			"handbook": {
+				"groupBy": [
+					"claymask-fired-*"
+				]
+			},
+			"displaycaseable": true,
+			"shelvable": true,
+			"groundStorageTransform": {
+				"translation": {
+					"x": 0,
+					"y": 0,
+					"z": 0
+				},
+				"rotation": {
+					"x": 0,
+					"y": 90,
+					"z": 0
+				},
+				"origin": {
+					"x": 0.5,
+					"y": 0,
+					"z": 0.5
+				},
+				"scale": 1
+			}
+		},
+		"*-raw-*": {
+			"handbook": {
+				"groupBy": [
+					"claymask-raw-*"
+				]
+			},
+			"beehivekiln": {
+				"0": {
+					"type": "item",
+					"code": "shinobiarts:claymask-fired-{style}"
+				},
+				"1": {
+					"type": "item",
+					"code": "shinobiarts:claymask-fired-{style}"
+				},
+				"2": {
+					"type": "item",
+					"code": "shinobiarts:claymask-fired-{style}"
+				},
+				"3": {
+					"type": "item",
+					"code": "shinobiarts:claymask-fired-{style}"
+				}
+			},
+			"shatteredStack": {
+				"type": "block",
+				"code": "game:clayshattered-singlecenter"
+			},
+			"groundStorageTransform": {
+				"translation": {
+					"x": 0,
+					"y": 0,
+					"z": 0
+				},
+				"rotation": {
+					"x": 0,
+					"y": 90,
+					"z": 0
+				},
+				"origin": {
+					"x": 0.5,
+					"y": 0,
+					"z": 0.5
+				},
+				"scale": 1
+			}
+		}
+	},
+	"combustiblePropsByType": {
+		"*-raw-*": {
+			"meltingPoint": 850,
+			"meltingDuration": 7.5,
+			"smeltingType": "fire",
+			"requiresContainer": false,
+			"smeltedStack": {
+				"type": "item",
+				"code": "shinobiarts:claymask-fired-{style}"
+			}
+		}
+	},
+	"materialDensity": 2000,
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		],
+		"clothing": [
+			"*-fired-*"
+		]
+	},
+	"shapeByType": {
+		"*-raw-*": {
+			"base": "shinobiarts:item/claymask-raw/{style}"
+		},
+		"*-fired-*": {
+			"base": "shinobiarts:entity/gear/claymask/{style}"
+		}
+	},
+	"guiTransformByType": {
+		"*-fired-boar": {
+			"translation": { "x": 0, "y": 0, "z": 0 },
+			"rotation": { "x": 1, "y": -63, "z": 154 },
+			"origin": { "x": 0.273, "y": 1.700, "z": 0.500 },
+			"scale": 3.6
+		},
+		"*-fired-dog": {
+			"translation": { "x": 0, "y": 0, "z": 0 },
+			"rotation": { "x": 1, "y": -63, "z": 154 },
+			"origin": { "x": 0.259, "y": 1.713, "z": 0.500 },
+			"scale": 3.6
+		},
+		"*-fired-faceless": {
+			"translation": { "x": 0, "y": 0, "z": 0 },
+			"rotation": { "x": 1, "y": -63, "z": 154 },
+			"origin": { "x": 0.288, "y": 1.700, "z": 0.500 },
+			"scale": 3.6
+		},
+		"*-fired-hunterweasel": {
+			"translation": { "x": 0, "y": 0, "z": 0 },
+			"rotation": { "x": 1, "y": -63, "z": 154 },
+			"origin": { "x": 0.269, "y": 1.713, "z": 0.500 },
+			"scale": 3.6
+		},
+		"*-fired-kirakitsune": {
+			"translation": { "x": 0, "y": 0, "z": 0 },
+			"rotation": { "x": 1, "y": -63, "z": 154 },
+			"origin": { "x": 0.249, "y": 1.751, "z": 0.500 },
+			"scale": 3.0
+		},
+		"*-fired-owl": {
+			"translation": { "x": 0, "y": 0, "z": 0 },
+			"rotation": { "x": 1, "y": -63, "z": 154 },
+			"origin": { "x": 0.283, "y": 1.700, "z": 0.500 },
+			"scale": 3.6
+		},
+		"*-fired-root": {
+			"translation": { "x": 0, "y": 0, "z": 0 },
+			"rotation": { "x": 1, "y": -63, "z": 154 },
+			"origin": { "x": 0.279, "y": 1.700, "z": 0.500 },
+			"scale": 3.6
+		},
+		"*-fired-sparrow": {
+			"translation": { "x": 0, "y": 0, "z": 0 },
+			"rotation": { "x": 1, "y": -63, "z": 154 },
+			"origin": { "x": 0.254, "y": 1.700, "z": 0.500 },
+			"scale": 3.6
+		},
+		"*-fired-weasel": {
+			"translation": { "x": 0, "y": 0, "z": 0 },
+			"rotation": { "x": 1, "y": -63, "z": 154 },
+			"origin": { "x": 0.254, "y": 1.712, "z": 0.500 },
+			"scale": 3.6
+		},
+		"*-fired-wolf": {
+			"translation": { "x": 0, "y": 0, "z": 0 },
+			"rotation": { "x": 1, "y": -63, "z": 154 },
+			"origin": { "x": 0.264, "y": 1.713, "z": 0.500 },
+			"scale": 3.6
+		},
+		"*-raw-*": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": -50,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.1,
+				"z": 0.5
+			},
+			"scale": 3.2
+		}
+	},
+	"tpHandTransformByType": {
+		"*-fired-*": {
+			"translation": {
+				"x": -0.8,
+				"y": -2.7,
+				"z": -0.9
+			},
+			"rotation": {
+				"x": 51,
+				"y": 149,
+				"z": 42
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 1.5,
+				"z": 0.5
+			},
+			"scale": 0.47
+		},
+		"*-raw-*": {
+			"translation": {
+				"x": -0.6,
+				"y": -0.1,
+				"z": -0.55
+			},
+			"rotation": {
+				"x": -70,
+				"y": 90,
+				"z": 10
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.05,
+				"z": 0.5
+			},
+			"scale": 0.8
+		}
+	},
+	"groundTransformByType": {
+		"*-fired-*": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": -90
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 1.5,
+				"z": 0.5
+			},
+			"scale": 3.0
+		},
+		"*-raw-*": {
+			"translation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 3
+		}
+	}
+}

@@ -1,0 +1,454 @@
+[
+	{
+		"ingredientPattern": "PC",
+		"width": 2,
+		"height": 1,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "game:metalplate-*"
+			},
+			"C": {
+				"type": "item",
+				"code": "game:cloth-blue"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:hitaiate-blue-plain",
+			"quantity": 1
+		},
+		"shapeless": true
+	},
+	{
+		"ingredientPattern": "PC",
+		"width": 2,
+		"height": 1,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "game:metalplate-*"
+			},
+			"C": {
+				"type": "item",
+				"code": "game:cloth-black"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:hitaiate-black-plain",
+			"quantity": 1
+		},
+		"shapeless": true
+	},
+	{
+		"ingredientPattern": "PC",
+		"width": 2,
+		"height": 1,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "game:metalplate-*"
+			},
+			"C": {
+				"type": "item",
+				"code": "game:cloth-red"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:hitaiate-red-plain",
+			"quantity": 1
+		},
+		"shapeless": true
+	},
+	{
+		"ingredientPattern": "LCL,LCL",
+		"width": 3,
+		"height": 2,
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-*"
+			},
+			"C": {
+				"type": "item",
+				"code": "game:cloth-green"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:flakjacket-green",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "LCL,LCL",
+		"width": 3,
+		"height": 2,
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-*"
+			},
+			"C": {
+				"type": "item",
+				"code": "game:cloth-brown"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:flakjacket-tan",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "LCL,LCL",
+		"width": 3,
+		"height": 2,
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-*"
+			},
+			"C": {
+				"type": "item",
+				"code": "game:cloth-gray"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:flakjacket-gray",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "LCL,LCL",
+		"width": 3,
+		"height": 2,
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-*"
+			},
+			"C": {
+				"type": "item",
+				"code": "game:cloth-black"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:flakjacket-black",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "LIL",
+		"width": 3,
+		"height": 1,
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-*"
+			},
+			"I": {
+				"type": "item",
+				"code": "game:ingot-lead"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:legweights",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "LC",
+		"width": 2,
+		"height": 1,
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-*"
+			},
+			"C": {
+				"type": "item",
+				"code": "game:cloth-blue"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:ninjasandals-blue",
+			"quantity": 1
+		},
+		"shapeless": true
+	},
+	{
+		"ingredientPattern": "LC",
+		"width": 2,
+		"height": 1,
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-*"
+			},
+			"C": {
+				"type": "item",
+				"code": "game:cloth-black"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:ninjasandals-black",
+			"quantity": 1
+		},
+		"shapeless": true
+	},
+	{
+		"ingredientPattern": "CC",
+		"width": 2,
+		"height": 1,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-plain"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:armwraps-white",
+			"quantity": 1
+		},
+		"shapeless": true
+	},
+	{
+		"ingredientPattern": "CC",
+		"width": 2,
+		"height": 1,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-white"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:armwraps-white",
+			"quantity": 1
+		},
+		"shapeless": true
+	},
+	{
+		"ingredientPattern": "CC",
+		"width": 2,
+		"height": 1,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-black"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:armwraps-black",
+			"quantity": 1
+		},
+		"shapeless": true
+	},
+	{
+		"ingredientPattern": "CC,CC",
+		"width": 2,
+		"height": 2,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-black"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:shinobicloak-black",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "CC,CC",
+		"width": 2,
+		"height": 2,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-brown"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:shinobicloak-brown",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "CC,CC",
+		"width": 2,
+		"height": 2,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-gray"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:shinobicloak-gray",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "CC,CC",
+		"width": 2,
+		"height": 2,
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:cloth-green"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:shinobicloak-green",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "LTL",
+		"width": 3,
+		"height": 1,
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-*"
+			},
+			"T": {
+				"type": "item",
+				"code": "game:flaxtwine"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:kunaiholster",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "GS",
+		"width": 2,
+		"height": 1,
+		"ingredients": {
+			"G": {
+				"type": "item",
+				"code": "game:grain-*"
+			},
+			"S": {
+				"type": "item",
+				"code": "game:salt"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:pill-soldier",
+			"quantity": 2
+		},
+		"shapeless": true
+	},
+	{
+		"ingredientPattern": "MS",
+		"width": 2,
+		"height": 1,
+		"ingredients": {
+			"M": {
+				"type": "item",
+				"code": "game:redmeat-raw"
+			},
+			"S": {
+				"type": "item",
+				"code": "game:salt"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:pill-blood",
+			"quantity": 2
+		},
+		"shapeless": true
+	},
+	{
+		"ingredientPattern": "HN",
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"ingredients": {
+			"H": {
+				"type": "item",
+				"code": "game:hammer-*",
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"N": {
+				"type": "item",
+				"code": "game:metalnailsandstrips-*"
+			}
+		},
+		"output": {
+			"type": "block",
+			"code": "shinobiarts:makibishi",
+			"quantity": 16
+		}
+	},
+	{
+		"requiresTrait": "shinobiarsenal",
+		"ingredientPattern": "PSC",
+		"width": 3,
+		"height": 1,
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "game:paper-parchment"
+			},
+			"S": {
+				"type": "item",
+				"code": "game:powder-sulfur"
+			},
+			"C": {
+				"type": "item",
+				"code": "game:saltpeter"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:flashbomb",
+			"quantity": 2
+		},
+		"shapeless": true
+	},
+	{
+		"ingredientPattern": "S,F",
+		"width": 1,
+		"height": 2,
+		"shapeless": true,
+		"ingredients": {
+			"S": {
+				"type": "item",
+				"code": "game:stick"
+			},
+			"F": {
+				"type": "item",
+				"code": "game:flaxfibers"
+			}
+		},
+		"output": {
+			"type": "item",
+			"code": "shinobiarts:fudebrush",
+			"quantity": 1
+		}
+	}
+]

@@ -1,0 +1,13 @@
+[
+	{
+		"enabled": true,
+		"code": "shinobi",
+		"traits": [ "chakravessel", "academytrained", "shinobiarsenal", "leanframe", "unarmouredstyle" ],
+		"gear": [
+			{ "type": "item", "code": "shinobiarts:shinobishirt-shinobi" },
+			{ "type": "item", "code": "shinobiarts:shinobipants-shinobi" },
+			{ "type": "item", "code": "shinobiarts:ninjasandals-blue" },
+			{ "type": "item", "code": "shinobiarts:armwraps-white" }
+		]
+	}
+]

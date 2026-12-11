@@ -1,0 +1,153 @@
+{
+ "editor": {
+  "backDropShape": "entity/humanoid/seraph",
+  "allAngles": true
+ },
+ "textureWidth": 16,
+ "textureHeight": 16,
+ "textures": {
+  "weights": "shinobiarts:entity/gear/legweights"
+ },
+ "elements": [
+  {
+   "name": "legWeightR",
+   "from": [
+    -0.4,
+    2.4,
+    -0.4
+   ],
+   "to": [
+    4.4,
+    5.2,
+    3.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#weights",
+     "uv": [
+      0,
+      0,
+      16,
+      8
+     ]
+    },
+    "east": {
+     "texture": "#weights",
+     "uv": [
+      0,
+      0,
+      16,
+      8
+     ]
+    },
+    "south": {
+     "texture": "#weights",
+     "uv": [
+      0,
+      0,
+      16,
+      8
+     ]
+    },
+    "west": {
+     "texture": "#weights",
+     "uv": [
+      0,
+      0,
+      16,
+      8
+     ]
+    },
+    "up": {
+     "texture": "#weights",
+     "uv": [
+      0,
+      8,
+      16,
+      16
+     ]
+    },
+    "down": {
+     "texture": "#weights",
+     "uv": [
+      0,
+      8,
+      16,
+      16
+     ]
+    }
+   },
+   "stepParentName": "LowerFootR"
+  },
+  {
+   "name": "legWeightL",
+   "from": [
+    -0.4,
+    2.4,
+    -0.4
+   ],
+   "to": [
+    4.4,
+    5.2,
+    3.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "#weights",
+     "uv": [
+      0,
+      0,
+      16,
+      8
+     ]
+    },
+    "east": {
+     "texture": "#weights",
+     "uv": [
+      0,
+      0,
+      16,
+      8
+     ]
+    },
+    "south": {
+     "texture": "#weights",
+     "uv": [
+      0,
+      0,
+      16,
+      8
+     ]
+    },
+    "west": {
+     "texture": "#weights",
+     "uv": [
+      0,
+      0,
+      16,
+      8
+     ]
+    },
+    "up": {
+     "texture": "#weights",
+     "uv": [
+      0,
+      8,
+      16,
+      16
+     ]
+    },
+    "down": {
+     "texture": "#weights",
+     "uv": [
+      0,
+      8,
+      16,
+      16
+     ]
+    }
+   },
+   "stepParentName": "LowerFootL"
+  }
+ ]
+}

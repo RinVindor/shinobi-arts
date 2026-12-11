@@ -1,0 +1,37 @@
+{
+	"code": "engraversblock",
+	"class": "ShinobiEngraversBlock",
+	"entityClass": "ShinobiEngraversBlock",
+	"shape": { "base": "shinobiarts:block/engraversblock" },
+	"drawtype": "json",
+	"blockmaterial": "Wood",
+	"textures": {
+		"bark": { "base": "game:block/wood/bark/oak" },
+		"wood": { "base": "game:block/wood/debarked/oak" },
+		"metal": { "base": "game:block/metal/ingot/iron" }
+	},
+	"attributes": {
+		"canChisel": false
+	},
+	"sidesolid": { "all": false },
+	"sideopaque": { "all": false },
+	"emitsideao": { "all": false },
+	"lightAbsorption": 0,
+	"resistance": 2,
+	"collisionbox": { "x1": 0.0625, "y1": 0, "z1": 0.0625, "x2": 0.9375, "y2": 0.6875, "z2": 0.9375 },
+	"selectionbox": { "x1": 0.0625, "y1": 0, "z1": 0.0625, "x2": 0.9375, "y2": 0.6875, "z2": 0.9375 },
+	"sounds": {
+		"place": "game:block/planks",
+		"break": "game:block/planks",
+		"hit": "game:block/planks",
+		"walk": "game:walk/wood"
+	},
+	"creativeinventory": {
+		"general": [ "*" ],
+		"decorative": [ "*" ]
+	},
+	"guiTransform": {
+		"origin": { "x": 0.5, "y": 0.35, "z": 0.5 },
+		"scale": 1.2
+	}
+}
