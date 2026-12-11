@@ -2,11 +2,19 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.86.4 (2026-12-11)
+
+- The Sharingan now shows its tomoe. While it is on, a small, faintly glowing crimson disc with black tomoe sits over each pupil, seen by everyone: 1 tomoe at Beginner and Novice, 2 at Apprentice and Adept, 3 at Expert and Master. The eye whites stay white instead of turning red.
+- The Byakugan now shows raised veins beside the eyes, running toward the temples, while it is on, seen by everyone.
+- Handbook: the Clans page describes the Sharingan's and Byakugan's looks and how to test each Sharingan stage.
+- Mod info lists one version again (it had two, so the game and the build disagreed on the version).
+
 ## 0.86.0 (2026-12-11)
 
 - Level-up jutsu offers no longer pop up a window during play. Chat mentions the offer, and it waits under **New technique** at the bottom of the Ninja Arts window's Overview tab with a **Decide** button. Decide later, Escape or the close button keep it waiting there. Joining the world reminds you in chat instead of opening the window.
 - The offer window's **Later** button is now **Decide later**, and its note no longer says you can develop only one jutsu at a time (you can develop several).
 - Handbook: Learning jutsu and Jutsu bar and Ninja Arts window pages describe the above.
+
 ## 0.85.0 (2026-12-11)
 
 - Support for the Japanese Architecture mod (0.9.7). The fixes switch on only when that mod is installed and leave its files untouched:

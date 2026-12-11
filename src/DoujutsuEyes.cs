@@ -12,8 +12,11 @@ namespace ShinobiArts
     /// are kept; only their pixels are recoloured, by drawing the vision's eye texture over the
     /// player's skin each time the game rebuilds it.
     ///
+    /// <see cref="EntityBehaviorDoujutsuFace"/> adds what the skin can't hold: the Sharingan's
+    /// tomoe (1 to 3 by mastery) and the Byakugan's veins around the eyes.
+    ///
     /// Checked twice a second. The skin is rebuilt only when a player's doujutsu turns on or
-    /// off; nothing runs per frame.
+    /// off, and the model only when the tomoe or veins change; nothing runs per frame.
     /// </summary>
     public class DoujutsuEyes : ModSystem
     {
@@ -23,6 +26,7 @@ namespace ShinobiArts
             public EntityBehaviorTexturedClothing Clothing;
             public System.Action<LoadedTexture, TextureAtlasPosition, int> Handler;
             public string Shown;
+            public EntityBehaviorDoujutsuFace Face;
         }
 
         static ShinobiConfig cfg;
@@ -75,6 +79,18 @@ namespace ShinobiArts
                     try { t.Clothing.reloadSkin(); }
                     catch (System.Exception ex) { capi.Logger.Warning("[shinobiarts] Could not redraw eyes: {0}", ex.Message); }
                 }
+
+                string active = want != null ? VisionJutsu.Active(e)?.Code : null;
+                int tomoe = active == VisionJutsu.Sharingan
+                    ? EntityBehaviorDoujutsuFace.TomoeForTier(ProficiencySystem.GetTier(e, VisionJutsu.Sharingan))
+                    : 0;
+                bool veins = active == VisionJutsu.Byakugan;
+                if (t.Face.Tomoe != tomoe || t.Face.Veins != veins)
+                {
+                    t.Face.Tomoe = tomoe;
+                    t.Face.Veins = veins;
+                    e.MarkShapeModified();
+                }
             }
 
             // Players who left or went out of range.
@@ -87,7 +103,9 @@ namespace ShinobiArts
         {
             var clothing = e.GetBehavior<EntityBehaviorTexturedClothing>();
             if (clothing == null) return null;
-            var t = new Tracked { Entity = e, Clothing = clothing };
+            var t = new Tracked { Entity = e, Clothing = clothing, Face = new EntityBehaviorDoujutsuFace(e) };
+            // Last in the list, so the face (added by the skin behaviour) is already on the model.
+            e.AddBehavior(t.Face);
             // Added after the game's own skin parts (eye colour included), so ours draws on top.
             t.Handler = (atlas, pos, subId) => Draw(t, pos);
             clothing.OnReloadSkin += t.Handler;
@@ -98,6 +116,7 @@ namespace ShinobiArts
         static void Untrack(Tracked t)
         {
             if (t?.Clothing != null && t.Handler != null) t.Clothing.OnReloadSkin -= t.Handler;
+            if (t?.Face != null) t.Entity.RemoveBehavior(t.Face);
         }
 
         void Draw(Tracked t, TextureAtlasPosition pos)
