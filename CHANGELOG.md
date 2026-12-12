@@ -2,7 +2,7 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
-## 0.89.1 (2026-12-12)
+## 0.89.3 (2026-12-12)
 
 - Fire and lightning effects no longer show as pale, hard-edged white discs. They are now drawn with normal see-through blending and keep their colour in daylight, with a soft glow.
 - Each fire and lightning jutsu now has its own look in flight instead of the same ball:
