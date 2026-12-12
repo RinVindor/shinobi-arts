@@ -2,6 +2,13 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.89.0 (2026-12-12)
+
+- **New look for fire and lightning bolts.** They are no longer puffs of square particles. Fire bolts are glowing fireballs that leave a trail of soft flames which rise and cool from yellow to deep red, with dark smoke and drifting embers. Lightning bolts are bright orbs in a blue halo, dragging a jagged, crackling arc with side forks and sparks.
+- Fire and lightning impacts flash, throw out a shock ring and, for fire, a bloom of flame and lingering smoke; for lightning, arcs that lash out in all directions. Chain lightning now jumps between targets as a crackling arc.
+- The effects are drawn only while one is on screen, so they cost nothing the rest of the time. Config `JutsuFx` (default on) switches back to the old particles, `JutsuFxMaxParticles` (default 900) caps how many sprites are drawn at once. Chat command `.jutsufx fire`, `lightning` or `chain` shows a test effect only you can see; `.jutsufx off` / `on` switches them for the session.
+- Other natures (water, earth, wind, ice and the rest) keep their particles for now.
+
 ## 0.88.0 (2026-12-12)
 
 - Clones (Bunshin no Jutsu) now copy what you do: walking, running (the ninja run too), jumping, swinging, aiming and hand seals, instead of only walking. Mist Servants, which stay where they were put, still walk on their own.

@@ -113,7 +113,9 @@ PAGES = [
      "Walls and blocks stop the cone: a target you cannot see is not hit.<br><br>"
      "<strong>Nature bloodlines (Kekkei Genkai)</strong><br>"
      "Some bloodlines mix two natures into a release: " + ni("ice") + "Ice (Water + Wind), " + ni("wood") + "Wood (Earth + Water), " + ni("lava") + "Lava (Fire + Earth), " + ni("boil") + "Boil (Fire + Water), " + ni("storm") + "Storm (Lightning + Water), " + ni("scorch") + "Scorch (Fire + Wind) and " + ni("dust") + "Dust (Fire + Wind + Earth). A holder knows its natures without using the level 5 and 13 slots, and gets the release's own beatdown jutsu (also from Ninjutsu level 3): Hyoton: Hyokaimen, Mokuton: Sashiki, Yoton: Yokai, Futton: Komu, Ranton: Raiunkuha, Shakuton: Kajosatsu, Jinton: Genkai Hakuri. For now an admin grants these bloodlines.<br><br>"
-     "Fire beats Wind, Wind beats Lightning, Lightning beats Earth, Earth beats Water, Water beats Fire. A jutsu whose nature beats a player's <strong>first</strong> nature hits them harder.<br>"
+     "Fire beats Wind, Wind beats Lightning, Lightning beats Earth, Earth beats Water, Water beats Fire. A jutsu whose nature beats a player's <strong>first</strong> nature hits them harder.<br><br>"
+     "<strong>How jutsu look</strong><br>"
+     "Fire and lightning bolts are drawn as glowing fireballs with flame trails and smoke, and as lightning orbs dragging crackling arcs, with a flash and a shock ring where they hit. Chain lightning jumps between targets as an arc. Other natures still use particles for now. If many bolts at once cost you frames, lower <strong>JutsuFxMaxParticles</strong> or set <strong>JutsuFx</strong> to false in the mod config. Chat command <strong>.jutsufx fire</strong>, <strong>lightning</strong> or <strong>chain</strong> shows a test effect only you can see.<br>"
      + img("chakra-moulding-senjutsu", 200)),
 
     ("03", "seals", "Shinobi Arts: Hand seals and casting",

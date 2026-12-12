@@ -117,6 +117,12 @@ namespace ShinobiArts
         /// <summary>Water Walking footsteps: height of the rings above the drawn water surface, in blocks (raise it if rings hide under the water, lower it if they float).</summary>
         public float WaterRippleHeightOffset = 0.015f;
 
+        /// <summary>Jutsu effects: draw fire and lightning bolts with soft glowing sprites, trails and arcs instead of the game's square particles (client-side look only).</summary>
+        public bool JutsuFx = true;
+
+        /// <summary>Jutsu effects: most sprites on screen at once; trails thin out as it fills (lower it if many bolts at once cost frames).</summary>
+        public int JutsuFxMaxParticles = 900;
+
         public float TreeClimbingChakraPerSecond = 0.5f;
 
         public float TreeClimbingXpPerSecond = 0.35f;
