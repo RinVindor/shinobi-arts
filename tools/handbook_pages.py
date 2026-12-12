@@ -439,6 +439,10 @@ PAGES = [
      "\u2022 <strong>Half tatami from a rush mat</strong> (rush mat over a plank) can be crafted. The recipe asked for a plank block that doesn't exist, so it never showed.<br>"
      "\u2022 The unfinished <strong>offset Shoji double door</strong> recipe is switched off. It made a door that isn't in the mod and only filled the log with warnings.<br>"
      "\u2022 Resin Lacquer and Dark Resin Lacquer show their names in barrels and buckets.<br><br>"
+     "<strong>Insulated Japanese Architecture</strong> (1.0.16)<br>"
+     "A fork of Japanese Architecture with more wood types. Its walls already seal a room, and it already fixes the offset Shoji double door and the lacquer names. With Shinobi Arts installed:<br>"
+     "\u2022 A <strong>Toro</strong> (stone lantern) recipe makes 1 lantern, not 8.<br>"
+     "\u2022 <strong>Half tatami from a rush mat</strong> (rush mat over a plank) can be crafted.<br><br>"
      "<i>Admins: /shinobi compat lists which of these fixes are active.</i>"),
 
     ("15", "commands", "Shinobi Arts: Command cheat sheet",
