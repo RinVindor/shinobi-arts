@@ -6,7 +6,8 @@ using Vintagestory.API.Common;
 namespace ShinobiArts
 {
     /// <summary>
-    /// Client-side player animations: the hand-seal poses while weaving and the arms-back ninja run while sprinting.
+    /// Client-side player animations: the hand-seal poses while weaving, the arms-back ninja run while sprinting
+    /// forward, the game's unused sidestep and backstep leg cycles, and a held leap pose while airborne.
     /// </summary>
     public class NinjaAnimations : ModSystem, IRenderer
     {
@@ -17,6 +18,30 @@ namespace ShinobiArts
         public const string SealB = "shinobiarts-sealb";
 
         public const string NinjaRun = "shinobiarts-ninjarun";
+
+        public const string LeapPose = "shinobiarts-leappose";
+
+        /// <summary>Leg cycles that exist in the vanilla seraph shape but that the player entity never plays.</summary>
+        public const string WalkBack = "walkback";
+
+        public const string WalkLeft = "walkleft";
+
+        public const string WalkRight = "walkright";
+
+        private static readonly string[] DirectionalAnims = { WalkBack, WalkLeft, WalkRight };
+
+        private static readonly string[] LegElements = { "UpperFootR", "LowerFootR", "UpperFootL", "LowerFootL" };
+
+        /// <summary>Seconds a player must be off the ground before the leap pose starts (small steps and ledges stay as they are).</summary>
+        private const float LeapPoseAirDelay = 0.15f;
+
+        /// <summary>
+        /// Seconds a player must be back on the ground before the leap pose ends. Other players' ground contact is
+        /// guessed from their vertical motion, which reads zero for a moment at the top of a jump.
+        /// </summary>
+        private const float LeapPoseLandDelay = 0.1f;
+
+        private const int TickMs = 50;
 
         private static readonly string[] ArmElements = new string[4] { "UpperArmR", "LowerArmR", "UpperArmL", "LowerArmL" };
 
@@ -40,6 +65,22 @@ namespace ShinobiArts
 
         private AnimationMetaData metaRunFp;
 
+        private AnimationMetaData metaLeap;
+
+        private readonly Dictionary<string, AnimationMetaData> metaDirectional = new Dictionary<string, AnimationMetaData>();
+
+        /// <summary>Per player entity id: seconds airborne, seconds grounded and whether the leap pose is on.</summary>
+        private readonly Dictionary<long, LegState> legStates = new Dictionary<long, LegState>();
+
+        private class LegState
+        {
+            public float AirSeconds;
+
+            public float GroundSeconds;
+
+            public bool Leaping;
+        }
+
         private bool sealing;
 
         private bool nextIsA = true;
@@ -59,7 +100,14 @@ namespace ShinobiArts
             metaB = SealMeta(SealB, 16f);
             metaRun = RunMeta(lean: true);
             metaRunFp = RunMeta(lean: false);
-            api.Event.RegisterGameTickListener(OnRunTick, 100);
+            metaLeap = LegsMeta(LeapPose, 1f, false, 14f, 10f);
+            foreach (string code in DirectionalAnims)
+            {
+                // Same speed basis as the vanilla walk (1.3 x walk speed); the side cycles are twice as long.
+                float speed = code == WalkBack ? 1.3f : 2.6f;
+                metaDirectional[code] = LegsMeta(code, speed, true, 8f, 8f);
+            }
+            api.Event.RegisterGameTickListener(OnRunTick, TickMs);
             api.Event.RegisterRenderer(this, EnumRenderStage.Before, "shinobiarts-fprun");
         }
 
@@ -126,6 +174,34 @@ namespace ShinobiArts
             {
                 meta.ElementWeight[element] = 1f;
                 meta.ElementBlendMode[element] = EnumAnimationBlendMode.Add;
+            }
+            return meta.Init();
+        }
+
+        /// <summary>
+        /// An animation that takes over the legs from walking and sprinting (weight 100) and blends the rest of the body
+        /// lightly, so held-item and arm poses still win.
+        /// </summary>
+        private static AnimationMetaData LegsMeta(string code, float speed, bool mulWithWalkSpeed, float easeIn, float easeOut)
+        {
+            AnimationMetaData meta = new AnimationMetaData
+            {
+                Code = code,
+                Animation = code,
+                AnimationSpeed = speed,
+                MulWithWalkSpeed = mulWithWalkSpeed,
+                EaseInSpeed = easeIn,
+                EaseOutSpeed = easeOut,
+                Weight = 0.5f,
+                BlendMode = EnumAnimationBlendMode.Average,
+                ElementWeight = new Dictionary<string, float>(),
+                ElementBlendMode = new Dictionary<string, EnumAnimationBlendMode>(),
+                ClientSide = true
+            };
+            foreach (string element in LegElements)
+            {
+                meta.ElementWeight[element] = 100f;
+                meta.ElementBlendMode[element] = EnumAnimationBlendMode.Average;
             }
             return meta.Init();
         }
@@ -202,8 +278,9 @@ namespace ShinobiArts
         }
 
         /// <summary>
-        /// Every 100 ms, starts or stops the ninja run on each online player's third-person animator,
-        /// and on the local player's first-person arms when that option is on and the hands are free.
+        /// Every 50 ms, for each online player's third-person animator: starts or stops the ninja run (and the local
+        /// player's first-person run arms when that option is on and the hands are free), the leap pose and the
+        /// sidestep/backstep leg cycles.
         /// </summary>
         private void OnRunTick(float dt)
         {
@@ -214,6 +291,7 @@ namespace ShinobiArts
             }
             bool firstPerson = localPlayer.CameraMode == EnumCameraMode.FirstPerson;
             IPlayer[] onlinePlayers = capi.World.AllOnlinePlayers;
+            if (legStates.Count > onlinePlayers.Length * 2 + 8) legStates.Clear();
             foreach (IPlayer player in onlinePlayers)
             {
                 EntityPlayer playerEntity = player?.Entity;
@@ -223,8 +301,10 @@ namespace ShinobiArts
                     continue;
                 }
                 bool isSelf = player == localPlayer;
+                EntityControls controls = MoveControls(playerEntity, isSelf);
+                UpdateLegs(playerEntity, tpAnim, controls, isSelf, dt);
                 PlayerAnimationManager fpAnim = isSelf ? playerEntity.SelfFpAnimManager : null;
-                bool wantsRun = config.NinjaRunAnimation && WantsNinjaRun(playerEntity, tpAnim, isSelf);
+                bool wantsRun = config.NinjaRunAnimation && WantsNinjaRun(playerEntity, tpAnim, controls, isSelf);
                 bool wantsFpArms = (wantsRun & isSelf & firstPerson) && config.NinjaRunFirstPersonArms
                     && !FpHandsBusy(playerEntity, fpAnim);
                 bool tpRunning = tpAnim.IsAnimationActive(NinjaRun);
@@ -291,15 +371,99 @@ namespace ShinobiArts
         }
 
         /// <summary>
-        /// True while the player sprints on land and alive; the local player does not run while weaving seals.
+        /// The movement keys a player holds. The local player's own controls; for other players, the copy the server
+        /// sends with each position update (their <see cref="EntityAgent.Controls"/> only carry two flags here).
         /// </summary>
-        private bool WantsNinjaRun(EntityPlayer e, PlayerAnimationManager tp, bool isSelf)
+        private static EntityControls MoveControls(EntityPlayer e, bool isSelf)
+        {
+            return isSelf ? e.Controls : e.ServerControls ?? e.Controls;
+        }
+
+        /// <summary>True when the player holds forward and not back: straight ahead or diagonally forward.</summary>
+        private static bool MovingForward(EntityControls controls)
+        {
+            return controls.Forward && !controls.Backward;
+        }
+
+        /// <summary>True while the player is on foot: alive, not swimming, climbing, flying or riding.</summary>
+        private static bool OnFoot(EntityPlayer e, EntityControls controls)
+        {
+            return e.Alive && !e.Swimming && !e.FeetInLiquid && !controls.IsClimbing && !controls.IsFlying
+                && !e.Controls.IsClimbing && e.MountedOn == null;
+        }
+
+        /// <summary>
+        /// The leg animations. Airborne while moving (past <see cref="LeapPoseAirDelay"/>), the legs hold a leap pose
+        /// instead of cycling the walk or sprint; the forward input and jump distance are untouched. On the ground,
+        /// walking or sprinting back or sideways without forward plays the game's own backstep or sidestep cycle.
+        /// </summary>
+        private void UpdateLegs(EntityPlayer e, PlayerAnimationManager tp, EntityControls controls, bool isSelf, float dt)
+        {
+            if (!legStates.TryGetValue(e.EntityId, out LegState state))
+            {
+                state = new LegState();
+                legStates[e.EntityId] = state;
+            }
+            bool onFoot = OnFoot(e, controls);
+            if (e.OnGround || !onFoot)
+            {
+                state.AirSeconds = 0f;
+                state.GroundSeconds += dt;
+            }
+            else
+            {
+                state.AirSeconds += dt;
+                state.GroundSeconds = 0f;
+            }
+            bool moving = controls.TriesToMove;
+            if (!state.Leaping)
+            {
+                state.Leaping = config.LeapPoseAnimation && onFoot && moving && state.AirSeconds >= LeapPoseAirDelay;
+            }
+            else if (!config.LeapPoseAnimation || !onFoot || state.GroundSeconds >= LeapPoseLandDelay)
+            {
+                state.Leaping = false;
+            }
+            SetActive(tp, metaLeap, state.Leaping);
+
+            string directional = null;
+            if (config.DirectionalWalkAnimation && onFoot && moving && !state.Leaping && !controls.Forward
+                && !controls.Sneak && !(isSelf && sealing))
+            {
+                if (controls.Backward) directional = WalkBack;
+                else if (controls.Left && !controls.Right) directional = WalkLeft;
+                else if (controls.Right && !controls.Left) directional = WalkRight;
+            }
+            foreach (string code in DirectionalAnims)
+            {
+                SetActive(tp, metaDirectional[code], code == directional);
+            }
+        }
+
+        private static void SetActive(PlayerAnimationManager tp, AnimationMetaData meta, bool on)
+        {
+            bool active = tp.IsAnimationActive(meta.Code);
+            if (on && !active) tp.StartAnimation(meta);
+            else if (!on && active) tp.StopSelfAnimation(meta.Code);
+        }
+
+        /// <summary>
+        /// True while the player sprints forward on land and alive; the local player does not run while weaving seals.
+        /// Sprinting back or sideways keeps the game's own sprint (or the backstep/sidestep cycle).
+        /// </summary>
+        private bool WantsNinjaRun(EntityPlayer e, PlayerAnimationManager tp, EntityControls controls, bool isSelf)
         {
             if (!e.Alive || e.Swimming || e.FeetInLiquid || e.Controls.IsClimbing)
             {
                 return false;
             }
-            if (!tp.IsAnimationActive("sprint"))
+            if (!MovingForward(controls))
+            {
+                return false;
+            }
+            // The game swaps its sprint for a falling pose on the way down from a jump; a run already going carries on.
+            bool leaping = legStates.TryGetValue(e.EntityId, out LegState state) && state.Leaping;
+            if (!tp.IsAnimationActive("sprint") && !(leaping && controls.Sprint && tp.IsAnimationActive(NinjaRun)))
             {
                 return false;
             }

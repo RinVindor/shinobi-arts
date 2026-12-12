@@ -268,5 +268,69 @@
       ]
     },
     "file": "game:shapes/entity/humanoid/seraph-faceless.json"
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "Shinobi Arts: leap pose",
+      "code": "shinobiarts-leappose",
+      "quantityframes": 30,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Repeat",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": -3,
+              "rotationY": 0,
+              "rotationZ": -55
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 45
+            },
+            "UpperFootL": {
+              "rotationX": 3,
+              "rotationY": 0,
+              "rotationZ": 25
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 75
+            }
+          }
+        },
+        {
+          "frame": 15,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": -3,
+              "rotationY": 0,
+              "rotationZ": -58
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 50
+            },
+            "UpperFootL": {
+              "rotationX": 3,
+              "rotationY": 0,
+              "rotationZ": 27
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 80
+            }
+          }
+        }
+      ]
+    },
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json"
   }
 ]

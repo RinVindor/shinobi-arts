@@ -2,6 +2,12 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.96.1 (2026-12-12)
+
+- **Ninja run only going forward.** The arms-back run now plays only while you sprint forward (straight or diagonally). Sprinting back or sideways uses the normal sprint instead.
+- **Sidestep and backstep legs.** Walking or sprinting back, left or right without forward now plays the game's own backstep and sidestep leg cycles (they are in the player model but the game never used them), instead of a forward stride. Config `DirectionalWalkAnimation`.
+- **Leap pose.** While you are in the air and moving, your legs hold a leap pose (front knee up, back leg trailing) instead of cycling the walk. Holding forward still carries the jump as far as before. A sprint-forward ninja run carries on through the jump. Config `LeapPoseAnimation`.
+
 ## 0.96.0 (2026-12-12)
 
 - **Earth Split hits what you aim at.** Aiming at a creature now splits the ground under its feet. Before, the aim line carried on past the creature's body to the ground far behind it, so the blast usually landed out of reach. Creatures are hit if any part of them stands in the blast.
