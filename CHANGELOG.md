@@ -2,6 +2,14 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.100.0 (2026-12-12)
+
+- **Fire jutsu look like the anime's fire.** New hand-drawn style flames: hard-edged orange and yellow fireballs with swirl curls, curling scraps of flame, thick dark smoke and scorch marks.
+- Fire bolts fly as a rolling ball of flame shedding curling scraps.
+- Fire hits burst into a white-hot flash and a ball of flame that turns into thick dark smoke rolling up, throw flaming scraps, and (near the ground) leave a scorched patch with small flames burning on it for a few seconds.
+- Katon: Gōkakyū rolls out as a wall of fireballs with flames among them, turns into dark smoke at the far end and leaves scorch marks and small flames along the ground under it.
+- These are only the look: setting blocks on fire still follows the server's `FireJutsuIgnitesBlocks` setting.
+
 ## 0.99.4 (2026-12-12)
 
 - **Underground Displacement passes stone and ore from Adept** (was Master). Config `BurrowStoneTier` (config version 8 changes an untouched 5 to 3).
