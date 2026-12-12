@@ -2,9 +2,20 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
-## 0.89.2 (2026-12-12)
+## 0.89.4 (2026-12-12)
 
 - First person: clicking while sprinting (breaking grass, punching, swinging a tool) no longer shows your shoulders and sleeves on both sides of the screen. The ninja run's arms-back pose now steps aside the moment your hands do something, so you see the same hand swing as without the mod, and it comes back once your hands are free. Holding an item while sprinting in first person also keeps the normal held-item view.
+
+## 0.89.3 (2026-12-12)
+
+- Clones (Bunshin no Jutsu) now move in step with you. Their spot came from the server, which arrives a few tenths of a second late, so they started, stopped and turned after you did. Each screen now places them beside you every frame.
+
+## 0.89.1 (2026-12-12)
+
+- Clones (Bunshin no Jutsu) now play every animation exactly as you do, at the same moment. They used to start each animation from the beginning, walk at their own pace, and show some animations (among them parts of the ninja run) in a plain form without your blending, so they fell out of step with you and struck different poses.
+- Clones now turn their body and head the way you do, and look up and down with you.
+- Clones carry your name tag above their heads, as you do for other players, with the same rules: same range, hidden while you sneak, same name colour. Pointing at a clone shows your name instead of "Clone". Mist Servants do too.
+- Handbook: Hand seals and casting page describes Clone.
 
 ## 0.88.0 (2026-12-12)
 

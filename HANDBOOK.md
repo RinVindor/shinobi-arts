@@ -12,7 +12,7 @@ Rule (project instructions): any change to a player-facing feature must update t
 | start | index, first steps |
 | class | ShinobiClass.cs, characterclasses.json, traits.json |
 | chakra | ChakraSystem, meditation, natures (NatureSystem), pills |
-| seals | SealWeaving, HandSeals, ProficiencySystem tiers, toggles, Water Walking footsteps (WaterRipples.cs) |
+| seals | SealWeaving, HandSeals, ProficiencySystem tiers, toggles, Water Walking footsteps (WaterRipples.cs), Clone look and mirroring (AcademyJutsuSystem.cs EntityShadowClone) |
 | window | JutsuHotbar, NinjaArtsMenu (tabs, hotkeys) |
 | skills | SkillSystem, PerkSystem, FuinjutsuPerks |
 | learning | src/Learning/*, techniquescroll, libraries, instructors |
