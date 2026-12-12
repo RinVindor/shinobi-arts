@@ -140,7 +140,7 @@ namespace ShinobiArts
         {
             var e = player.Entity;
             int tier = ProficiencySystem.GetTier(e, AbilitySystem.Kawarimi);
-            float window = Config.KawarimiWindowSeconds + Config.KawarimiWindowPerTier * tier;
+            float window = JutsuMods.KawarimiWindow(Config, e, tier);
             primedUntil[e.EntityId] = sapi.World.ElapsedMilliseconds + (long)(window * 1000);
             // No chat line; the hotbar slot is gold while the substitution is primed.
             e.WatchedAttributes.SetBool(PrimedAttrKey, true);
@@ -249,7 +249,7 @@ namespace ShinobiArts
 
             int count = CloneCountFor(e);
             int tier = ProficiencySystem.GetTier(e, AbilitySystem.Bunshin);
-            float seconds = Config.BunshinSeconds + Config.BunshinSecondsPerTier * tier;
+            float seconds = (Config.BunshinSeconds + Config.BunshinSecondsPerTier * tier) * JutsuMods.DurationMul(e, AbilitySystem.Bunshin);
 
             // Side-by-side and behind, in the caster's own frame.
             var offsets = new[] { new Vec3d(-1.6, 0, 0), new Vec3d(1.6, 0, 0), new Vec3d(0, 0, -1.8) };

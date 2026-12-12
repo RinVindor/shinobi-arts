@@ -491,7 +491,8 @@ namespace ShinobiArts
         }
 
         public float SenseRange(Entity e)
-            => Math.Max(Config.SenseChakraStartRange, SkillSystem.GetLevel(e, "chakracontrol") * Config.SenseChakraRangePerLevel);
+            => Math.Max(Config.SenseChakraStartRange, SkillSystem.GetLevel(e, SkillSystem.ChakraControl) * Config.SenseChakraRangePerLevel)
+               * JutsuMods.ReachMul(e, SenseCode);
 
         SenseResultPacket BuildSense(EntityPlayer e)
         {

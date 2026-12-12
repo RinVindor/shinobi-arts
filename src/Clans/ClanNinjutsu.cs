@@ -170,13 +170,9 @@ namespace ShinobiArts
 
         static float TierShare(Entity e, string code) => Tier(e, code) / (float)(ProficiencySystem.TierNames.Length - 1);
 
+        /// <summary>Chakra Density and the Power perk of the best of the jutsu's natures.</summary>
         static float ElementMul(Entity e, ClanNinjutsuDef d)
-        {
-            int Rank(string perk) => PerkSystem.GetRank(e, perk);
-            string[] natures = d.Bloodline != null ? KekkeiGenkai.NaturesOf(d.Bloodline) : new[] { d.Nature };
-            float best = natures.Where(n => n != null).Select(n => (float)Rank(PerkSystem.ElementPower(n))).DefaultIfEmpty(0f).Max();
-            return 1f + 0.05f * Rank("chakradensity") + 0.1f * best;
-        }
+            => JutsuMods.DamageMul(e, d.Code, d.Bloodline != null ? KekkeiGenkai.NaturesOf(d.Bloodline).FirstOrDefault() : d.Nature);
 
         /// <summary>Main hit damage at the player's mastery (mastery/empower share added; Suikō Sandan only at Master).</summary>
         public static float Damage(ShinobiConfig cfg, Entity e, ClanNinjutsuDef d)
@@ -208,7 +204,7 @@ namespace ShinobiArts
                 "fixed" => s.Range,
                 _ => JutsuRange.CloseBlocks(tier),
             };
-            return r * (1f + 0.2f * PerkSystem.GetRank(e, "longreach"));
+            return r * JutsuMods.ReachMul(e, d.Code);
         }
 
         public static float Length(ShinobiConfig cfg, Entity e, ClanNinjutsuDef d)
@@ -221,7 +217,7 @@ namespace ShinobiArts
             => Stats(cfg, d.Code).ChakraCost * ProficiencySystem.CostMul(e, d.Code) * PerkSystem.BranchCostMul(e, SkillSystem.Ninjutsu);
 
         public static float Cooldown(ShinobiConfig cfg, Entity e, ClanNinjutsuDef d)
-            => Stats(cfg, d.Code).Cooldown * Math.Max(0.2f, 1f - 0.1f * PerkSystem.GetRank(e, "swiftseals"));
+            => Stats(cfg, d.Code).Cooldown * JutsuMods.CooldownMul(e, d.Code);
 
         // ---------------- Registration ----------------
 

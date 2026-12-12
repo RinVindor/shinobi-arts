@@ -108,7 +108,8 @@ namespace ShinobiArts
                 .RegisterMessageType<HengePacket>()
                 .RegisterMessageType<AdminHotbarResetPacket>()
                 .RegisterMessageType<ToggleInUsePacket>()
-                .RegisterMessageType<MindMessagePacket>();
+                .RegisterMessageType<MindMessagePacket>()
+                .RegisterMessageType<DrillPacket>();
         }
 
         /// <summary>Chakra for a charged leap with this server's config.</summary>
@@ -118,13 +119,13 @@ namespace ShinobiArts
         public static float LeapCostFor(ShinobiConfig cfg, Entity e, float strength)
         {
             float perkCut = cfg.EfficientLeapCostCutPerRank * PerkSystem.GetRank(e, PerkSystem.EfficientLeap);
-            return strength * cfg.LeapFullChakraCost * Math.Max(0f, 1f - perkCut) * ProficiencySystem.CostMul(e, ProficiencySystem.Leap) * PerkSystem.BranchCostMul(e, SkillSystem.Taijutsu) /* the Taijutsu Efficiency perk covers leaps */ * ChakraLeaping.LeapCostMul(cfg, e);
+            return strength * cfg.LeapFullChakraCost * Math.Max(0f, 1f - perkCut) * ProficiencySystem.CostMul(e, ProficiencySystem.Leap) * PerkSystem.BranchCostMul(e, SkillSystem.ChakraControl) /* Control Efficiency covers leaps (Chakra Control jutsu) */ * ChakraLeaping.LeapCostMul(cfg, e);
         }
 
         /// <summary>Highest max chakra this player can grow to: the config cap plus perks, declined jutsu and class bonus.</summary>
         public float MaxCap(Entity e)
         {
-            return Config.ChakraMaxCap + Config.DeepReservesMaxPerRank * PerkSystem.GetRank(e, PerkSystem.DeepReserves) + 10f * PerkSystem.GetRank(e, PerkSystem.BoundlessReserves) + JutsuLearning.DeclinedChakra(e) + ShinobiClass.ChakraMaxBonus(e);
+            return Config.ChakraMaxCap + Config.DeepReservesMaxPerRank * PerkSystem.GetRank(e, PerkSystem.DeepReserves) + PerkSystem.BoundlessReservesMax * PerkSystem.GetRank(e, PerkSystem.BoundlessReserves) + PerkSystem.ImprovedChakraPoolMax * PerkSystem.GetRank(e, PerkSystem.ImprovedChakraPool) + JutsuLearning.DeclinedChakra(e) + ShinobiClass.ChakraMaxBonus(e);
         }
 
         /// <summary>Seconds a player must sit still before meditation starts (shortened by Quiet Mind, at least 1).</summary>

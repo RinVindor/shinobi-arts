@@ -103,14 +103,16 @@ namespace ShinobiArts
                * ProficiencySystem.CostMul(e, code) * PerkSystem.BranchCostMul(e, SkillSystem.Ninjutsu);
 
         public static float Cooldown(ShinobiConfig cfg, Entity e, string code)
-            => (code == Kamaitachi ? cfg.KamaitachiCooldown : cfg.IchijinCooldown) * Math.Max(0.2f, 2f - ProficiencySystem.Power(e, code));
+            => (code == Kamaitachi ? cfg.KamaitachiCooldown : cfg.IchijinCooldown) * Math.Max(0.2f, 2f - ProficiencySystem.Power(e, code))
+               * JutsuMods.CooldownMul(e, code);
 
         // ---- Kamaitachi numbers ----
         public static float CutRange(ShinobiConfig cfg, Entity e)
-            => cfg.KamaitachiRange + (cfg.KamaitachiRangeAtMaster - cfg.KamaitachiRange) * Tier01(e, Kamaitachi);
+            => (cfg.KamaitachiRange + (cfg.KamaitachiRangeAtMaster - cfg.KamaitachiRange) * Tier01(e, Kamaitachi))
+               * JutsuMods.ReachMul(e, Kamaitachi) * JutsuMods.AreaMul(e, Kamaitachi);
         public static float CutHalfAngle(ShinobiConfig cfg, Entity e)
             => cfg.KamaitachiHalfAngle + (cfg.KamaitachiHalfAngleAtMaster - cfg.KamaitachiHalfAngle) * Tier01(e, Kamaitachi);
-        public static float CutDamage(ShinobiConfig cfg, Entity e) => cfg.KamaitachiDamage * ProficiencySystem.Power(e, Kamaitachi);
+        public static float CutDamage(ShinobiConfig cfg, Entity e) => cfg.KamaitachiDamage * ProficiencySystem.Power(e, Kamaitachi) * JutsuMods.DamageMul(e, Kamaitachi);
         /// <summary>How many trees one cast fells: 0 below Adept, then KamaitachiTreesAtAdept, +1 per tier above.</summary>
         public static int TreesPerCast(ShinobiConfig cfg, Entity e)
         {
@@ -120,8 +122,8 @@ namespace ShinobiArts
         }
 
         // ---- Ichijin numbers ----
-        public static float GustRange(ShinobiConfig cfg, Entity e) => cfg.IchijinRange * (0.8f + 0.2f * ProficiencySystem.Power(e, Ichijin));
-        public static float GustSeconds(ShinobiConfig cfg, Entity e) => cfg.IchijinSailSeconds * ProficiencySystem.Power(e, Ichijin);
+        public static float GustRange(ShinobiConfig cfg, Entity e) => cfg.IchijinRange * (0.8f + 0.2f * ProficiencySystem.Power(e, Ichijin)) * JutsuMods.ReachMul(e, Ichijin);
+        public static float GustSeconds(ShinobiConfig cfg, Entity e) => cfg.IchijinSailSeconds * ProficiencySystem.Power(e, Ichijin) * JutsuMods.DurationMul(e, Ichijin);
         /// <summary>Gust drive as multiples of a vanilla sailboat's full-sail drive.</summary>
         public static float GustSailPower(ShinobiConfig cfg, Entity e) => cfg.IchijinSailBoost * ProficiencySystem.Power(e, Ichijin);
     }

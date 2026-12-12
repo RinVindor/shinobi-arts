@@ -98,17 +98,18 @@ namespace ShinobiArts
                * ProficiencySystem.CostMul(e, code) * PerkSystem.BranchCostMul(e, SkillSystem.Ninjutsu);
 
         public static float Cooldown(ShinobiConfig cfg, Entity e, string code)
-            => (code == EarthWall ? cfg.EarthWallCooldown : cfg.WaterWaveCooldown) * Math.Max(0.2f, 2f - ProficiencySystem.Power(e, code));
+            => (code == EarthWall ? cfg.EarthWallCooldown : cfg.WaterWaveCooldown) * Math.Max(0.2f, 2f - ProficiencySystem.Power(e, code))
+               * JutsuMods.CooldownMul(e, code);
 
         public static int WallWidth(ShinobiConfig cfg, Entity e) => Math.Max(1, Lerp(cfg.EarthWallWidth, cfg.EarthWallWidthAtMaster, Tier(e, EarthWall)));
         public static int WallHeight(ShinobiConfig cfg, Entity e) => Math.Max(1, Lerp(cfg.EarthWallHeight, cfg.EarthWallHeightAtMaster, Tier(e, EarthWall)));
-        public static float WallSeconds(ShinobiConfig cfg, Entity e) => Math.Max(5f, cfg.EarthWallSeconds * ProficiencySystem.Power(e, EarthWall));
+        public static float WallSeconds(ShinobiConfig cfg, Entity e) => Math.Max(5f, cfg.EarthWallSeconds * ProficiencySystem.Power(e, EarthWall) * JutsuMods.DurationMul(e, EarthWall));
 
         public static int WaveWidth(ShinobiConfig cfg, Entity e) => Math.Max(1, Lerp(cfg.WaterWaveWidth, cfg.WaterWaveWidthAtMaster, Tier(e, WaterWave)));
         public static int WaveHeight(ShinobiConfig cfg, Entity e) => Math.Max(1, Lerp(cfg.WaterWaveHeight, cfg.WaterWaveHeightAtMaster, Tier(e, WaterWave)));
         public static float WaveRange(ShinobiConfig cfg, Entity e)
-            => cfg.WaterWaveRange + (cfg.WaterWaveRangeAtMaster - cfg.WaterWaveRange) * Tier(e, WaterWave);
-        public static float WaveDamage(ShinobiConfig cfg, Entity e) => cfg.WaterWaveDamage * ProficiencySystem.Power(e, WaterWave);
+            => (cfg.WaterWaveRange + (cfg.WaterWaveRangeAtMaster - cfg.WaterWaveRange) * Tier(e, WaterWave)) * JutsuMods.ReachMul(e, WaterWave);
+        public static float WaveDamage(ShinobiConfig cfg, Entity e) => cfg.WaterWaveDamage * ProficiencySystem.Power(e, WaterWave) * JutsuMods.DamageMul(e, WaterWave);
     }
 
     /// <summary>Server tells a caught player which way the wave is sweeping them (players move themselves on their own client).</summary>

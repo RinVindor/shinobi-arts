@@ -217,14 +217,14 @@ namespace ShinobiArts
 
         bool HasChakra(IServerPlayer player, float amount)
         {
-            if (TestMode.On(player.Entity) || ChakraSystem.GetCurrent(player.Entity) >= amount) return true;
+            if (PerkSystem.CanPayFuinjutsu(player.Entity, amount)) return true;
             player.SendIngameError("shinobiarts-nochakra", "Not enough chakra.");
             return false;
         }
 
         bool Spend(IServerPlayer player, float amount)
         {
-            if (chakra.TrySpendExact(player.Entity, amount, Config.BoltChakraGrowth)) return true;
+            if (PerkSystem.PayFuinjutsu(chakra, player.Entity, amount, Config.BoltChakraGrowth)) return true;
             player.SendIngameError("shinobiarts-nochakra", "Not enough chakra.");
             return false;
         }
@@ -246,8 +246,8 @@ namespace ShinobiArts
             var e = player.Entity;
             lastCastMs[player.PlayerUID + "/" + code] = sapi.World.ElapsedMilliseconds;
             JutsuCooldowns.Start(player, code, Cooldown(Config, e, code));
-            skills.AddSkillUse(e, SkillSystem.Fuinjutsu, Config.FuinCastXp * FuinjutsuPerks.XpMul(e));
-            prof.Add(e, code, Config.ProficiencyPerBoltCast * FuinjutsuPerks.XpMul(e));
+            skills.AddSkillUse(e, SkillSystem.Fuinjutsu, Config.FuinCastXp);
+            prof.Add(e, code, Config.ProficiencyPerBoltCast);
         }
 
         BlockSelection LookedBlock(EntityPlayer e, ToggleAbilityPacket packet, float range)

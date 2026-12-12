@@ -168,24 +168,22 @@ namespace ShinobiArts
             var t = Tuning(cfg);
             float extraDice = Dice(cfg, e, v) - t.BaseDice;
             float dmg = t.BaseDice * t.DamagePerBaseDie + extraDice * t.DamagePerMasteryDie;
-            int Rank(string perk) => PerkSystem.GetRank(e, perk);
-            // Ninjutsu perks: Chakra Density, and the element power perk of the best matching nature.
-            float elementPower = v.Natures.Max(n => Rank(PerkSystem.ElementPower(n)));
-            return dmg * (1f + 0.05f * Rank("chakradensity") + 0.1f * elementPower);
+            // Ninjutsu perks: Chakra Density, and the Power perk of the best matching nature.
+            return dmg * JutsuMods.DamageMul(e, v.Code, v.Natures.FirstOrDefault());
         }
 
         public static float Length(ShinobiConfig cfg, Entity e, BeatdownVariant v)
         {
             var t = Tuning(cfg);
             float len = t.CloseRangeAtBeginner + t.CloseRangePerTier * Tier(e, v.Code);
-            return len * (1f + 0.2f * PerkSystem.GetRank(e, "longreach"));
+            return len * JutsuMods.ReachMul(e, v.Code);
         }
 
         public static float Cost(ShinobiConfig cfg, Entity e, BeatdownVariant v)
             => Tuning(cfg).ChakraCost * ProficiencySystem.CostMul(e, v.Code) * PerkSystem.BranchCostMul(e, SkillSystem.Ninjutsu);
 
         public static float Cooldown(ShinobiConfig cfg, Entity e, BeatdownVariant v)
-            => Tuning(cfg).Cooldown * Math.Max(0.2f, 1f - 0.1f * PerkSystem.GetRank(e, "swiftseals"));
+            => Tuning(cfg).Cooldown * JutsuMods.CooldownMul(e, v.Code);
 
         public static float HalfAngle(ShinobiConfig cfg) => GameMath.Clamp(Tuning(cfg).ConeHalfAngle, 5f, 80f);
 

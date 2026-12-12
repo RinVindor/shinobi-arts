@@ -235,19 +235,19 @@ namespace ShinobiArts
         }
 
         public static float Cost(ShinobiConfig cfg, Entity e, GenjutsuDef g)
-            => BaseCost(cfg, g) * ProficiencySystem.CostMul(e, g.Code) * PerkSystem.BranchCostMul(e, SkillSystem.Genjutsu)
-               * PerkSystem.TagCostMul(e, g.Code);
+            => BaseCost(cfg, g) * ProficiencySystem.CostMul(e, g.Code) * PerkSystem.BranchCostMul(e, SkillSystem.Genjutsu);
 
         public static float Cooldown(ShinobiConfig cfg, Entity e, GenjutsuDef g)
-            => BaseCooldown(cfg, g) * Math.Max(0.2f, 2f - ProficiencySystem.Power(e, g.Code)) * PerkSystem.GenjutsuCooldownMul(e);
+            => BaseCooldown(cfg, g) * Math.Max(0.2f, 2f - ProficiencySystem.Power(e, g.Code)) * JutsuMods.CooldownMul(e, g.Code);
 
         /// <summary>Seconds a creature stays caught (players: times GenjutsuPlayerDurationMul, then skill difference).</summary>
         public static float Duration(ShinobiConfig cfg, Entity e, GenjutsuDef g)
-            => BaseSeconds(cfg, g) * ProficiencySystem.Power(e, g.Code) * PerkSystem.GenjutsuDurationMul(e, g.Code);
+            => BaseSeconds(cfg, g) * ProficiencySystem.Power(e, g.Code) * JutsuMods.DurationMul(e, g.Code);
 
         /// <summary>Look-at genjutsu: how far away you can catch someone's eye. Area genjutsu: radius around you.</summary>
         public static float Reach(ShinobiConfig cfg, Entity e, GenjutsuDef g)
-            => BaseReach(cfg, g) * ProficiencySystem.Power(e, g.Code) * PerkSystem.GenjutsuReachMul(e, g.Code);
+            => BaseReach(cfg, g) * ProficiencySystem.Power(e, g.Code) * JutsuMods.ReachMul(e, g.Code)
+               * (g.Gaze ? 1f : JutsuMods.AreaMul(e, g.Code));
 
         /// <summary>Aim cone (degrees) for look-at genjutsu: Doujutsu Proficiency widens it for gaze genjutsu.</summary>
         public static float AimDegrees(ShinobiConfig cfg, Entity e, GenjutsuDef g)
@@ -498,7 +498,7 @@ namespace ShinobiArts
         /// </summary>
         bool MeetsGaze(EntityPlayer caster, Entity v)
         {
-            if (v is not EntityPlayer vp || PerkSystem.GetRank(caster, PerkSystem.HiddenGaze) > 0) return true;
+            if (v is not EntityPlayer vp || (PerkSystem.GetRank(caster, PerkSystem.HiddenGaze) > 0 && !PerkSystem.HasGazeCounter(v))) return true;
             var look = vp.Pos.GetViewVector().ToVec3d();
             var to = caster.Pos.XYZ.Add(caster.LocalEyePos) - vp.Pos.XYZ.Add(vp.LocalEyePos);
             double len = to.Length() * look.Length();

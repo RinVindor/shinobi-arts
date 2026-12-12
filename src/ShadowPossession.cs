@@ -100,18 +100,18 @@ namespace ShinobiArts
         /// <summary>Reach of the shadow in good light, before the light of the moment is applied.</summary>
         public static float Range(ShinobiConfig cfg, Entity e)
         {
-            return cfg.ShadowRange + cfg.ShadowRangePerTier * ProficiencySystem.GetTier(e, Code);
+            return (cfg.ShadowRange + cfg.ShadowRangePerTier * ProficiencySystem.GetTier(e, Code)) * JutsuMods.ReachMul(e, Code);
         }
 
         public static float Cooldown(ShinobiConfig cfg, Entity e)
         {
-            return cfg.ShadowCooldown * Math.Max(0.2f, 2f - ProficiencySystem.Power(e, Code));
+            return cfg.ShadowCooldown * Math.Max(0.2f, 2f - ProficiencySystem.Power(e, Code)) * JutsuMods.CooldownMul(e, Code);
         }
 
         /// <summary>How long a creature stays held.</summary>
         public static float HoldSeconds(ShinobiConfig cfg, Entity e)
         {
-            return cfg.ShadowHoldSeconds * ProficiencySystem.Power(e, Code);
+            return cfg.ShadowHoldSeconds * ProficiencySystem.Power(e, Code) * JutsuMods.DurationMul(e, Code);
         }
 
         /// <summary>

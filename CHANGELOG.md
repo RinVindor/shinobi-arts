@@ -2,6 +2,26 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.87.0 (2026-12-12)
+
+Perks now work on kinds of jutsu (skill, subtype, descriptor, nature, clan) instead of single jutsu, so jutsu added later are covered too.
+
+- **Wider perks**: Swift Seals, Long Reach and Chakra Density now cover every Ninjutsu (they only covered elemental jutsu). A nature's Power perk covers every jutsu of that nature: damage +10% per rank, or power +5% per rank for jutsu without damage (walls, mist, sensing). Heavy Hands covers every Taijutsu technique and no longer needs Hardened Fists. Iron Skin also cuts damage from thrown weapons and arrows.
+- **Starter genjutsu fix**: Genjutsu Adept, Technique Focus, Eternal Genjutsu, Extend Technique, Genjutsu Flow and Quicken Illusion now work on the starter genjutsu (Ikaku, Shitsukentou, Shougenzou, Shikisosou, Shinheki, Jukusui, Mist Servant): their duration, range and area now grow with these perks.
+- **New tabs**, shown once you know a jutsu of that kind:
+  - Ninjutsu: Universal (Technique Focus, Quick Swap), Medical (Technique Focus, Healing Hands), Shadow (Technique Focus, Long Shadow). Each nature adds Affinity (cost -5% per rank) and Elemental Mastery (one mastery tier higher, level 35).
+  - Taijutsu: Strike (Technique Focus, Flawless Form), Stance, Mobility, Punch (Hardened Fists, Combat Martial Arts at level 20), Kick (Whirlwind Legs), Armed (Weapon Focus).
+  - Genjutsu: Universal (Technique Focus) and Fear (Dread).
+  - Chakra Control: Mobility (Spring Legs, Quick Gather, Efficient Leap, Cloud Step, Fleet Foot, moved from Taijutsu), Body (Technique Focus, Innate Control at level 35), Spirit (Technique Focus).
+  - Fuinjutsu: Seals (Technique Focus, Lasting Seals) and Advanced Seal (Technique Focus, Blood Mage at level 35: pay up to 5 health when short of chakra for a Fuinjutsu, never lethally).
+- **New General perks**: Ninjutsu Adept, Taijutsu Adept and Harmony (experience and mastery +15% per rank; Genjutsu Adept now also gives +10%), Extend Technique and Widen Technique (Ninjutsu duration and area +25% per rank), Widen Technique (Genjutsu), One-Handed Seals (level 20: 15% more time per rank to weave seals, rank 2 makes seals automatic one mastery rank sooner), Heighten Technique for Ninjutsu and Taijutsu (level 35: one mastery tier higher), Specialist's Gaze Counter (Hidden Gaze does not work on you), Improved Chakra Pool (+3 max chakra, one rank at each of Chakra Control 20, 35 and 50) and Clan Heritage (your own clan's jutsu: power +5% and cost -5% per rank).
+- **Level gates**: some perks open only at line level 20, 35 or 50; the perk's tooltip says which.
+- **Drill**: on the Jutsu tab, a **+** beside a known, unmastered jutsu spends 1 spare point of its line for a quarter of a mastery rank.
+- Leap and run costs now use Control Efficiency instead of Taijutsu Efficiency. Points spent on the five moved perks come back as Taijutsu points the first time you join.
+- Fuinjutsu Adept's experience bonus now also applies to Fuinjutsu mastery.
+- When a jutsu fits several kinds, only its best Technique Focus counts, and perks never bring a chakra cost below half.
+- Perk tabs wrap onto a second row when there are many.
+- Handbook: Skills and perks page describes the new tabs, level gates and Drill.
 ## 0.86.6 (2026-12-12)
 
 - Clones (Bunshin no Jutsu and Mist Servant) can no longer appear as a human trader. Their backup look, used only if copying your model fails, is now the plain player body instead of a trader.

@@ -30,13 +30,21 @@ namespace ShinobiArts
         public bool Placeholder;       // shown, but cannot be bought yet
         /// <summary>Sub-tree inside a skill (an element code for Ninjutsu), or null for the general tree.</summary>
         public string Branch;
+        /// <summary>Skill level needed for the first rank (0 = none).</summary>
+        public int MinLevel;
+        /// <summary>Skill level needed for each rank in turn (rank 1 first), or null to use <see cref="MinLevel"/> for every rank.</summary>
+        public int[] RankLevels;
+
+        /// <summary>Skill level needed to buy the given rank (1 = first).</summary>
+        public int LevelFor(int rank)
+            => RankLevels != null && RankLevels.Length > 0 ? RankLevels[Math.Clamp(rank - 1, 0, RankLevels.Length - 1)] : MinLevel;
     }
 
     /// <summary>
     /// Perk trees. Ability points earned in a skill line buy ranks of that line's
     /// perks. Ranks are stored with the skill data on the player (server owned).
     /// </summary>
-    public class PerkSystem : ModSystem
+    public partial class PerkSystem : ModSystem
     {
         // Chakra Control
         public const string FocusedBreath = "focusedbreath";
@@ -137,7 +145,7 @@ namespace ShinobiArts
         public const float RangedMasteryBonus = 0.25f;
 
         // The Fūinjutsu tree lives in FuinjutsuPerks.cs.
-        public static readonly NinjaPerk[] Perks = BuildPerks().Concat(FuinjutsuPerks.Entries()).ToArray();
+        public static readonly NinjaPerk[] Perks = BuildPerks().Concat(ScopedPerks()).Concat(FuinjutsuPerks.Entries()).ToArray();
 
         static IEnumerable<NinjaPerk> BuildPerks()
         {
@@ -185,7 +193,7 @@ namespace ShinobiArts
                 Col = 0,
                 Row = 2,
                 Requires = new[] { DeepReserves },
-                Description = "Taijutsu, charged leaps and Chakra Running cost 10% less chakra per rank."
+                Description = "Taijutsu costs 10% less chakra per rank."
             };
             yield return new NinjaPerk
             {
@@ -229,7 +237,7 @@ namespace ShinobiArts
                 Col = 4,
                 Row = 2,
                 Requires = new[] { QuietMind },
-                Description = "Chakra Control jutsu (Water Walking, Tree Climbing) drain 10% less per rank."
+                Description = "Chakra Control jutsu (Water Walking, Tree Climbing, charged leaps, Chakra Running, sensing) cost and drain 10% less per rank."
             };
             yield return new NinjaPerk
             {
@@ -259,20 +267,22 @@ namespace ShinobiArts
             yield return new NinjaPerk
             {
                 Code = SpringLegs,
-                Skill = TJ,
+                Skill = CC,
+                Branch = MobilityTab,
                 Name = "Spring Legs",
                 MaxRank = 3,
-                Col = 0,
+                Col = 2,
                 Row = 0,
                 Description = "Full leaps go 0.5x normal jump height higher per rank."
             };
             yield return new NinjaPerk
             {
                 Code = QuickGather,
-                Skill = TJ,
+                Skill = CC,
+                Branch = MobilityTab,
                 Name = "Quick Gather",
                 MaxRank = 2,
-                Col = 0,
+                Col = 1,
                 Row = 1,
                 Requires = new[] { SpringLegs },
                 Description = "Running leaps carry you 20% further forward per rank."
@@ -280,10 +290,11 @@ namespace ShinobiArts
             yield return new NinjaPerk
             {
                 Code = EfficientLeap,
-                Skill = TJ,
+                Skill = CC,
+                Branch = MobilityTab,
                 Name = "Efficient Leap",
                 MaxRank = 3,
-                Col = 1,
+                Col = 3,
                 Row = 1,
                 Requires = new[] { SpringLegs },
                 Description = "Leaps cost 15% less chakra per rank."
@@ -291,10 +302,11 @@ namespace ShinobiArts
             yield return new NinjaPerk
             {
                 Code = CloudStep,
-                Skill = TJ,
+                Skill = CC,
+                Branch = MobilityTab,
                 Name = "Cloud Step",
                 MaxRank = 1,
-                Col = 0,
+                Col = 2,
                 Row = 2,
                 Requires = new[] { QuickGather, EfficientLeap },
                 Description = "Full leaps go 1x normal jump height higher."
@@ -302,10 +314,11 @@ namespace ShinobiArts
             yield return new NinjaPerk
             {
                 Code = FleetFoot,
-                Skill = TJ,
+                Skill = CC,
+                Branch = MobilityTab,
                 Name = "Fleet Foot",
                 MaxRank = 2,
-                Col = 1,
+                Col = 0,
                 Row = 2,
                 Requires = new[] { QuickGather },
                 Description = "Chakra Running is 10% faster and Shundō dashes 10% further per rank."
@@ -315,11 +328,12 @@ namespace ShinobiArts
             {
                 Code = HardenedFists,
                 Skill = TJ,
+                Branch = Descriptors.Punch,
                 Name = "Hardened Fists",
                 MaxRank = 3,
                 Col = 2,
                 Row = 0,
-                Description = "Bare-handed hits deal +0.5 damage per rank."
+                Description = $"Bare-handed hits deal +{HardenedFistsDamage} damage per rank, and [Punch] techniques (Gentle Fist, Strong Fist) {(int)Math.Round(PunchTechniqueDamage * 100)}% more per rank."
             };
             yield return new NinjaPerk
             {
@@ -328,9 +342,8 @@ namespace ShinobiArts
                 Name = "Heavy Hands",
                 MaxRank = 3,
                 Col = 2,
-                Row = 1,
-                Requires = new[] { HardenedFists },
-                Description = "Taijutsu Strikes and kicks deal 10% more damage per rank."
+                Row = 0,
+                Description = "Every Taijutsu technique deals 10% more damage per rank."
             };
             yield return new NinjaPerk
             {
@@ -339,7 +352,7 @@ namespace ShinobiArts
                 Name = "Follow-Through",
                 MaxRank = 2,
                 Col = 2,
-                Row = 2,
+                Row = 1,
                 Requires = new[] { HeavyHands },
                 Description = "Taijutsu knockback is 25% stronger per rank."
             };
@@ -350,7 +363,7 @@ namespace ShinobiArts
                 Name = "Unbroken Rhythm",
                 MaxRank = 1,
                 Col = 2,
-                Row = 3,
+                Row = 2,
                 Requires = new[] { FollowThrough },
                 Description = "Landing a technique within 3 seconds of your last one refunds half its chakra."
             };
@@ -363,7 +376,7 @@ namespace ShinobiArts
                 MaxRank = 3,
                 Col = 4,
                 Row = 0,
-                Description = "You take 5% less melee damage per rank."
+                Description = "You take 5% less damage from melee hits and thrown weapons per rank."
             };
             yield return new NinjaPerk
             {
@@ -408,7 +421,7 @@ namespace ShinobiArts
                 MaxRank = 3,
                 Col = 2,
                 Row = 0,
-                Description = "Elemental ninjutsu recharge 10% faster per rank."
+                Description = "Every Ninjutsu recharges 10% faster per rank."
             };
             yield return new NinjaPerk
             {
@@ -419,7 +432,7 @@ namespace ShinobiArts
                 Col = 1,
                 Row = 1,
                 Requires = new[] { SwiftSeals },
-                Description = "Elemental ninjutsu reach 20% further per rank."
+                Description = "Every Ninjutsu reaches 20% further per rank."
             };
             yield return new NinjaPerk
             {
@@ -430,7 +443,7 @@ namespace ShinobiArts
                 Col = 3,
                 Row = 1,
                 Requires = new[] { SwiftSeals },
-                Description = "All elemental ninjutsu deal 5% more damage per rank."
+                Description = "Every Ninjutsu deals 5% more damage and heals 5% more per rank."
             };
             yield return new NinjaPerk
             {
@@ -472,7 +485,7 @@ namespace ShinobiArts
                     MaxRank = 3,
                     Col = 2,
                     Row = 0,
-                    Description = $"{n.Name} ninjutsu deal 10% more damage per rank (Elemental Beatdown and the named {n.Name} projectiles)."
+                    Description = $"Every {n.Name} jutsu: damage +10% per rank; {n.Name} jutsu without damage (walls, mist, sensing) get +5% power per rank instead."
                 };
                 yield return new NinjaPerk
                 {
@@ -497,7 +510,7 @@ namespace ShinobiArts
                 MaxRank = 3,
                 Col = 2,
                 Row = 0,
-                Description = "All genjutsu last 10% longer per rank."
+                Description = "All genjutsu last 10% longer per rank, and Genjutsu XP and jutsu mastery grow 10% faster per rank."
             };
             yield return new NinjaPerk
             {
@@ -579,9 +592,9 @@ namespace ShinobiArts
             // ---- Genjutsu: one tab per subtype (Branch = the subtype tag) ----
             var focusText = new Dictionary<string, string>
             {
-                [JutsuTags.Compulsion] = "Compulsion genjutsu (Hell Viewing) last 10% longer and cost 10% less chakra per rank.",
-                [JutsuTags.Doujutsu] = "Doujutsu genjutsu (Fright, Body Binding Stare) last 10% longer and cost 10% less per rank; eye ninjutsu (Byakugan, Owl's and Cat's Eyes) drain 10% less.",
-                [JutsuTags.Phantasm] = "Phantasm genjutsu (Hand Motion Confusion) last 10% longer and cost 10% less chakra per rank.",
+                [JutsuTags.Compulsion] = "Compulsion genjutsu (Hell Viewing, Ikaku, Shikisosou) last 10% longer and cost 10% less chakra per rank.",
+                [JutsuTags.Doujutsu] = "Doujutsu genjutsu (Fright, Body Binding Stare, Kuchijouzu, Shinheki) last 10% longer and cost 10% less per rank; eye ninjutsu (Byakugan, Owl's and Cat's Eyes) drain 10% less.",
+                [JutsuTags.Phantasm] = "Phantasm genjutsu (Hand Motion Confusion, Shougenzou, Mist Servant) last 10% longer and cost 10% less chakra per rank.",
             };
             foreach (var sub in GenjutsuSubtypes)
                 yield return new NinjaPerk
@@ -752,19 +765,6 @@ namespace ShinobiArts
         static readonly System.Collections.Concurrent.ConcurrentDictionary<string, string> rankKeys = new();
         static string RankKey(string perk) => perk == null ? "perk-" : rankKeys.GetOrAdd(perk, p => "perk-" + p);
 
-        public enum PerkState { Owned, Maxed, Available, NeedsPoints, Locked, Placeholder }
-
-        public static PerkState GetState(Entity e, NinjaPerk p)
-        {
-            if (p.Placeholder) return PerkState.Placeholder;
-            if (p.Branch != null && p.Skill == SkillSystem.Ninjutsu && !NatureSystem.GetKnown(e).Contains(p.Branch)) return PerkState.Locked;
-            int rank = GetRank(e, p.Code);
-            if (rank >= p.MaxRank) return PerkState.Maxed;
-            if (p.Requires.Any(r => GetRank(e, r) <= 0)) return rank > 0 ? PerkState.Owned : PerkState.Locked;
-            if (SkillSystem.GetPoints(e, p.Skill) <= 0) return rank > 0 ? PerkState.Owned : PerkState.NeedsPoints;
-            return PerkState.Available;
-        }
-
         ChakraSystem chakra;
 
         public override double ExecuteOrder() => 0.08;
@@ -772,8 +772,11 @@ namespace ShinobiArts
         public override void StartServerSide(ICoreServerAPI api)
         {
             chakra = api.ModLoader.GetModSystem<ChakraSystem>();
+            sapi = api;
             api.Network.GetChannel(ChakraSystem.ChannelName).SetMessageHandler<BuyPerkPacket>(OnBuyPerk);
             api.Event.PlayerJoin += RefundRetiredPerks;
+            api.Event.PlayerJoin += RefundMovedPerks;
+            api.Network.GetChannel(ChakraSystem.ChannelName).SetMessageHandler<DrillPacket>(OnDrill);
         }
 
         /// <summary>Gives back points spent on perks that no longer exist (e.g. Light Footing).</summary>
@@ -796,38 +799,18 @@ namespace ShinobiArts
         public static float BranchCostMul(Entity e, string skill)
             => Math.Max(0f, 1f - EfficiencyPerRank * GetRank(e, Efficiency(skill)));
 
-        /// <summary>Perk tabs for a skill: (null, "General") first, then its sub-trees. One entry = no tabs.</summary>
-        public static IEnumerable<(string code, string name)> Branches(Entity e, string skill)
-        {
-            yield return (null, "General");
-            if (skill == SkillSystem.Ninjutsu)
-                foreach (var k in NatureSystem.GetKnown(e)) yield return (k, NatureSystem.Get(k)?.Name ?? k);
-            else if (skill == SkillSystem.Genjutsu)
-                foreach (var sub in GenjutsuSubtypes) yield return (sub, JutsuTags.Name(sub));
-            else if (skill == SkillSystem.Taijutsu)
-                yield return (JutsuTags.Shurikenjutsu, JutsuTags.Name(JutsuTags.Shurikenjutsu));
-            else if (skill == SkillSystem.Fuinjutsu)
-                foreach (var tab in FuinjutsuPerks.Tabs()) yield return tab;
-        }
-
         // ---------------- Category (tag) effects, shared by the systems that use them ----------------
 
         static int Rank(Entity e, string perk) => GetRank(e, perk);
 
-        /// <summary>The Genjutsu subtype tag of a jutsu (Compulsion, Doujutsu, Phantasm), or null.</summary>
+        /// <summary>The Genjutsu subtype tag of a jutsu (Compulsion, Doujutsu, Phantasm, or Universal for Genjutsu), or null.</summary>
         public static string GenjutsuSubtype(string code)
         {
             var j = JutsuCatalog.Get(code);
             if (j == null) return null;
             foreach (var sub in GenjutsuSubtypes) if (j.HasTag(sub)) return sub;
+            if (j.Skill == SkillSystem.Genjutsu && j.HasTag(JutsuTags.Universal)) return JutsuTags.Universal;
             return null;
-        }
-
-        /// <summary>Chakra cost multiplier from Technique Focus for the jutsu's subtype (genjutsu and eye ninjutsu).</summary>
-        public static float TagCostMul(Entity e, string code)
-        {
-            string sub = GenjutsuSubtype(code);
-            return sub == null ? 1f : Math.Max(0f, 1f - TechniqueFocusCostCut * Rank(e, TechniqueFocus(sub)));
         }
 
         /// <summary>Genjutsu duration multiplier: Genjutsu Adept, Technique Focus, Eternal Genjutsu, Extend Technique.</summary>
@@ -841,17 +824,6 @@ namespace ShinobiArts
             return mul;
         }
 
-        /// <summary>Genjutsu reach multiplier: Genjutsu Flow, plus Doujutsu Proficiency for gaze genjutsu.</summary>
-        public static float GenjutsuReachMul(Entity e, string code)
-        {
-            float mul = 1f + GenjutsuFlowReach * Rank(e, GenjutsuFlow);
-            if (GenjutsuSubtype(code) == JutsuTags.Doujutsu) mul += DoujutsuProficiencyReach * Rank(e, DoujutsuProficiency);
-            return mul;
-        }
-
-        public static float GenjutsuCooldownMul(Entity e)
-            => Math.Max(0.2f, 1f - QuickenIllusionCooldownCut * Rank(e, QuickenIllusion));
-
         /// <summary>Victim side: Genjutsu Knowledge shortens genjutsu cast on you.</summary>
         public static float GenjutsuTakenMul(Entity victim)
             => Math.Max(0.1f, 1f - GenjutsuKnowledgeCut * Rank(victim, GenjutsuKnowledge));
@@ -859,7 +831,8 @@ namespace ShinobiArts
         /// <summary>Greater Mastery: genjutsu count one proficiency tier higher.</summary>
         public static int BonusTiers(Entity e, string code)
             => (Rank(e, GreaterMastery) > 0 && JutsuCatalog.Get(code)?.Skill == SkillSystem.Genjutsu ? 1 : 0)
-             + FuinjutsuPerks.BonusTiers(e, code);
+             + FuinjutsuPerks.BonusTiers(e, code)
+             + JutsuMods.BonusTiers(e, code);
 
         /// <summary>Shurikenjutsu: Nin Weapons Proficiency damage multiplier for thrown tools.</summary>
         public static float ThrownDamageMul(Entity e) => 1f + NinWeaponsDamage * Rank(e, NinWeapons);
@@ -885,6 +858,7 @@ namespace ShinobiArts
 
             if (perk.Code == DeepReserves) chakra.AddMax(e, chakra.Config.DeepReservesMaxPerRank);
             if (perk.Code == BoundlessReserves) chakra.AddMax(e, BoundlessReservesMax);
+            if (perk.Code == ImprovedChakraPool) chakra.AddMax(e, ImprovedChakraPoolMax);
         }
     }
 }

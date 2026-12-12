@@ -296,7 +296,7 @@ namespace ShinobiArts
             }
             int sizeIndex = maxIndex;
             ChakraSystem chakra = sapi.ModLoader.GetModSystem<ChakraSystem>();
-            while (sizeIndex > 0 && !testMode && ChakraSystem.GetCurrent(caster) < Summoning.Cost(config, caster, Summoning.Sizes[sizeIndex]))
+            while (sizeIndex > 0 && !testMode && !PerkSystem.CanPayFuinjutsu(caster, Summoning.Cost(config, caster, Summoning.Sizes[sizeIndex])))
             {
                 sizeIndex--;
             }
@@ -313,7 +313,7 @@ namespace ShinobiArts
                 player.SendIngameError("shinobiarts-noroom", "There is no room for your summon here.");
                 return;
             }
-            if (!chakra.TrySpendExact(caster, Summoning.Cost(config, caster, size), config.BoltChakraGrowth))
+            if (!PerkSystem.PayFuinjutsu(chakra, caster, Summoning.Cost(config, caster, size), config.BoltChakraGrowth))
             {
                 player.SendIngameError("shinobiarts-nochakra", "Not enough chakra.");
                 return;
@@ -347,7 +347,7 @@ namespace ShinobiArts
             sapi.World.PlaySoundAt(new AssetLocation("game", "sounds/effect/swoosh"), spot.X, spot.Y, spot.Z, null, randomizePitch: true, 24f);
             // Fuinjutsu Adept speeds up Fūinjutsu XP and Kuchiyose mastery.
             FuinjutsuPerks.GiveXp(sapi, caster, config.SummonCastXp);
-            sapi.ModLoader.GetModSystem<ProficiencySystem>().Add(caster, Summoning.Code, config.ProficiencyPerBoltCast * FuinjutsuPerks.XpMul(caster));
+            sapi.ModLoader.GetModSystem<ProficiencySystem>().Add(caster, Summoning.Code, config.ProficiencyPerBoltCast);
             player.SendMessage(0, $"You summon a {size} {Summoning.NameOf(animal).ToLowerInvariant()} for {Summoning.Seconds(config, caster):0} seconds. Press the jutsu key again to send it back.", EnumChatType.Notification);
         }
 

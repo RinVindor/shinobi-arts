@@ -53,18 +53,19 @@ namespace ShinobiArts
 
         /// <summary>Health per second given to someone else (yourself: times SelfHealShare).</summary>
         public static float HealPerSecond(ShinobiConfig cfg, Entity e)
-            => cfg.MysticalPalmHealPerSecond * ProficiencySystem.Power(e, MysticalPalm);
+            => cfg.MysticalPalmHealPerSecond * ProficiencySystem.Power(e, MysticalPalm) * JutsuMods.DamageMul(e, MysticalPalm);
 
         /// <summary>Chakra spent per point of health restored (the same rate either way; self-healing is just slower).</summary>
         public static float ChakraPerHealth(ShinobiConfig cfg, Entity e)
-            => cfg.MysticalPalmChakraPerHealth * ProficiencySystem.CostMul(e, MysticalPalm) * PerkSystem.BranchCostMul(e, SkillSystem.Ninjutsu);
+            => cfg.MysticalPalmChakraPerHealth * ProficiencySystem.CostMul(e, MysticalPalm) * PerkSystem.BranchCostMul(e, SkillSystem.Ninjutsu)
+               / JutsuMods.HealPerChakraMul(e, MysticalPalm);
 
         /// <summary>Chakra per second while healing someone else at full rate (shown on tooltips; also the switch-on check).</summary>
         public static float DrainPerSecond(ShinobiConfig cfg, Entity e) => HealPerSecond(cfg, e) * ChakraPerHealth(cfg, e);
 
         /// <summary>How far away the person you heal may be (blocks, eye to body centre).</summary>
         public static float Reach(ShinobiConfig cfg, Entity e)
-            => cfg.MysticalPalmReach + 0.25f * ProficiencySystem.GetTier(e, MysticalPalm);
+            => (cfg.MysticalPalmReach + 0.25f * ProficiencySystem.GetTier(e, MysticalPalm)) * JutsuMods.ReachMul(e, MysticalPalm);
     }
 
     /// <summary>

@@ -108,7 +108,8 @@ namespace ShinobiArts
             }
             if (!Spend(player, cost)) return;
             UseSeal(sealSlot, sealPage);
-            double until = Now + LockDays(tier) * 24;
+            double lockDays = LockDays(tier) * JutsuMods.DurationMul(e, code);
+            double until = Now + lockDays * 24;
             if (bs != null)
             {
                 var b = sapi.World.BlockAccessor.GetBlock(bs.Position);
@@ -128,7 +129,7 @@ namespace ShinobiArts
                 book.MarkDirty();
                 Burst(e, null, code, false, 0.6f);
             }
-            player.SendIngameError("shinobiarts-seal", Lang.Get("shinobiarts:fuin-lock-done", LockDays(tier).ToString("0.#")));
+            player.SendIngameError("shinobiarts-seal", Lang.Get("shinobiarts:fuin-lock-done", lockDays.ToString("0.#")));
             Trained(player, code);
         }
 

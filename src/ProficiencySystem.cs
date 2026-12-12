@@ -270,7 +270,8 @@ namespace ShinobiArts
         /// <summary>Strength multiplier for damage, height, speed etc. (75% at Beginner to 125% at Master).</summary>
         public static float Power(Entity e, string code)
             => cfg.ProficiencyPowerAtBeginner + (cfg.ProficiencyPowerAtMaster - cfg.ProficiencyPowerAtBeginner)
-               * (GetTier(e, code) + PerkSystem.BonusTiers(e, code)) / MaxTier;
+               * (GetTier(e, code) + PerkSystem.BonusTiers(e, code)) / MaxTier
+               * JutsuMods.PowerMul(e, code);
 
         /// <summary>True for movement techniques, which use the movement cost curve instead of the jutsu cost curve.</summary>
         public static bool IsMovement(string code)
@@ -295,9 +296,11 @@ namespace ShinobiArts
         public static float CostMul(Entity e, string code)
         {
             float t = GetTier(e, code) / (float)MaxTier;
-            return IsMovement(code)
+            float byTier = IsMovement(code)
                 ? cfg.MovementCostAtBeginner + (cfg.MovementCostAtMaster - cfg.MovementCostAtBeginner) * t
                 : cfg.BoltCostAtBeginner + (cfg.BoltCostAtMaster - cfg.BoltCostAtBeginner) * t;
+            // Technique Focus, Nature Affinity and Clan Heritage.
+            return byTier * JutsuMods.CostMul(e, code);
         }
 
         /// <summary>Points needed for the next tier, or -1 at Master.</summary>
@@ -306,7 +309,10 @@ namespace ShinobiArts
         // ---------------- Earning (server) ----------------
 
         /// <summary>Adds proficiency points (scaled by config) and tells the player when a new tier is reached.</summary>
-        public void Add(Entity e, string code, float amount)
+        public void Add(Entity e, string code, float amount) => Add(e, code, amount, raw: false);
+
+        /// <summary>raw = exactly this many points (Drill, admin): no gain multiplier and no Adept perk.</summary>
+        public void Add(Entity e, string code, float amount, bool raw)
         {
             if (e == null || amount <= 0 || sapi == null) return;
 
@@ -319,7 +325,7 @@ namespace ShinobiArts
 
             string key = ProfKey(code);
             float before = tree.GetFloat(key);
-            float after = before + amount * cfg.ProficiencyGainMultiplier;
+            float after = before + (raw ? amount : amount * cfg.ProficiencyGainMultiplier * JutsuMods.MasteryMul(e, code));
             tree.SetFloat(key, after);
             e.WatchedAttributes.MarkPathDirty(SkillSystem.AttrKey);
 
