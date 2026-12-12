@@ -2,12 +2,13 @@ using System;
 using System.Collections.Generic;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
+using Vintagestory.API.MathTools;
 
 namespace ShinobiArts
 {
     /// <summary>
     /// Client-side player animations: the hand-seal poses while weaving, the arms-back ninja run while sprinting
-    /// forward, the game's unused sidestep and backstep leg cycles, and a held leap pose while airborne.
+    /// forward, the game's backstep and sidestep leg cycles, and leap poses while airborne.
     /// </summary>
     public class NinjaAnimations : ModSystem, IRenderer
     {
@@ -19,27 +20,28 @@ namespace ShinobiArts
 
         public const string NinjaRun = "shinobiarts-ninjarun";
 
-        public const string LeapPose = "shinobiarts-leappose";
+        /// <summary>Leg cycles for moving back or sideways without forward (patches/player-animations.json).</summary>
+        public const string BackStep = "shinobiarts-backstep";
 
-        /// <summary>Leg cycles that exist in the vanilla seraph shape but that the player entity never plays.</summary>
-        public const string WalkBack = "walkback";
+        public const string SideStepLeft = "shinobiarts-sidestepl";
 
-        public const string WalkLeft = "walkleft";
+        public const string SideStepRight = "shinobiarts-sidestepr";
 
-        public const string WalkRight = "walkright";
+        private static readonly string[] DirectionalAnims = { BackStep, SideStepLeft, SideStepRight };
 
-        private static readonly string[] DirectionalAnims = { WalkBack, WalkLeft, WalkRight };
+        /// <summary>Leap directions; each has a rising and a falling pose, "shinobiarts-leap-[dir]-rise|fall".</summary>
+        private static readonly string[] LeapDirections = { "fwd", "back", "left", "right" };
 
         private static readonly string[] LegElements = { "UpperFootR", "LowerFootR", "UpperFootL", "LowerFootL" };
 
         /// <summary>Seconds a player must be off the ground before the leap pose starts (small steps and ledges stay as they are).</summary>
         private const float LeapPoseAirDelay = 0.15f;
 
-        /// <summary>
-        /// Seconds a player must be back on the ground before the leap pose ends. Other players' ground contact is
-        /// guessed from their vertical motion, which reads zero for a moment at the top of a jump.
-        /// </summary>
-        private const float LeapPoseLandDelay = 0.1f;
+        /// <summary>The leap pose only starts this far above the ground, so stepping off a slab or a stair does not use it.</summary>
+        private const double LeapPoseMinHeight = 0.35;
+
+        /// <summary>Feet within this distance of a block top count as standing on it.</summary>
+        private const double GroundProbe = 0.12;
 
         private const int TickMs = 50;
 
@@ -65,7 +67,7 @@ namespace ShinobiArts
 
         private AnimationMetaData metaRunFp;
 
-        private AnimationMetaData metaLeap;
+        private readonly Dictionary<string, AnimationMetaData> metaLeaps = new Dictionary<string, AnimationMetaData>();
 
         private readonly Dictionary<string, AnimationMetaData> metaDirectional = new Dictionary<string, AnimationMetaData>();
 
@@ -79,6 +81,9 @@ namespace ShinobiArts
             public float GroundSeconds;
 
             public bool Leaping;
+
+            /// <summary>The leap pose playing now, or null.</summary>
+            public string LeapCode;
         }
 
         private bool sealing;
@@ -100,12 +105,18 @@ namespace ShinobiArts
             metaB = SealMeta(SealB, 16f);
             metaRun = RunMeta(lean: true);
             metaRunFp = RunMeta(lean: false);
-            metaLeap = LegsMeta(LeapPose, 1f, false, 14f, 10f);
+            foreach (string dir in LeapDirections)
+            {
+                foreach (string phase in new[] { "rise", "fall" })
+                {
+                    string code = LeapCode(dir, phase);
+                    metaLeaps[code] = LegsMeta(code, 1f, false, 10f, 20f);
+                }
+            }
             foreach (string code in DirectionalAnims)
             {
-                // Same speed basis as the vanilla walk (1.3 x walk speed); the side cycles are twice as long.
-                float speed = code == WalkBack ? 1.3f : 2.6f;
-                metaDirectional[code] = LegsMeta(code, speed, true, 8f, 8f);
+                // Same speed basis as the vanilla walk (1.3 x walk speed over a 24-frame cycle).
+                metaDirectional[code] = LegsMeta(code, 1.3f, true, 8f, 8f);
             }
             api.Event.RegisterGameTickListener(OnRunTick, TickMs);
             api.Event.RegisterRenderer(this, EnumRenderStage.Before, "shinobiarts-fprun");
@@ -392,10 +403,43 @@ namespace ShinobiArts
                 && !e.Controls.IsClimbing && e.MountedOn == null;
         }
 
+        private static string LeapCode(string dir, string phase) => "shinobiarts-leap-" + dir + "-" + phase;
+
         /// <summary>
-        /// The leg animations. Airborne while moving (past <see cref="LeapPoseAirDelay"/>), the legs hold a leap pose
-        /// instead of cycling the walk or sprint; the forward input and jump distance are untouched. On the ground,
-        /// walking or sprinting back or sideways without forward plays the game's own backstep or sidestep cycle.
+        /// Height of the feet above the nearest block top below, up to 2 blocks (more is reported as 2).
+        /// Used for every player, because other players' <see cref="Entity.OnGround"/> is only guessed by the client.
+        /// </summary>
+        private double HeightAboveGround(EntityPlayer e)
+        {
+            IBlockAccessor blocks = capi.World.BlockAccessor;
+            double x = e.Pos.X;
+            double y = e.Pos.Y;
+            double z = e.Pos.Z;
+            BlockPos pos = new BlockPos((int)Math.Floor(x), (int)Math.Floor(y + 0.5), (int)Math.Floor(z), e.Pos.Dimension);
+            for (int down = 0; down < 3; down++)
+            {
+                Block block = blocks.GetBlock(pos);
+                Cuboidf[] boxes = block?.GetCollisionBoxes(blocks, pos);
+                if (boxes != null && boxes.Length > 0)
+                {
+                    double top = double.MinValue;
+                    foreach (Cuboidf box in boxes)
+                    {
+                        double boxTop = pos.Y + box.Y2;
+                        if (boxTop <= y + GroundProbe && boxTop > top) top = boxTop;
+                    }
+                    if (top > double.MinValue) return Math.Max(0, y - top);
+                }
+                pos.Y--;
+            }
+            return 2;
+        }
+
+        /// <summary>
+        /// The leg animations. In the air while moving, the legs hold a leap pose for the direction of travel (rising,
+        /// then reaching for the ground as the player falls) instead of cycling the walk or sprint; the inputs and jump
+        /// distance are untouched. It ends the moment the feet touch a block. On the ground, moving back or sideways
+        /// without forward plays the backstep or sidestep cycle.
         /// </summary>
         private void UpdateLegs(EntityPlayer e, PlayerAnimationManager tp, EntityControls controls, bool isSelf, float dt)
         {
@@ -405,7 +449,9 @@ namespace ShinobiArts
                 legStates[e.EntityId] = state;
             }
             bool onFoot = OnFoot(e, controls);
-            if (e.OnGround || !onFoot)
+            double height = onFoot ? HeightAboveGround(e) : 0;
+            bool grounded = !onFoot || (isSelf ? e.OnGround : height <= GroundProbe) || height <= GroundProbe * 0.5;
+            if (grounded)
             {
                 state.AirSeconds = 0f;
                 state.GroundSeconds += dt;
@@ -418,21 +464,40 @@ namespace ShinobiArts
             bool moving = controls.TriesToMove;
             if (!state.Leaping)
             {
-                state.Leaping = config.LeapPoseAnimation && onFoot && moving && state.AirSeconds >= LeapPoseAirDelay;
+                state.Leaping = config.LeapPoseAnimation && onFoot && moving && !grounded
+                    && state.AirSeconds >= LeapPoseAirDelay && height >= LeapPoseMinHeight;
             }
-            else if (!config.LeapPoseAnimation || !onFoot || state.GroundSeconds >= LeapPoseLandDelay)
+            else if (!config.LeapPoseAnimation || grounded)
             {
                 state.Leaping = false;
             }
-            SetActive(tp, metaLeap, state.Leaping);
+            string leap = null;
+            if (state.Leaping)
+            {
+                string dir = "fwd";
+                if (controls.Backward && !controls.Forward) dir = "back";
+                else if (!controls.Forward && controls.Left && !controls.Right) dir = "left";
+                else if (!controls.Forward && controls.Right && !controls.Left) dir = "right";
+                leap = LeapCode(dir, e.Pos.Motion.Y > 0.02 ? "rise" : "fall");
+            }
+            if (leap != state.LeapCode)
+            {
+                if (state.LeapCode != null) tp.StopSelfAnimation(state.LeapCode);
+                if (leap != null) tp.StartAnimation(metaLeaps[leap]);
+                state.LeapCode = leap;
+            }
+            else if (leap != null && !tp.IsAnimationActive(leap))
+            {
+                tp.StartAnimation(metaLeaps[leap]);
+            }
 
             string directional = null;
             if (config.DirectionalWalkAnimation && onFoot && moving && !state.Leaping && !controls.Forward
                 && !controls.Sneak && !(isSelf && sealing))
             {
-                if (controls.Backward) directional = WalkBack;
-                else if (controls.Left && !controls.Right) directional = WalkLeft;
-                else if (controls.Right && !controls.Left) directional = WalkRight;
+                if (controls.Backward) directional = BackStep;
+                else if (controls.Left && !controls.Right) directional = SideStepLeft;
+                else if (controls.Right && !controls.Left) directional = SideStepRight;
             }
             foreach (string code in DirectionalAnims)
             {

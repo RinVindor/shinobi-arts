@@ -344,10 +344,10 @@ namespace ShinobiArts
 
         public bool NinjaRunFirstPersonArms = true;
 
-        /// <summary>While airborne and moving, the legs hold a leap pose instead of cycling the walk or sprint.</summary>
+        /// <summary>While airborne and moving, the legs hold a leap pose for the direction of travel instead of cycling the walk or sprint.</summary>
         public bool LeapPoseAnimation = true;
 
-        /// <summary>Walking or sprinting back or sideways plays the game's own backstep and sidestep leg cycles.</summary>
+        /// <summary>Walking or sprinting back or sideways without forward plays backstep and sidestep leg cycles.</summary>
         public bool DirectionalWalkAnimation = true;
 
         public float KawarimiChakraCost = 3f;
