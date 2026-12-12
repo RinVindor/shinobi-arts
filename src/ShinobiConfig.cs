@@ -171,6 +171,18 @@ namespace ShinobiArts
         /// <summary>Hidden Mist: height gained per mastery tier, as a share of HiddenMistHeight.</summary>
         public float HiddenMistHeightPerTier = 0.15f;
 
+        /// <summary>
+        /// Fire jutsu (fire bolts and Katon: Gōkakyū) set flammable blocks alight where they land and light firepits
+        /// and torches. Off by default. How far the fire spreads follows the world's own fire spread setting.
+        /// </summary>
+        public bool FireJutsuIgnitesBlocks = false;
+
+        /// <summary>Radius around a fire bolt's impact that can catch fire, in blocks.</summary>
+        public float FireJutsuIgniteRadius = 1.5f;
+
+        /// <summary>Most fires one fire bolt impact (or one stretch of the Gōkakyū cone) starts.</summary>
+        public int FireJutsuMaxFires = 4;
+
         public float HiddenMistCalmWind = 0.3f;
 
         public float HiddenMistWindFade = 4f;

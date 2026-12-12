@@ -2,6 +2,11 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.92.0 (2026-12-12)
+
+- **Fire jutsu can set the world alight (off by default).** With the new config switch `FireJutsuIgnitesBlocks` on, fire bolts and Katon: Gōkakyū start fires where they land, the way a torch or lightning does: grass, leaves, wood, hay and other things that burn catch fire, and firepits, torches, coal piles and other lightable blocks are lit. How far the fire spreads follows the world's own fire spread setting. Land claims are respected. `FireJutsuIgniteRadius` (default 1.5 blocks) and `FireJutsuMaxFires` (default 4 per impact) set how much catches.
+- **Water douses burning ground storage** (stacked firewood and the like) too.
+
 ## 0.91.2 (2026-12-12)
 
 - **Denser puddles.** Water left on the ground by water jutsu is now a solid, deep blue sheet of water with a choppy surface, instead of see-through rings. Overlapping pools join into one puddle. The pools around an impact sit closer and are a little bigger, and Mizurappa's pools follow the middle of the cone so they form one long puddle.

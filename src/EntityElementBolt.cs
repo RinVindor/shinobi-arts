@@ -281,7 +281,7 @@ namespace ShinobiArts
             }
         }
 
-        /// <summary>Impact effect and sound, then remove. Never changes blocks.</summary>
+        /// <summary>Impact effect and sound, then remove. Water puts out fires and fire can light blocks (config); nothing else changes blocks.</summary>
         void Burst(Vec3d at, bool hitSomething)
         {
             if (done) return;
@@ -290,6 +290,11 @@ namespace ShinobiArts
             if (World.Api is ICoreServerAPI sapi && JutsuFxSystem.HasLook(Element)) JutsuFxSystem.SendImpact(sapi, Element, at, hitSomething);
             else BurstParticles(World, Element, at);
             if (IsWater(Element)) WaterDouse.Around(World, at, Element == WaterFx.SharkLook ? SharkDouseRadius : WaterDouseRadius);
+            if (Element == NatureSystem.Fire && World.Api is ICoreServerAPI fireApi)
+            {
+                var cfg = fireApi.ModLoader.GetModSystem<ChakraSystem>()?.Config;
+                if (cfg != null) FireIgnite.Around(World, cfg, at, cfg.FireJutsuIgniteRadius, Caster, cfg.FireJutsuMaxFires);
+            }
 
             string sound = Element switch
             {

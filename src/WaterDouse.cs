@@ -65,6 +65,11 @@ namespace ShinobiArts
                 pile.Extinguish();
                 doused = true;
             }
+            if (be is BlockEntityGroundStorage stored && stored.IsBurning)
+            {
+                stored.Extinguish();
+                doused = true;
+            }
             // Firepits, forges and torches: the game's cooling hook, called with the strength it uses for blocks
             // standing in water. It also cools a hot work item on a forge, as water would.
             bool lit = be switch
