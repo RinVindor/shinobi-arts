@@ -2,6 +2,11 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.91.2 (2026-12-12)
+
+- **Denser puddles.** Water left on the ground by water jutsu is now a solid, deep blue sheet of water with a choppy surface, instead of see-through rings. Overlapping pools join into one puddle. The pools around an impact sit closer and are a little bigger, and Mizurappa's pools follow the middle of the cone so they form one long puddle.
+- **Mizurappa sprays like a hose.** It now pours out as round streams of water, thin at the mouth and fanning out wide, that sag as they travel and keep flowing for a moment before the tail leaves the caster, with droplets peeling off. No more flat discs of foam at the front.
+
 ## 0.91.1 (2026-12-12)
 
 - **Water puts out fire.** Water jutsu douse fires where they land, as rain does: grass and forest fires, campfires and firepits, forges (cooling a hot work item too) and lit torches, plus burning coal piles. Mizudama, Hakisuitoge and the shark jutsu douse around their impact (shark hits reach farther); Mizurappa douses along its whole cone. Every water hit also puts out a burning creature or player.

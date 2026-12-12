@@ -26,6 +26,8 @@ namespace ShinobiArts
         public static readonly Vec4f DeepTint = new(0.3f, 0.55f, 0.9f, 1f);
         public static readonly Vec4f FoamTint = new(1f, 1f, 1f, 1f);
         public static readonly Vec4f SprayTint = new(0.88f, 0.96f, 1f, 1f);
+        /// <summary>Standing water left on the ground: a deeper blue, nearly opaque, like a real puddle.</summary>
+        public static readonly Vec4f PoolTint = new(0.36f, 0.6f, 0.9f, 1f);
         public static readonly Vec4f MistTint = new(0.9f, 0.95f, 1f, 0.6f);
 
         static readonly Random rand = new();
@@ -235,12 +237,12 @@ namespace ShinobiArts
                 for (int i = 0; i < SidePools; i++)
                 {
                     double turn = rand.NextDouble() * GameMath.TWOPI;
-                    double away = Rand(1.0f, 1.9f) * scale;
+                    double away = Rand(0.9f, 1.5f) * scale;
                     var p = new Vec3d(at.X + Math.Cos(turn) * away, at.Y, at.Z + Math.Sin(turn) * away);
                     double g = GroundBelow(world, p, 3.5);
                     if (double.IsNaN(g)) continue;
                     sidePoolAt[i] = new Vec3d(p.X, g + 0.032 + i * 0.002, p.Z);
-                    sidePoolSize[i] = Rand(0.5f, 0.9f) * scale;
+                    sidePoolSize[i] = Rand(0.7f, 1.1f) * scale;
                     sidePoolDelay[i] = Rand(250f, 600f);
                 }
             }
@@ -302,7 +304,7 @@ namespace ShinobiArts
                     float poolGrow = GameMath.Clamp(ageMs / 350f, 0f, 1f);
                     poolGrow = 1f - (1f - poolGrow) * (1f - poolGrow);
                     float poolFade = GameMath.Clamp((LifeMs - ageMs) / PoolFadeMs, 0f, 1f);
-                    batch.Flat(JutsuFxSprite.Pool, groundAt, (0.5f + 1.6f * poolGrow) * s, WaterTint, 0.85f * poolFade, poolRoll, 10);
+                    batch.Flat(JutsuFxSprite.Pool, groundAt, (0.5f + 1.6f * poolGrow) * s, PoolTint, 0.95f * poolFade, poolRoll, 4);
                     float ringT = GameMath.Clamp(ageMs / 800f, 0f, 1f);
                     tmp.Set(groundAt.X, groundAt.Y + 0.01, groundAt.Z);
                     batch.Flat(JutsuFxSprite.Ring, tmp, (0.3f + 2.4f * ringT) * s, FoamTint, 0.7f * (1f - ringT), poolRoll, 10);
@@ -312,33 +314,41 @@ namespace ShinobiArts
                     if (sidePoolAt[i] == null || ageMs < sidePoolDelay[i]) continue;
                     float grow = GameMath.Clamp((ageMs - sidePoolDelay[i]) / 300f, 0f, 1f);
                     float fade = GameMath.Clamp((LifeMs - ageMs) / PoolFadeMs, 0f, 1f);
-                    batch.Flat(JutsuFxSprite.Pool, sidePoolAt[i], sidePoolSize[i] * (0.3f + 0.7f * grow), WaterTint, 0.8f * fade, poolRoll + i * 2.1f, 10);
+                    batch.Flat(JutsuFxSprite.Pool, sidePoolAt[i], sidePoolSize[i] * (0.3f + 0.7f * grow), PoolTint, 0.95f * fade, poolRoll + i * 2.1f, 4);
                 }
                 return true;
             }
         }
 
         /// <summary>
-        /// Suiton: Mizurappa (Crushing Water Wave): jets of water pour out to fill the cone, foam riding their fronts,
-        /// then crash down in splashes and pools at the far end.
+        /// Suiton: Mizurappa (Crushing Water Wave): streams of water gush from the caster like a fire hose, thin at the
+        /// mouth and fanning out to fill the cone, sagging as they go, then crash down in splashes and leave one
+        /// spreading puddle along the ground.
         /// </summary>
         public sealed class Cone : FxEffect
         {
             const float LifeMs = 6000f;
             const float PoolFadeMs = 2200f;
-            const float TravelMs = 520f;
-            const int Jets = 24;
-            const int Pools = 9;
+            /// <summary>How long the caster keeps pouring water out.</summary>
+            const float EmitMs = 450f;
+            /// <summary>How long one bit of water takes to reach the far end of the cone.</summary>
+            const float TravelMs = 480f;
+            const int Streams = 9;
+            /// <summary>Points sampled along each stream; consecutive points are joined into one ribbon.</summary>
+            const int Samples = 8;
+            const int Pools = 12;
+            /// <summary>Gentle sag of the streams in flight (the jutsu pushes the water hard), blocks per second squared.</summary>
+            const double StreamSag = 5;
 
             readonly Vec3d start;
-            readonly Vec3d[] dirs = new Vec3d[Jets];
-            readonly float[] delays = new float[Jets];
+            readonly Vec3d[] dirs = new Vec3d[Streams];
+            readonly float[] delays = new float[Streams];
             readonly double length;
             readonly double tanHalf;
             readonly Vec3d[] poolAt = new Vec3d[Pools];
             readonly float[] poolSize = new float[Pools];
-            readonly Vec3d head = new();
-            readonly Vec3d back = new();
+            readonly Vec3d[] points = new Vec3d[Samples];
+            readonly float[] widths = new float[Samples];
             readonly Vec3d tmp = new();
 
             public Cone(IWorldAccessor world, Vec3d start, Vec3d farCentre, float halfAngleDeg)
@@ -348,59 +358,98 @@ namespace ShinobiArts
                 length = axis.Length();
                 tanHalf = Math.Tan(halfAngleDeg * GameMath.DEG2RAD);
                 Vec3d dir = length > 1e-4 ? axis / length : new Vec3d(1, 0, 0);
-                for (int i = 0; i < Jets; i++)
+                // The first stream runs down the middle; the rest spread through the cone.
+                for (int i = 0; i < Streams; i++)
                 {
-                    dirs[i] = LightningFx.RandomInCone(dir, halfAngleDeg);
-                    delays[i] = (float)(rand.NextDouble() * 180);
+                    dirs[i] = i == 0 ? dir.Clone() : LightningFx.RandomInCone(dir, halfAngleDeg * 0.8f);
+                    delays[i] = i == 0 ? 0f : (float)(rand.NextDouble() * 120);
                 }
+                for (int i = 0; i < Samples; i++) points[i] = new Vec3d();
+                // Overlapping pools close to the middle line, so they join into one long puddle.
                 for (int i = 0; i < Pools; i++)
                 {
-                    double along = length * (0.3 + 0.7 * i / (Pools - 1.0));
-                    Vec3d p = start + LightningFx.RandomInCone(dir, halfAngleDeg * 0.85f) * along;
+                    double along = length * (0.15 + 0.85 * i / (Pools - 1.0));
+                    Vec3d p = start + LightningFx.RandomInCone(dir, halfAngleDeg * 0.45f) * along;
                     double g = GroundBelow(world, p, 4);
                     if (double.IsNaN(g)) continue;
                     poolAt[i] = new Vec3d(p.X, g + 0.03 + i * 0.002, p.Z);
-                    poolSize[i] = (float)Math.Min(3.2, 0.9 + along * tanHalf * 0.8);
+                    poolSize[i] = (float)Math.Min(3.6, 1.2 + along * tanHalf * 0.9);
                 }
+            }
+
+            /// <summary>Where water that left the caster <paramref name="ageMs"/> ago is now on stream <paramref name="i"/>.</summary>
+            void PointAt(int i, float ageMs, Vec3d into)
+            {
+                double dist = ageMs / TravelMs * length;
+                double secs = ageMs / 1000.0;
+                into.Set(start.X + dirs[i].X * dist, start.Y + dirs[i].Y * dist - 0.5 * StreamSag * secs * secs, start.Z + dirs[i].Z * dist);
             }
 
             public override bool Render(FxBatch batch, float ageMs)
             {
                 if (ageMs > LifeMs) return false;
-                float spit = 1f - GameMath.Clamp(ageMs / 300f, 0f, 1f);
-                batch.LitSprite(JutsuFxSprite.Water, start, 0.5f, SprayTint, spit, 0f, 30);
+                float spit = 1f - GameMath.Clamp(ageMs / (EmitMs + 100f), 0f, 1f);
+                batch.LitSprite(JutsuFxSprite.Water, start, 0.35f, SprayTint, 0.7f * spit, ageMs * 0.01f, 30);
 
-                for (int i = 0; i < Jets; i++)
+                for (int i = 0; i < Streams; i++)
                 {
                     float local = ageMs - delays[i];
-                    if (local < 0 || local > TravelMs + 500f) continue;
-                    float t = GameMath.Clamp(local / TravelMs, 0f, 1f);
-                    double dist = (1 - (1 - t) * (1 - t)) * length;
-                    double radius = dist * tanHalf;
-                    double drop = local > TravelMs ? 0.5 * DropGravity * Math.Pow((local - TravelMs) / 1000.0, 2) : 0;
-                    head.Set(start.X + dirs[i].X * dist, start.Y + dirs[i].Y * dist - drop, start.Z + dirs[i].Z * dist);
-                    double reach = Math.Min(dist, 1.2 + radius * 0.4);
-                    back.Set(head.X - dirs[i].X * reach, head.Y - dirs[i].Y * reach + drop * 0.5, head.Z - dirs[i].Z * reach);
-                    float width = (float)Math.Min(1.6, 0.3 + radius * 0.45);
-                    float alpha = local < TravelMs ? 1f : 1f - (local - TravelMs) / 500f;
-                    batch.LitStreak(JutsuFxSprite.WaterSheet, head, back, width, WaterTint, 0.75f * alpha, 20);
-                    if ((i & 1) == 0) batch.LitSprite(JutsuFxSprite.Foam, head, width * 0.55f, FoamTint, 0.75f * alpha, i * 1.3f + t, 20);
-                    if ((i & 3) == 1 && t > 0.8f)
+                    if (local < 0 || local > EmitMs + TravelMs) continue;
+                    // The stream holds water that left the mouth between `oldest` and `newest` ms ago: the tip is
+                    // the oldest water, the end at the mouth the newest (until the caster stops pouring).
+                    float oldest = Math.Min(local, TravelMs);
+                    float newest = Math.Max(0f, local - EmitMs);
+                    if (oldest - newest < 10f) continue;
+                    for (int k = 0; k < Samples; k++)
                     {
-                        tmp.Set(head.X, head.Y - 0.2, head.Z);
-                        batch.LitUpright(JutsuFxSprite.Splash, tmp, width * 0.8f, SprayTint, 0.8f * alpha, 15);
+                        float age = newest + (oldest - newest) * k / (Samples - 1f);
+                        PointAt(i, age, points[k]);
+                        float out01 = age / TravelMs;
+                        // Thin at the mouth, fanning out wide; the middle stream is the thickest.
+                        widths[k] = (float)((i == 0 ? 0.2 : 0.12) + out01 * (0.25 + length * tanHalf * (i == 0 ? 0.35 : 0.2)));
+                    }
+                    float alpha = local < EmitMs ? 0.85f : 0.85f * (1f - (local - EmitMs) / TravelMs * 0.6f);
+                    for (int k = 1; k < Samples; k++)
+                    {
+                        // Run each ribbon piece a little past its neighbours so the soft ends overlap with no gaps.
+                        Vec3d a = points[k - 1], b = points[k];
+                        tmp.Set(b.X + (b.X - a.X) * 0.35, b.Y + (b.Y - a.Y) * 0.35, b.Z + (b.Z - a.Z) * 0.35);
+                        float w = (widths[k - 1] + widths[k]) * 0.5f;
+                        batch.LitStreak(JutsuFxSprite.WaterSheet, tmp, a, w, WaterTint, alpha, 20);
+                        // A bright core down the middle reads as a solid round jet from any side.
+                        batch.LitStreak(JutsuFxSprite.WaterSheet, tmp, a, w * 0.45f, SprayTint, alpha * 0.6f, 25);
+                        // Droplets peeling off the outside of the stream.
+                        if (((i + k) & 1) == 0)
+                        {
+                            double flick = Math.Sin(i * 3.1 + k * 1.7 + ageMs * 0.02) * w * 0.7;
+                            double lift = Math.Cos(i * 2.3 + k * 2.9 + ageMs * 0.017) * w * 0.5;
+                            tmp.Set(b.X + flick, b.Y + lift, b.Z - flick);
+                            batch.LitSprite(JutsuFxSprite.Water, tmp, 0.07f + w * 0.12f, SprayTint, alpha, k, 25);
+                        }
+                    }
+                    // The front of the stream hits the far end: spray and a splash.
+                    if (local >= TravelMs * 0.85f)
+                    {
+                        Vec3d tip = points[Samples - 1];
+                        float splashT = GameMath.Clamp((local - TravelMs * 0.85f) / 300f, 0f, 1f);
+                        batch.LitSprite(JutsuFxSprite.Foam, tip, widths[Samples - 1] * 0.8f, FoamTint, 0.6f * (1f - splashT), i * 1.3f, 20);
+                        if ((i & 1) == 0)
+                        {
+                            tmp.Set(tip.X, tip.Y - 0.2, tip.Z);
+                            batch.LitUpright(JutsuFxSprite.Splash, tmp, widths[Samples - 1] * 1.1f, SprayTint, 0.8f * (1f - splashT), 15);
+                        }
                     }
                 }
 
                 for (int i = 0; i < Pools; i++)
                 {
                     if (poolAt[i] == null) continue;
-                    float local = ageMs - TravelMs * (0.4f + 0.6f * i / (Pools - 1f));
+                    float local = ageMs - TravelMs * (0.3f + 0.7f * i / (Pools - 1f));
                     if (local < 0) continue;
-                    float grow = GameMath.Clamp(local / 400f, 0f, 1f);
+                    float grow = GameMath.Clamp(local / 450f, 0f, 1f);
                     grow = 1f - (1f - grow) * (1f - grow);
                     float fade = GameMath.Clamp((LifeMs - ageMs) / PoolFadeMs, 0f, 1f);
-                    batch.Flat(JutsuFxSprite.Pool, poolAt[i], poolSize[i] * (0.3f + 0.7f * grow), WaterTint, 0.8f * fade, i * 1.9f, 10);
+                    batch.Flat(JutsuFxSprite.Pool, poolAt[i], poolSize[i] * (0.3f + 0.7f * grow), PoolTint, 0.95f * fade, i * 1.9f, 4);
                 }
                 return true;
             }

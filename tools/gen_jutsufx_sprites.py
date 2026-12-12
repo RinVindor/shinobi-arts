@@ -179,15 +179,19 @@ def splash():
 
 
 def pool():
+    # A dense sheet of standing water: nearly opaque so overlapping pools merge into one puddle instead of
+    # showing see-through rings, with soft ripples, a ragged edge and only a faint wet rim.
     x, y = grid()
     d = np.sqrt(x * x + y * y)
     noise = value_noise(523, 6)
-    edge = 0.86 + (noise - 0.5) * 0.14
-    body = 1 - smoothstep(edge - 0.08, edge, d)
-    ripples = 0.5 + 0.5 * np.cos(d * 26 - noise * 3)
-    foam_edge = np.exp(-((d - (edge - 0.07)) / 0.06) ** 2) * (0.5 + 0.5 * smoothstep(0.3, 0.6, value_noise(557, 12)))
-    a = np.clip(body * (0.3 + 0.2 * ripples) + foam_edge * 0.8, 0, 1) * body
-    shade = np.clip(0.75 + 0.15 * ripples + foam_edge * 0.25, 0, 1)
+    fine = value_noise(541, 16)
+    edge = 0.84 + (noise - 0.5) * 0.2
+    body = 1 - smoothstep(edge - 0.12, edge, d)
+    # Choppy surface: crossing wavelets broken up by noise, not tidy rings.
+    ripples = 0.5 + 0.25 * np.cos(x * 19 + fine * 5) * np.cos(y * 23 - noise * 6) + 0.25 * (value_noise(569, 10) - 0.5) * 2
+    rim = np.exp(-((d - (edge - 0.07)) / 0.04) ** 2)
+    a = np.clip(0.9 + 0.05 * (ripples - 0.5), 0, 1) * body
+    shade = np.clip(0.84 + 0.1 * (ripples - 0.5) + rim * 0.1, 0, 1)
     return rgba(shade, shade, shade, a)
 
 
