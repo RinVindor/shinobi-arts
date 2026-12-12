@@ -41,6 +41,7 @@ namespace ShinobiArts
         {
             api.RegisterEntity(EntityShadowClone.ClassName, typeof(EntityShadowClone));
             api.RegisterEntityBehaviorClass(EntityBehaviorCloneGear.Code, typeof(EntityBehaviorCloneGear));
+            api.RegisterEntityBehaviorClass(EntityBehaviorCloneNameTag.Code, typeof(EntityBehaviorCloneNameTag));
 
             // Clones borrow the caster's gear for drawing only: never let the container code
             // load into (or save from) the caster's inventory through a clone.
@@ -365,12 +366,14 @@ namespace ShinobiArts
 
         /// <summary>
         /// Server: makes the clone look like the caster does right now: skin parts, the caster's id
-        /// (gear and held items are read live from it on each screen) and any eye technique that is on.
+        /// (gear and held items are read live from it on each screen), the caster's name tag and any eye technique that is on.
         /// </summary>
         public void CopyLookFrom(Entity caster)
         {
             if (caster.WatchedAttributes.HasAttribute("skinConfig")) WatchedAttributes["skinConfig"] = caster.WatchedAttributes["skinConfig"].Clone();
             WatchedAttributes.SetLong("casterId", caster.EntityId);
+            // The caster's name tag (name, range, shown-only-when-targeted), so the clone carries the same name.
+            if (caster.WatchedAttributes.HasAttribute("nametag")) WatchedAttributes["nametag"] = caster.WatchedAttributes["nametag"].Clone();
             var eye = VisionJutsu.Active(caster);
             WatchedAttributes.SetString(EyeAttr, eye?.Code ?? "");
             WatchedAttributes.SetInt(EyeTierAttr, eye == null ? 0 : ProficiencySystem.GetTier(caster, eye.Code));
@@ -418,6 +421,7 @@ namespace ShinobiArts
                     ?? playerType.Client.BehaviorsAsJsonObj ?? Array.Empty<JsonObject>();
                 var keep = typeBehaviors.Where(b => b["code"].AsString() == "extraskinnable").ToList();
                 if (keep.Count == 0) api.Logger.Warning("[shinobiarts] Clone: no skin behavior found to copy, it will look generic");
+                keep.Add(CloneNameTagBehavior(typeBehaviors));
                 keep.Add(new JsonObject(Newtonsoft.Json.Linq.JToken.Parse("{ code: \"interpolateposition\" }")));
                 keep.Add(new JsonObject(Newtonsoft.Json.Linq.JToken.Parse("{ code: \"" + EntityBehaviorCloneGear.Code + "\" }")));
                 client.BehaviorsAsJsonObj = keep.ToArray();
@@ -447,6 +451,20 @@ namespace ShinobiArts
                 }
             }
             base.Initialize(properties, api, InChunkIndex3d);
+        }
+
+        /// <summary>
+        /// The player's own name tag settings (render range, shown only when targeted...) under the
+        /// clone name tag's code, so the clone's tag follows the same rules as the caster's.
+        /// </summary>
+        static JsonObject CloneNameTagBehavior(JsonObject[] playerBehaviors)
+        {
+            var tag = playerBehaviors.FirstOrDefault(b => b["code"].AsString() == "nametag");
+            var token = tag?.Token is Newtonsoft.Json.Linq.JObject obj
+                ? (Newtonsoft.Json.Linq.JObject)obj.DeepClone()
+                : new Newtonsoft.Json.Linq.JObject();
+            token["code"] = EntityBehaviorCloneNameTag.Code;
+            return new JsonObject(token);
         }
 
         /// <summary>Puts the clone at its spot beside the caster.</summary>
@@ -500,10 +518,14 @@ namespace ShinobiArts
             // Clones beside the caster copy what the caster is doing (walking, swinging, aiming,
             // weaving seals...), so watchers can't tell them apart.
             var caster = WatchedAttributes.GetBool(AnchoredAttr) ? null : CasterOnClient;
-            if (caster?.AnimManager?.ActiveAnimationsByAnimCode != null && MirrorAnimations(caster))
+            if (caster != null)
             {
-                LogStatusOnce(dt, "mirror");
-                return;
+                MirrorTurn(caster);
+                if (MirrorAnimations(caster))
+                {
+                    LogStatusOnce(dt, "mirror");
+                    return;
+                }
             }
 
             string want = smoothedSpeed < 0.6 ? "idle" : smoothedSpeed > 5.0 ? "sprint" : "walk";
@@ -542,37 +564,83 @@ namespace ShinobiArts
         readonly List<string> mirrorStop = new();
 
         /// <summary>
-        /// Client: plays the caster's active animations on the clone and stops the rest.
-        /// First-person variants ("walk-fp") are swapped for the third-person ones the clone is seen with.
+        /// Client: plays the caster's animations on the clone, exactly as other players see them on the
+        /// caster: the same animation entries (blending, weights, speed), the same frame and the same
+        /// fade in/out. Stops whatever the caster isn't playing.
         /// Returns false if none of the caster's animations could be played (then the clone animates from its own movement).
         /// </summary>
         bool MirrorAnimations(EntityAgent caster)
         {
+            // Third-person animations: the caster's own first-person set (arms only) is never what others see.
+            var source = (caster as EntityPlayer)?.TpAnimManager ?? caster.AnimManager;
+            var active = source?.ActiveAnimationsByAnimCode;
+            if (active == null || active.Count == 0 || AnimManager == null) return false;
+
+            // Keys are animation names, not entry codes: copy the caster's entry itself, not the clone's
+            // entry of the same name, so every animation looks the same on both.
             mirrorWant.Clear();
-            foreach (var code in caster.AnimManager.ActiveAnimationsByAnimCode.Keys)
+            foreach (var kv in active)
             {
-                string c = code;
-                if (c.EndsWith(FirstPersonSuffix, StringComparison.Ordinal))
-                {
-                    string third = c.Substring(0, c.Length - FirstPersonSuffix.Length);
-                    if (Properties.Client?.AnimationsByMetaCode?.ContainsKey(third) == true || ClientAnims.ShapeHas(this, third)) c = third;
-                }
-                mirrorWant.Add(c);
+                if (ClientAnims.Mirror(this, kv.Key, kv.Value)) mirrorWant.Add(kv.Key);
             }
             if (mirrorWant.Count == 0) return false;
-
-            bool any = false;
-            foreach (var c in mirrorWant) any |= ClientAnims.Play(this, c);
-            if (!any) return false;
 
             mirrorStop.Clear();
             foreach (var c in AnimManager.ActiveAnimationsByAnimCode.Keys) if (!mirrorWant.Contains(c)) mirrorStop.Add(c);
             foreach (var c in mirrorStop) AnimManager.StopAnimation(c);
             clientAnim = null;
+
+            // Only while the caster's animations are actually advancing on this screen: an entity the
+            // game doesn't draw (behind the camera, too far) keeps its frames frozen, and the clone
+            // would freeze with it. Then the clone plays the same animations on its own.
+            if (caster.IsRendered || caster.IsShadowRendered) MatchFrames(source.Animator);
             return true;
         }
 
-        const string FirstPersonSuffix = "-fp";
+        /// <summary>Client: puts each of the clone's playing animations at the caster's frame and fade.</summary>
+        void MatchFrames(IAnimator from)
+        {
+            var to = AnimManager.Animator;
+            if (from?.Animations == null || to == null || ReferenceEquals(from, to)) return;
+            foreach (var src in from.Animations)
+            {
+                if (src == null || !src.Running) continue;
+                var dst = to.GetAnimationState(src.Animation.Code);
+                // Not started on the clone yet (the game starts it on the clone's next frame): match it then.
+                if (dst == null || !dst.Running) continue;
+                dst.CurrentFrame = src.CurrentFrame;
+                dst.EasingFactor = src.EasingFactor;
+                dst.Iterations = src.Iterations;
+                dst.ShouldRewind = src.ShouldRewind;
+                dst.ShouldPlayTillEnd = src.ShouldPlayTillEnd;
+            }
+        }
+
+        IAnimator headControllerFor;
+
+        /// <summary>
+        /// Client: turns the clone's body and head the way the caster's are drawn: body facing (which
+        /// trails the view when the caster looks around), head turn and head tilt up or down.
+        /// </summary>
+        void MirrorTurn(EntityAgent caster)
+        {
+            Pos.Yaw = caster.BodyYaw;
+            Pos.HeadYaw = caster.Pos.HeadYaw;
+            Pos.HeadPitch = caster.Pos.HeadPitch;
+
+            // The plain creature body has no head control (players get theirs from the game); give the
+            // clone one, and again whenever its model is rebuilt (clothes arriving rebuild it).
+            var animator = AnimManager?.Animator;
+            if (animator == null || ReferenceEquals(animator, headControllerFor)) return;
+            headControllerFor = animator;
+            try { AnimManager.HeadController = new EntityHeadController(AnimManager, this, Properties.Client?.LoadedShapeForEntity); }
+            catch (InvalidOperationException ex)
+            {
+                // A body without a Head or Neck part (some race mods): the head just doesn't turn.
+                AnimManager.HeadController = null;
+                Api.Logger.Notification("[shinobiarts] Clone head can't turn: {0}", ex.Message);
+            }
+        }
 
         /// <summary>
         /// One line on what the clone is wearing as a body: model, skin parts applied, whether the
@@ -751,6 +819,56 @@ namespace ShinobiArts
 
 namespace ShinobiArts
 {
+    /// <summary>
+    /// Client: the caster's name tag over a clone, drawn by the game's own name tag code with the
+    /// player's settings (range, shown only when targeted). Like the caster's tag it hides while the
+    /// caster sneaks or spectates, and uses the caster's name colour, so the real one can't be picked
+    /// out by their tag. Hovering the clone shows the caster's name too.
+    /// </summary>
+    public class EntityBehaviorCloneNameTag : EntityBehaviorNameTag, Vintagestory.API.Client.IRenderer
+    {
+        public const string Code = "shinobiclonenametag";
+
+        public EntityBehaviorCloneNameTag(Entity entity) : base(entity) { }
+
+        bool colourSet;
+
+        EntityAgent Caster => entity.World.GetEntityById(entity.WatchedAttributes.GetLong("casterId")) as EntityAgent;
+
+        // Re-implements IRenderer so the game calls this instead of the base class's (not virtual) method.
+        void Vintagestory.API.Client.IRenderer.OnRenderFrame(float deltaTime, Vintagestory.API.Client.EnumRenderStage stage)
+        {
+            var caster = Caster;
+            if (caster != null)
+            {
+                if (caster.ServerControls.Sneak) return;
+                var player = (caster as EntityPlayer)?.Player;
+                if (player?.WorldData?.CurrentGameMode == EnumGameMode.Spectator) return;
+                if (!colourSet && player != null) UseCasterColour(player);
+            }
+            OnRenderFrame(deltaTime, stage);
+        }
+
+        /// <summary>
+        /// The game draws some players' names in a colour of their own (by entitlement); the clone gets
+        /// the same, mirroring EntityNameTagRendererRegistry.GetNameTagRenderer (internal), 1.22.7 + 1.23.0-pre3.
+        /// </summary>
+        void UseCasterColour(IPlayer player)
+        {
+            colourSet = true;
+            var entitlements = player.Entitlements;
+            if (entitlements == null || entitlements.Count == 0) return;
+            string code = entitlements[0].Code;
+            if (!GlobalConstants.playerColorByEntitlement.TryGetValue(code, out var colour)) return;
+            GlobalConstants.playerTagBackgroundByEntitlement.TryGetValue(code, out var background);
+            nameTagRenderHandler = new EntityNameTagRendererRegistry.DefaultEntitlementTagRenderer { color = colour, background = background }.renderTag;
+            OnNameChanged();
+        }
+    }
+}
+
+namespace ShinobiArts
+{
     /// <summary>Starting animations from the client that the server can't cancel.</summary>
     public static class ClientAnims
     {
@@ -776,6 +894,27 @@ namespace ShinobiArts
             copy.ClientSide = true;
             InitMeta?.Invoke(copy, null); // rebuild the entry's internal lookup data
             return e.AnimManager.StartAnimation(copy);
+        }
+
+        /// <summary>
+        /// Makes sure the entity plays a copy of another entity's animation entry under the same key
+        /// (the animation's name). Returns false if the entity's model lacks that animation.
+        /// </summary>
+        public static bool Mirror(Entity e, string key, AnimationMetaData from)
+        {
+            if (from?.Animation == null || e?.AnimManager == null) return false;
+            var mine = e.AnimManager.ActiveAnimationsByAnimCode;
+            if (mine.TryGetValue(key, out var playing) && playing.Code == from.Code)
+            {
+                playing.AnimationSpeed = from.AnimationSpeed; // some animations change speed while playing
+                return true;
+            }
+            if (e.AnimManager.Animator?.GetAnimationState(from.Animation) == null && !ShapeHas(e, from.Animation)) return false;
+            var copy = from.Clone();
+            copy.ClientSide = true;
+            InitMeta?.Invoke(copy, null); // rebuild the entry's internal lookup data
+            e.AnimManager.StartAnimation(copy);
+            return true;
         }
 
         /// <summary>True if the entity's 3D model itself contains an animation with this code.</summary>
