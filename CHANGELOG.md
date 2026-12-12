@@ -25,6 +25,16 @@ Fire and lightning get real glowing effects instead of flat coloured squares. Th
 - Bolts use far fewer particles (a core, a trail and a few sparks instead of 5 to 20 particles a tick), and impact and cone effects are now made on each player's own game instead of being sent as particles by the server.
 - New test command `.jutsufx fire | lightning | chain | cone fire | cone lightning | impact fire | impact lightning | particles | status` plays each effect in front of you, and `.jutsufx particles` switches back to the old particles to compare.
 - Handbook: Chakra page (how fire and lightning look) and Command cheat sheet (`.jutsufx`).
+## 0.89.3 (2026-12-12)
+
+- Clones (Bunshin no Jutsu) now move in step with you. Their spot came from the server, which arrives a few tenths of a second late, so they started, stopped and turned after you did. Each screen now places them beside you every frame.
+
+## 0.89.1 (2026-12-12)
+
+- Clones (Bunshin no Jutsu) now play every animation exactly as you do, at the same moment. They used to start each animation from the beginning, walk at their own pace, and show some animations (among them parts of the ninja run) in a plain form without your blending, so they fell out of step with you and struck different poses.
+- Clones now turn their body and head the way you do, and look up and down with you.
+- Clones carry your name tag above their heads, as you do for other players, with the same rules: same range, hidden while you sneak, same name colour. Pointing at a clone shows your name instead of "Clone". Mist Servants do too.
+- Handbook: Hand seals and casting page describes Clone.
 
 ## 0.88.0 (2026-12-12)
 
