@@ -56,8 +56,8 @@ namespace ShinobiArts
                         Add("Chakra", N(cost) + " per cast");
                         Add("Target", "Self");
                         Add("Effect", "Cancels the next hit; a log takes your place and you reappear " + N(cfg.KawarimiDistance + cfg.KawarimiDistancePerTier * (float)tier) + " blocks away");
-                        Add("Lasts", "Ready for " + N(cfg.KawarimiWindowSeconds + cfg.KawarimiWindowPerTier * (float)tier) + " s, no upkeep");
-                        Add("Cooldown", N(cfg.KawarimiCooldown) + " s");
+                        Add("Lasts", "Ready for " + N(JutsuMods.KawarimiWindow(cfg, e, tier)) + " s, no upkeep");
+                        Add("Cooldown", N(cfg.KawarimiCooldown * JutsuMods.CooldownMul(e, a.Code)) + " s");
                         break;
                     }
                 case AbilitySystem.Bunshin:
@@ -68,8 +68,8 @@ namespace ShinobiArts
                         Add("Chakra", $"{N(cost)} per cast ({cloneCount} clone{((cloneCount == 1) ? "" : "s")})");
                         Add("Target", "Around you");
                         Add("Effect", "Illusory copies; an attack on you may hit a clone instead (they deal no damage)");
-                        Add("Lasts", N(cfg.BunshinSeconds + cfg.BunshinSecondsPerTier * (float)tier) + " s, no upkeep");
-                        Add("Cooldown", N(cfg.BunshinCooldown) + " s");
+                        Add("Lasts", N((cfg.BunshinSeconds + cfg.BunshinSecondsPerTier * (float)tier) * JutsuMods.DurationMul(e, a.Code)) + " s, no upkeep");
+                        Add("Cooldown", N(cfg.BunshinCooldown * JutsuMods.CooldownMul(e, a.Code)) + " s");
                         break;
                     }
                 case AbilitySystem.Henge:

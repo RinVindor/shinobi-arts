@@ -205,8 +205,7 @@ namespace ShinobiArts
         public static float DrainPerSecond(ShinobiConfig cfg, Entity e, string code)
         {
             var m = Get(code);
-            return m == null ? 0f : m.ChakraPerSecond(cfg) * ProficiencySystem.CostMul(e, code) * PerkSystem.BranchCostMul(e, m.Skill)
-                * PerkSystem.TagCostMul(e, code); // Technique Focus: Doujutsu
+            return m == null ? 0f : m.ChakraPerSecond(cfg) * ProficiencySystem.CostMul(e, code) * PerkSystem.BranchCostMul(e, m.Skill);
         }
 
         public static float XpPerSecond(ShinobiConfig cfg, string code) => Get(code)?.XpPerSecond(cfg) ?? 0f;

@@ -289,7 +289,8 @@ namespace ShinobiArts
             if (!raw)
             {
                 // Shinobi class trait Academy Trained (stat shinobiSkillXp), the built-in gain per skill and body seals.
-                xp *= ShinobiClass.XpMul(e) * GainMul(skill) * BodySeals.XpMul(e);
+                // The skill's Adept perk (Ninjutsu/Taijutsu/Fuinjutsu Adept, Genjutsu Adept, Harmony).
+                xp *= ShinobiClass.XpMul(e) * GainMul(skill) * BodySeals.XpMul(e) * JutsuMods.SkillXpMul(e, skill);
             }
             ITreeAttribute tree = Tree(e);
             if (tree == null)

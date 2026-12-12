@@ -604,7 +604,7 @@ namespace ShinobiArts
             var s = b.Clone();
             s.DamageReduction = Math.Min(0.6f, b.DamageReduction * power);
             s.FirstHitReduction = Math.Min(1f, b.FirstHitReduction * power);
-            s.Cooldown *= Math.Max(0.2f, 2f - power);
+            s.Cooldown *= Math.Max(0.2f, 2f - power) * JutsuMods.CooldownMul(e, j.Code);
             s.ChakraCost *= ProficiencySystem.CostMul(e, j.Code) * PerkSystem.BranchCostMul(e, SkillSystem.Ninjutsu);
             return s;
         }

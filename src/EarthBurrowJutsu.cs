@@ -111,11 +111,11 @@ namespace ShinobiArts
         public static bool CanPassStone(ShinobiConfig cfg, Entity e) => ProficiencySystem.GetTier(e, Burrow) >= cfg.BurrowStoneTier;
         public static float Drain(ShinobiConfig cfg, Entity e) => cfg.BurrowChakraPerSecond * ProficiencySystem.CostMul(e, Burrow) * PerkSystem.BranchCostMul(e, SkillSystem.Ninjutsu);
 
-        public static float Reach(ShinobiConfig cfg, Entity e) => cfg.HeadhunterReach + cfg.HeadhunterReachPerTier * ProficiencySystem.GetTier(e, Headhunter);
+        public static float Reach(ShinobiConfig cfg, Entity e) => (cfg.HeadhunterReach + cfg.HeadhunterReachPerTier * ProficiencySystem.GetTier(e, Headhunter)) * JutsuMods.ReachMul(e, Headhunter);
         public static float Cost(ShinobiConfig cfg, Entity e) => cfg.HeadhunterChakraCost * ProficiencySystem.CostMul(e, Headhunter) * PerkSystem.BranchCostMul(e, SkillSystem.Ninjutsu);
-        public static float Cooldown(ShinobiConfig cfg, Entity e) => cfg.HeadhunterCooldown * Math.Max(0.4f, 1f - 0.1f * ProficiencySystem.GetTier(e, Headhunter));
-        public static float HoldSeconds(ShinobiConfig cfg, Entity e) => cfg.HeadhunterHoldSeconds + cfg.HeadhunterHoldPerTier * ProficiencySystem.GetTier(e, Headhunter);
-        public static float PlayerHoldSeconds(ShinobiConfig cfg, Entity e) => cfg.HeadhunterPlayerSeconds + cfg.HeadhunterPlayerPerTier * ProficiencySystem.GetTier(e, Headhunter);
+        public static float Cooldown(ShinobiConfig cfg, Entity e) => cfg.HeadhunterCooldown * Math.Max(0.4f, 1f - 0.1f * ProficiencySystem.GetTier(e, Headhunter)) * JutsuMods.CooldownMul(e, Headhunter);
+        public static float HoldSeconds(ShinobiConfig cfg, Entity e) => (cfg.HeadhunterHoldSeconds + cfg.HeadhunterHoldPerTier * ProficiencySystem.GetTier(e, Headhunter)) * JutsuMods.DurationMul(e, Headhunter);
+        public static float PlayerHoldSeconds(ShinobiConfig cfg, Entity e) => (cfg.HeadhunterPlayerSeconds + cfg.HeadhunterPlayerPerTier * ProficiencySystem.GetTier(e, Headhunter)) * JutsuMods.DurationMul(e, Headhunter);
 
         // ---------------- Ground rules (both sides) ----------------
 

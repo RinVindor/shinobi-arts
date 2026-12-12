@@ -204,13 +204,13 @@ namespace ShinobiArts
 
         public static float ShinranshinCooldown(ShinobiConfig cfg, Entity e)
         {
-            return cfg.ShinranshinCooldown * Math.Max(0.2f, 2f - Power(e, Shinranshin));
+            return cfg.ShinranshinCooldown * Math.Max(0.2f, 2f - Power(e, Shinranshin)) * JutsuMods.CooldownMul(e, Shinranshin);
         }
 
         /// <summary>How long a seized creature stays under control.</summary>
         public static float ShinranshinSeconds(ShinobiConfig cfg, Entity e)
         {
-            return cfg.ShinranshinSeconds * Power(e, Shinranshin);
+            return cfg.ShinranshinSeconds * Power(e, Shinranshin) * JutsuMods.DurationMul(e, Shinranshin);
         }
 
         /// <summary>How long a seized player cannot use jutsu and is slowed (one extra second per tier).</summary>
@@ -221,7 +221,7 @@ namespace ShinobiArts
 
         public static float ShinranshinRange(ShinobiConfig cfg, Entity e)
         {
-            return cfg.ShinranshinRange * (0.75f + 0.25f * Power(e, Shinranshin));
+            return cfg.ShinranshinRange * (0.75f + 0.25f * Power(e, Shinranshin)) * JutsuMods.ReachMul(e, Shinranshin);
         }
 
         public static float MindCost(ShinobiConfig cfg, Entity e)
@@ -231,12 +231,12 @@ namespace ShinobiArts
 
         public static float MindCooldown(ShinobiConfig cfg, Entity e)
         {
-            return cfg.SaikoDenshinCooldown * Math.Max(0.2f, 2f - Power(e, SaikoDenshin));
+            return cfg.SaikoDenshinCooldown * Math.Max(0.2f, 2f - Power(e, SaikoDenshin)) * JutsuMods.CooldownMul(e, SaikoDenshin);
         }
 
         public static float MindRange(ShinobiConfig cfg, Entity e)
         {
-            return cfg.SaikoDenshinRange + cfg.SaikoDenshinRangePerTier * Tier(e, SaikoDenshin);
+            return (cfg.SaikoDenshinRange + cfg.SaikoDenshinRangePerTier * Tier(e, SaikoDenshin)) * JutsuMods.ReachMul(e, SaikoDenshin);
         }
 
         /// <summary>Chakra drained per second by a continuous clan technique (only Four Legs drains).</summary>

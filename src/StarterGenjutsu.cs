@@ -114,24 +114,24 @@ namespace ShinobiArts
             _ => null
         };
 
-        // ---- per-tier numbers (used by the casts and by the tooltip) ----
-        public static float IkakuRadius(ShinobiConfig c, Entity e) => c.IkakuRadius + c.IkakuRadiusPerTier * Tier(e, Ikaku);
-        public static float IkakuSeconds(ShinobiConfig c, Entity e) => c.IkakuSeconds + c.IkakuSecondsPerTier * Tier(e, Ikaku);
-        public static float ShitsukentouRange(ShinobiConfig c, Entity e) => c.ShitsukentouRange + c.ShitsukentouRangePerTier * Tier(e, Shitsukentou);
-        public static float ShitsukentouSeconds(ShinobiConfig c, Entity e) => c.ShitsukentouSeconds + c.ShitsukentouSecondsPerTier * Tier(e, Shitsukentou);
-        public static float ShougenzouRange(ShinobiConfig c, Entity e) => c.ShougenzouRange + c.ShougenzouRangePerTier * Tier(e, Shougenzou);
+        // ---- per-tier numbers (used by the casts and by the tooltip), with the genjutsu duration, reach and area perks ----
+        public static float IkakuRadius(ShinobiConfig c, Entity e) => (c.IkakuRadius + c.IkakuRadiusPerTier * Tier(e, Ikaku)) * JutsuMods.AreaMul(e, Ikaku);
+        public static float IkakuSeconds(ShinobiConfig c, Entity e) => (c.IkakuSeconds + c.IkakuSecondsPerTier * Tier(e, Ikaku)) * JutsuMods.DurationMul(e, Ikaku);
+        public static float ShitsukentouRange(ShinobiConfig c, Entity e) => (c.ShitsukentouRange + c.ShitsukentouRangePerTier * Tier(e, Shitsukentou)) * JutsuMods.ReachMul(e, Shitsukentou);
+        public static float ShitsukentouSeconds(ShinobiConfig c, Entity e) => (c.ShitsukentouSeconds + c.ShitsukentouSecondsPerTier * Tier(e, Shitsukentou)) * JutsuMods.DurationMul(e, Shitsukentou);
+        public static float ShougenzouRange(ShinobiConfig c, Entity e) => (c.ShougenzouRange + c.ShougenzouRangePerTier * Tier(e, Shougenzou)) * JutsuMods.ReachMul(e, Shougenzou);
         public static int ShougenzouBlocks(ShinobiConfig c, Entity e) => c.ShougenzouBlocks + Tier(e, Shougenzou);
-        public static float ShougenzouSeconds(ShinobiConfig c, Entity e) => c.ShougenzouSeconds + c.ShougenzouSecondsPerTier * Tier(e, Shougenzou);
+        public static float ShougenzouSeconds(ShinobiConfig c, Entity e) => (c.ShougenzouSeconds + c.ShougenzouSecondsPerTier * Tier(e, Shougenzou)) * JutsuMods.DurationMul(e, Shougenzou);
         public static float KuchijouzuDiscount(ShinobiConfig c, Entity e) => Math.Clamp(c.KuchijouzuDiscount + c.KuchijouzuDiscountPerTier * Tier(e, Kuchijouzu), 0f, 0.9f);
-        public static float ShikisosouRange(ShinobiConfig c, Entity e) => c.ShikisosouRange + c.ShikisosouRangePerTier * Tier(e, Shikisosou);
+        public static float ShikisosouRange(ShinobiConfig c, Entity e) => (c.ShikisosouRange + c.ShikisosouRangePerTier * Tier(e, Shikisosou)) * JutsuMods.ReachMul(e, Shikisosou);
         public static float ShikisosouCut(ShinobiConfig c, Entity e) => Math.Clamp(c.ShikisosouDamageCut + c.ShikisosouDamageCutPerTier * Tier(e, Shikisosou), 0f, 0.9f);
         public static int ShikisosouHits(Entity e) => Tier(e, Shikisosou) >= 4 ? 2 : 1;
-        public static float ShinhekiRange(ShinobiConfig c, Entity e) => c.ShinhekiRange + c.ShinhekiRangePerTier * Tier(e, Shinheki);
+        public static float ShinhekiRange(ShinobiConfig c, Entity e) => (c.ShinhekiRange + c.ShinhekiRangePerTier * Tier(e, Shinheki)) * JutsuMods.ReachMul(e, Shinheki);
         public static float ShinhekiStrain(ShinobiConfig c, Entity e) => c.ShinhekiStrain + c.ShinhekiStrainPerTier * Tier(e, Shinheki);
         public static float JukusuiSlow(ShinobiConfig c, Entity e) => Math.Max(0.5f, c.JukusuiSlowSeconds + c.JukusuiSlowSecondsPerTier * Tier(e, Jukusui));
-        public static float JukusuiSleep(ShinobiConfig c, Entity e) => c.JukusuiSleepSeconds + c.JukusuiSleepSecondsPerTier * Tier(e, Jukusui);
+        public static float JukusuiSleep(ShinobiConfig c, Entity e) => (c.JukusuiSleepSeconds + c.JukusuiSleepSecondsPerTier * Tier(e, Jukusui)) * JutsuMods.DurationMul(e, Jukusui);
         public static int MistServants(Entity e) => Math.Min(4, 1 + (Tier(e, MistServant) + 1) / 2);
-        public static float MistServantSeconds(ShinobiConfig c, Entity e) => c.MistServantSeconds + c.MistServantSecondsPerTier * Tier(e, MistServant);
+        public static float MistServantSeconds(ShinobiConfig c, Entity e) => (c.MistServantSeconds + c.MistServantSecondsPerTier * Tier(e, MistServant)) * JutsuMods.DurationMul(e, MistServant);
 
         static string N(float v) => v.ToString(v >= 10 ? "0" : "0.#", System.Globalization.CultureInfo.InvariantCulture);
         static string Pct(float v) => Math.Round(v * 100f).ToString(System.Globalization.CultureInfo.InvariantCulture) + "%";

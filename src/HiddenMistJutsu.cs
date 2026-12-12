@@ -70,11 +70,11 @@ namespace ShinobiArts
             => cfg.HiddenMistChakraCost * ProficiencySystem.CostMul(e, Code) * PerkSystem.BranchCostMul(e, SkillSystem.Ninjutsu);
 
         public static float Cooldown(ShinobiConfig cfg, Entity e)
-            => cfg.HiddenMistCooldown * Math.Max(0.2f, 2f - ProficiencySystem.Power(e, Code));
+            => cfg.HiddenMistCooldown * Math.Max(0.2f, 2f - ProficiencySystem.Power(e, Code)) * JutsuMods.CooldownMul(e, Code);
 
-        public static float Seconds(ShinobiConfig cfg, Entity e) => cfg.HiddenMistSeconds * ProficiencySystem.Power(e, Code);
+        public static float Seconds(ShinobiConfig cfg, Entity e) => cfg.HiddenMistSeconds * ProficiencySystem.Power(e, Code) * JutsuMods.DurationMul(e, Code);
 
-        public static float Radius(ShinobiConfig cfg, Entity e) => cfg.HiddenMistRadius * (0.8f + 0.2f * ProficiencySystem.Power(e, Code));
+        public static float Radius(ShinobiConfig cfg, Entity e) => cfg.HiddenMistRadius * (0.8f + 0.2f * ProficiencySystem.Power(e, Code)) * JutsuMods.AreaMul(e, Code);
 
         public static float Height(ShinobiConfig cfg) => Math.Max(2f, cfg.HiddenMistHeight);
     }

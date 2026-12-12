@@ -1418,8 +1418,9 @@ namespace ShinobiArts
             }
             TaijutsuStats stats = baseStats.Clone();
             float power = ProficiencySystem.Power(e, t.Code);
-            float heavyHands = 1f + 0.1f * PerkSystem.GetRank(e, PerkSystem.HeavyHands);
-            float followThrough = 1f + 0.25f * PerkSystem.GetRank(e, PerkSystem.FollowThrough);
+            // Heavy Hands plus the descriptor perks ([Punch], [Kick], [Armed]); Follow-Through plus Whirlwind Legs.
+            float heavyHands = JutsuMods.DamageMul(e, t.Code);
+            float followThrough = JutsuMods.KnockbackMul(e, t.Code);
             stats.ChakraCost *= ProficiencySystem.CostMul(e, t.Code) * PerkSystem.BranchCostMul(e, SkillSystem.Taijutsu);
             stats.SatietyCost *= ProficiencySystem.CostMul(e, t.Code);
             stats.SatietyPerSecond *= ProficiencySystem.CostMul(e, t.Code);
@@ -1896,10 +1897,12 @@ namespace ShinobiArts
                 dmg *= 1f - (Scaled(Config, victim, TaijutsuTechniques.Get(stance))?.DamageTakenCut ?? 0f);
             }
             bool melee = src.SourceEntity == null || src.SourceEntity == attacker;
+            // Iron Skin: melee hits and projectiles (thrown ninja tools, spears, arrows); not jutsu.
+            bool projectile = src.SourceEntity is Vintagestory.GameContent.EntityProjectile;
             int rank = PerkSystem.GetRank(victim, PerkSystem.IronSkin);
-            if (melee && rank > 0)
+            if ((melee || projectile) && rank > 0)
             {
-                dmg *= Math.Max(0f, 1f - 0.05f * rank);
+                dmg *= Math.Max(0f, 1f - PerkSystem.IronSkinCut * rank);
             }
             if (stance != null && PerkSystem.GetRank(victim, PerkSystem.Rooted) > 0)
             {
@@ -1934,6 +1937,20 @@ namespace ShinobiArts
             if (hit.Bare)
             {
                 dmg += BareFistBonus(Config, ap);
+                // Combat Martial Arts: unarmed hits.
+                dmg *= 1f + PerkSystem.CombatMartialArtsDamage * PerkSystem.GetRank(ap, PerkSystem.CombatMartialArts);
+            }
+            else if (hit.Melee)
+            {
+                // Weapon Focus: hits with a held melee weapon.
+                dmg *= 1f + PerkSystem.WeaponFocusDamage * PerkSystem.GetRank(ap, PerkSystem.WeaponFocus);
+            }
+            // Flawless Form: the next hit within a few seconds of a landed Taijutsu technique.
+            int flawless = PerkSystem.GetRank(ap, PerkSystem.FlawlessForm);
+            if (flawless > 0 && lastStrikeHitMs.TryGetValue(ap.EntityId, out long lastTechniqueMs)
+                && sapi.World.ElapsedMilliseconds - lastTechniqueMs <= PerkSystem.FlawlessFormSeconds * 1000f)
+            {
+                dmg *= 1f + PerkSystem.FlawlessFormDamage * flawless;
             }
             if (hit.Bare && AbilitySystem.IsActive(ap, ClanJutsu.Shikyaku))
             {

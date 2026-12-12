@@ -445,7 +445,7 @@ namespace ShinobiArts
             string code = JutsuCodeFor(ability, entity);
             JutsuInfo info = JutsuCatalog.Get(code);
             bool switchingOff = ability.Kind == AbilityKind.Continuous && IsActive(entity, ability.Code);
-            if (info != null && info.NeedsSeals && !switchingOff && !TestMode.On(entity) && ProficiencySystem.GetTier(entity, code) < Config.AutoSealTier)
+            if (info != null && info.NeedsSeals && !switchingOff && !TestMode.On(entity) && ProficiencySystem.GetTier(entity, code) < JutsuMods.AutoSealTier(Config, entity))
             {
                 if (packet.Fizzle)
                 {
@@ -518,7 +518,7 @@ namespace ShinobiArts
             string cooldownKey = player.PlayerUID + "/" + ability.Code;
             if (ability.Code == Kawarimi || ability.Code == Bunshin)
             {
-                float cooldownSeconds = ((ability.Code == Kawarimi) ? Config.KawarimiCooldown : Config.BunshinCooldown);
+                float cooldownSeconds = ((ability.Code == Kawarimi) ? Config.KawarimiCooldown : Config.BunshinCooldown) * JutsuMods.CooldownMul(e, ability.Code);
                 if (!TestMode.On(e) && lastCastMs.TryGetValue(cooldownKey, out var lastCastAt) && (float)(elapsedMilliseconds - lastCastAt) < cooldownSeconds * 1000f)
                 {
                     return;
@@ -714,10 +714,10 @@ namespace ShinobiArts
             stats.ChakraCost *= ProficiencySystem.CostMul(e, jutsu) * PerkSystem.BranchCostMul(e, SkillSystem.Ninjutsu);
 
             int Rank(string perk) => PerkSystem.GetRank(e, perk);
-            stats.Cooldown *= Math.Max(0.2f, 1f - PerkSystem.SwiftSealsCooldownCut * Rank(PerkSystem.SwiftSeals));
-            stats.Range *= 1f + PerkSystem.LongReachRange * Rank(PerkSystem.LongReach);
-            float dmgBonus = 1f + PerkSystem.ChakraDensityDamage * Rank(PerkSystem.ChakraDensity)
-                                + PerkSystem.ElementPowerDamage * Rank(PerkSystem.ElementPower(element));
+            // Swift Seals, Long Reach, Chakra Density and the nature's Power perk.
+            stats.Cooldown *= JutsuMods.CooldownMul(e, jutsu);
+            stats.Range *= JutsuMods.ReachMul(e, jutsu);
+            float dmgBonus = JutsuMods.DamageMul(e, jutsu, element);
             stats.Damage *= dmgBonus;
             stats.ChainDamage *= dmgBonus;
             int special = Rank(PerkSystem.ElementSpecial(element));
@@ -744,11 +744,13 @@ namespace ShinobiArts
             switch (code)
             {
                 case WaterWalking:
+                    if (PerkSystem.InnateControlHolds(e)) return 0f;
                     return Config.WaterWalkingChakraPerSecond * ProficiencySystem.CostMul(e, WaterWalking) * PerkSystem.BranchCostMul(e, SkillSystem.ChakraControl);
                 case TreeClimbing:
+                    if (PerkSystem.InnateControlHolds(e)) return 0f;
                     return Config.TreeClimbingChakraPerSecond * ProficiencySystem.CostMul(e, TreeClimbing) * PerkSystem.BranchCostMul(e, SkillSystem.ChakraControl);
                 case ChakraRunning:
-                    return Config.ChakraRunningChakraPerSecond * ProficiencySystem.CostMul(e, ChakraRunning) * PerkSystem.BranchCostMul(e, SkillSystem.Taijutsu); // the Taijutsu Efficiency perk covers running
+                    return Config.ChakraRunningChakraPerSecond * ProficiencySystem.CostMul(e, ChakraRunning) * PerkSystem.BranchCostMul(e, SkillSystem.ChakraControl); // Control Efficiency covers running
                 default:
                     if (!TaijutsuTechniques.IsStance(a.Code))
                     {
@@ -1088,7 +1090,7 @@ namespace ShinobiArts
             JutsuInfo info = JutsuCatalog.Get(code);
             int tier = ProficiencySystem.GetTier(entity, code);
             bool alreadyOn = ability.Kind == AbilityKind.Continuous && IsActive(entity, ability.Code);
-            if (info != null && info.NeedsSeals && !alreadyOn && IsUnlocked(entity, ability) && !TestMode.On(entity) && tier < Config.AutoSealTier)
+            if (info != null && info.NeedsSeals && !alreadyOn && IsUnlocked(entity, ability) && !TestMode.On(entity) && tier < JutsuMods.AutoSealTier(Config, entity))
             {
                 weaving.Begin(info, tier, () =>
                 {

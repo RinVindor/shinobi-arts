@@ -97,6 +97,8 @@ namespace ShinobiArts
         private const int RankSegments = 5;
 
         private const double JutsuRowH = 34.0;
+        private const double DrillButtonW = 16.0;
+        private const double DrillTierW = 76.0; // width DrawJutsuRow gives the rank name
 
         private const double IconSize = 28.0;
 
@@ -657,10 +659,12 @@ namespace ShinobiArts
                 string sub = (info == null) ? "" : (((info.Romaji != null) ? (info.Romaji + "  ·  ") : "") + info.RankLabel);
                 CairoFont subFont = (info != null && info.Romaji != null) ? RomajiFont : RankFont;
                 string tierName = ProficiencySystem.TierNames[tier];
+                // Drill: a spare ability point of the jutsu's skill buys a quarter tier of mastery.
+                bool drillable = PerkSystem.DrillBlocked(e, jutsu.Code) == null;
                 ElementBounds rowBounds = ElementBounds.Fixed(0.0, rowY, listW, JutsuRowH);
                 container.Add(new GuiElementCustomDraw(capi, rowBounds, (Context ctx, ImageSurface surface, ElementBounds b) =>
                 {
-                    DrawJutsuRow(ctx, b, icon, english, sub, subFont, tierName, progress);
+                    DrawJutsuRow(ctx, b, icon, english, sub, subFont, tierName, progress, drillable);
                 }));
                 // A negative threshold means there is no next tier.
                 string nextLine = (nextThreshold < 0f) ? "Mastered." : $"{points:0} / {nextThreshold:0} to {ProficiencySystem.TierNames[tier + 1]}.";
@@ -670,7 +674,15 @@ namespace ShinobiArts
                     string leapLine = ChakraLeaping.SafeFallLine(config, e);
                     if (leapLine != null) description = ((description != null) ? (description + "\n\n") : "") + leapLine;
                 }
-                container.Add(new GuiElementHoverText(capi, $"{jutsu.Name}: {tierName} ({100f * progress:0}% mastery)\n{nextLine}" + ((description != null) ? ("\n\n" + description) : "") + SealLine(jutsu.Code), CairoFont.WhiteDetailText(), 280, ElementBounds.Fixed(0.0, rowY, rankBarX - 4.0, JutsuRowH)));
+                double drillX = rankBarX - DrillTierW - DrillButtonW - 12.0;
+                container.Add(new GuiElementHoverText(capi, $"{jutsu.Name}: {tierName} ({100f * progress:0}% mastery)\n{nextLine}" + ((description != null) ? ("\n\n" + description) : "") + SealLine(jutsu.Code), CairoFont.WhiteDetailText(), 280, ElementBounds.Fixed(0.0, rowY, (drillable ? drillX : rankBarX) - 4.0, JutsuRowH)));
+                if (drillable)
+                {
+                    string drillCode = jutsu.Code;
+                    ElementBounds drillBounds = ElementBounds.Fixed(drillX, rowY + (JutsuRowH - DrillButtonW) / 2.0, DrillButtonW, DrillButtonW);
+                    container.Add(new ClickRegion(capi, drillBounds, () => OnDrillClicked(drillCode)));
+                    container.Add(new GuiElementHoverText(capi, $"Drill: spend 1 spare ability point for {PerkSystem.DrillPoints(drillCode):0} mastery points (a quarter of a rank).", CairoFont.WhiteDetailText(), 240, drillBounds.FlatCopy()));
+                }
                 for (int i = 0; i < RankSegments; i++)
                 {
                     int rank = i + 1;
@@ -689,6 +701,13 @@ namespace ShinobiArts
                 listBounds.fixedY = 0f - v;
                 listBounds.CalcWorldBounds();
             }, ElementBounds.Fixed(Width - HbScrollW, listTop, HbScrollW, listH), (float)listH, (float)contentH, jutsuScroll), "jscroll");
+        }
+
+        /// <summary>Asks the server to drill the jutsu with one spare ability point, then redraws.</summary>
+        void OnDrillClicked(string code)
+        {
+            capi.Network.GetChannel(ChakraSystem.ChannelName).SendPacket(new DrillPacket { Jutsu = code });
+            capi.Event.RegisterCallback(_ => Recompose(), 300);
         }
 
         /// <summary>What one mastery rank of a jutsu gives, worked out as if the player were at that rank now.</summary>
@@ -719,7 +738,7 @@ namespace ShinobiArts
             var info = JutsuCatalog.Get(j.Code);
             if (info?.NeedsSeals == true)
             {
-                int auto = config.AutoSealTier;
+                int auto = JutsuMods.AutoSealTier(config, e);
                 if (rank == auto) sb.Append("\nHand seals become automatic at this rank.");
                 else if (rank > auto) sb.Append("\nHand seals are automatic.");
                 else sb.Append($"\nHand seals still needed (automatic at {ProficiencySystem.TierNames[Math.Clamp(auto, 0, ProficiencySystem.TierNames.Length - 1)]}).");
@@ -730,12 +749,12 @@ namespace ShinobiArts
         }
 
         /// <summary>One proficiency row drawn in one go: icon, names, tier and mastery bar.</summary>
-        void DrawJutsuRow(Context ctx, ElementBounds b, string icon, string english, string sub, CairoFont subFont, string tierName, float progress)
+        void DrawJutsuRow(Context ctx, ElementBounds b, string icon, string english, string sub, CairoFont subFont, string tierName, float progress, bool drillable)
         {
             DrawIconRow(ctx, b, icon, 1);
             double s = GuiElement.scaled(1);
             double barW = RankBarW * s, barX = b.drawX + b.InnerWidth - barW - 6 * s;
-            double tierW = 76 * s, tierX = barX - tierW - 6 * s;
+            double tierW = DrillTierW * s, tierX = barX - tierW - 6 * s;
 
             var tierFont = CairoFont.WhiteDetailText().WithColor(Gold);
             tierFont.SetupContext(ctx);
@@ -743,6 +762,21 @@ namespace ShinobiArts
             DrawSegmentedBar(ctx, barX, b.drawY + 11 * s, barW, 12 * s, progress, RankSegments);
 
             double textX = b.drawX + 38 * s, textW = tierX - textX - 6 * s;
+            if (drillable)
+            {
+                // A small "+" box left of the rank name: the Drill button (its click region is added by the list).
+                double box = DrillButtonW * s, boxX = tierX - box - 6 * s, boxY = b.drawY + (b.InnerHeight - box) / 2;
+                ctx.SetSourceRGBA(Gold[0], Gold[1], Gold[2], 0.9);
+                ctx.LineWidth = s;
+                ctx.Rectangle(boxX + 0.5, boxY + 0.5, box - 1, box - 1);
+                ctx.Stroke();
+                ctx.MoveTo(boxX + box / 2, boxY + 3 * s);
+                ctx.LineTo(boxX + box / 2, boxY + box - 3 * s);
+                ctx.MoveTo(boxX + 3 * s, boxY + box / 2);
+                ctx.LineTo(boxX + box - 3 * s, boxY + box / 2);
+                ctx.Stroke();
+                textW -= box + 6 * s;
+            }
             ctx.Save();
             ctx.Rectangle(textX, b.drawY, Math.Max(0, textW), b.InnerHeight);
             ctx.Clip();
@@ -1170,7 +1204,11 @@ namespace ShinobiArts
 
         /// <summary>Centre of a perk's node in the tree, in unscaled units: five columns around the middle, rows 60 apart.</summary>
         static double NodeX(NinjaPerk p) => Width / 2 + (p.Col - 2) * 80;
-        static double NodeY(NinjaPerk p) => 100 + p.Row * 60;
+        static double NodeY(NinjaPerk p) => 100 + treeShift + p.Row * 60;
+
+        /// <summary>How far the tree moves down when the branch tabs need a second row.</summary>
+        static double treeShift;
+        private const double TabRowHeight = 22.0;
 
         /// <summary>Skills tab, one skill open: branch tabs, the perk tree of the open branch, and a node per perk to click.</summary>
         private void ComposePerkTree(GuiComposer compo, Entity e, string skillCode)
@@ -1198,6 +1236,7 @@ namespace ShinobiArts
             }, ElementBounds.Fixed(0.0, 25.0, 50.0, 20.0).WithFixedPadding(6.0, 2.0), EnumButtonStyle.Normal, "perkback");
             compo.AddStaticText($"{skill.Name}  {SkillSystem.GetLevel(e, skillCode)}", titleFont, ElementBounds.Fixed(80.0, 25.0, 200.0, 25.0));
             compo.AddStaticText($"Points: {SkillSystem.GetPoints(e, skillCode)}", pointsFont, ElementBounds.Fixed(420.0, 29.0, 120.0, 20.0));
+            treeShift = 0.0;
             if (branches.Length > 1)
             {
                 // Size each tab to its measured label (room reserved for the "> " marker so tabs
@@ -1206,31 +1245,34 @@ namespace ShinobiArts
                 double tabPad = 10.0;
                 double tabGap = 12.0;
                 double[] tabW = branches.Select(((string code, string name) t) => Math.Ceiling(tabFont.GetTextExtents("> " + t.name).Width / GuiElement.scaled(1.0)) + 2.0 * tabPad).ToArray();
-                // The button padding adds 3 on each side of every tab.
-                double tabTotal = tabW.Sum() + tabGap * (tabW.Length - 1) + 6.0 * tabW.Length;
-                if (tabTotal > Width)
-                {
-                    tabGap = Math.Max(4.0, tabGap - (tabTotal - Width) / Math.Max(1, tabW.Length - 1));
-                }
+                // Tabs that don't fit on one line wrap onto a second row; the tree moves down to make room.
                 double tabX = 0.0;
+                double tabY = 56.0;
                 int tabIndex = 0;
                 foreach ((string, string) entry in branches)
                 {
                     (string code, string name) b = entry;
                     string label = ((openBranch == b.code) ? "> " : "") + b.name;
                     double w = tabW[tabIndex++];
+                    // The button padding adds 3 on each side of every tab.
+                    if (tabX > 0.0 && tabX + w + 6.0 > Width)
+                    {
+                        tabX = 0.0;
+                        tabY += TabRowHeight;
+                    }
                     compo.AddSmallButton(label, () =>
                     {
                         openBranch = b.code;
                         Recompose();
                         return true;
-                    }, ElementBounds.Fixed(tabX, 56.0, w, 18.0).WithFixedPadding(3.0, 1.0), EnumButtonStyle.Small, "branch-" + (b.code ?? "general"));
+                    }, ElementBounds.Fixed(tabX, tabY, w, 18.0).WithFixedPadding(3.0, 1.0), EnumButtonStyle.Small, "branch-" + (b.code ?? "general"));
                     tabX += w + 6.0 + tabGap;
                 }
+                treeShift = tabY - 56.0;
             }
             Dictionary<string, PerkSystem.PerkState> states = perks.ToDictionary((NinjaPerk p) => p.Code, (NinjaPerk p) => PerkSystem.GetState(e, p));
             Dictionary<string, int> ranks = perks.ToDictionary((NinjaPerk p) => p.Code, (NinjaPerk p) => PerkSystem.GetRank(e, p.Code));
-            compo.AddStaticCustomDraw(ElementBounds.Fixed(0.0, 0.0, Width, 320.0), (Context ctx, ImageSurface surface, ElementBounds b2) =>
+            compo.AddStaticCustomDraw(ElementBounds.Fixed(0.0, 0.0, Width, 320.0 + treeShift), (Context ctx, ImageSurface surface, ElementBounds b2) =>
             {
                 DrawTree(ctx, b2, perks, states, ranks);
             });
@@ -1262,12 +1304,26 @@ namespace ShinobiArts
                 PerkSystem.PerkState.Maxed => "Fully learned.",
                 PerkSystem.PerkState.NeedsPoints => "Needs an ability point.",
                 PerkSystem.PerkState.Locked => "Learn the perks above it first.",
-                PerkSystem.PerkState.Owned => "Learn the perks above it to rank up.",
+                PerkSystem.PerkState.Owned => NextRankBlock(e, p, rankNow),
+                PerkSystem.PerkState.NeedsLevel => $"Opens at {SkillName(p.Skill)} level {p.LevelFor(rankNow + 1)}.",
+                PerkSystem.PerkState.NeedsClan => "Needs a clan.",
                 _ => ""
             };
 
             return $"{p.Name}  ({rankNow}/{p.MaxRank})\n{p.Description}{req}\n\n{status}";
         }
+
+        /// <summary>Why an owned perk can't rank up yet: a level gate, a missing clan, or the perks above it.</summary>
+        static string NextRankBlock(Entity e, NinjaPerk p, int rankNow)
+        {
+            int level = p.LevelFor(rankNow + 1);
+            if (SkillSystem.GetLevel(e, p.Skill) < level) return $"Next rank opens at {SkillName(p.Skill)} level {level}.";
+            if (p.Code == PerkSystem.ClanHeritage(p.Skill) && ClanHooks.GetClan(e) == null) return "Needs a clan to rank up.";
+            if (SkillSystem.GetPoints(e, p.Skill) <= 0) return "Needs an ability point to rank up.";
+            return "Learn the perks above it to rank up.";
+        }
+
+        static string SkillName(string code) => SkillSystem.Skills.FirstOrDefault(s => s.Code == code)?.Name ?? code;
 
         /// <summary>Asks the server to buy a rank of the perk, if it can be learned now.</summary>
         void OnPerkClicked(NinjaPerk p)

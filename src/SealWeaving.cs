@@ -52,7 +52,7 @@ namespace ShinobiArts
             jutsu = j;
             step = 0;
             startMs = capi.World.ElapsedMilliseconds;
-            timeLimit = j.Seals.Length * (config.SealSecondsPerSeal + config.SealExtraSecondsPerTier * tier) + 0.5f;
+            timeLimit = j.Seals.Length * (config.SealSecondsPerSeal + config.SealExtraSecondsPerTier * tier) * JutsuMods.SealTimeMul(capi.World.Player?.Entity) + 0.5f;
             onSuccess = success;
             onFail = fail;
 

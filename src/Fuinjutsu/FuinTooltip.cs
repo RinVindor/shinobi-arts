@@ -22,7 +22,7 @@ namespace ShinobiArts
                 case FuinSeals.LockSeal:
                     Add("Target", "The door, trapdoor, gate or chest you look at (within 4 blocks), or the book or scroll in your offhand when you look at nothing");
                     Add("Effect", "Only you can open or break it" + (tier >= 3 ? "; double doors and chests beside it of the same kind are sealed together" : "; from Adept, double doors and chest pairs too") + (tier >= 5 ? ". /seal allow <player> lets one more player through" : ""));
-                    Add("Lasts", N(LockDays(tier)) + " in-game days");
+                    Add("Lasts", N(LockDays(tier) * JutsuMods.DurationMul(e, code)) + " in-game days");
                     break;
                 case FuinSeals.LockRelease:
                     Add("Target", "A Locking Seal you look at, or on the book or scroll in your offhand");

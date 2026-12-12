@@ -95,7 +95,7 @@ namespace ShinobiArts
         static float TierFraction(Entity e, string code) => ProficiencySystem.GetTier(e, code) / (float)(ProficiencySystem.TierNames.Length - 1);
 
         public static float SenseRange(ShinobiConfig cfg, Entity e)
-            => cfg.OreSenseRangeAtBeginner + (cfg.OreSenseRangeAtMaster - cfg.OreSenseRangeAtBeginner) * TierFraction(e, OreSense);
+            => (cfg.OreSenseRangeAtBeginner + (cfg.OreSenseRangeAtMaster - cfg.OreSenseRangeAtBeginner) * TierFraction(e, OreSense)) * JutsuMods.ReachMul(e, OreSense);
 
         public static float MiningSpeedMul(ShinobiConfig cfg, Entity e)
             => 1f + (cfg.StoneMiningSpeedAtMaster - 1f) * TierFraction(e, StoneMining);

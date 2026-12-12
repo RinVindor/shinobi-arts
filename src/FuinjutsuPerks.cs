@@ -244,7 +244,7 @@ namespace ShinobiArts
         public static void GiveXp(ICoreAPI api, Entity e, float xp)
         {
             if (api?.Side != EnumAppSide.Server || e == null || xp <= 0f) return;
-            api.ModLoader.GetModSystem<SkillSystem>()?.AddSkillUse(e, SkillSystem.Fuinjutsu, xp * XpMul(e));
+            api.ModLoader.GetModSystem<SkillSystem>()?.AddSkillUse(e, SkillSystem.Fuinjutsu, xp);
         }
 
         // ---- Summoning ----

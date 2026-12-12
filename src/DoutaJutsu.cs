@@ -49,14 +49,13 @@ namespace ShinobiArts
             => code == Code ? "lasts longer, shorter cooldown, cheaper" : null;
 
         public static float Cost(ShinobiConfig cfg, Entity e)
-            => cfg.DoutaChakraCost * ProficiencySystem.CostMul(e, Code) * PerkSystem.BranchCostMul(e, SkillSystem.Genjutsu)
-               * PerkSystem.TagCostMul(e, Code);
+            => cfg.DoutaChakraCost * ProficiencySystem.CostMul(e, Code) * PerkSystem.BranchCostMul(e, SkillSystem.Genjutsu);
 
         public static float Seconds(ShinobiConfig cfg, Entity e)
-            => (cfg.DoutaSeconds + cfg.DoutaSecondsPerTier * ProficiencySystem.GetTier(e, Code)) * PerkSystem.GenjutsuDurationMul(e, Code);
+            => (cfg.DoutaSeconds + cfg.DoutaSecondsPerTier * ProficiencySystem.GetTier(e, Code)) * JutsuMods.DurationMul(e, Code);
 
         public static float Cooldown(ShinobiConfig cfg, Entity e)
-            => Math.Max(1f, (cfg.DoutaCooldown - cfg.DoutaCooldownCutPerTier * ProficiencySystem.GetTier(e, Code)) * PerkSystem.GenjutsuCooldownMul(e));
+            => Math.Max(1f, (cfg.DoutaCooldown - cfg.DoutaCooldownCutPerTier * ProficiencySystem.GetTier(e, Code)) * JutsuMods.CooldownMul(e, Code));
 
         /// <summary>How many jutsu one cast covers (Extend Technique: two).</summary>
         public static int Covers(Entity e) => PerkSystem.GetRank(e, PerkSystem.ExtendTechnique) > 0 ? 2 : 1;
