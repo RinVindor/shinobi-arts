@@ -449,8 +449,32 @@ namespace ShinobiArts
                 Api.Logger.Notification("[shinobiarts] Clone anim status: wanted={0} active=[{1}] animator={2} renderer={3} ticksSeen={4}",
                     want, active == null ? "none" : string.Join(",", active), AnimManager?.Animator != null,
                     Properties.Client?.Renderer?.GetType().Name, clientTicks);
+                LogLook();
             }
             clientTicks++;
+        }
+
+        /// <summary>
+        /// One line on what the clone is wearing as a body: model, skin parts applied, whether the
+        /// caster (and so their gear) was found. For reports of clones not looking like their caster.
+        /// </summary>
+        void LogLook()
+        {
+            try
+            {
+                var skin = SidedProperties?.Behaviors?.FirstOrDefault(b => b.PropertyName() == "extraskinnable");
+                // EntityBehaviorExtraSkinnable.AppliedSkinParts (public, but in VSSurvivalMod, which this mod
+                // doesn't reference), 1.22.7 + 1.23.0-pre3. Read once per clone for the log line; null-safe.
+                object applied = skin?.GetType().GetProperty("AppliedSkinParts")?.GetValue(skin);
+                int parts = applied is System.Collections.ICollection col ? col.Count : -1;
+                var tree = WatchedAttributes.GetTreeAttribute("skinConfig")?.GetTreeAttribute("appliedParts");
+                var caster = World.GetEntityById(WatchedAttributes.GetLong("casterId"));
+                Api.Logger.Notification("[shinobiarts] Clone look: code={0} shape={1} texture={2} skinBehavior={3} skinPartsApplied={4} skinConfigParts={5} caster={6} gear={7}",
+                    Code, Properties.Client?.LoadedShapeForEntity == Properties.Client?.LoadedShape ? Properties.Client?.Shape?.Base : Properties.Client?.ShapeForEntity?.Base,
+                    Properties.Client?.FirstTexture?.Base, skin != null, parts, tree?.Count ?? -1,
+                    caster?.Code?.ToString() ?? "not found", GetBehavior<EntityBehaviorCloneGear>()?.GearSource ?? "no gear behavior");
+            }
+            catch (Exception ex) { Api.Logger.Warning("[shinobiarts] Clone look check failed: {0}", ex.Message); }
         }
 
         float animStatusTimer;
@@ -552,7 +576,17 @@ namespace ShinobiArts
         // clones (Harmony patch in AcademyJutsuSystem), and the inventory is hidden while the
         // behavior is being set up so it can't hook the caster's items.
         bool settingUp;
-        public override Vintagestory.API.Common.InventoryBase Inventory => settingUp ? null : CasterGear;
+        public override Vintagestory.API.Common.InventoryBase Inventory => settingUp ? null : (CasterGear ?? EmptyGear);
+
+        // Stand-in while the caster's gear can't be read (caster not loaded on this screen yet):
+        // the skin, face and hair still get painted, just without clothes, instead of the clone
+        // showing an unpainted skin texture.
+        Vintagestory.API.Common.InventoryBase emptyGear;
+        bool drewWithoutGear;
+        /// <summary>For the clone look log: whose gear the clone is drawn with.</summary>
+        public string GearSource => CasterGear != null ? "caster" : "none (caster not loaded)";
+        Vintagestory.API.Common.InventoryBase EmptyGear
+            => emptyGear ??= new InventoryGeneric(15, "shinobiarts-clonegear-empty", entity.EntityId.ToString(), entity.Api);
         public override string InventoryClassName => "shinobiarts-clonegear";
         public override string PropertyName() => Code;
 
@@ -571,6 +605,8 @@ namespace ShinobiArts
         public override void OnGameTick(float deltaTime)
         {
             try { if (Inventory != null) base.OnGameTick(deltaTime); } catch { }
+            // Drawn before the caster's gear could be read: redraw once it can, to show the clothes.
+            if (drewWithoutGear && CasterGear != null) { drewWithoutGear = false; entity.MarkShapeModified(); }
         }
 
         public override void OnTesselation(ref Shape entityShape, string shapePathForLogging, ref bool shapeIsCloned, ref string[] willDeleteElements)
@@ -578,6 +614,7 @@ namespace ShinobiArts
             try
             {
                 if (Inventory == null) return;
+                drewWithoutGear = CasterGear == null;
                 base.OnTesselation(ref entityShape, shapePathForLogging, ref shapeIsCloned, ref willDeleteElements);
             }
             catch (System.Exception ex) { entity.World.Logger.Warning("[shinobiarts] Clone gear skipped: {0}", ex.Message); }

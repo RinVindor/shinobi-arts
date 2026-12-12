@@ -6,23 +6,23 @@
 	eyeHeight: 1.7,
 	client: {
 		renderer: "Shape",
-		shape: { base: "game:entity/humanoid/trader-female" },
-		texture: { base: "game:entity/humanoid/villagerbody/skin/normal14" },
+		shape: { base: "game:entity/humanoid/seraph-faceless" },
+		texture: { base: "game:entity/humanoid/seraph-naked-hairless" },
 		behaviors: [
 			{ code: "interpolateposition" }
 		],
 		animations: [
-			{ code: "idle", animation: "balanced-idle", blendMode: "Average", triggeredBy: { defaultAnim: true } },
-			{ code: "walk", animation: "balanced-walk", animationSpeed: 1.3, blendMode: "Average" },
-			{ code: "run", animation: "balanced-run", animationSpeed: 1.2, blendMode: "Average" }
+			{ code: "idle", animation: "idle1", blendMode: "Average", triggeredBy: { defaultAnim: true } },
+			{ code: "walk", animation: "walk", animationSpeed: 1.3, blendMode: "Average" },
+			{ code: "sprint", animation: "sprint", animationSpeed: 0.6, blendMode: "Average" }
 		]
 	},
 	server: {
 		behaviors: [],
 		animations: [
-			{ code: "idle", animation: "balanced-idle", blendMode: "Average", triggeredBy: { defaultAnim: true } },
-			{ code: "walk", animation: "balanced-walk", animationSpeed: 1.3, blendMode: "Average" },
-			{ code: "run", animation: "balanced-run", animationSpeed: 1.2, blendMode: "Average" }
+			{ code: "idle", animation: "idle1", blendMode: "Average", triggeredBy: { defaultAnim: true } },
+			{ code: "walk", animation: "walk", animationSpeed: 1.3, blendMode: "Average" },
+			{ code: "sprint", animation: "sprint", animationSpeed: 0.6, blendMode: "Average" }
 		]
 	},
 	sounds: {}

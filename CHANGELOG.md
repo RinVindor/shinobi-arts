@@ -2,6 +2,12 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.86.6 (2026-12-12)
+
+- Clones (Bunshin no Jutsu and Mist Servant) can no longer appear as a human trader. Their backup look, used only if copying your model fails, is now the plain player body instead of a trader.
+- If a clone appears before its caster has loaded on your screen, it still shows the caster's skin, face and hair, and puts on their clothes as soon as the caster loads, instead of showing an unpainted body.
+- The game log notes each clone's look (model, skin parts and whether the caster was found), to help track down clones that don't look like their caster.
+
 ## 0.86.4 (2026-12-11)
 
 - The Sharingan now shows its tomoe. While it is on, a small, faintly glowing crimson disc with black tomoe sits over each pupil, seen by everyone: 1 tomoe at Beginner and Novice, 2 at Apprentice and Adept, 3 at Expert and Master. The eye whites stay white instead of turning red.
