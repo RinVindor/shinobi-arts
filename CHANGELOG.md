@@ -4,27 +4,26 @@ Player-facing changes per version, newest first. Versions before 0.84.0 were bui
 
 ## 0.90.0 (2026-12-12)
 
-- Fire and lightning effects no longer show as pale, hard-edged white discs. They are now drawn with normal see-through blending and keep their colour in daylight, with a soft glow.
+Fire and lightning get real glowing effects instead of flat coloured squares, and each fire and lightning jutsu its own look. They are drawn by a new effects renderer that only runs while an effect is on screen; if it ever fails, the game log says so and the old particles come back.
+
+- **Plain fire bolts** fly as a glowing core with a trail of flickering flames (a 4-frame flame animation) and a few falling embers. Where they land they burst into a flash, an expanding ring of heat, flames and a little smoke.
+- **Plain lightning bolts** fly as a blue-white jagged bolt that re-forms every 50 ms so it crackles, with a few sparks. Where they land they flash and throw short bolts out.
+- **Chain lightning** now jumps to the next target as a crackling arc instead of a line of dots.
+- **Katon: Gokakyu** (Grand Fireball) rolls out as glowing flames that fill the cone, and **Raiton: Denha** (Static Burst) as forked lightning fanning across it. The other Beatdown cones keep their particles for now.
+- Standing close to a fire or lightning impact gives a short camera shake.
+- Bolts use far fewer particles (a core, a trail and a few sparks instead of 5 to 20 particles a tick), and impact and cone effects are now made on each player's own game instead of being sent as particles by the server.
+- New test command `.jutsufx fire | lightning | jutsu <code> | chain | cone fire | cone lightning | impact fire | impact lightning | particles | status` plays each effect in front of you, and `.jutsufx particles` switches back to the old particles to compare.
 - Each fire and lightning jutsu now has its own look in flight instead of the same ball:
   - Katon: Kaen Shuriken is a spinning shuriken glowing red, trailing small flames.
   - Raiton: Raishuriken is a spinning shuriken glowing yellow, crackling with small yellow arcs.
   - Katon: Hisen is a long, thin streak of fire. Raiton: Raikōsen is a long, nearly straight beam of lightning.
   - Katon: Hōsenka fires a volley of smaller fireballs. The plain fire and lightning bolts keep the ball look.
-- `.jutsufx jutsu <kaenshuriken|hisen|housenka|raishuriken|raikousen>` plays a jutsu's look in front of you.
-- Handbook: Chakra page and Command cheat sheet updated.
-
-## 0.89.0 (2026-12-12)
-
-Fire and lightning get real glowing effects instead of flat coloured squares. They are drawn by a new effects renderer that only runs while an effect is on screen; if it ever fails, the game log says so and the old particles come back.
-
-- **Fire bolts** fly as a glowing core with a trail of flickering flames (a 4-frame flame animation) and a few falling embers. Where they land they burst into a flash, an expanding ring of heat, flames and a little smoke.
-- **Lightning bolts** fly as a blue-white jagged bolt that re-forms every 50 ms so it crackles, with a few sparks. Where they land they flash and throw short bolts out.
-- **Chain lightning** now jumps to the next target as a crackling arc instead of a line of dots.
-- **Katon: Gokakyu** (Grand Fireball) rolls out as glowing flames that fill the cone, and **Raiton: Denha** (Static Burst) as forked lightning fanning across it. The other Beatdown cones keep their particles for now.
-- Standing close to a fire or lightning impact gives a short camera shake.
-- Bolts use far fewer particles (a core, a trail and a few sparks instead of 5 to 20 particles a tick), and impact and cone effects are now made on each player's own game instead of being sent as particles by the server.
-- New test command `.jutsufx fire | lightning | chain | cone fire | cone lightning | impact fire | impact lightning | particles | status` plays each effect in front of you, and `.jutsufx particles` switches back to the old particles to compare.
 - Handbook: Chakra page (how fire and lightning look) and Command cheat sheet (`.jutsufx`).
+
+## 0.89.4 (2026-12-12)
+
+- First person: clicking while sprinting (breaking grass, punching, swinging a tool) no longer shows your shoulders and sleeves on both sides of the screen. The ninja run's arms-back pose now steps aside the moment your hands do something, so you see the same hand swing as without the mod, and it comes back once your hands are free. Holding an item while sprinting in first person also keeps the normal held-item view.
+
 ## 0.89.3 (2026-12-12)
 
 - Clones (Bunshin no Jutsu) now move in step with you. Their spot came from the server, which arrives a few tenths of a second late, so they started, stopped and turned after you did. Each screen now places them beside you every frame.
@@ -35,9 +34,6 @@ Fire and lightning get real glowing effects instead of flat coloured squares. Th
 - Clones now turn their body and head the way you do, and look up and down with you.
 - Clones carry your name tag above their heads, as you do for other players, with the same rules: same range, hidden while you sneak, same name colour. Pointing at a clone shows your name instead of "Clone". Mist Servants do too.
 - Handbook: Hand seals and casting page describes Clone.
-## 0.89.2 (2026-12-12)
-
-- First person: clicking while sprinting (breaking grass, punching, swinging a tool) no longer shows your shoulders and sleeves on both sides of the screen. The ninja run's arms-back pose now steps aside the moment your hands do something, so you see the same hand swing as without the mod, and it comes back once your hands are free. Holding an item while sprinting in first person also keeps the normal held-item view.
 
 ## 0.88.0 (2026-12-12)
 
