@@ -35,6 +35,9 @@ Fire and lightning get real glowing effects instead of flat coloured squares. Th
 - Clones now turn their body and head the way you do, and look up and down with you.
 - Clones carry your name tag above their heads, as you do for other players, with the same rules: same range, hidden while you sneak, same name colour. Pointing at a clone shows your name instead of "Clone". Mist Servants do too.
 - Handbook: Hand seals and casting page describes Clone.
+## 0.89.2 (2026-12-12)
+
+- First person: clicking while sprinting (breaking grass, punching, swinging a tool) no longer shows your shoulders and sleeves on both sides of the screen. The ninja run's arms-back pose now steps aside the moment your hands do something, so you see the same hand swing as without the mod, and it comes back once your hands are free. Holding an item while sprinting in first person also keeps the normal held-item view.
 
 ## 0.88.0 (2026-12-12)
 
