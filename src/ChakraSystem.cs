@@ -70,7 +70,7 @@ namespace ShinobiArts
 
         public const string AttrKey = "shinobiarts:chakra";
 
-        private const string ConfigFile = "shinobiarts.json";
+        public const string ConfigFile = "shinobiarts.json";
 
         private ICoreServerAPI sapi;
 

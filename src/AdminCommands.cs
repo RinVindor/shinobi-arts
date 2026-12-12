@@ -146,6 +146,11 @@ namespace ShinobiArts
                 .WithArgs(parsers.Word("player"))
                 .HandleWith(OnUnstick)
                 .EndSubCommand()
+                .BeginSubCommand("firejutsu")
+                .WithDescription("firejutsu [on|off]: whether fire jutsu set grass, wood and other flammable blocks alight and light firepits and torches. No argument shows the setting. Saved to shinobiarts.json.")
+                .WithArgs(parsers.OptionalWord("on|off"))
+                .HandleWith(OnFireJutsu)
+                .EndSubCommand()
                 .BeginSubCommand("queue")
                 .WithDescription("Show edits waiting for an offline player, or 'cancel' them.")
                 .WithArgs(parsers.Word("player"), parsers.OptionalWord("cancel"))
@@ -962,6 +967,21 @@ namespace ShinobiArts
         }
 
         /// <summary>No on/off given: toggle, which needs the player online to read their current state.</summary>
+        /// <summary>Shows or sets <see cref="ShinobiConfig.FireJutsuIgnitesBlocks"/> and saves the config file.</summary>
+        TextCommandResult OnFireJutsu(TextCommandCallingArgs args)
+        {
+            string state = Arg(args, 0)?.ToLowerInvariant();
+            if (string.IsNullOrEmpty(state))
+                return TextCommandResult.Success($"Fire jutsu setting blocks alight: {(Config.FireJutsuIgnitesBlocks ? "on" : "off")}. Use /shinobi firejutsu on|off.");
+            if (state != "on" && state != "off")
+                return TextCommandResult.Error("Say on or off: /shinobi firejutsu on");
+            Config.FireJutsuIgnitesBlocks = state == "on";
+            try { sapi.StoreModConfig(Config, ChakraSystem.ConfigFile); }
+            catch (Exception ex) { sapi.Logger.Warning("[shinobiarts] Could not save {0}: {1}", ChakraSystem.ConfigFile, ex.Message); }
+            sapi.Logger.Audit("[shinobiarts] {0} turned fire jutsu block ignition {1}", CallerName(args), state);
+            return TextCommandResult.Success($"Fire jutsu now {(Config.FireJutsuIgnitesBlocks ? "set flammable blocks alight" : "leave blocks alone")}. Saved to {ChakraSystem.ConfigFile}.");
+        }
+
         TextCommandResult OnTest(TextCommandCallingArgs args)
         {
             string name = Arg(args, 0);

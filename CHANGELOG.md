@@ -2,6 +2,10 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.92.1 (2026-12-12)
+
+- **`/shinobi firejutsu on|off`** (admin) switches whether fire jutsu set blocks alight, in game, and saves it to the config file. With no argument it shows the current setting.
+
 ## 0.92.0 (2026-12-12)
 
 - **Fire jutsu can set the world alight (off by default).** With the new config switch `FireJutsuIgnitesBlocks` on, fire bolts and Katon: Gōkakyū start fires where they land, the way a torch or lightning does: grass, leaves, wood, hay and other things that burn catch fire, and firepits, torches, coal piles and other lightable blocks are lit. How far the fire spreads follows the world's own fire spread setting. Land claims are respected. `FireJutsuIgniteRadius` (default 1.5 blocks) and `FireJutsuMaxFires` (default 4 per impact) set how much catches.
