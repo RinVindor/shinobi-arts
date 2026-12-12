@@ -2,6 +2,27 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.100.0 (2026-12-12)
+
+- **Fire jutsu look like the anime's fire.** New hand-drawn style flames: hard-edged orange and yellow fireballs with swirl curls, curling scraps of flame, thick dark smoke and scorch marks.
+- Fire bolts fly as a rolling ball of flame shedding curling scraps.
+- Fire hits burst into a white-hot flash and a ball of flame that turns into thick dark smoke rolling up, throw flaming scraps, and (near the ground) leave a scorched patch with small flames burning on it for a few seconds.
+- Katon: Gōkakyū rolls out as a wall of fireballs with flames among them, turns into dark smoke at the far end and leaves scorch marks and small flames along the ground under it.
+- These are only the look: setting blocks on fire still follows the server's `FireJutsuIgnitesBlocks` setting.
+
+## 0.99.4 (2026-12-12)
+
+- **Underground Displacement passes stone and ore from Adept** (was Master). Config `BurrowStoneTier` (config version 8 changes an untouched 5 to 3).
+
+## 0.99.3 (2026-12-12)
+
+- **Underground Displacement shows where you can't go.** While burrowing, the blocks within 2 blocks of you that you can't pass (stone before Master, anything built, the bottom of the world) are outlined in red, seen through the earth, so you can tell which ways are open as you move. Only the faces of solid masses next to passable earth are marked. Config: `BurrowBlockedRange` (0 = off).
+
+## 0.99.2 (2026-12-12)
+
+- **Earth Split works next to any creature.** Hitting a creature that has no walking speed (some animals) threw an error that stopped the jutsu halfway, so the spires and the look never appeared and later creatures in the blast were skipped. The same safe check now guards every walking-speed and fall-damage lookup, which also fixes an error on joining a world that skipped the rest of the join setup.
+- **Earth Shield's stone is thicker**, so belts, sashes, necklaces and other clothing no longer poke through it.
+
 ## 0.99.1 (2026-12-12)
 
 - **Leap poses fixed and per direction.** The leap pose now ends the moment your feet touch a block (it could stay on after landing, sliding along with one leg down) and only starts once you are clearly off the ground. Jumping back or sideways gets its own pose instead of the forward one, and each pose has a rising and a falling half: knees up on the way up, legs reaching for the ground on the way down.

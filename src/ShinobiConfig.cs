@@ -13,7 +13,7 @@ namespace ShinobiArts
         /// <summary>Version of the file's defaults; Migrate brings older files up to CurrentConfigVersion.</summary>
         public int ConfigVersion;
 
-        public const int CurrentConfigVersion = 7;
+        public const int CurrentConfigVersion = 8;
 
         public float LeapDoubleTapSeconds = 0.35f;
 
@@ -775,8 +775,8 @@ namespace ShinobiArts
         /// <summary>Move speed underground (game fly speed multiplier) at Beginner and at Master.</summary>
         public float BurrowSpeedAtBeginner = 0.5f;
         public float BurrowSpeedAtMaster = 1.0f;
-        /// <summary>Proficiency tier from which stone and ore can be passed (5 = Master, ND20's fifth mastery step).</summary>
-        public int BurrowStoneTier = 5;
+        /// <summary>Proficiency tier from which stone and ore can be passed (3 = Adept).</summary>
+        public int BurrowStoneTier = 3;
         /// <summary>Block materials anyone burrowing can pass (game EnumBlockMaterial names).</summary>
         public List<string> BurrowMaterials = new List<string> { "Soil", "Sand", "Gravel", "Snow" };
         /// <summary>How deep (blocks) you sink when the jutsu starts.</summary>
@@ -788,6 +788,8 @@ namespace ShinobiArts
         /// <summary>Sideways range (blocks) of that sense at Beginner, plus <see cref="BurrowSenseRangePerTier"/> per mastery tier.</summary>
         public float BurrowSenseRange = 5f;
         public float BurrowSenseRangePerTier = 1f;
+        /// <summary>While burrowing, blocks within this many blocks of you that you can't pass are outlined in red (0 = off).</summary>
+        public int BurrowBlockedRange = 2;
         /// <summary>Underground fog (dark and close).</summary>
         public float BurrowFogDensity = 0.6f;
         public float BurrowFogMin = 0.75f;
@@ -1055,7 +1057,7 @@ namespace ShinobiArts
         /// </summary>
         private static void Migrate(ShinobiConfig cfg)
         {
-            if (cfg.ConfigVersion >= 7)
+            if (cfg.ConfigVersion >= 8)
             {
                 return;
             }
@@ -1142,7 +1144,12 @@ namespace ShinobiArts
                 // Config version 7 (0.96.0): Underground Displacement senses 5 blocks around at Beginner, +1 per mastery tier.
                 Swap(ref cfg.BurrowSenseRange, 8f, 5f);
             }
-            cfg.ConfigVersion = 7;
+            if (cfg.ConfigVersion < 8 && cfg.BurrowStoneTier == 5)
+            {
+                // Config version 8 (0.99.4): Underground Displacement passes stone from Adept (was Master).
+                cfg.BurrowStoneTier = 3;
+            }
+            cfg.ConfigVersion = 8;
             static void Swap5(ref float v, float oldDefault, float newDefault)
             {
                 if (Math.Abs(v - oldDefault) < 0.0001f)

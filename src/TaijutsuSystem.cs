@@ -1729,7 +1729,7 @@ namespace ShinobiArts
                         }
                     }
                 }
-                EntityFloatStats walkSpeed = entity.Stats["walkspeed"];
+                EntityFloatStats walkSpeed = entity.Stats.Find("walkspeed");
                 // Only touch the stat when the stance bonus changed.
                 if (!(Math.Abs(((walkSpeed != null && walkSpeed.ValuesByKey.TryGetValue(StanceStatKey, out var current)) ? current.Value : 0f) - speedBonus) < 0.001f))
                 {

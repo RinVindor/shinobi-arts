@@ -27,6 +27,12 @@ The sheet is 8 x 8 cells of 64 px (cells past the last sprite are empty). The ce
     19   leaf (white with a darker midrib; tinted green or brown in game)
     20   ground cracks (seen from above: jagged cracks running out from a broken centre; tinted dark in game)
     21   clod (a lumpy, solid clump of earth with shading; tinted soil or mud colour in game)
+    22   cel fire (coloured: a lumpy anime fireball, hard-edged orange with a yellow heart and dark orange swirl
+         curls, like the anime's flames; used for fireballs, bursts and the Katon cone)
+    23   fire curl (coloured: a curling scrap of flame, an orange comma with a yellow inner line)
+    24   scorch (seen from above: a ragged sooty patch, darkest in the middle; tinted in game)
+    25   cel smoke (dark grey billow of round lobes with a lighter rim on top, hard-edged, for the thick black
+         smoke a fire blast turns into; drawn lit)
 
 White sprites are tinted per element in game. Water sprites (11-15) are drawn lit like the world, not full bright.
 """
@@ -324,17 +330,90 @@ def clod():
     return rgba(shade, shade, shade, body)
 
 
+def cel_fire(seed=1201):
+    x, y = grid()
+    r = np.sqrt(x * x + y * y)
+    theta = np.arctan2(y, x)
+    noise = value_noise(seed, 4)
+    # Lumpy outline: a few big bulges, like a ball of flame.
+    edge = 0.8 + 0.05 * np.cos(theta * 3 + 0.7) + 0.035 * np.cos(theta * 7 + 2.1) + (noise - 0.5) * 0.18
+    body = 1 - smoothstep(edge - 0.03, edge, r)
+    k = r / np.maximum(edge, 1e-3)                   # 0 centre .. 1 edge
+    # Flat cel bands: pale heart, yellow, orange, dark orange rim.
+    col = np.zeros(x.shape + (3,))
+    col[...] = (0.93, 0.33, 0.04)
+    col[k < 0.86] = (1.0, 0.52, 0.07)
+    col[k < 0.6] = (1.0, 0.78, 0.18)
+    col[k < 0.3] = (1.0, 0.95, 0.62)
+    # Swirl curls: spiral strokes of dark orange through the orange band.
+    spiral = np.sin(theta * 3 + r * 11 + noise * 4)
+    curl = (np.abs(spiral) < 0.24) & (k > 0.45) & (k < 0.9)
+    col[curl] = (0.88, 0.3, 0.03)
+    return rgba(col[..., 0], col[..., 1], col[..., 2], body)
+
+
+def fire_curl():
+    x, y = grid()
+    # A comma: an arc that winds inward, thick at the head, tapering to a point.
+    r = np.sqrt(x * x + y * y)
+    theta = np.arctan2(y, x)
+    t = (theta + math.pi) / (2 * math.pi)            # 0..1 round the arc
+    target = 0.25 + 0.55 * t                          # radius grows along the arc: a spiral
+    width = 0.04 + 0.16 * t ** 1.5
+    d = np.abs(r - target)
+    body = 1 - smoothstep(width - 0.03, width, d)
+    inner = 1 - smoothstep(width * 0.35 - 0.02, width * 0.35, d)
+    col = np.zeros(x.shape + (3,))
+    col[...] = (0.98, 0.42, 0.06)
+    col[inner > 0.5] = (1.0, 0.85, 0.3)
+    return rgba(col[..., 0], col[..., 1], col[..., 2], body)
+
+
+def scorch():
+    x, y = grid()
+    r = np.sqrt(x * x + y * y)
+    noise = value_noise(1307, 6)
+    fine = value_noise(1319, 16)
+    edge = 0.8 + (noise - 0.5) * 0.35
+    a = (1 - smoothstep(edge - 0.25, edge, r)) * (0.75 + 0.25 * fine)
+    shade = np.clip(0.35 + 0.4 * r + 0.15 * fine, 0, 1)
+    return rgba(shade, shade, shade, np.clip(a, 0, 1))
+
+
+def cel_smoke():
+    x, y = grid()
+    # A cluster of round lobes, hard-edged, lit from above.
+    lobes = [(-0.32, -0.12, 0.42), (0.3, -0.18, 0.4), (0.0, 0.22, 0.48), (-0.45, 0.25, 0.3), (0.45, 0.2, 0.32), (0.05, -0.38, 0.35)]
+    inside = np.zeros_like(x)
+    rim = np.zeros_like(x)
+    for cx, cy, rad in lobes:
+        d = np.sqrt((x - cx) ** 2 + (y - cy) ** 2)
+        inside = np.maximum(inside, 1 - smoothstep(rad - 0.03, rad, d))
+        # Lighter crescent on the top of each lobe.
+        top = np.sqrt((x - cx - 0.04) ** 2 + (y - cy + 0.12) ** 2)
+        rim = np.maximum(rim, (d < rad) & (top > rad * 0.95))
+    # Only the outer top edge: not where another lobe covers it from above.
+    above = np.zeros_like(x)
+    for cx, cy, rad in lobes:
+        above = np.maximum(above, np.sqrt((x - cx) ** 2 + (y + 0.08 - cy) ** 2) < rad)
+    rim = rim * (1 - above)
+    shade = np.where(rim > 0, 0.45, 0.24)
+    shade = shade + (value_noise(1409, 8) - 0.5) * 0.04
+    return rgba(shade, shade, shade, inside)
+
+
 def main():
     cells = [flame(0), flame(1), flame(2), flame(3), orb(), spark(), ring(), smoke(),
              streak(0.22, 0.6, 0.35), streak(0.07, 0.28, 0.45), flare(),
              water_blob(), foam(), splash(), pool(), water_sheet(),
-             wind_crescent(), wind_ring(), wind_wisp(), leaf(), crack(), clod()]
+             wind_crescent(), wind_ring(), wind_wisp(), leaf(), crack(), clod(),
+             cel_fire(), fire_curl(), scorch(), cel_smoke()]
     sheet = np.zeros((CELL * GRID, CELL * GRID, 4))
     for i, cell in enumerate(cells):
         # Give fully transparent pixels the sprite's edge colour (orange for flames, white for the rest)
         # so linear filtering doesn't darken soft edges.
         clear = cell[..., 3] < 0.004
-        cell[clear, :3] = (1.0, 0.3, 0.0) if i < 4 else (1.0, 1.0, 1.0)
+        cell[clear, :3] = (1.0, 0.3, 0.0) if i < 4 or i in (22, 23) else ((0.24, 0.24, 0.24) if i == 25 else (1.0, 1.0, 1.0))
         cell[clear, 3] = 0
         cx, cy = i % GRID, i // GRID
         sheet[cy * CELL:(cy + 1) * CELL, cx * CELL:(cx + 1) * CELL] = cell

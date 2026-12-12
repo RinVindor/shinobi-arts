@@ -27,7 +27,11 @@ namespace ShinobiArts
         WindWisp = 18,
         Leaf = 19,
         Crack = 20,
-        Clod = 21
+        Clod = 21,
+        CelFire = 22,
+        FireCurl = 23,
+        Scorch = 24,
+        CelSmoke = 25
     }
 
     /// <summary>Helpers for the sprite cells.</summary>

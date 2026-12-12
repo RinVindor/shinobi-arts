@@ -22,7 +22,7 @@ namespace ShinobiArts
             ["raikousen"] = "Fires an instant ray of lightning at the creature you aim at, stunning it for a moment.",
             [EarthJutsu.OreSense] = "Feels vibrations through the ground, so nearby ore glows through stone while it is on.",
             [EarthJutsu.StoneMining] = "Softens stone and earth under your touch, so your bare hands mine stone and dig soil like basic tools while it is on.",
-            [EarthBurrow.Burrow] = "Sink into soft ground and move through it like water without breaking a single block. Space rises, Sneak sinks. Near the surface you feel who stands above you. Rock opens up to you at Master.",
+            [EarthBurrow.Burrow] = "Sink into soft ground and move through it like water without breaking a single block. Space rises, Sneak sinks. Near the surface you feel who stands above you. Rock opens up to you at Adept.",
             [EarthBurrow.Headhunter] = "While burrowing beneath someone standing on soft ground, drag them down up to the neck. They can't move until they struggle free, and you climb out beside them.",
             [TerrainJutsu.EarthWall] = "Raises a wall of stone in front of you, built from the rock around it. It crumbles away after a while.",
             [TerrainJutsu.WaterWave] = "Sends a wall of water rolling forward that sweeps up everyone it hits. The water drains away behind it.",

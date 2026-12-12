@@ -306,7 +306,7 @@ namespace ShinobiArts
                     }
                     else
                     {
-                        Add(new FireFx.Impact(from));
+                        Add(new FireFx.Impact(capi.World, from));
                         FireFx.ImpactEmbers(capi.World, from);
                     }
                     Shake(from, lightning ? 0.1f : 0.16f);
@@ -315,7 +315,7 @@ namespace ShinobiArts
                     Add(new LightningFx.Arc(from, to));
                     break;
                 case JutsuFxKind.Cone:
-                    Add(lightning ? new LightningFx.Cone(from, to, p.Size) : new FireFx.Cone(from, to, p.Size));
+                    Add(lightning ? new LightningFx.Cone(from, to, p.Size) : new FireFx.Cone(capi.World, from, to, p.Size));
                     break;
                 case JutsuFxKind.Ray:
                     if (lightning)
@@ -330,7 +330,7 @@ namespace ShinobiArts
                     }
                     if (p.HitSomething)
                     {
-                        Add(lightning ? new LightningFx.Impact(to) : new FireFx.Impact(to, 0.7f));
+                        Add(lightning ? new LightningFx.Impact(to) : new FireFx.Impact(capi.World, to, 0.7f));
                         Shake(to, lightning ? 0.08f : 0.12f);
                     }
                     break;
