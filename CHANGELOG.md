@@ -8,6 +8,11 @@ Player-facing changes per version, newest first. Versions before 0.84.0 were bui
 - If a clone appears before its caster has loaded on your screen, it still shows the caster's skin, face and hair, and puts on their clothes as soon as the caster loads, instead of showing an unpainted body.
 - The game log notes each clone's look (model, skin parts and whether the caster was found), to help track down clones that don't look like their caster.
 
+## 0.86.5 (2026-12-12)
+
+- Support for Insulated Japanese Architecture (1.0.16), the fork of Japanese Architecture. Its mod id differs, so none of the Japanese Architecture fixes reached it. With the fork installed, the Toro (stone lantern) recipe makes 1 lantern instead of 8, and half tatami from a rush mat over a plank can be crafted. The fork already seals rooms with its walls and already fixes the offset Shoji double door and the lacquer names, so those fixes stay off for it.
+- `/shinobi compat` reports either mod, and the "Other mods" handbook page lists the fork.
+
 ## 0.86.4 (2026-12-11)
 
 - The Sharingan now shows its tomoe. While it is on, a small, faintly glowing crimson disc with black tomoe sits over each pupil, seen by everyone: 1 tomoe at Beginner and Novice, 2 at Apprentice and Adept, 3 at Expert and Master. The eye whites stay white instead of turning red.
