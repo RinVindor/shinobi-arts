@@ -2,6 +2,11 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.95.1 (2026-12-12)
+
+- **Earth Split looks like jagged rock spires.** Doryū Heki now bursts up tall, pointed spires of the local stone, leaning outward in a ring around the spot (the middle ones stand straighter), instead of short blocks of ground.
+- Earth bolts fly as a bigger boulder of the local stone.
+
 ## 0.95.0 (2026-12-12)
 
 - **Earth jutsu look like real rock and earth.** Earth effects now throw small chunks of the actual ground they hit (soil, sand, gravel or stone; granite where there is none), lit like the world, with thick tan dust, clods of dirt and dark cracks left in the ground.

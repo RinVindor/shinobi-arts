@@ -41,16 +41,22 @@ namespace ShinobiArts
 
         /// <summary>
         /// The block to break chunks off for an effect at <paramref name="at"/>: the soil, sand, gravel or stone under
-        /// it, or plain granite when the ground there is something else (or too far down).
+        /// it, or plain granite when the ground there is something else (or too far down). With
+        /// <paramref name="rock"/>, only the rock (the local stone, looking deeper), for boulders and spires.
         /// </summary>
-        public static int ChunkBlock(IWorldAccessor world, Vec3d at)
+        public static int ChunkBlock(IWorldAccessor world, Vec3d at, bool rock = false)
         {
             var ba = world.BlockAccessor;
             var pos = new BlockPos((int)Math.Floor(at.X), (int)Math.Floor(at.Y), (int)Math.Floor(at.Z), 0);
-            for (int i = 0; i < 4; i++, pos.Y--)
+            for (int i = 0; i < (rock ? 10 : 4); i++, pos.Y--)
             {
                 var block = ba.GetBlock(pos);
                 if (block == null || block.BlockId == 0) continue;
+                if (rock)
+                {
+                    if (block.BlockMaterial == EnumBlockMaterial.Stone) return block.BlockId;
+                    continue;
+                }
                 switch (block.BlockMaterial)
                 {
                     case EnumBlockMaterial.Soil:
@@ -63,8 +69,8 @@ namespace ShinobiArts
             }
             if (fallbackBlock < 0)
             {
-                var rock = world.GetBlock(new AssetLocation("game", "rock-granite")) ?? world.GetBlock(new AssetLocation("game", "rock-andesite"));
-                fallbackBlock = rock?.BlockId ?? 0;
+                var granite = world.GetBlock(new AssetLocation("game", "rock-granite")) ?? world.GetBlock(new AssetLocation("game", "rock-andesite"));
+                fallbackBlock = granite?.BlockId ?? 0;
             }
             return fallbackBlock;
         }
@@ -189,10 +195,10 @@ namespace ShinobiArts
                 else
                 {
                     trail.Push(pos, ageMs, KeepMs);
-                    if (block < 0) block = ChunkBlock(world, pos);
+                    if (block < 0) block = ChunkBlock(world, pos, true);
                     // The boulder, tumbling end over end, with a skin of dust around it.
-                    batch.Chunk(block, pos, yaw, 1.1f, ageMs / 70f, 0.5f, RockTint);
-                    batch.LitSprite(JutsuFxSprite.Smoke, pos, 0.45f, DustTint, 0.35f, ageMs / 200f);
+                    batch.Chunk(block, pos, yaw, 1.1f, ageMs / 70f, 0.65f, RockTint);
+                    batch.LitSprite(JutsuFxSprite.Smoke, pos, 0.6f, DustTint, 0.35f, ageMs / 200f);
                     if (ageMs - lastClod >= ClodEveryMs)
                     {
                         lastClod = ageMs;
@@ -310,8 +316,8 @@ namespace ShinobiArts
         }
 
         /// <summary>
-        /// Doton: Doryū Heki's Earth Split: the ground cracks open, slabs of it heave up in a ring and sink back, rocks
-        /// shoot up and rain down, and a wall of dust rolls out.
+        /// Doton: Doryū Heki's Earth Split: the ground cracks open, jagged spires of rock burst up leaning outward in a
+        /// ring and sink back, rocks shoot up and rain down, and a wall of dust rolls out.
         /// </summary>
         public sealed class Eruption : FxEffect
         {
@@ -324,10 +330,10 @@ namespace ShinobiArts
             readonly Vec3d at;
             readonly double ground;
             readonly float radius;
-            readonly int block;
+            readonly int block, rockBlock;
             readonly Tumbler[] rocks;
             readonly Vec3d[] slabAt;
-            readonly float[] slabYaw, slabTilt, slabSize, slabDelay;
+            readonly float[] slabYaw, slabTilt, slabSize, slabTall, slabDelay;
             readonly Vec3d[] clodFrom, clodVel;
             readonly Vec3d[] dustDir;
             readonly float roll = Rand(0f, GameMath.TWOPI);
@@ -341,23 +347,27 @@ namespace ShinobiArts
                 double g = WaterFx.GroundBelow(world, at.AddCopy(0, 0.5, 0), 2);
                 ground = double.IsNaN(g) ? at.Y : g;
                 block = ChunkBlock(world, new Vec3d(at.X, ground - 0.5, at.Z));
+                rockBlock = ChunkBlock(world, new Vec3d(at.X, ground - 0.5, at.Z), true);
 
-                // Slabs of ground jutting up, in a rough ring with one or two in the middle.
-                int slabs = 5 + (int)(this.radius * 2);
+                // Spires of rock jutting up, in a rough ring with one or two in the middle.
+                int slabs = 6 + (int)(this.radius * 3);
                 slabAt = new Vec3d[slabs];
                 slabYaw = new float[slabs];
                 slabTilt = new float[slabs];
                 slabSize = new float[slabs];
+                slabTall = new float[slabs];
                 slabDelay = new float[slabs];
                 for (int i = 0; i < slabs; i++)
                 {
                     double turn = (i + rand.NextDouble() * 0.5) * GameMath.TWOPI / slabs;
                     double r = i < 2 ? rand.NextDouble() * 0.4 * this.radius : this.radius * Rand(0.45f, 0.95f);
                     slabAt[i] = new Vec3d(at.X + Math.Cos(turn) * r, ground, at.Z + Math.Sin(turn) * r);
-                    slabYaw[i] = (float)-turn + Rand(-0.4f, 0.4f);
-                    // Leaning outward, like ground pushed up from below.
-                    slabTilt[i] = Rand(0.25f, 0.6f);
-                    slabSize[i] = Rand(0.55f, 0.95f);
+                    // Yaw that turns the spire's lean toward the outside: its up axis leans along (sin yaw, cos yaw) in x, z.
+                    slabYaw[i] = GameMath.PIHALF - (float)turn + Rand(-0.35f, 0.35f);
+                    // Leaning outward, like ground pushed up from below; the middle ones stand straighter.
+                    slabTilt[i] = i < 2 ? Rand(0.05f, 0.25f) : Rand(0.3f, 0.7f);
+                    slabSize[i] = Rand(0.45f, 0.75f);
+                    slabTall[i] = Rand(2.2f, 3.6f);
                     // The middle goes first and the split runs outward.
                     slabDelay[i] = (float)(r / this.radius) * 160f;
                 }
@@ -416,9 +426,20 @@ namespace ShinobiArts
                     if (up <= 0f) continue;
                     // Overshoot a little as it bursts up.
                     float jolt = local < SlabRiseMs * 2 ? 1f + 0.12f * MathF.Sin(local / SlabRiseMs * MathF.PI) : 1f;
+                    // A tall block of rock with a narrower, twisted cap on it: a rough, pointed spire.
                     float s = slabSize[i];
-                    tmp.Set(slabAt[i].X, ground - s * 0.55 + s * 0.75 * up * jolt, slabAt[i].Z);
-                    batch.Chunk(block, tmp, slabYaw[i], slabTilt[i], 0.6f + i, s, RockTint);
+                    float height = s * slabTall[i];
+                    double lean = Math.Cos(slabTilt[i]);
+                    double rise = (up * jolt - 1) * height * 0.9;
+                    // Where the spire's up axis points, so it stands on its base (tilt about x, then yaw about y).
+                    double outX = Math.Sin(slabYaw[i]) * Math.Sin(slabTilt[i]), outZ = Math.Cos(slabYaw[i]) * Math.Sin(slabTilt[i]);
+                    double baseY = ground - 0.25 + rise;
+                    tmp.Set(slabAt[i].X + outX * height * 0.5, baseY + lean * height * 0.5, slabAt[i].Z + outZ * height * 0.5);
+                    batch.Chunk(rockBlock, tmp, slabYaw[i], slabTilt[i], 0.6f + i, s, RockTint, 1f, slabTall[i]);
+                    float cap = s * 0.6f, capTall = slabTall[i] * 0.45f;
+                    double capAlong = height + cap * capTall * 0.3;
+                    tmp.Set(slabAt[i].X + outX * capAlong, baseY + lean * capAlong, slabAt[i].Z + outZ * capAlong);
+                    batch.Chunk(rockBlock, tmp, slabYaw[i], slabTilt[i] + 0.12f, 1.4f + i, cap, RockTint, 1f, capTall);
                 }
 
                 // Rocks shooting up and raining down.

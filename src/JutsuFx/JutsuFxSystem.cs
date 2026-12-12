@@ -457,7 +457,7 @@ namespace ShinobiArts
                     .RotateY(m.Yaw)
                     .RotateX(m.Tilt)
                     .RotateY(m.Spin)
-                    .Scale(m.Scale, m.Scale, m.Scale)
+                    .Scale(m.Scale, m.Tall > 0 ? m.Scale * m.Tall : m.Scale, m.Scale)
                     .Translate(-0.5f, -pivotY, -0.5f).Values;
                 render.RenderMultiTextureMesh(mesh, "tex");
             }
