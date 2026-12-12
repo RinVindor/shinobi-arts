@@ -788,6 +788,8 @@ namespace ShinobiArts
         /// <summary>Sideways range (blocks) of that sense at Beginner, plus <see cref="BurrowSenseRangePerTier"/> per mastery tier.</summary>
         public float BurrowSenseRange = 5f;
         public float BurrowSenseRangePerTier = 1f;
+        /// <summary>While burrowing, blocks within this many blocks of you that you can't pass are outlined in red (0 = off).</summary>
+        public int BurrowBlockedRange = 2;
         /// <summary>Underground fog (dark and close).</summary>
         public float BurrowFogDensity = 0.6f;
         public float BurrowFogMin = 0.75f;

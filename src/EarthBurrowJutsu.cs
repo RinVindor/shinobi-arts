@@ -726,6 +726,7 @@ namespace ShinobiArts
         long watchTickId, burrowTickId, rootTickId;
         AmbientModifier fog;
         OreXrayRenderer senseOutline;
+        OreXrayRenderer blockedOutline;
         double goodX, goodY, goodZ;
         long clientGraceUntil;
         float senseAccum;
@@ -754,6 +755,7 @@ namespace ShinobiArts
                 burrowTickId = 0;
                 capi.Ambient.CurrentModifiers.Remove(AmbientKey);
                 senseOutline?.SetOres(null, null);
+                blockedOutline?.SetOres(null, null);
             }
 
             bool held = e != null && EarthBurrow.IsBuried(e);
@@ -798,7 +800,44 @@ namespace ShinobiArts
             if (!mods.ContainsKey(AmbientKey)) mods[AmbientKey] = fog;
 
             senseAccum += dt;
-            if (senseAccum >= 0.25f) { senseAccum = 0; SenseAbove(e, cfg); }
+            if (senseAccum >= 0.25f) { senseAccum = 0; SenseAbove(e, cfg); ShowBlocked(e, cfg); }
+        }
+
+        /// <summary>
+        /// Red outlines on the blocks close around you that you can't burrow through (rock before Master, anything
+        /// built, the bottom of the world), so you can tell which ways are open. Only the faces of solid masses that
+        /// touch passable earth are marked, not every block inside them.
+        /// </summary>
+        void ShowBlocked(EntityPlayer e, ShinobiConfig cfg)
+        {
+            blockedOutline ??= new OreXrayRenderer(capi);
+            int range = cfg.BurrowBlockedRange;
+            if (range <= 0) { blockedOutline.SetOres(null, null); return; }
+            var ba = capi.World.BlockAccessor;
+            bool stone = EarthBurrow.CanPassStone(cfg, e);
+            int cx = (int)Math.Floor(e.Pos.X), cy = (int)Math.Floor(e.Pos.Y), cz = (int)Math.Floor(e.Pos.Z);
+            var tmp = new BlockPos(0, 0, 0, e.Pos.Dimension);
+            var positions = new List<BlockPos>();
+            var colors = new List<int>();
+            int red = ColorUtil.ColorFromRgba(235, 50, 40, 170);
+            bool Blocked(int x, int y, int z)
+            {
+                if (y < 1) return true;
+                tmp.Set(x, y, z);
+                return EarthBurrow.Classify(cfg, ba, tmp, stone) == EarthBurrow.Cell.Blocked;
+            }
+            for (int x = cx - range; x <= cx + range; x++)
+                for (int y = cy - range; y <= cy + range + 1; y++)
+                    for (int z = cz - range; z <= cz + range; z++)
+                    {
+                        if (y < 0 || !Blocked(x, y, z)) continue;
+                        // Only where it borders earth you could move through (or open space).
+                        if (Blocked(x + 1, y, z) && Blocked(x - 1, y, z) && Blocked(x, y + 1, z)
+                            && Blocked(x, y - 1, z) && Blocked(x, y, z + 1) && Blocked(x, y, z - 1)) continue;
+                        positions.Add(new BlockPos(x, y, z, e.Pos.Dimension));
+                        colors.Add(red);
+                    }
+            blockedOutline.SetOres(positions, colors);
         }
 
         /// <summary>Near the surface, outlines of whoever stands above (gold if Headhunter can reach them).</summary>
@@ -864,6 +903,8 @@ namespace ShinobiArts
             capi.Ambient?.CurrentModifiers.Remove(AmbientKey);
             senseOutline?.Dispose();
             senseOutline = null;
+            blockedOutline?.Dispose();
+            blockedOutline = null;
         }
 
         public override void Dispose()

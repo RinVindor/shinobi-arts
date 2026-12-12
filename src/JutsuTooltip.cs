@@ -97,6 +97,7 @@ namespace ShinobiArts
                     Add("Effect", "Sink into the ground and move through it at " + Pct(EarthBurrow.Speed(cfg, e)) + " speed, leaving it untouched. Steer by looking; Space rises, Sneak sinks");
                     Add("Passes", EarthBurrow.CanPassStone(cfg, e) ? "Soil, sand, gravel, stone and ore" : "Soil, sand and gravel (stone and ore at Master)");
                     Add("Senses", "Within " + N(cfg.BurrowSenseDepth) + " blocks of the surface, outlines of anyone above you within " + N(EarthBurrow.SenseRange(cfg, e)) + " blocks (gold = in Headhunter reach)");
+                    if (cfg.BurrowBlockedRange > 0) Add("Shows", "Blocks within " + cfg.BurrowBlockedRange + " of you that you can't pass, outlined in red");
                     Add("Lasts", "Until you come out of the ground, press again to surface, or run out of chakra");
                     break;
                 case EarthBurrow.Headhunter:

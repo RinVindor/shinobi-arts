@@ -2,6 +2,10 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.99.3 (2026-12-12)
+
+- **Underground Displacement shows where you can't go.** While burrowing, the blocks within 2 blocks of you that you can't pass (stone before Master, anything built, the bottom of the world) are outlined in red, seen through the earth, so you can tell which ways are open as you move. Only the faces of solid masses next to passable earth are marked. Config: `BurrowBlockedRange` (0 = off).
+
 ## 0.99.2 (2026-12-12)
 
 - **Earth Split works next to any creature.** Hitting a creature that has no walking speed (some animals) threw an error that stopped the jutsu halfway, so the spires and the look never appeared and later creatures in the blast were skipped. The same safe check now guards every walking-speed and fall-damage lookup, which also fixes an error on joining a world that skipped the rest of the join setup.
