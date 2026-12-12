@@ -2,16 +2,24 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.96.0 (2026-12-12)
+
+- **Earth Split hits what you aim at.** Aiming at a creature now splits the ground under its feet. Before, the aim line carried on past the creature's body to the ground far behind it, so the blast usually landed out of reach. Creatures are hit if any part of them stands in the blast.
+- **Earth Split leaves real rock.** Its spires are now solid columns of the local stone (1 to 4 blocks tall, tallest in the middle) that stand for 8 seconds and then crumble back into the ground, with dust and falling stones. They only fill air and plants and never close in on a creature or player. Config: `EarthSplitSpireSeconds` (0 = no blocks, the look only), `EarthSplitMaxSpireBlocks`.
+- **Earth Shield covers you in stone.** While it holds, every part of your body is wrapped in a thin layer of stone (the rock under your feet) that follows your movements. Others see it, and you see it in third person.
+- **Underground Displacement senses 5 blocks around at Beginner, +1 per mastery tier** (was a flat 8). Config: `BurrowSenseRange`, `BurrowSenseRangePerTier`; config version 7 changes an untouched 8 to 5.
+- Underground Displacement can no longer carry you below the bottom of the world.
+
 ## 0.95.1 (2026-12-12)
 
-- **Earth Split looks like jagged rock spires.** Doryū Heki now bursts up tall, pointed spires of the local stone, leaning outward in a ring around the spot (the middle ones stand straighter), instead of short blocks of ground.
+- **Earth Split looks like jagged rock spires.** Dōheki now bursts up tall, pointed spires of the local stone, leaning outward in a ring around the spot (the middle ones stand straighter), instead of short blocks of ground.
 - Earth bolts fly as a bigger boulder of the local stone.
 
 ## 0.95.0 (2026-12-12)
 
 - **Earth jutsu look like real rock and earth.** Earth effects now throw small chunks of the actual ground they hit (soil, sand, gravel or stone; granite where there is none), lit like the world, with thick tan dust, clods of dirt and dark cracks left in the ground.
 - Earth bolts fly as a tumbling boulder trailing dust and shedding clods, and burst into rocks that bounce once and settle, with a dust cloud rolling out along the ground and a crack where they struck.
-- Doton: Doryū Heki (Earth Split) heaves slabs of ground up in a ring that runs outward from the middle, holds them for a couple of seconds and sinks them back, while rocks shoot up and rain down and a wall of dust rolls out.
+- Doton: Dōheki (Earth Split) heaves slabs of ground up in a ring that runs outward from the middle, holds them for a couple of seconds and sinks them back, while rocks shoot up and rain down and a wall of dust rolls out.
 - Doton: Doronami (Mud Wave) pours out a heavy wave of brown mud, leaving muddy pools, with lumps of earth and clods carried out in it.
 - Test the looks with `.jutsufx earth`, `.jutsufx douheki`, `.jutsufx cone earth` and `.jutsufx impact earth`. Water and smoke no longer turn full bright while a shuriken or Shark Bomb model is in the air.
 

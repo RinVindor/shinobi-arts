@@ -1,5 +1,8 @@
 using System;
+using Vintagestory.API.Client;
 using Vintagestory.API.Common;
+using Vintagestory.API.Common.Entities;
+using Vintagestory.GameContent;
 using Vintagestory.API.MathTools;
 
 namespace ShinobiArts
@@ -8,7 +11,7 @@ namespace ShinobiArts
     /// Earth looks for <see cref="JutsuFxSystem"/>, in the style of the anime: real chunks of rock and soil (the ground's
     /// own blocks, drawn small and tumbling), thick tan dust, clods of dirt raining back down and dark cracks left in the
     /// ground. Earth bolts fly as a tumbling boulder shedding dirt, impacts burst into rocks that bounce and settle,
-    /// Doton: Doryū Heki's Earth Split heaves slabs of ground up in a ring, and Doronami pours out a wave of mud.
+    /// Doton: Dōheki's Earth Split heaves slabs of ground up in a ring, and Doronami pours out a wave of mud.
     /// Everything here is lit like the world around it.
     /// </summary>
     public static class EarthFx
@@ -316,7 +319,7 @@ namespace ShinobiArts
         }
 
         /// <summary>
-        /// Doton: Doryū Heki's Earth Split: the ground cracks open, jagged spires of rock burst up leaning outward in a
+        /// Doton: Dōheki's Earth Split: the ground cracks open, jagged spires of rock burst up leaning outward in a
         /// ring and sink back, rocks shoot up and rain down, and a wall of dust rolls out.
         /// </summary>
         public sealed class Eruption : FxEffect
@@ -340,9 +343,33 @@ namespace ShinobiArts
             readonly Vec3d tmp = new();
             readonly Vec3d tmp2 = new();
 
-            public Eruption(IWorldAccessor world, Vec3d at, float radius)
+            const float ColumnRiseMs = 220f;
+            const float ColumnShowMs = 380f;
+            const float CrumbleMs = 1400f;
+
+            /// <summary>Spires the server placed as real blocks: (x, ground-top y, z, height) groups, or null.</summary>
+            readonly int[] columns;
+            readonly int columnBlock;
+            readonly float standMs;
+            readonly float[] columnDelay;
+
+            /// <param name="columns">Spires placed as real blocks (from the packet); null draws the leaning spires of the look only.</param>
+            /// <param name="standSeconds">How long the real spires stand before they crumble.</param>
+            public Eruption(IWorldAccessor world, Vec3d at, float radius, int[] columns = null, int columnBlock = 0, float standSeconds = 0f)
             {
                 this.at = at.Clone();
+                if (columns != null && columns.Length >= 4 && columnBlock > 0)
+                {
+                    this.columns = columns;
+                    this.columnBlock = columnBlock;
+                    standMs = Math.Max(0f, standSeconds) * 1000f;
+                    columnDelay = new float[columns.Length / 4];
+                    for (int c = 0; c < columnDelay.Length; c++)
+                    {
+                        double dx = columns[c * 4] + 0.5 - at.X, dz = columns[c * 4 + 2] + 0.5 - at.Z;
+                        columnDelay[c] = (float)Math.Min(1.0, Math.Sqrt(dx * dx + dz * dz) / Math.Max(1f, radius)) * 160f;
+                    }
+                }
                 this.radius = Math.Max(1f, radius);
                 double g = WaterFx.GroundBelow(world, at.AddCopy(0, 0.5, 0), 2);
                 ground = double.IsNaN(g) ? at.Y : g;
@@ -403,7 +430,12 @@ namespace ShinobiArts
 
             public override bool Render(FxBatch batch, float ageMs)
             {
-                if (ageMs > LifeMs) return false;
+                if (columns != null)
+                {
+                    RenderColumns(batch, ageMs);
+                    if (ageMs > LifeMs) return ageMs < standMs + CrumbleMs;
+                }
+                else if (ageMs > LifeMs) return false;
                 double t = ageMs / 1000.0;
                 float fade = GameMath.Clamp((LifeMs - ageMs) / FadeMs, 0f, 1f);
 
@@ -414,8 +446,8 @@ namespace ShinobiArts
                 tmp.Y += 0.005;
                 batch.Flat(JutsuFxSprite.Crack, tmp, radius * 0.8f * open, CrackTint, 0.8f * fade, roll + 1.9f);
 
-                // Slabs of ground heaving up, holding, then sinking back.
-                for (int i = 0; i < slabAt.Length; i++)
+                // Without real spires: slabs of rock heaving up, holding, then sinking back.
+                for (int i = 0; columns == null && i < slabAt.Length; i++)
                 {
                     float local = ageMs - slabDelay[i];
                     if (local < 0) continue;
@@ -467,6 +499,52 @@ namespace ShinobiArts
                     for (int i = 0; i < clodFrom.Length; i++) Clod(batch, clodFrom[i], clodVel[i], ground, t, i, clodAlpha, tmp2);
                 }
                 return true;
+            }
+
+            /// <summary>
+            /// The real spires: drawn rising out of the ground until the server's blocks are in, then (when their time
+            /// is up) sinking back while they crumble into dust and falling stones.
+            /// </summary>
+            void RenderColumns(FxBatch batch, float ageMs)
+            {
+                for (int c = 0; c < columnDelay.Length; c++)
+                {
+                    int x = columns[c * 4], top = columns[c * 4 + 1], z = columns[c * 4 + 2], height = columns[c * 4 + 3];
+                    if (height <= 0) continue;
+                    float local = ageMs - columnDelay[c];
+                    float up;
+                    if (local < 0) continue;
+                    if (local < ColumnShowMs) up = Math.Min(1f, local / ColumnRiseMs);
+                    else if (ageMs >= standMs && ageMs < standMs + CrumbleMs * 0.5f) up = 1f - (ageMs - standMs) / (CrumbleMs * 0.5f);
+                    else up = 0f;
+                    // Slightly thinner than the blocks so the two never flicker against each other.
+                    if (up > 0f)
+                    {
+                        tmp.Set(x + 0.5, top + height * 0.5 - (1f - up) * height, z + 0.5);
+                        batch.Chunk(columnBlock, tmp, 0f, 0f, 0f, 0.97f, RockTint, 1f, height);
+                    }
+                    // Dust bursting out of the ground as it rises, and again as it crumbles.
+                    float dustA = local < 600f ? 1f - local / 600f : (ageMs >= standMs && ageMs < standMs + CrumbleMs ? 1f - (ageMs - standMs) / CrumbleMs : 0f);
+                    if (dustA > 0f)
+                    {
+                        float k = local < 600f ? local / 600f : (ageMs - standMs) / CrumbleMs;
+                        tmp.Set(x + 0.5, top + 0.3 + k * 0.6, z + 0.5);
+                        batch.LitSprite(JutsuFxSprite.Smoke, tmp, 0.5f + 0.8f * k, c % 2 == 0 ? DustTint : DarkDustTint, 0.6f * dustA, c + k);
+                    }
+                    // Stones tumbling off the top as it crumbles.
+                    if (ageMs >= standMs && ageMs < standMs + CrumbleMs)
+                    {
+                        double ft = (ageMs - standMs) / 1000.0;
+                        for (int s = 0; s < 3; s++)
+                        {
+                            double ang = c * 2.1 + s * 2.09;
+                            double y = top + height - 0.2 + 2.0 * ft - 0.5 * Gravity * ft * ft;
+                            if (y < top + 0.1) y = top + 0.1;
+                            tmp.Set(x + 0.5 + Math.Cos(ang) * (0.3 + 1.2 * ft), y, z + 0.5 + Math.Sin(ang) * (0.3 + 1.2 * ft));
+                            batch.Chunk(columnBlock, tmp, (float)ang, 0.7f, (float)(ft * 8 + s), 0.22f, RockTint, Math.Min(1f, (float)((CrumbleMs / 1000.0 - ft) * 3)));
+                        }
+                    }
+                }
             }
         }
 
@@ -531,6 +609,79 @@ namespace ShinobiArts
                     float local = ageMs - clodDelay[i];
                     if (local < 0 || local > 2000f) continue;
                     Clod(batch, clodFrom[i], clodVel[i], clodGround[i], local / 1000.0, i, Math.Min(1f, (2000f - local) / 400f), tmp);
+                }
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Doton: Tōjun (Earth Shield) on a player: a thin layer of stone over every part of the body, following its
+        /// animation, for as long as the shield holds. Each body part gets a stone block shaped to it and a little
+        /// bigger, so the player looks carved out of rock. Not drawn on yourself in first person.
+        /// </summary>
+        public sealed class StoneSkin : FxEffect
+        {
+            /// <summary>The player body parts (seraph shape elements) the stone covers.</summary>
+            static readonly string[] Parts =
+            {
+                "LowerTorso", "UpperTorso", "Neck", "Head",
+                "UpperArmL", "LowerArmL", "UpperArmR", "LowerArmR",
+                "UpperFootL", "LowerFootL", "UpperFootR", "LowerFootR"
+            };
+            const float FormMs = 350f;
+            /// <summary>How much bigger than the body part the stone is, in blocks on each side.</summary>
+            const float Skin = 0.025f;
+
+            readonly ICoreClientAPI capi;
+            readonly Entity entity;
+            readonly Action onEnd;
+            readonly float[][] matrices = new float[Parts.Length][];
+            readonly Matrixf work = new();
+            readonly Vec4f tint = new(0.9f, 0.86f, 0.8f, 1f);
+            int block = -1;
+
+            public StoneSkin(ICoreClientAPI capi, Entity entity, Action onEnd)
+            {
+                this.capi = capi;
+                this.entity = entity;
+                this.onEnd = onEnd;
+            }
+
+            public override bool Render(FxBatch batch, float ageMs)
+            {
+                if (entity == null || !entity.Alive || entity.State != EnumEntityState.Active || !ElementalJutsuSystem.HasShield(entity))
+                {
+                    onEnd?.Invoke();
+                    return false;
+                }
+                var me = capi.World.Player;
+                if (entity == me?.Entity && me.CameraMode == EnumCameraMode.FirstPerson) return true;
+                if (entity.Properties?.Client?.Renderer is not EntityShapeRenderer renderer || renderer.ModelMat == null) return true;
+                var animator = entity.AnimManager?.Animator;
+                if (animator == null) return true;
+                if (block < 0) block = ChunkBlock(capi.World, entity.Pos.XYZ, true);
+
+                // The stone spreads over the body as it forms: a touch thinner at first.
+                float form = GameMath.Clamp(ageMs / FormMs, 0f, 1f);
+                for (int i = 0; i < Parts.Length; i++)
+                {
+                    var pose = animator.GetPosebyName(Parts[i]);
+                    var el = pose?.ForElement;
+                    if (el?.From == null || el.To == null || pose.AnimModelMatrix == null) continue;
+                    float sx = (float)Math.Abs(el.To[0] - el.From[0]) / 16f;
+                    float sy = (float)Math.Abs(el.To[1] - el.From[1]) / 16f;
+                    float sz = (float)Math.Abs(el.To[2] - el.From[2]) / 16f;
+                    if (sx < 0.01f || sy < 0.01f || sz < 0.01f) continue;
+                    float grow = (Skin * 2f) * form;
+                    // Body part space starts at its "from" corner, in blocks: centre the stone on the part.
+                    work.Set(renderer.ModelMat)
+                        .Mul(pose.AnimModelMatrix)
+                        .Translate(sx * 0.5f, sy * 0.5f, sz * 0.5f)
+                        .Scale(sx + grow, sy + grow, sz + grow)
+                        .Translate(-0.5f, -0.5f, -0.5f);
+                    var m = matrices[i] ??= new float[16];
+                    Array.Copy(work.Values, m, 16);
+                    batch.BlockWithMatrix(block, m, tint, 0.4f + 0.6f * form);
                 }
                 return true;
             }

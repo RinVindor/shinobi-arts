@@ -108,6 +108,9 @@ namespace ShinobiArts
         public static bool IsBuried(Entity e) => e?.WatchedAttributes.GetTreeAttribute(BuriedAttr) != null;
 
         public static float Speed(ShinobiConfig cfg, Entity e) => cfg.BurrowSpeedAtBeginner + (cfg.BurrowSpeedAtMaster - cfg.BurrowSpeedAtBeginner) * Frac(e, Burrow);
+        /// <summary>How far to the side you sense creatures above you: 5 blocks at Beginner, +1 per mastery tier by default.</summary>
+        public static float SenseRange(ShinobiConfig cfg, Entity e) => cfg.BurrowSenseRange + cfg.BurrowSenseRangePerTier * ProficiencySystem.GetTier(e, Burrow);
+
         public static bool CanPassStone(ShinobiConfig cfg, Entity e) => ProficiencySystem.GetTier(e, Burrow) >= cfg.BurrowStoneTier;
         public static float Drain(ShinobiConfig cfg, Entity e) => cfg.BurrowChakraPerSecond * ProficiencySystem.CostMul(e, Burrow) * PerkSystem.BranchCostMul(e, SkillSystem.Ninjutsu);
 
@@ -172,6 +175,8 @@ namespace ShinobiArts
                 for (int by = y0; by <= y1; by++)
                     for (int bz = z0; bz <= z1; bz++)
                     {
+                        // Never below the bottom of the world (the mantle layer), however fast you were moving.
+                        if (by < 1) { blocked = true; continue; }
                         tmp.Set(bx, by, bz);
                         var c = Classify(cfg, ba, tmp, stone);
                         if (c == Cell.Blocked) blocked = true;
@@ -804,7 +809,7 @@ namespace ShinobiArts
             int depth = SurfaceDepth(e, ba, (int)Math.Ceiling(cfg.BurrowSenseDepth) + 1);
             if (depth < 0 || depth > cfg.BurrowSenseDepth) { senseOutline.SetOres(null, null); return; }
 
-            float range = cfg.BurrowSenseRange;
+            float range = EarthBurrow.SenseRange(cfg, e);
             float reach = EarthBurrow.Reach(cfg, e);
             double headY = e.Pos.Y + (e.CollisionBox?.Y2 ?? 1.8);
             var positions = new List<BlockPos>();

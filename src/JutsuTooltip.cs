@@ -96,7 +96,7 @@ namespace ShinobiArts
                     Add("Chakra", N(drain) + " per second while underground; nothing while standing on the surface");
                     Add("Effect", "Sink into the ground and move through it at " + Pct(EarthBurrow.Speed(cfg, e)) + " speed, leaving it untouched. Steer by looking; Space rises, Sneak sinks");
                     Add("Passes", EarthBurrow.CanPassStone(cfg, e) ? "Soil, sand, gravel, stone and ore" : "Soil, sand and gravel (stone and ore at Master)");
-                    Add("Senses", "Within " + N(cfg.BurrowSenseDepth) + " blocks of the surface, outlines of anyone above you within " + N(cfg.BurrowSenseRange) + " blocks (gold = in Headhunter reach)");
+                    Add("Senses", "Within " + N(cfg.BurrowSenseDepth) + " blocks of the surface, outlines of anyone above you within " + N(EarthBurrow.SenseRange(cfg, e)) + " blocks (gold = in Headhunter reach)");
                     Add("Lasts", "Until you come out of the ground, press again to surface, or run out of chakra");
                     break;
                 case EarthBurrow.Headhunter:
@@ -476,6 +476,7 @@ namespace ShinobiArts
                             lines.Add("Chakra: " + N(stats.ChakraCost) + " per cast");
                             lines.Add($"Range: Ground up to {N(stats.Range)} blocks away, {N(stats.Radius)} block blast radius");
                             lines.Add($"Damage: {N(stats.Damage)} to everything in the blast (+{Pct(stats.ProneBonus)} vs slowed or stunned)");
+                            if (cfg.EarthSplitSpireSeconds > 0) lines.Add("Leaves: Spires of solid rock around the spot for " + N(cfg.EarthSplitSpireSeconds) + " s");
                             lines.Add("Lasts: Instant");
                             lines.Add("Cooldown: " + N(stats.Cooldown) + " s");
                             break;

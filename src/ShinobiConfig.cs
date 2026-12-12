@@ -13,7 +13,7 @@ namespace ShinobiArts
         /// <summary>Version of the file's defaults; Migrate brings older files up to CurrentConfigVersion.</summary>
         public int ConfigVersion;
 
-        public const int CurrentConfigVersion = 6;
+        public const int CurrentConfigVersion = 7;
 
         public float LeapDoubleTapSeconds = 0.35f;
 
@@ -248,6 +248,11 @@ namespace ShinobiArts
         public float IchijinCreaturePush = 0.6f;
 
         /// <summary>Fūton: Dai Tatsumaki no Jutsu (Great Tornado). ND20 Redux p.152: Rank 7 (B), cost 8.</summary>
+        /// <summary>Earth Split leaves its rock spires standing as real stone blocks for this many seconds (0 = no blocks, only the look).</summary>
+        public float EarthSplitSpireSeconds = 8f;
+        /// <summary>Most blocks one Earth Split's spires may place.</summary>
+        public int EarthSplitMaxSpireBlocks = 48;
+
         public float TornadoChakraCost = 8f;
 
         public float TornadoCooldown = 14f;
@@ -769,7 +774,9 @@ namespace ShinobiArts
         public int BurrowSurfaceSearch = 48;
         /// <summary>Sense who stands above you when the top of your head is at most this many blocks under the surface.</summary>
         public float BurrowSenseDepth = 3f;
-        public float BurrowSenseRange = 8f;
+        /// <summary>Sideways range (blocks) of that sense at Beginner, plus <see cref="BurrowSenseRangePerTier"/> per mastery tier.</summary>
+        public float BurrowSenseRange = 5f;
+        public float BurrowSenseRangePerTier = 1f;
         /// <summary>Underground fog (dark and close).</summary>
         public float BurrowFogDensity = 0.6f;
         public float BurrowFogMin = 0.75f;
@@ -1037,7 +1044,7 @@ namespace ShinobiArts
         /// </summary>
         private static void Migrate(ShinobiConfig cfg)
         {
-            if (cfg.ConfigVersion >= 6)
+            if (cfg.ConfigVersion >= 7)
             {
                 return;
             }
@@ -1119,7 +1126,12 @@ namespace ShinobiArts
                 if (cfg.SecondNatureNinjutsuLevel == 10) cfg.SecondNatureNinjutsuLevel = 5;
                 if (cfg.ThirdNatureNinjutsuLevel == 25) cfg.ThirdNatureNinjutsuLevel = 13;
             }
-            cfg.ConfigVersion = 6;
+            if (cfg.ConfigVersion < 7)
+            {
+                // Config version 7 (0.96.0): Underground Displacement senses 5 blocks around at Beginner, +1 per mastery tier.
+                Swap(ref cfg.BurrowSenseRange, 8f, 5f);
+            }
+            cfg.ConfigVersion = 7;
             static void Swap5(ref float v, float oldDefault, float newDefault)
             {
                 if (Math.Abs(v - oldDefault) < 0.0001f)

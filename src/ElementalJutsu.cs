@@ -648,8 +648,12 @@ namespace ShinobiArts
         {
             Vec3d eye = e.Pos.XYZ.Add(e.LocalEyePos);
             Vec3d target = null;
-            // March along the view line in quarter blocks and stop just before the first solid block.
-            for (double distance = 1.0; distance <= stats.Range; distance += 0.25)
+            // A creature close to the aim splits the ground under its feet (aiming at a body would otherwise carry
+            // the line on past it, over its head, to the ground far behind).
+            var aimed = JutsuAim.Targets(sapi.World, e, eye, dir, stats.Range, JutsuAim.SingleTargetHalfAngle);
+            if (aimed.Count > 0) target = aimed[0].Pos.XYZ.Add(0, 0.3, 0);
+            // Otherwise march along the view line in quarter blocks and stop just before the first solid block.
+            for (double distance = 1.0; target == null && distance <= stats.Range; distance += 0.25)
             {
                 Vec3d p = eye + dir * distance;
                 if (SolidAt(p))
@@ -677,27 +681,18 @@ namespace ShinobiArts
                 return;
             }
             float radius = stats.Radius;
-            // Slabs of ground heaving up, rocks, dust and a crack: drawn by each client's effects renderer
-            // (or the old particles where it is off).
-            JutsuFxSystem.Send(sapi, new JutsuFxPacket
-            {
-                Kind = JutsuFxKind.Impact,
-                Element = NatureSystem.Earth,
-                Code = EarthFx.EruptionCode,
-                FromX = target.X,
-                FromY = target.Y,
-                FromZ = target.Z,
-                Size = radius,
-                HitSomething = true
-            });
             sapi.World.PlaySoundAt(new AssetLocation("game", "sounds/effect/rockslide"), target.X, target.Y, target.Z);
             bool hitAny = false;
-            Entity[] nearby = sapi.World.GetEntitiesAround(target, radius + 0.5f, 3f, (Entity x) => x != e && x.Alive && x.IsInteractable && x is not EntityElementBolt);
+            int hits = 0;
+            Entity[] nearby = sapi.World.GetEntitiesAround(target, radius + 2f, 4f, (Entity x) => JutsuAim.IsTarget(e, x));
             foreach (Entity victim in nearby)
             {
-                // Inside the circle (flat distance), not just the search box.
-                if (!(victim.Pos.XYZ.HorizontalSquareDistanceTo(target) > (radius + 0.5) * (radius + 0.5)))
+                // Inside the circle (flat distance to the edge of its body), standing roughly at ground level.
+                double reach = radius + 0.5 + (victim.CollisionBox?.Width ?? 0.6f) * 0.5;
+                double dy = victim.Pos.Y - target.Y;
+                if (victim.Pos.XYZ.HorizontalSquareDistanceTo(target) <= reach * reach && dy > -2.5 && dy < 2.5)
                 {
+                    hits++;
                     float damage = stats.Damage;
                     // Creatures slowed by another jutsu ("prone") take extra damage.
                     EntityFloatStats walkSpeed = victim.Stats["walkspeed"];
@@ -730,6 +725,102 @@ namespace ShinobiArts
                 skills.AddSkillUse(e, SkillSystem.Ninjutsu, Config.BoltHitXp);
                 prof.Add(e, j.Code, Config.ProficiencyPerBoltHit);
             }
+            sapi.Logger.Debug("[shinobiarts] Earth Split by {0} at {1:0.#},{2:0.#},{3:0.#} (radius {4:0.#}): {5} creature(s) nearby, {6} hit", e.GetName(), target.X, target.Y, target.Z, radius, nearby.Length, hits);
+
+            // Spires of rock left standing as real stone for a while, then the drawn crack, rocks and dust.
+            var spires = RaiseSpires(e, target, radius, out int rockId);
+            JutsuFxSystem.Send(sapi, new JutsuFxPacket
+            {
+                Kind = JutsuFxKind.Impact,
+                Element = NatureSystem.Earth,
+                Code = EarthFx.EruptionCode,
+                FromX = target.X,
+                FromY = target.Y,
+                FromZ = target.Z,
+                Size = radius,
+                HitSomething = hitAny,
+                Duration = spires == null ? 0f : Config.EarthSplitSpireSeconds,
+                Columns = spires,
+                BlockId = rockId
+            });
+        }
+
+        /// <summary>
+        /// Earth Split's spires: columns of the local stone, 1 to 4 blocks tall, in a rough ring around the spot (the
+        /// middle ones tallest), placed as temporary blocks that crumble back after <see cref="ShinobiConfig.EarthSplitSpireSeconds"/>.
+        /// Only fills air and plants, never a spot where a creature or player stands. Returns the columns for the
+        /// clients' look as (x, top-of-ground y, z, height) groups, or null when none were placed.
+        /// </summary>
+        int[] RaiseSpires(EntityPlayer e, Vec3d target, float radius, out int rockId)
+        {
+            rockId = 0;
+            if (Config.EarthSplitSpireSeconds <= 0 || e.Player == null) return null;
+            var ba = sapi.World.BlockAccessor;
+            int dim = e.Pos.Dimension;
+            var rock = SpireRock(ba, target, dim);
+            if (rock == null) return null;
+            rockId = rock.Id;
+
+            var tb = sapi.ModLoader.GetModSystem<TemporaryBlocks>();
+            if (tb == null) return null;
+            var people = sapi.World.GetEntitiesAround(target, radius + 3f, 6f, x => x.Alive && (x is EntityAgent));
+            var builder = tb.Begin(EarthFx.EruptionCode, e.Player, Config.EarthSplitSpireSeconds);
+            var columns = new List<int>();
+            var used = new HashSet<long>();
+            int budget = Math.Max(1, Config.EarthSplitMaxSpireBlocks);
+            int count = 6 + (int)(radius * 3);
+            var pos = new BlockPos(0, 0, 0, dim);
+            for (int i = 0; i < count && budget > 0; i++)
+            {
+                double turn = (i + rand.NextDouble() * 0.5) * GameMath.TWOPI / count;
+                bool middle = i < 2;
+                double r = middle ? rand.NextDouble() * 0.4 * radius : radius * (0.45 + rand.NextDouble() * 0.5);
+                int x = (int)Math.Floor(target.X + Math.Cos(turn) * r), z = (int)Math.Floor(target.Z + Math.Sin(turn) * r);
+                if (!used.Add(((long)x << 32) ^ (uint)z)) continue;
+                // The ground under that spot: the first block with a top within two blocks of the split.
+                int top = int.MinValue;
+                for (int y = (int)Math.Floor(target.Y) + 1; y >= (int)Math.Floor(target.Y) - 2; y--)
+                {
+                    pos.Set(x, y, z);
+                    var b = ba.GetBlock(pos);
+                    if (b != null && b.Id != 0 && b.SideSolid[BlockFacing.UP.Index]) { top = y + 1; break; }
+                }
+                if (top == int.MinValue) continue;
+                int height = Math.Min(budget, middle ? 3 + rand.Next(2) : 1 + rand.Next(3));
+                // Never close a creature or player inside the rock.
+                bool occupied = false;
+                foreach (var who in people)
+                {
+                    EarthBurrow.Body(who, who.Pos.X, who.Pos.Y, who.Pos.Z, out int x0, out int x1, out int y0, out int y1, out int z0, out int z1);
+                    if (x >= x0 && x <= x1 && z >= z0 && z <= z1 && y1 >= top && y0 <= top + height - 1) { occupied = true; break; }
+                }
+                if (occupied) continue;
+                for (int h = 0; h < height; h++) builder.Solid(new BlockPos(x, top + h, z, dim), rock);
+                columns.Add(x); columns.Add(top); columns.Add(z); columns.Add(height);
+                budget -= height;
+            }
+            if (columns.Count == 0) return null;
+            var job = builder.Commit(out string error);
+            if (job == null)
+            {
+                sapi.Logger.Debug("[shinobiarts] Earth Split spires not placed: {0}", error);
+                return null;
+            }
+            return columns.ToArray();
+        }
+
+        /// <summary>The natural stone under the spot (looking down to bedrock), or granite.</summary>
+        Block SpireRock(IBlockAccessor ba, Vec3d target, int dim)
+        {
+            var pos = new BlockPos((int)Math.Floor(target.X), (int)Math.Floor(target.Y), (int)Math.Floor(target.Z), dim);
+            for (int i = 0; i < 64 && pos.Y > 0; i++, pos.Y--)
+            {
+                var b = ba.GetBlock(pos);
+                if (b != null && b.Id != 0 && b.BlockMaterial == EnumBlockMaterial.Stone && b.EntityClass == null
+                    && b.Code?.Path != null && b.Code.Path.StartsWith("rock-")) return b;
+            }
+            var fallback = sapi.World.GetBlock(new AssetLocation("game", "rock-granite"));
+            return fallback != null && fallback.Id != 0 ? fallback : null;
         }
 
         bool SolidAt(Vec3d p)

@@ -46,6 +46,8 @@ namespace ShinobiArts
         public int BlockId;
         /// <summary>Stretch along the model's own up axis (tall rock spires); 0 means none.</summary>
         public float Tall;
+        /// <summary>When set, the whole model matrix (camera-relative), used as is instead of position, turns and scale.</summary>
+        public float[] Matrix;
         /// <summary>Position relative to the camera.</summary>
         public float X, Y, Z;
         /// <summary>Turn around the vertical axis (radians), tilt of the spin plane (radians) and spin within it (radians).</summary>
@@ -124,6 +126,16 @@ namespace ShinobiArts
                 B = tint.B,
                 A = GameMath.Clamp(alpha, 0f, 1f)
             });
+        }
+
+        /// <summary>
+        /// A block drawn with a ready-made camera-relative model matrix that maps the 0..1 block cube where it should
+        /// go (Earth Shield's stone over each part of a body).
+        /// </summary>
+        public void BlockWithMatrix(int blockId, float[] matrix, Vec4f tint, float alpha = 1f)
+        {
+            if (blockId <= 0 || matrix == null || alpha <= 0.01f) return;
+            Models.Add(new FxModelDraw { BlockId = blockId, Matrix = matrix, Scale = 1f, R = tint.R, G = tint.G, B = tint.B, A = GameMath.Clamp(alpha, 0f, 1f) });
         }
 
         /// <summary>A camera-facing sprite. <paramref name="size"/> is half its width in blocks.</summary>

@@ -76,6 +76,26 @@ namespace ShinobiArts
             capi = api;
             api.Network.GetChannel(ChannelName).SetMessageHandler<JutsuFxPacket>(OnPacket);
             RegisterCommand(api);
+            api.Event.RegisterGameTickListener(WatchStoneSkins, 500);
+        }
+
+        /// <summary>Entities wearing Earth Shield's stone skin right now (each has a <see cref="EarthFx.StoneSkin"/>).</summary>
+        readonly HashSet<long> stoneSkins = new();
+
+        /// <summary>Client: gives every nearby player whose Earth Shield holds its layer of stone (cheap: players only, twice a second).</summary>
+        void WatchStoneSkins(float dt)
+        {
+            if (!Active) return;
+            var me = capi.World.Player?.Entity;
+            if (me == null) return;
+            foreach (var plr in capi.World.AllOnlinePlayers)
+            {
+                var e = plr?.Entity;
+                if (e == null) continue;
+                bool shielded = ElementalJutsuSystem.HasShield(e) && e.Pos.SquareDistanceTo(me.Pos.XYZ) < SendRange * SendRange;
+                if (!shielded) { stoneSkins.Remove(e.EntityId); continue; }
+                if (stoneSkins.Add(e.EntityId)) Add(new EarthFx.StoneSkin(capi, e, () => stoneSkins.Remove(e.EntityId)));
+            }
         }
 
         // ---------------- server ----------------
@@ -245,7 +265,7 @@ namespace ShinobiArts
                 {
                     if (p.Code == EarthFx.EruptionCode)
                     {
-                        Add(new EarthFx.Eruption(capi.World, from, p.Size));
+                        Add(new EarthFx.Eruption(capi.World, from, p.Size, p.Columns, p.BlockId, p.Duration));
                         Shake(from, 0.22f);
                     }
                     else
@@ -451,6 +471,12 @@ namespace ShinobiArts
                 prog.ExtraGlow = m.Glow;
                 tint.Set(m.R, m.G, m.B, m.A);
                 prog.RgbaTint = tint;
+                if (m.Matrix != null)
+                {
+                    prog.ModelMatrix = m.Matrix;
+                    render.RenderMultiTextureMesh(mesh, "tex");
+                    continue;
+                }
                 // Item models are 0..1 with the shuriken lying flat around (0.5, 1/16, 0.5).
                 prog.ModelMatrix = modelMat.Identity()
                     .Translate(m.X, m.Y, m.Z)
@@ -717,7 +743,7 @@ namespace ShinobiArts
                                 double eG = WaterFx.GroundBelow(capi.World, eAt, 6);
                                 if (double.IsNaN(eG)) eG = me.Pos.Y;
                                 OnPacket(new JutsuFxPacket { Kind = JutsuFxKind.Impact, Element = NatureSystem.Earth, Code = EarthFx.EruptionCode, FromX = eAt.X, FromY = eG, FromZ = eAt.Z, Size = 2.5f, HitSomething = true });
-                                return TextCommandResult.Success("Earth Split (Doryū Heki).");
+                                return TextCommandResult.Success("Earth Split (Dōheki).");
                             }
                         case "tornado":
                             {
