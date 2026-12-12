@@ -16,6 +16,9 @@ namespace ShinobiArts
     /// Blending is the game's normal alpha blending. The game's Brighten mode ignores alpha (hard-edged discs) and its
     /// additive Glow mode would also add into the SSAO position buffers in this render stage, so neither is used.
     ///
+    /// It draws in the AfterOIT stage, after clouds, water and other see-through geometry, still depth-tested against
+    /// the solid world. Drawn in the Opaque stage it wrote no depth, so clouds far behind an effect painted over it.
+    ///
     /// Client: the renderer is registered only while an effect is live and unregisters itself when the last one ends.
     /// If drawing ever fails it turns itself off for the session and every effect goes back to the particles used
     /// before (the bolts check <see cref="Active"/>, and packets fall back to particles).
@@ -177,7 +180,7 @@ namespace ShinobiArts
             effects.Add(fx);
             if (!registered)
             {
-                capi.Event.RegisterRenderer(this, EnumRenderStage.Opaque, "shinobiarts-jutsufx-renderer");
+                capi.Event.RegisterRenderer(this, EnumRenderStage.AfterOIT, "shinobiarts-jutsufx-renderer");
                 registered = true;
             }
         }
@@ -506,7 +509,7 @@ namespace ShinobiArts
         void Unregister()
         {
             if (!registered) return;
-            capi.Event.UnregisterRenderer(this, EnumRenderStage.Opaque);
+            capi.Event.UnregisterRenderer(this, EnumRenderStage.AfterOIT);
             registered = false;
         }
 
@@ -595,7 +598,7 @@ namespace ShinobiArts
 
         public override void Dispose()
         {
-            if (registered) capi?.Event.UnregisterRenderer(this, EnumRenderStage.Opaque);
+            if (registered) capi?.Event.UnregisterRenderer(this, EnumRenderStage.AfterOIT);
             registered = false;
             effects.Clear();
             foreach (var mesh in models.Values) mesh?.Dispose();
