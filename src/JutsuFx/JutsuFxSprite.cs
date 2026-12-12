@@ -1,0 +1,32 @@
+namespace ShinobiArts
+{
+    /// <summary>
+    /// Cells of the effects sprite sheet textures/effect/jutsufx.png (4 x 4 cells, drawn by tools/gen_jutsufx_sprites.py).
+    /// The numbers are cell indexes, left to right, top to bottom, and must match that script.
+    /// </summary>
+    public enum JutsuFxSprite
+    {
+        Flame0 = 0,
+        Flame1 = 1,
+        Flame2 = 2,
+        Flame3 = 3,
+        Orb = 4,
+        Spark = 5,
+        Ring = 6,
+        Smoke = 7,
+        SoftStreak = 8,
+        HardStreak = 9,
+        Flare = 10
+    }
+
+    /// <summary>Helpers for the sprite cells.</summary>
+    public static class JutsuFxSprites
+    {
+        public const int GridSize = 4;
+        public const int CellCount = GridSize * GridSize;
+        public const int FlameFrames = 4;
+
+        /// <summary>Flame flipbook frame for an index that counts up over time.</summary>
+        public static JutsuFxSprite Flame(int frame) => JutsuFxSprite.Flame0 + (((frame % FlameFrames) + FlameFrames) % FlameFrames);
+    }
+}

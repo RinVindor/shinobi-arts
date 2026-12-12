@@ -50,6 +50,9 @@ namespace ShinobiArts
         public int MaxCount;
 
         /// <summary>Ninjutsu level that unlocks it: 5 for C-rank, 2 otherwise.</summary>
+        /// <summary>How its bolts look in flight (fire and lightning only).</summary>
+        public BoltLook Look;
+
         public int UnlockLevel => Rank == "C" ? 5 : 2;
     }
 
@@ -61,6 +64,7 @@ namespace ShinobiArts
             new ElementalJutsuDef
             {
                 Code = "kaenshuriken",
+                Look = BoltLook.Shuriken,
                 Nature = "fire",
                 Rank = "D",
                 Kind = ElementalKind.Projectile,
@@ -72,6 +76,7 @@ namespace ShinobiArts
             new ElementalJutsuDef
             {
                 Code = "hisen",
+                Look = BoltLook.Ray,
                 Nature = "fire",
                 Rank = "C",
                 Kind = ElementalKind.Projectile,
@@ -82,6 +87,7 @@ namespace ShinobiArts
             new ElementalJutsuDef
             {
                 Code = "housenka",
+                Look = BoltLook.Small,
                 Nature = "fire",
                 Rank = "C",
                 Kind = ElementalKind.Spread,
@@ -159,6 +165,7 @@ namespace ShinobiArts
             new ElementalJutsuDef
             {
                 Code = "raishuriken",
+                Look = BoltLook.Shuriken,
                 Nature = "lightning",
                 Rank = "D",
                 Kind = ElementalKind.Projectile,
@@ -170,6 +177,7 @@ namespace ShinobiArts
             new ElementalJutsuDef
             {
                 Code = "raikousen",
+                Look = BoltLook.Ray,
                 Nature = "lightning",
                 Rank = "C",
                 Kind = ElementalKind.Projectile,
@@ -478,6 +486,7 @@ namespace ShinobiArts
             Vec3d start = e.Pos.XYZ.Add(e.LocalEyePos).Add(dir * 0.8);
             var bolt = (EntityElementBolt)sapi.World.ClassRegistry.CreateEntity(type);
             bolt.Element = j.Nature;
+            bolt.Look = j.Look;
             bolt.Caster = e;
             bolt.Tuning = stats;
             bolt.PvpAdvantageBonus = Config.PvpAdvantageBonus * (PerkSystem.GetRank(e, PerkSystem.ElementalHarmony) > 0 ? 2f : 1f);
