@@ -33,17 +33,6 @@
 		]
 	},
 	{
-		"file": "insuljapanesearchi:recipes/grid/furniture/toro.json",
-		"op": "replace",
-		"path": "/0/output/stackSize",
-		"value": 1,
-		"dependsOn": [
-			{
-				"modid": "insuljapanesearchi"
-			}
-		]
-	},
-	{
 		"file": "insuljapanesearchi:recipes/grid/flooring/tatamihalf.json",
 		"op": "replace",
 		"path": "/2/ingredients/P/type",
