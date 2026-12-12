@@ -114,13 +114,13 @@ namespace ShinobiArts
                 Improves = "more needles and damage (the ND20 empower dice, up to 10d4 at Master), longer range, cheaper; seals become automatic at Adept" },
             // Source: ND20 Redux v1.30 p199, Suikoudan no Jutsu (Shark Water Blast Technique), Rank 8 (B). Open Suiton, not a clan secret in ND20.
             new ClanNinjutsuDef { Code = Suikoudan, Romaji = "Suiton: Suikōdan no Jutsu", English = "Shark Water Blast Technique", Rank = "B", UnlockLevel = 32,
-                Nature = NatureSystem.Water, Subtypes = T("water"), Descriptors = T(ShinobiArts.Descriptors.Water), Look = "shark",
+                Nature = NatureSystem.Water, Subtypes = T("water"), Descriptors = T(ShinobiArts.Descriptors.Water), Look = WaterFx.SharkLook,
                 Description = "Shapes a large shark of water that speeds at the target you look at and bursts on impact.",
                 Improves = "longer range, cheaper, shorter cooldown; seals become automatic at Adept" },
             // Source: ND20 Redux v1.30 p281, Suikousandan no Jutsu (Triple Shark Water Blast Technique), Rank 10 (A), Hoshigaki Kisame Hijutsu.
             // ND20 Half-Seals (S): the mod has no half-seal system yet, so it gets a short fixed sequence of 4 (half an A-rank's 8).
             new ClanNinjutsuDef { Code = Suikousandan, Romaji = "Suiton: Suikō Sandan no Jutsu", English = "Triple Shark Water Blast Technique", Rank = "A", UnlockLevel = 40,
-                Nature = NatureSystem.Water, Clan = "hoshigaki", Subtypes = T("water"), Descriptors = T(ShinobiArts.Descriptors.Water, ShinobiArts.Descriptors.Hijutsu), Look = "shark",
+                Nature = NatureSystem.Water, Clan = "hoshigaki", Subtypes = T("water"), Descriptors = T(ShinobiArts.Descriptors.Water, ShinobiArts.Descriptors.Hijutsu), Look = WaterFx.SharkLook,
                 AssignedSeals = T("Ram", "Tiger", "Snake", "Ram"),
                 Description = "Hoshigaki secret: three water sharks, each hunting one of the targets in front of you (or all three at one).",
                 Improves = "longer range, cheaper, shorter cooldown; the fifth mastery step (Master) makes each shark hit harder" },
@@ -827,7 +827,7 @@ namespace ShinobiArts
                     aim = new Vec3d(dir.X * Math.Cos(yaw) - dir.Z * Math.Sin(yaw), dir.Y, dir.X * Math.Sin(yaw) + dir.Z * Math.Cos(yaw));
                 }
                 Vec3d a = aim;
-                sapi.Event.RegisterCallback(_ => SpawnBolt(e, d, "shark", eye, a, new BoltStats { Damage = dmg, Speed = s.Speed, Range = range, Knockback = s.Knockback, Extinguish = true }), 1 + i * 150);
+                sapi.Event.RegisterCallback(_ => SpawnBolt(e, d, WaterFx.SharkLook, eye, a, new BoltStats { Damage = dmg, Speed = s.Speed, Range = range, Knockback = s.Knockback, Extinguish = true }), 1 + i * 150);
             }
             sapi.World.PlaySoundAt(new AssetLocation("game", "sounds/environment/largesplash1"), eye.X, eye.Y, eye.Z, null, true, 24f);
         }

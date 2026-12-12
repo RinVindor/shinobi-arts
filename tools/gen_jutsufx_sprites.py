@@ -15,9 +15,13 @@ The sheet is 4 x 4 cells of 64 px. The cell order must match JutsuFxSprite in sr
     8    soft streak (white beam along the cell's vertical axis, ends fade)
     9    hard streak (thin bright core line with a narrow halo, for lightning)
     10   flare (four-point star, white)
-    11-15 empty
+    11   water blob (see-through body, brighter rim, highlight; tinted water colour in game)
+    12   foam (ragged white froth with holes)
+    13   splash crown (drawn upright: spikes of water thrown up from the base)
+    14   pool (seen from above: rippled puddle with a foamy edge, drawn flat on the ground)
+    15   water sheet (along the cell's vertical axis: streaky water with a foam edge, for waves and jets)
 
-White sprites are tinted per element in game; the renderer draws glowing sprites with additive blending.
+White sprites are tinted per element in game. Water sprites (11-15) are drawn lit like the world, not full bright.
 """
 import math
 import os
@@ -136,9 +140,78 @@ def flare():
     return white(np.clip(rays * 0.9 + core, 0, 1))
 
 
+def water_blob():
+    x, y = grid()
+    d = np.sqrt(x * x + y * y)
+    noise = value_noise(203, 5)
+    edge = 0.82 + (noise - 0.5) * 0.12
+    body = 1 - smoothstep(edge - 0.06, edge, d)
+    rim = np.exp(-((d - (edge - 0.1)) / 0.07) ** 2)
+    highlight = np.exp(-(((x + 0.32) / 0.16) ** 2 + ((y - 0.36) / 0.11) ** 2))
+    a = np.clip(body * 0.42 + rim * 0.5 + highlight * 0.9, 0, 1) * body
+    shade = np.clip(0.78 + rim * 0.22 + highlight * 0.3, 0, 1)
+    return rgba(shade, shade, shade, a)
+
+
+def foam():
+    x, y = grid()
+    d = np.sqrt(x * x + y * y)
+    noise = value_noise(311, 7) * 0.6 + value_noise(377, 14) * 0.4
+    shape = 1 - smoothstep(0.45, 0.95, d + (noise - 0.5) * 0.5)
+    holes = smoothstep(0.32, 0.55, noise)
+    return white(np.clip(shape * (0.35 + 0.65 * holes), 0, 1))
+
+
+def splash():
+    x, y = grid()
+    # Spikes of water fanning up and out from a point at the bottom centre.
+    px, py = x, y + 0.95
+    r = np.sqrt(px * px + py * py)
+    theta = np.arctan2(px, py)                   # 0 straight up
+    spikes = (0.5 + 0.5 * np.cos(theta * 15 + 0.4)) ** 1.4
+    noise = value_noise(419, 6)
+    reach = (0.5 + 0.9 * spikes) * (1 - smoothstep(0.7, 1.25, np.abs(theta)))
+    inside = 1 - smoothstep(reach - 0.15, reach, r + (noise - 0.5) * 0.12)
+    base = smoothstep(0.05, 0.25, r)
+    a = np.clip(inside * base * (0.6 + 0.4 * spikes), 0, 1)
+    shade = np.clip(0.8 + 0.2 * spikes, 0, 1)
+    return rgba(shade, shade, shade, a)
+
+
+def pool():
+    x, y = grid()
+    d = np.sqrt(x * x + y * y)
+    noise = value_noise(523, 6)
+    edge = 0.86 + (noise - 0.5) * 0.14
+    body = 1 - smoothstep(edge - 0.08, edge, d)
+    ripples = 0.5 + 0.5 * np.cos(d * 26 - noise * 3)
+    foam_edge = np.exp(-((d - (edge - 0.07)) / 0.06) ** 2) * (0.5 + 0.5 * smoothstep(0.3, 0.6, value_noise(557, 12)))
+    a = np.clip(body * (0.3 + 0.2 * ripples) + foam_edge * 0.8, 0, 1) * body
+    shade = np.clip(0.75 + 0.15 * ripples + foam_edge * 0.25, 0, 1)
+    return rgba(shade, shade, shade, a)
+
+
+def water_sheet():
+    x, y = grid()
+    ends = 1 - smoothstep(0.7, 1.0, np.abs(y))
+    across = 1 - smoothstep(0.55, 0.9, np.abs(x))
+    rng = np.random.default_rng(631)
+    streaks = np.zeros(CELL)
+    for _ in range(14):
+        c = rng.uniform(-0.8, 0.8)
+        w = rng.uniform(0.03, 0.1)
+        streaks = streaks + rng.uniform(0.3, 1.0) * np.exp(-((np.linspace(-1, 1, CELL) - c) / w) ** 2)
+    streaks = np.clip(streaks, 0, 1)[None, :]
+    foam_edge = np.exp(-((x - 0.62) / 0.12) ** 2)
+    a = np.clip((0.3 + 0.45 * streaks) * across + foam_edge * 0.7 * across, 0, 1) * ends
+    shade = np.clip(0.75 + 0.25 * streaks + foam_edge * 0.25, 0, 1)
+    return rgba(shade, shade, shade, a)
+
+
 def main():
     cells = [flame(0), flame(1), flame(2), flame(3), orb(), spark(), ring(), smoke(),
-             streak(0.22, 0.6, 0.35), streak(0.07, 0.28, 0.45), flare()]
+             streak(0.22, 0.6, 0.35), streak(0.07, 0.28, 0.45), flare(),
+             water_blob(), foam(), splash(), pool(), water_sheet()]
     sheet = np.zeros((CELL * GRID, CELL * GRID, 4))
     for i, cell in enumerate(cells):
         # Give fully transparent pixels the sprite's edge colour (orange for flames, white for the rest)

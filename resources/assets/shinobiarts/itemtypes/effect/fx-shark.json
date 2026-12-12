@@ -1,0 +1,8 @@
+{
+	"code": "fx-shark",
+	"maxstacksize": 1,
+	"attributes": {
+		"handbook": { "exclude": true }
+	},
+	"shape": { "base": "shinobiarts:item/effect/fx-shark" }
+}

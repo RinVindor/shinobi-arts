@@ -2,6 +2,18 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.91.0 (2026-12-12)
+
+Water jutsu get their own look, in the style of the anime: see-through water with white foam and spray, lit like the world around it instead of glowing.
+
+- **Suiton: Mizudama** flies as a wobbling sphere of water shedding droplets.
+- **Suiton: Hakisuitoge** needles are thin glinting jets of water.
+- **Suiton: Suikōdan** (and the Hoshigaki clan's shark volley) is a shark made of water that sways as it swims and pushes a bow wave of foam.
+- **Impacts** throw up a crown of spray, droplets that arc out and fall, a burst of foam and a little mist, and leave a pool spreading on the ground that fades after a few seconds. Shark hits are bigger.
+- **Suiton: Mizurappa** pours out as jets of water that fill the cone and crash down into pools.
+- `.jutsufx water`, `shark`, `cone water`, `impact water` and `impact shark` show them without a target.
+- Handbook: fixed a cut-off sentence on the Beatdown cone and a misplaced heading on the natures page.
+
 ## 0.90.2 (2026-12-12)
 
 - Fire and lightning effects are now drawn after clouds, water and other see-through things, so clouds far behind a jutsu no longer paint over it.
