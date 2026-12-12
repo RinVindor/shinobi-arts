@@ -2,6 +2,14 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.99.0 (2026-12-12)
+
+- **Jutsu develop from chakra, not experience.** A jutsu accepted from a level-up offer now needs **rank x 300 development points** (was rank x 1,250 skill experience). Every point of chakra you spend on a jutsu gives 1 point to each jutsu you are developing in the same skill line, including the upkeep of switched-on jutsu. Chakra you regain while meditating is added up and given to **every** jutsu you are developing, in any line, when you stand up (or are interrupted). Progress already made is kept as the same share of the new total. Config: `DevelopPointsPerRank` in `shinobiarts-learning.json` (replaces `DevelopXpPerRank`); changing it later also keeps progress as a share.
+- **Test mode develops jutsu too.** In test mode chakra never goes down, so casts gave no cast experience and developed nothing. A cast's normal cost now counts as spent for development, and meditating counts the chakra it would have restored.
+- **Exact points on hover.** Hover a bar under Developing in the Overview tab to see its points earned and needed. While you meditate, the line below the bars shows how many points you will get when you stand up.
+- **The Ninja Arts window updates while open.** Skill experience, levels, points, jutsu mastery, development and attunement redraw by themselves (at most every 1.5 seconds, keeping your scroll position) instead of only when you reopen a tab.
+- `/jutsu status` lists development as points earned and needed.
+
 ## 0.97.0 (2026-12-12)
 
 - **Jutsu rock.** Earth jutsu now make their stone from a new brown, anime-style rock block (flat-shaded facets with dark cracks), so jutsu stone is easy to tell from the world's: Earth-Style Wall, Earth Split's spires, Earth Shield's layer of stone, earth bolt boulders and the rocks thrown by earth hits. It drops nothing when broken. Config: `EarthJutsuRockBlock` (empty = the natural stone under the spot, as before).

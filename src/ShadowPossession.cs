@@ -730,7 +730,9 @@ namespace ShinobiArts
                 hold.DrainOwed += ShadowPossession.Drain(config, caster, hold.SizeCats) * dt;
                 if (hold.DrainOwed >= ShadowPossession.Drain(config, caster, hold.SizeCats) * 0.5f)
                 {
-                    if (!sapi.ModLoader.GetModSystem<ChakraSystem>().TrySpendExact(caster, hold.DrainOwed, config.ContinuousChakraGrowthPerSecond * 0.5f))
+                    bool paid;
+                    using (ChakraSenseSystem.Scope(ShadowPossession.Code)) paid = sapi.ModLoader.GetModSystem<ChakraSystem>().TrySpendExact(caster, hold.DrainOwed, config.ContinuousChakraGrowthPerSecond * 0.5f);
+                    if (!paid)
                     {
                         End(hold, "Out of chakra. Your shadow returns to you.");
                         continue;

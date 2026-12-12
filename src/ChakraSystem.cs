@@ -229,6 +229,7 @@ namespace ShinobiArts
                 tree.SetFloat("current", Config.ChakraStartingMax);
             }
             tree.SetBool("meditating", false);
+            EndMeditation(e, tree);   // left the game while seated
             e.WatchedAttributes.MarkPathDirty(AttrKey);
 
             ApplyFallDamageReduction(e);
@@ -263,6 +264,7 @@ namespace ShinobiArts
             if (e == null) return;
             var tree = GetOrCreateTree(e);
             tree.SetBool("meditating", false);
+            EndMeditation(e, tree);
             e.WatchedAttributes.MarkPathDirty(AttrKey);
             if (e.Player is IServerPlayer sp)
                 sapi.Network.GetChannel(ChannelName).SendPacket(new MeditatePacket { Meditating = false }, sp);
@@ -309,6 +311,7 @@ namespace ShinobiArts
             if (tree != null && tree.GetBool("meditating"))
             {
                 tree.SetBool("meditating", value: false);
+                EndMeditation(e, tree);
                 e.WatchedAttributes.MarkPathDirty(AttrKey);
             }
             // The client restarts its stillness timer, otherwise it would ask to meditate again at once.
@@ -349,6 +352,12 @@ namespace ShinobiArts
                 }
                 float max = EffectiveMax(tree);
                 float current = tree.GetFloat("current");
+                if (meditating && TestMode.On(e))
+                {
+                    // Test mode keeps chakra full, so meditation counts the regen it would have given.
+                    tree.SetFloat(MeditationGainKey, tree.GetFloat(MeditationGainKey) + RegenRate(e, true) * dt);
+                    e.WatchedAttributes.MarkPathDirty(AttrKey);
+                }
                 if (current >= max)
                 {
                     continue;
@@ -364,8 +373,10 @@ namespace ShinobiArts
                     float regen = RegenRate(e, meditating);
                     if (!(regen <= 0f))
                     {
+                        float before = current;
                         current = Math.Min(max, current + regen * dt);
                         tree.SetFloat("current", current);
+                        if (meditating) tree.SetFloat(MeditationGainKey, tree.GetFloat(MeditationGainKey) + (current - before));
                         e.WatchedAttributes.MarkPathDirty(AttrKey);
                     }
                 }
@@ -377,7 +388,9 @@ namespace ShinobiArts
             var e = player.Entity;
             if (e == null || packet == null) return;
             var tree = GetOrCreateTree(e);
-            tree.SetBool("meditating", packet.Meditating && e.Alive);
+            bool now = packet.Meditating && e.Alive;
+            tree.SetBool("meditating", now);
+            if (!now) EndMeditation(e, tree);
             e.WatchedAttributes.MarkPathDirty(AttrKey);
         }
 
@@ -415,8 +428,9 @@ namespace ShinobiArts
         {
             if (TestMode.On(e))
             {
-                // Test mode still leaves a chakra trace, so sensing can be tested alone.
-                ChakraSenseSystem.OnSpend(e, amount);
+                // Test mode still leaves a chakra trace, so sensing can be tested alone, and the cost still
+                // counts toward jutsu in development.
+                OnSpent(e, amount);
                 return Math.Max(0f, amount);
             }
             if (ShinobiClass.IsLocked(e))
@@ -432,12 +446,41 @@ namespace ShinobiArts
                 return 0f;
             }
             tree.SetFloat("current", current - spent);
-            ChakraSenseSystem.OnSpend(e, spent);   // every spend leaves a chakra trace
+            OnSpent(e, spent);
             MarkCombat(e);
             tree.SetFloat("max", Math.Max(max, Math.Min(MaxCap(e), max + growth)));
             e.WatchedAttributes.MarkPathDirty(AttrKey);
             return spent;
         }
+
+        /// <summary>
+        /// Server: chakra was spent (or, in test mode, would have been). Every spend leaves a chakra trace, and chakra
+        /// spent on a jutsu develops the jutsu in progress in the same skill line.
+        /// </summary>
+        static void OnSpent(Entity e, float amount)
+        {
+            ChakraSenseSystem.OnSpend(e, amount);
+            JutsuLearning.OnJutsuChakra(e, ChakraSenseSystem.CurrentJutsu, amount);
+        }
+
+        /// <summary>
+        /// Server: meditation ended (stood up, moved, got hit, admin stop, or left the game while seated). The
+        /// chakra regained while seated develops every jutsu in progress at once.
+        /// </summary>
+        void EndMeditation(Entity e, ITreeAttribute tree)
+        {
+            float gained = tree?.GetFloat(MeditationGainKey) ?? 0f;
+            if (tree == null || !tree.HasAttribute(MeditationGainKey)) return;
+            tree.RemoveAttribute(MeditationGainKey);
+            e.WatchedAttributes.MarkPathDirty(AttrKey);
+            if (gained > 0f) JutsuLearning.OnMeditated(e, gained);
+        }
+
+        /// <summary>Chakra tree key: chakra regained during the current meditation (shown in the Ninja Arts window).</summary>
+        public const string MeditationGainKey = "medgain";
+
+        /// <summary>Chakra regained so far in the current meditation (both sides).</summary>
+        public static float MeditationGain(Entity e) => e?.WatchedAttributes.GetTreeAttribute(AttrKey)?.GetFloat(MeditationGainKey) ?? 0f;
 
         /// <summary>Server: adds chakra, up to the max after penalties.</summary>
         public void Restore(Entity e, float amount)
@@ -456,7 +499,7 @@ namespace ShinobiArts
         {
             if (TestMode.On(e))
             {
-                ChakraSenseSystem.OnSpend(e, amount);   // test casts still leave traces
+                OnSpent(e, amount);   // test casts still leave traces and develop jutsu
                 return true;
             }
             if (ShinobiClass.IsLocked(e) || GetCurrent(e) < amount)

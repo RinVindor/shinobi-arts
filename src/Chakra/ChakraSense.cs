@@ -124,6 +124,29 @@ namespace ShinobiArts
 
         public static void EndContext() { ctxJutsu = null; ctxElement = null; ctxCheckCost = 0f; }
 
+        /// <summary>Server: the jutsu the chakra being spent right now belongs to, or null.</summary>
+        public static string CurrentJutsu => ctxJutsu;
+
+        /// <summary>
+        /// Server: like <see cref="BeginContext"/> for a block of code (a jutsu's own upkeep tick), and puts the
+        /// previous context back when disposed, so it also works inside a cast.
+        /// </summary>
+        public static ContextScope Scope(string jutsu, string element = null, float checkCost = 0f)
+        {
+            var saved = new ContextScope(ctxJutsu, ctxElement, ctxCheckCost);
+            BeginContext(jutsu, element, checkCost);
+            return saved;
+        }
+
+        /// <summary>The context that <see cref="Scope"/> replaced; disposing it restores that context.</summary>
+        public readonly struct ContextScope : IDisposable
+        {
+            readonly string jutsu, element;
+            readonly float checkCost;
+            public ContextScope(string jutsu, string element, float checkCost) { this.jutsu = jutsu; this.element = element; this.checkCost = checkCost; }
+            public void Dispose() => BeginContext(jutsu, element, checkCost);
+        }
+
         // ---------------- saved state ----------------
 
         class SavedState

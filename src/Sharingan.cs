@@ -55,7 +55,9 @@ namespace ShinobiArts
                     < Math.Cos(cfg.SharinganEvadeConeDegrees * ((float)Math.PI / 180f))) return false;
             }
             if (sapi.World.Rand.NextDouble() >= EvadeChance(cfg, victim)) return false;
-            if (!chakra.TrySpendExact(victim, cfg.SharinganEvadeChakraCost, 0f)) return false;
+            bool paid;
+            using (ChakraSenseSystem.Scope(Code)) paid = chakra.TrySpendExact(victim, cfg.SharinganEvadeChakraCost, 0f);
+            if (!paid) return false;
 
             Vec3d chest = victim.Pos.XYZ.AddCopy(0.0, 1.2, 0.0);
             sapi.World.SpawnParticles(new SimpleParticleProperties(8f, 12f, ColorUtil.ToRgba(160, 220, 30, 30), chest.AddCopy(-0.4, -0.4, -0.4), chest.AddCopy(0.4, 0.4, 0.4), new Vec3f(-0.6f, 0f, -0.6f), new Vec3f(0.6f, 0.6f, 0.6f), 0.4f, 0f, 0.3f, 0.6f, EnumParticleModel.Quad)
