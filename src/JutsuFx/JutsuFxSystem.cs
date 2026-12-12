@@ -107,6 +107,19 @@ namespace ShinobiArts
             ToZ = to.Z
         });
 
+        public static void SendRay(ICoreServerAPI sapi, string element, Vec3d from, Vec3d to, bool hitSomething) => Send(sapi, new JutsuFxPacket
+        {
+            Kind = JutsuFxKind.Ray,
+            Element = element,
+            FromX = from.X,
+            FromY = from.Y,
+            FromZ = from.Z,
+            ToX = to.X,
+            ToY = to.Y,
+            ToZ = to.Z,
+            HitSomething = hitSomething
+        });
+
         public static void SendCone(ICoreServerAPI sapi, string element, string variantCode, Vec3d start, Vec3d farCentre, float halfAngleDeg) => Send(sapi, new JutsuFxPacket
         {
             Kind = JutsuFxKind.Cone,
@@ -200,6 +213,23 @@ namespace ShinobiArts
                 case JutsuFxKind.Cone:
                     Add(lightning ? new LightningFx.Cone(from, to, p.Size) : new FireFx.Cone(from, to, p.Size));
                     break;
+                case JutsuFxKind.Ray:
+                    if (lightning)
+                    {
+                        Add(new LightningFx.Beam(from, to));
+                        if (p.HitSomething) LightningFx.ImpactSparks(capi.World, to);
+                    }
+                    else
+                    {
+                        Add(new FireFx.Beam(from, to));
+                        if (p.HitSomething) FireFx.ImpactEmbers(capi.World, to);
+                    }
+                    if (p.HitSomething)
+                    {
+                        Add(lightning ? new LightningFx.Impact(to) : new FireFx.Impact(to, 0.7f));
+                        Shake(to, lightning ? 0.08f : 0.12f);
+                    }
+                    break;
             }
         }
 
@@ -213,6 +243,10 @@ namespace ShinobiArts
                     break;
                 case JutsuFxKind.Chain:
                     EntityElementBolt.ChainParticles(capi.World, from, to);
+                    break;
+                case JutsuFxKind.Ray:
+                    EntityElementBolt.ChainParticles(capi.World, from, to);
+                    EntityElementBolt.BurstParticles(capi.World, p.Element, to);
                     break;
                 case JutsuFxKind.Cone:
                     var variant = ElementalBeatdown.Get(p.Code);
@@ -510,6 +544,12 @@ namespace ShinobiArts
                             string code = args.ArgCount > 1 ? (args[1] as string)?.ToLowerInvariant() : null;
                             var def = code == null ? null : ElementalJutsu.Get(code);
                             if (def == null || !HasLook(def.Nature)) return TextCommandResult.Error("Give a fire or lightning jutsu code: kaenshuriken, hisen, housenka, raishuriken, raikousen.");
+                            if (def.Kind == ElementalKind.Ray)
+                            {
+                                Vec3d rayEnd = eye + dir * 12;
+                                OnPacket(new JutsuFxPacket { Kind = JutsuFxKind.Ray, Element = def.Nature, FromX = eye.X + dir.X * 0.7, FromY = eye.Y - 0.2, FromZ = eye.Z + dir.Z * 0.7, ToX = rayEnd.X, ToY = rayEnd.Y, ToZ = rayEnd.Z, HitSomething = true });
+                                return TextCommandResult.Success("Test " + def.Code + " ray.");
+                            }
                             return TestBolt(def.Nature, def.Look, eye, dir);
                         case "chain":
                             OnPacket(new JutsuFxPacket { Kind = JutsuFxKind.Chain, Element = NatureSystem.Lightning, FromX = eye.X + dir.X * 3 - dir.Z * 2, FromY = eye.Y, FromZ = eye.Z + dir.Z * 3 + dir.X * 2, ToX = eye.X + dir.X * 5 + dir.Z * 2, ToY = eye.Y - 0.3, ToZ = eye.Z + dir.Z * 5 - dir.X * 2 });

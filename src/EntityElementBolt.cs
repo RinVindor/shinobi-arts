@@ -191,33 +191,7 @@ namespace ShinobiArts
 
         void HitEntity(Entity target, float damage, bool primary)
         {
-            // Element advantage against other ninjas.
-            if (target is EntityPlayer && NatureSystem.Beats(Element, NatureSystem.GetPrimary(target)))
-            {
-                damage *= 1f + PvpAdvantageBonus;
-            }
-
-            var src = new DamageSource
-            {
-                Source = Caster is EntityPlayer ? EnumDamageSource.Player : EnumDamageSource.Entity,
-                SourceEntity = this,
-                CauseEntity = Caster,
-                Type = Element switch
-                {
-                    NatureSystem.Fire => EnumDamageType.Fire,
-                    NatureSystem.Lightning => EnumDamageType.Electricity,
-                    NatureSystem.Earth => EnumDamageType.BluntAttack,
-                    NatureSystem.Wind => EnumDamageType.SlashingAttack,
-                    "ice" => EnumDamageType.Frost, // Hyōtan darts
-                    _ => EnumDamageType.BluntAttack
-                },
-                KnockbackStrength = KnockbackCompat.Strength(Tuning.Knockback)
-            };
-            target.ReceiveDamage(src, damage);
-
-            if (Tuning.Ignite) target.Ignite();
-            if (Tuning.Extinguish) target.IsOnFire = false;
-            if (Tuning.SlowAmount > 0 && Tuning.SlowSeconds > 0) Slow(target, Tuning.SlowAmount, Tuning.SlowSeconds);
+            ApplyHit(World, this, Caster, Element, Tuning, PvpAdvantageBonus, target, damage);
 
             if (primary)
             {
@@ -226,10 +200,45 @@ namespace ShinobiArts
             }
         }
 
-        void Slow(Entity target, float amount, float seconds)
+        /// <summary>
+        /// Damage and side effects (burning, soaking, slowing) of an elemental hit, shared by bolts and rays.
+        /// <paramref name="source"/> is what struck (the bolt, or the caster for a ray).
+        /// </summary>
+        public static void ApplyHit(IWorldAccessor world, Entity source, Entity caster, string element, BoltStats tuning, float pvpAdvantageBonus, Entity target, float damage)
+        {
+            // Element advantage against other ninjas.
+            if (target is EntityPlayer && NatureSystem.Beats(element, NatureSystem.GetPrimary(target)))
+            {
+                damage *= 1f + pvpAdvantageBonus;
+            }
+
+            var src = new DamageSource
+            {
+                Source = caster is EntityPlayer ? EnumDamageSource.Player : EnumDamageSource.Entity,
+                SourceEntity = source,
+                CauseEntity = caster,
+                Type = element switch
+                {
+                    NatureSystem.Fire => EnumDamageType.Fire,
+                    NatureSystem.Lightning => EnumDamageType.Electricity,
+                    NatureSystem.Earth => EnumDamageType.BluntAttack,
+                    NatureSystem.Wind => EnumDamageType.SlashingAttack,
+                    "ice" => EnumDamageType.Frost, // Hyōtan darts
+                    _ => EnumDamageType.BluntAttack
+                },
+                KnockbackStrength = KnockbackCompat.Strength(tuning.Knockback)
+            };
+            target.ReceiveDamage(src, damage);
+
+            if (tuning.Ignite) target.Ignite();
+            if (tuning.Extinguish) target.IsOnFire = false;
+            if (tuning.SlowAmount > 0 && tuning.SlowSeconds > 0) Slow(world, target, tuning.SlowAmount, tuning.SlowSeconds);
+        }
+
+        static void Slow(IWorldAccessor world, Entity target, float amount, float seconds)
         {
             target.Stats.Set("walkspeed", "shinobiarts-slow", -Math.Clamp(amount, 0f, 1f), false);
-            var sapi = World.Api as ICoreServerAPI;
+            var sapi = world.Api as ICoreServerAPI;
             sapi?.Event.RegisterCallback(_ =>
             {
                 if (target.Alive) target.Stats.Remove("walkspeed", "shinobiarts-slow");
