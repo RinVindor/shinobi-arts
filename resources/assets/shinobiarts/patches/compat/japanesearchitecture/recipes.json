@@ -31,5 +31,16 @@
 				"modid": "japanesearchitecture"
 			}
 		]
+	},
+	{
+		"file": "insuljapanesearchi:recipes/grid/flooring/tatamihalf.json",
+		"op": "replace",
+		"path": "/2/ingredients/P/type",
+		"value": "item",
+		"dependsOn": [
+			{
+				"modid": "insuljapanesearchi"
+			}
+		]
 	}
 ]

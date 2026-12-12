@@ -2,6 +2,11 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.86.5 (2026-12-12)
+
+- Support for Insulated Japanese Architecture (1.0.16), the fork of Japanese Architecture. Its mod id differs, so none of the Japanese Architecture fixes reached it. With the fork installed, half tatami from a rush mat over a plank can be crafted. The fork already seals rooms with its walls and already fixes the offset Shoji double door and the lacquer names, so those fixes stay off for it. Its Toro recipe is left as the fork makes it (8 lanterns).
+- `/shinobi compat` reports either mod, and the "Other mods" handbook page lists the fork.
+
 ## 0.86.4 (2026-12-11)
 
 - The Sharingan now shows its tomoe. While it is on, a small, faintly glowing crimson disc with black tomoe sits over each pupil, seen by everyone: 1 tomoe at Beginner and Novice, 2 at Apprentice and Adept, 3 at Expert and Master. The eye whites stay white instead of turning red.
