@@ -127,6 +127,7 @@ namespace ShinobiArts
         JutsuRegistryData registry = new();
         readonly Random rand = new();
         GuiDialogJutsuOffer offerDlg;
+        static JutsuLearning server;
 
         public override double ExecuteOrder() => 0.35; // after the catalog-owning systems and villages
 
@@ -159,20 +160,23 @@ namespace ShinobiArts
         public static List<string> GetOffer(Entity e) => List(e, "offer");
         public static string GetOfferSkill(Entity e) => Tree(e)?.GetString("offerskill");
         /// <summary>
-        /// Jutsu accepted from level-up offers and still being developed ("devs" tree code -> XP needed,
-        /// "devsxp" tree code -> XP earned). Many can be in progress at once.
+        /// Jutsu accepted from level-up offers and still being developed ("devs" tree code -> points needed,
+        /// "devsxp" tree code -> points earned). Many can be in progress at once.
         /// </summary>
         public static List<(string Code, float Progress)> GetDevelopments(Entity e)
+            => GetDevelopmentPoints(e).Select(d => (d.Code, d.Need <= 0 ? 0f : Math.Clamp(d.Got / d.Need, 0f, 1f))).ToList();
+
+        /// <summary>Every jutsu in development with its points earned and needed.</summary>
+        public static List<(string Code, float Got, float Need)> GetDevelopmentPoints(Entity e)
         {
-            var list = new List<(string, float)>();
+            var list = new List<(string, float, float)>();
             var needs = Tree(e)?.GetTreeAttribute("devs");
             var xps = Tree(e)?.GetTreeAttribute("devsxp");
             if (needs != null)
                 foreach (var kv in needs)
                 {
                     float need = (kv.Value as FloatAttribute)?.value ?? 0f;
-                    float got = xps?.GetFloat(kv.Key) ?? 0f;
-                    list.Add((kv.Key, need <= 0 ? 0f : Math.Clamp(got / need, 0f, 1f)));
+                    list.Add((kv.Key, Math.Min(need, xps?.GetFloat(kv.Key) ?? 0f), need));
                 }
             return list;
         }
@@ -211,7 +215,7 @@ namespace ShinobiArts
         public static string NotLearnedReason(Entity e, string code)
         {
             if (Knows(e, code)) return null;
-            if (IsDeveloping(e, code)) return $"Still developing ({GetDevProgress(e, code) * 100:0}%). Earn XP in its skill line to finish.";
+            if (IsDeveloping(e, code)) return $"Still developing ({GetDevProgress(e, code) * 100:0}%). Spend chakra on jutsu of its skill line, or meditate, to finish.";
             if (StudySlot(e) == code) return StudySlotSource(e) == "scroll"
                 ? $"Absorbing it from a scroll ({StudyProgress(e, code) * 100:0}%). Meditate to finish."
                 : $"Learning it from a teacher ({StudyProgress(e, code) * 100:0}%). Keep taking lessons.";
@@ -236,6 +240,7 @@ namespace ShinobiArts
         public override void StartServerSide(ICoreServerAPI api)
         {
             sapi = api;
+            server = this;
             Config = LearningConfig.Load(api, ConfigFile);
             JutsuCategories.DiscoveryOn = Config.JutsuDiscoveryEnabled;
             JutsuCategories.LoadServer(api);
@@ -254,6 +259,8 @@ namespace ShinobiArts
             LearningCommands.Register(api, this);
             RegisterSourceCommands(api);
         }
+
+        public override void Dispose() { if (server == this) server = null; base.Dispose(); }
 
         public override void StartClientSide(ICoreClientAPI api)
         {
@@ -451,6 +458,7 @@ namespace ShinobiArts
             if (e == null) return;
             if (!(Tree(e)?.GetBool("migrated") ?? false)) Migrate(sp);
             Migrate083(sp);
+            RescaleDevs(e);
             // Skills move to the 50 x L^2 curve with a 50 cap, after Migrate083 has noted what the player could use.
             string curve = skills.MigrateCurve(e);
             if (curve != null)
@@ -541,7 +549,7 @@ namespace ShinobiArts
             if (old != null)
             {
                 float frac = t.GetFloat("devneed") <= 0 ? 0f : Math.Clamp(t.GetFloat("devxp") / t.GetFloat("devneed"), 0f, 1f);
-                float need = JutsuRanks.RankOf(old) * Config.DevelopXpPerRank;
+                float need = JutsuRanks.RankOf(old) * Config.DevelopPointsPerRank;
                 if (!KnownSet(e).Contains(old)) AddDev(e, old, need, need * frac);
                 ClearOldDev(e);
             }
@@ -556,35 +564,83 @@ namespace ShinobiArts
 
         static string NameOf(string code) => JutsuCatalog.Get(code)?.DisplayName ?? AbilitySystem.Get(code)?.Name ?? code;
 
+        /// <summary>Development points a jutsu needs: its ND20 rank x DevelopPointsPerRank.</summary>
+        float DevNeed(string code) => Math.Max(1f, JutsuRanks.RankOf(code) * Config.DevelopPointsPerRank);
+
+        /// <summary>The skill line chakra spent on this jutsu develops, or null.</summary>
+        static string SkillOf(string code)
+            => code == null ? null : AbilitySystem.Get(code)?.Skill ?? JutsuCatalog.Get(code)?.Skill;
+
+        /// <summary>Server: chakra was spent on a jutsu; every jutsu in development in that jutsu's skill line gains as many points.</summary>
+        public static void OnJutsuChakra(Entity e, string jutsuCode, float amount)
+        {
+            if (server == null || amount <= 0f || e is not EntityPlayer) return;
+            string skill = SkillOf(jutsuCode);
+            if (skill != null) server.AddDevPoints(e, skill, amount);
+        }
+
+        /// <summary>Server: a meditation ended; every jutsu in development gains the chakra regained while seated.</summary>
+        public static void OnMeditated(Entity e, float amount)
+        {
+            if (server == null || amount <= 0f || e is not EntityPlayer) return;
+            server.AddDevPoints(e, null, amount);
+        }
+
+        /// <summary>Server: adds development points to the jutsu in progress in one skill line (null = every line) and finishes those that are done.</summary>
+        void AddDevPoints(Entity e, string skill, float points)
+        {
+            if (!Config.JutsuDiscoveryEnabled || e is not EntityPlayer ep || ep.Player is not IServerPlayer sp) return;
+            var needs = Tree(e)?.GetTreeAttribute("devs");
+            var got = Tree(e)?.GetTreeAttribute("devsxp");
+            if (needs == null || got == null || needs.Count == 0) return;
+            points *= Config.StudySpeedMultiplier;
+            var done = new List<string>();
+            bool changed = false;
+            foreach (var kv in needs.ToList())
+            {
+                if (skill != null && AbilitySystem.Get(kv.Key)?.Skill != skill) continue;
+                float v = got.GetFloat(kv.Key) + points;
+                got.SetFloat(kv.Key, v);
+                changed = true;
+                if (v >= ((kv.Value as FloatAttribute)?.value ?? 0f)) done.Add(kv.Key);
+            }
+            if (!changed) return;
+            e.WatchedAttributes.MarkPathDirty(AttrKey);
+            foreach (var dev in done)
+            {
+                RemoveDev(e, dev);
+                Learn(sp, dev, announce: true, source: "discovery");
+                sp.SendMessage(GlobalConstants.GeneralChatGroup,
+                    $"You have developed {NameOf(dev)}! It is in the Ninja Arts window (Jutsu and Hotbar tabs).", EnumChatType.Notification);
+            }
+        }
+
+        /// <summary>
+        /// Server, on join: brings every jutsu in development to its current target (rank x DevelopPointsPerRank),
+        /// keeping its progress as a share. Moves saves from the XP-based targets (before 0.99.0) and follows config changes.
+        /// </summary>
+        void RescaleDevs(Entity e)
+        {
+            var needs = Tree(e)?.GetTreeAttribute("devs");
+            var got = Tree(e)?.GetTreeAttribute("devsxp");
+            if (needs == null || got == null) return;
+            bool changed = false;
+            foreach (var kv in needs.ToList())
+            {
+                float need = (kv.Value as FloatAttribute)?.value ?? 0f;
+                float target = DevNeed(kv.Key);
+                if (Math.Abs(need - target) < 0.01f) continue;
+                float frac = need <= 0f ? 0f : Math.Clamp(got.GetFloat(kv.Key) / need, 0f, 1f);
+                needs.SetFloat(kv.Key, target);
+                got.SetFloat(kv.Key, frac * target);
+                changed = true;
+            }
+            if (changed) e.WatchedAttributes.MarkPathDirty(AttrKey);
+        }
+
         void OnXpGained(Entity e, string skill, float xp, int oldLevel, int newLevel)
         {
             if (!Config.JutsuDiscoveryEnabled || e is not EntityPlayer ep || ep.Player is not IServerPlayer sp) return;
-
-            // Development progress: the same XP feeds every jutsu in progress in this skill line.
-            if (xp > 0f)
-            {
-                var needs = Tree(e)?.GetTreeAttribute("devs");
-                var xps = Tree(e)?.GetTreeAttribute("devsxp");
-                if (needs != null && xps != null)
-                {
-                    var done = new List<string>();
-                    foreach (var kv in needs.ToList())
-                    {
-                        if (AbilitySystem.Get(kv.Key)?.Skill != skill) continue;
-                        float v = xps.GetFloat(kv.Key) + xp;
-                        xps.SetFloat(kv.Key, v);
-                        if (v >= ((kv.Value as FloatAttribute)?.value ?? 0f)) done.Add(kv.Key);
-                    }
-                    e.WatchedAttributes.MarkPathDirty(AttrKey);
-                    foreach (var dev in done)
-                    {
-                        RemoveDev(e, dev);
-                        Learn(sp, dev, announce: true, source: "discovery");
-                        sp.SendMessage(GlobalConstants.GeneralChatGroup,
-                            $"You have developed {NameOf(dev)}! It is in the Ninja Arts window (Jutsu and Hotbar tabs).", EnumChatType.Notification);
-                    }
-                }
-            }
 
             // Self-study of jutsu seen used nearby (witnessing).
             SelfStudyXp(sp, skill, xp);
@@ -701,8 +757,8 @@ namespace ShinobiArts
                 if (!offer.Contains(p.Accept)) return;
                 var ab = AbilitySystem.Get(p.Accept);
                 if (ab == null) return;
-                // ND20 rank x DevelopXpPerRank skill XP; many jutsu may be in progress at once.
-                float need = Math.Max(1f, JutsuRanks.RankOf(p.Accept) * Config.DevelopXpPerRank);
+                // ND20 rank x DevelopPointsPerRank points; many jutsu may be in progress at once.
+                float need = DevNeed(p.Accept);
 
                 foreach (var c in offer) if (c != p.Accept) registry.Reservations.Remove(c);
                 var t = EnsureTree(e);

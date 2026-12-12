@@ -242,7 +242,38 @@ namespace ShinobiArts
         {
             var tabs = compo.GetHorizontalTabs("tabs");
             if (tabs != null) tabs.activeElement = curTab;
+            shownProgress = ProgressSignature(capi.World.Player?.Entity);
+            lastComposeMs = capi.ElapsedMilliseconds;
             UpdateLive();
+        }
+
+        /// <summary>What the open tab was drawn from (skills, mastery, perks, learning, natures), to notice changes.</summary>
+        private ulong shownProgress;
+
+        private long lastComposeMs;
+
+        /// <summary>Shortest time between two redraws caused by progress changing while the window is open.</summary>
+        private const long LiveRedrawMs = 1500;
+
+        /// <summary>
+        /// A hash of the player data the window shows apart from chakra (skill XP, levels, points, jutsu mastery and perks,
+        /// learning progress, nature attunement). Chakra and meditation are updated in place by <see cref="UpdateLive"/>.
+        /// </summary>
+        private static ulong ProgressSignature(Entity e)
+        {
+            if (e == null) return 0;
+            ulong h = 14695981039346656037UL;
+            using var ms = new System.IO.MemoryStream();
+            using (var w = new System.IO.BinaryWriter(ms, Encoding.UTF8, leaveOpen: true))
+            {
+                foreach (string key in new[] { SkillSystem.AttrKey, JutsuLearning.AttrKey, NatureSystem.AttrKey })
+                {
+                    w.Write(key);
+                    e.WatchedAttributes.GetTreeAttribute(key)?.ToBytes(w);
+                }
+            }
+            foreach (byte b in ms.GetBuffer().AsSpan(0, (int)ms.Length)) { h ^= b; h *= 1099511628211UL; }
+            return h;
         }
 
         void OnTabClicked(int tab)
@@ -362,22 +393,31 @@ namespace ShinobiArts
                 y += 36.0;
             }
 
-            // Every jutsu in development from level-up offers.
-            var devs = JutsuLearning.GetDevelopments(e);
+            // Every jutsu in development from level-up offers. Hover a bar for its exact points.
+            var devs = JutsuLearning.GetDevelopmentPoints(e);
             if (devs.Count > 0)
             {
                 compo.AddStaticText("Developing", headingFont, ElementBounds.Fixed(0.0, y, 200.0, 25.0));
-                foreach (var (devCode, devFrac) in devs)
+                int devIndex = 0;
+                foreach (var (devCode, got, need) in devs)
                 {
-                    float frac2 = devFrac;
+                    float frac2 = need <= 0f ? 0f : Math.Clamp(got / need, 0f, 1f);
                     string devName = JutsuCatalog.Get(devCode)?.English ?? AbilitySystem.Get(devCode)?.Name ?? devCode;
+                    string devSkill = AbilitySystem.Get(devCode)?.Skill;
+                    string skillName = SkillSystem.Skills.FirstOrDefault(s => s.Code == devSkill)?.Name ?? devSkill ?? "its skill line";
                     compo.AddStaticText($"{devName}  {frac2 * 100f:0}%", CairoFont.WhiteSmallText().WithOrientation(EnumTextOrientation.Right).WithColor(Gold), ElementBounds.Fixed(240.0, y + 3.0, 300.0, 20.0));
                     compo.AddStaticCustomDraw(ElementBounds.Fixed(0.0, y + 28.0, Width, 8.0), (Context ctx, ImageSurface surface, ElementBounds b) =>
                     {
                         DrawSegmentedBar(ctx, b, frac2, 10);
                     });
+                    compo.AddHoverText($"{devName} (rank {JutsuRanks.RankOf(devCode)} {skillName})\n{got:0} / {need:0} points, {Math.Max(0f, need - got):0} to go."
+                        + $"\n\nEvery point of chakra you spend on {skillName} jutsu gives 1 point. Chakra you regain while meditating is given to every jutsu you are developing when you stand up.",
+                        CairoFont.WhiteDetailText(), 300, ElementBounds.Fixed(0.0, y + 2.0, Width, 38.0), "ov-dev-" + devIndex++);
                     y += 44.0;
                 }
+                // Filled in by UpdateLive: chakra regained so far in this meditation.
+                compo.AddDynamicText("", regenFont, ElementBounds.Fixed(0.0, y - 4.0, Width, 16.0), "ov-medtext");
+                y += 18.0;
             }
 
             // At most two studies are listed, plus any lesson being taken or given.
@@ -466,9 +506,19 @@ namespace ShinobiArts
         /// <summary>Refreshes the chakra bar and text on the Overview tab (twice a second while it is open).</summary>
         internal void UpdateLive()
         {
-            if (curTab != TabOverview || dlg?.SingleComposer == null) return;
+            if (dlg?.SingleComposer == null) return;
             var e = capi.World.Player?.Entity;
             if (e == null) return;
+            // Progress shown in the open tab changed (XP, mastery, development, points): redraw it, at most every
+            // LiveRedrawMs and never while a mouse button is held (dragging a scrollbar). Scroll positions are kept.
+            if (capi.ElapsedMilliseconds - lastComposeMs >= LiveRedrawMs && !capi.Input.MouseButton.Left
+                && ProgressSignature(e) != shownProgress)
+            {
+                lastComposeMs = capi.ElapsedMilliseconds;
+                Recompose();
+                return;
+            }
+            if (curTab != TabOverview) return;
             var compo = dlg.SingleComposer;
 
             float cur = ChakraSystem.GetCurrent(e), max = ChakraSystem.GetMax(e);
@@ -483,6 +533,10 @@ namespace ShinobiArts
             }
             compo.GetDynamicText("ov-chakratext")?.SetNewText($"{cur:0.#} / {max:0.##}");
             compo.GetDynamicText("ov-regentext")?.SetNewText($"Regen +{regen:0.###}/s{(med ? "  (meditating)" : "")}. Pauses for a while after you spend chakra or take a hit.");
+            float medGain = ChakraSystem.MeditationGain(e);
+            compo.GetDynamicText("ov-medtext")?.SetNewText(med
+                ? $"Meditating: +{medGain:0.#} points for each jutsu above when you stand up."
+                : "Meditate to develop all of them at once.");
         }
 
         /// <summary>The nature a jutsu belongs to: the element of a "bolt-" code, else the ability's or elemental strike's nature.</summary>

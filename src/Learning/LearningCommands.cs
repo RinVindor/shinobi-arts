@@ -213,8 +213,8 @@ namespace ShinobiArts
                 return "Run this in game.";
             }
             StringBuilder sb = new StringBuilder();
-            var devs = JutsuLearning.GetDevelopments(entity);
-            sb.Append(devs.Count == 0 ? "You are not developing a jutsu from a level-up offer." : "Developing (level-up offers): " + string.Join(", ", devs.Select(d => $"{Name(d.Code)} {d.Progress * 100f:0}%")) + ".");
+            var devs = JutsuLearning.GetDevelopmentPoints(entity);
+            sb.Append(devs.Count == 0 ? "You are not developing a jutsu from a level-up offer." : "Developing (level-up offers): " + string.Join(", ", devs.Select(d => $"{Name(d.Code)} {d.Got:0}/{d.Need:0} points")) + ".");
             string slot = JutsuLearning.StudySlot(entity);
             sb.Append(slot == null ? "\nStudy slot (teacher or scroll): free." : $"\nStudy slot: {Name(slot)} from {(JutsuLearning.StudySlotSource(entity) == "scroll" ? "a scroll (meditate to absorb it)" : "a teacher")}, {JutsuLearning.StudyProgress(entity, slot) * 100f:0}% (/jutsu abandon gives it up).");
             List<string> offer = JutsuLearning.GetOffer(entity);

@@ -2,10 +2,17 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
-## 0.97.1 (2026-12-12)
+## 0.99.1 (2026-12-12)
 
 - **Leap poses fixed and per direction.** The leap pose now ends the moment your feet touch a block (it could stay on after landing, sliding along with one leg down) and only starts once you are clearly off the ground. Jumping back or sideways gets its own pose instead of the forward one, and each pose has a rising and a falling half: knees up on the way up, legs reaching for the ground on the way down.
 - **New backstep and sidestep cycles.** Moving back or sideways now plays new leg cycles made for the mod (a backpedal and a side shuffle) in place of the game's stiff unused ones.
+## 0.99.0 (2026-12-12)
+
+- **Jutsu develop from chakra, not experience.** A jutsu accepted from a level-up offer now needs **rank x 300 development points** (was rank x 1,250 skill experience). Every point of chakra you spend on a jutsu gives 1 point to each jutsu you are developing in the same skill line, including the upkeep of switched-on jutsu. Chakra you regain while meditating is added up and given to **every** jutsu you are developing, in any line, when you stand up (or are interrupted). Progress already made is kept as the same share of the new total. Config: `DevelopPointsPerRank` in `shinobiarts-learning.json` (replaces `DevelopXpPerRank`); changing it later also keeps progress as a share.
+- **Test mode develops jutsu too.** In test mode chakra never goes down, so casts gave no cast experience and developed nothing. A cast's normal cost now counts as spent for development, and meditating counts the chakra it would have restored.
+- **Exact points on hover.** Hover a bar under Developing in the Overview tab to see its points earned and needed. While you meditate, the line below the bars shows how many points you will get when you stand up.
+- **The Ninja Arts window updates while open.** Skill experience, levels, points, jutsu mastery, development and attunement redraw by themselves (at most every 1.5 seconds, keeping your scroll position) instead of only when you reopen a tab.
+- `/jutsu status` lists development as points earned and needed.
 
 ## 0.97.0 (2026-12-12)
 
