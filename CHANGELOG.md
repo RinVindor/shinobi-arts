@@ -22,6 +22,16 @@ Perks now work on kinds of jutsu (skill, subtype, descriptor, nature, clan) inst
 - When a jutsu fits several kinds, only its best Technique Focus counts, and perks never bring a chakra cost below half.
 - Perk tabs wrap onto a second row when there are many.
 - Handbook: Skills and perks page describes the new tabs, level gates and Drill.
+## 0.86.6 (2026-12-12)
+
+- Clones (Bunshin no Jutsu and Mist Servant) can no longer appear as a human trader. Their backup look, used only if copying your model fails, is now the plain player body instead of a trader.
+- If a clone appears before its caster has loaded on your screen, it still shows the caster's skin, face and hair, and puts on their clothes as soon as the caster loads, instead of showing an unpainted body.
+- The game log notes each clone's look (model, skin parts and whether the caster was found), to help track down clones that don't look like their caster.
+
+## 0.86.5 (2026-12-12)
+
+- Support for Insulated Japanese Architecture (1.0.16), the fork of Japanese Architecture. Its mod id differs, so none of the Japanese Architecture fixes reached it. With the fork installed, half tatami from a rush mat over a plank can be crafted. The fork already seals rooms with its walls and already fixes the offset Shoji double door and the lacquer names, so those fixes stay off for it. Its Toro recipe is left as the fork makes it (8 lanterns).
+- `/shinobi compat` reports either mod, and the "Other mods" handbook page lists the fork.
 
 ## 0.86.4 (2026-12-11)
 
