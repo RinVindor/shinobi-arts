@@ -2,6 +2,17 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.89.1 (2026-12-12)
+
+- Fire and lightning effects no longer show as pale, hard-edged white discs. They are now drawn with normal see-through blending and keep their colour in daylight, with a soft glow.
+- Each fire and lightning jutsu now has its own look in flight instead of the same ball:
+  - Katon: Kaen Shuriken is a spinning shuriken glowing red, trailing small flames.
+  - Raiton: Raishuriken is a spinning shuriken glowing yellow, crackling with small yellow arcs.
+  - Katon: Hisen is a long, thin streak of fire. Raiton: Raikōsen is a long, nearly straight beam of lightning.
+  - Katon: Hōsenka fires a volley of smaller fireballs. The plain fire and lightning bolts keep the ball look.
+- `.jutsufx jutsu <kaenshuriken|hisen|housenka|raishuriken|raikousen>` plays a jutsu's look in front of you.
+- Handbook: Chakra page and Command cheat sheet updated.
+
 ## 0.89.0 (2026-12-12)
 
 Fire and lightning get real glowing effects instead of flat coloured squares. They are drawn by a new effects renderer that only runs while an effect is on screen; if it ever fails, the game log says so and the old particles come back.

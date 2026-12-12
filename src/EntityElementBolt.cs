@@ -67,6 +67,15 @@ namespace ShinobiArts
             set => WatchedAttributes.SetString("element", value);
         }
 
+        /// <summary>Watched attribute: how a fire or lightning bolt looks in flight (<see cref="BoltLook"/>).</summary>
+        public const string LookAttr = "saBoltLook";
+
+        public BoltLook Look
+        {
+            get => (BoltLook)WatchedAttributes.GetInt(LookAttr);
+            set => WatchedAttributes.SetInt(LookAttr, (int)value);
+        }
+
         public override bool IsInteractable => false;
         public override bool ApplyGravity => false;
         public override bool StoreWithChunk => false;

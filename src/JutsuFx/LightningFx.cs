@@ -16,6 +16,10 @@ namespace ShinobiArts
         public static readonly Vec4f Core = new(0.92f, 0.96f, 1f, 1f);
         public static readonly Vec4f Glow = new(0.35f, 0.6f, 1f, 1f);
         public static readonly Vec4f Halo = new(0.25f, 0.4f, 1f, 0.6f);
+        /// <summary>Raishuriken crackles yellow.</summary>
+        public static readonly Vec4f YellowCore = new(1f, 1f, 0.8f, 1f);
+        public static readonly Vec4f YellowGlow = new(1f, 0.82f, 0.15f, 1f);
+        public static readonly Vec4f ShurikenTint = new(1f, 0.92f, 0.45f, 1f);
 
         static readonly Random rand = new();
 
@@ -24,6 +28,10 @@ namespace ShinobiArts
         /// gives the same shape, so callers change it every <see cref="RejagMs"/> to make the bolt flicker.
         /// </summary>
         public static void Jagged(FxBatch batch, Vec3d from, Vec3d to, int seed, float amplitude, float coreWidth, float alpha, bool forks)
+            => Jagged(batch, from, to, seed, amplitude, coreWidth, alpha, forks, Core, Glow);
+
+        /// <summary>A jagged bolt in the given core and glow colours.</summary>
+        public static void Jagged(FxBatch batch, Vec3d from, Vec3d to, int seed, float amplitude, float coreWidth, float alpha, bool forks, Vec4f core, Vec4f glow)
         {
             Vec3d d = to - from;
             double len = d.Length();
@@ -45,24 +53,24 @@ namespace ShinobiArts
                     double ox = (shape.NextDouble() * 2 - 1) * amp, oy = (shape.NextDouble() * 2 - 1) * amp;
                     next = from + d * t + side * ox + up * oy;
                 }
-                Segment(batch, prev, next, coreWidth, alpha);
+                Segment(batch, prev, next, coreWidth, alpha, core, glow);
                 if (forks && i < segments && shape.NextDouble() < 0.22)
                 {
                     double forkLen = len * (0.12 + shape.NextDouble() * 0.15);
                     Vec3d forkDir = (dir + side * (shape.NextDouble() * 2 - 1) * 1.2 + up * (shape.NextDouble() * 2 - 1) * 1.2).Normalize();
                     Vec3d mid = next + forkDir * (forkLen * 0.5) + side * ((shape.NextDouble() - 0.5) * amp);
                     Vec3d end = next + forkDir * forkLen;
-                    Segment(batch, next, mid, coreWidth * 0.6f, alpha * 0.8f);
-                    Segment(batch, mid, end, coreWidth * 0.5f, alpha * 0.6f);
+                    Segment(batch, next, mid, coreWidth * 0.6f, alpha * 0.8f, core, glow);
+                    Segment(batch, mid, end, coreWidth * 0.5f, alpha * 0.6f, core, glow);
                 }
                 prev = next;
             }
         }
 
-        static void Segment(FxBatch batch, Vec3d a, Vec3d b, float coreWidth, float alpha)
+        static void Segment(FxBatch batch, Vec3d a, Vec3d b, float coreWidth, float alpha, Vec4f core, Vec4f glow)
         {
-            batch.Streak(JutsuFxSprite.SoftStreak, a, b, coreWidth * 5f, Glow, alpha * 0.55f);
-            batch.Streak(JutsuFxSprite.HardStreak, a, b, coreWidth * 2f, Core, alpha);
+            batch.Streak(JutsuFxSprite.SoftStreak, a, b, coreWidth * 5f, glow, alpha * 0.5f);
+            batch.Streak(JutsuFxSprite.HardStreak, a, b, coreWidth * 2f, core, alpha, 255);
         }
 
         /// <summary>Two unit vectors at right angles to <paramref name="dir"/> and to each other.</summary>
@@ -126,6 +134,78 @@ namespace ShinobiArts
             }
         }
 
+        /// <summary>Raiton: Raishuriken: a spinning shuriken crackling with yellow lightning.</summary>
+        public sealed class ShurikenTrail : FxEffect
+        {
+            const float KeepMs = 160f;
+            const int Arcs = 3;
+
+            readonly Func<Vec3d> head;
+            readonly FxTrail trail = new();
+            readonly int salt = rand.Next();
+            readonly Vec3d tail = new();
+            float yaw;
+
+            public ShurikenTrail(Func<Vec3d> head) { this.head = head; }
+
+            public override bool Render(FxBatch batch, float ageMs)
+            {
+                Vec3d pos = head();
+                if (pos == null) return false;
+                trail.Push(pos, ageMs, KeepMs);
+                Vec3d dir = trail.Direction();
+                if (dir != null) yaw = (float)Math.Atan2(dir.X, dir.Z);
+
+                batch.Model(FxModel.Shuriken, pos, yaw, 0.2f, ageMs * 0.035f, 0.9f, ShurikenTint, 200);
+                batch.Sprite(JutsuFxSprite.Orb, pos, 0.75f, YellowGlow, 0.45f);
+
+                int seed = Seed(salt, ageMs);
+                var shape = new Random(seed);
+                for (int i = 0; i < Arcs; i++)
+                {
+                    var a = new Vec3d(shape.NextDouble() - 0.5, (shape.NextDouble() - 0.5) * 0.4, shape.NextDouble() - 0.5).Normalize() * (0.25 + shape.NextDouble() * 0.25);
+                    var b = new Vec3d(shape.NextDouble() - 0.5, (shape.NextDouble() - 0.5) * 0.6, shape.NextDouble() - 0.5).Normalize() * (0.45 + shape.NextDouble() * 0.35);
+                    Jagged(batch, pos + a, pos + b, seed + i, 0.12f, 0.025f, 1f, false, YellowCore, YellowGlow);
+                }
+
+                double len = Math.Min(1.4, trail.Length);
+                if (len > 0.15 && trail.PointBack(len, tail))
+                    batch.Streak(JutsuFxSprite.SoftStreak, pos, tail, 0.45f, YellowGlow, 0.5f);
+                return true;
+            }
+        }
+
+        /// <summary>Raiton: Raikōsen (Ray of Lightning): a long, nearly straight beam with a bright head.</summary>
+        public sealed class RayTrail : FxEffect
+        {
+            const float KeepMs = 260f;
+            const double TrailBlocks = 5.0;
+
+            readonly Func<Vec3d> head;
+            readonly FxTrail trail = new();
+            readonly int salt = rand.Next();
+            readonly Vec3d tail = new();
+
+            public RayTrail(Func<Vec3d> head) { this.head = head; }
+
+            public override bool Render(FxBatch batch, float ageMs)
+            {
+                Vec3d pos = head();
+                if (pos == null) return false;
+                trail.Push(pos, ageMs, KeepMs);
+                int seed = Seed(salt, ageMs);
+                batch.Sprite(JutsuFxSprite.Orb, pos, 0.5f, Glow, 0.8f);
+                batch.Sprite(JutsuFxSprite.Flare, pos, 0.45f, Core, 1f, (seed % 628) / 100f, 255);
+                double len = Math.Min(TrailBlocks, trail.Length);
+                if (len > 0.15 && trail.PointBack(len, tail))
+                {
+                    batch.Streak(JutsuFxSprite.SoftStreak, pos, tail, 0.6f, Glow, 0.45f);
+                    Jagged(batch, pos, tail, seed, 0.07f, 0.04f, 1f, false);
+                }
+                return true;
+            }
+        }
+
         /// <summary>Impact: a flash, a fast ring and short bolts darting out.</summary>
         public sealed class Impact : FxEffect
         {
@@ -152,8 +232,8 @@ namespace ShinobiArts
                 if (ageMs > LifeMs) return false;
                 float t = ageMs / LifeMs;
                 float flash = 1f - GameMath.Clamp(ageMs / 160f, 0f, 1f);
-                batch.Sprite(JutsuFxSprite.Orb, at, 2.0f, Glow, flash);
-                batch.Sprite(JutsuFxSprite.Flare, at, 1.6f + t, Core, flash, roll);
+                batch.Sprite(JutsuFxSprite.Orb, at, 2.0f, Glow, 0.6f * flash);
+                batch.Sprite(JutsuFxSprite.Flare, at, 1.6f + t, Core, flash, roll, 255);
                 float ringT = GameMath.Clamp(ageMs / 220f, 0f, 1f);
                 batch.Sprite(JutsuFxSprite.Ring, at, 0.4f + 1.8f * ringT, Glow, 1f - ringT);
 

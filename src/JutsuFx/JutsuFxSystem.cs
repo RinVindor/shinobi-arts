@@ -10,8 +10,11 @@ namespace ShinobiArts
 {
     /// <summary>
     /// Shared renderer for jutsu effects. It draws camera-facing sprites and stretched streaks from one small sprite
-    /// sheet (textures/effect/jutsufx.png), with additive blending and full glow, so fire and lightning look like
-    /// light instead of flat coloured squares.
+    /// sheet (textures/effect/jutsufx.png), full bright and with bloom, plus a few small models (a thrown shuriken),
+    /// so fire and lightning look like light instead of flat coloured squares.
+    ///
+    /// Blending is the game's normal alpha blending. The game's Brighten mode ignores alpha (hard-edged discs) and its
+    /// additive Glow mode would also add into the SSAO position buffers in this render stage, so neither is used.
     ///
     /// Client: the renderer is registered only while an effect is live and unregisters itself when the last one ends.
     /// If drawing ever fails it turns itself off for the session and every effect goes back to the particles used
@@ -38,6 +41,9 @@ namespace ShinobiArts
         bool registered, failed, forceParticles;
         MeshRef[] cells;
         LoadedTexture sheet;
+        readonly Dictionary<FxModel, MultiTextureMeshRef> models = new();
+        readonly HashSet<FxModel> missingModels = new();
+        readonly Matrixf modelMat = new();
         readonly float[] model = new float[16];
         readonly Vec4f tint = new();
         static readonly Vec4f FullLight = new(1f, 1f, 1f, 1f);
@@ -126,8 +132,29 @@ namespace ShinobiArts
             if (!Active || !HasLook(bolt.Element)) return false;
             long id = bolt.EntityId;
             Vec3d Head() => bolt.Alive && capi.World.GetEntityById(id) != null ? bolt.Pos.XYZ : null;
-            Add(bolt.Element == NatureSystem.Lightning ? new LightningFx.BoltTrail(Head) : new FireFx.BoltTrail(Head));
+            Add(TrailFor(bolt.Element, bolt.Look, Head));
             return true;
+        }
+
+        /// <summary>The in-flight look for a bolt: by jutsu where it has its own, else the element's plain bolt.</summary>
+        static FxEffect TrailFor(string element, BoltLook look, Func<Vec3d> head)
+        {
+            if (element == NatureSystem.Lightning)
+            {
+                return look switch
+                {
+                    BoltLook.Shuriken => new LightningFx.ShurikenTrail(head),
+                    BoltLook.Ray => new LightningFx.RayTrail(head),
+                    _ => new LightningFx.BoltTrail(head)
+                };
+            }
+            return look switch
+            {
+                BoltLook.Shuriken => new FireFx.ShurikenTrail(head),
+                BoltLook.Ray => new FireFx.RayTrail(head),
+                BoltLook.Small => new FireFx.BoltTrail(head, FireFx.SmallScale),
+                _ => new FireFx.BoltTrail(head)
+            };
         }
 
         void Add(FxEffect fx)
@@ -137,7 +164,7 @@ namespace ShinobiArts
             effects.Add(fx);
             if (!registered)
             {
-                capi.Event.RegisterRenderer(this, EnumRenderStage.Opaque, "shinobiarts-jutsufx");
+                capi.Event.RegisterRenderer(this, EnumRenderStage.Opaque, "shinobiarts-jutsufx-renderer");
                 registered = true;
             }
         }
@@ -225,25 +252,26 @@ namespace ShinobiArts
 
                 EnsureResources();
                 prev?.Stop();
-                render.GLDepthMask(false);
                 render.GlDisableCullFace();
+                render.GlToggleBlend(true, EnumBlendMode.Standard);
 
                 Vec3d cam = me.CameraPos;
                 var prog = render.PreparedStandardShader((int)cam.X, (int)cam.Y, (int)cam.Z);
-                prog.Tex2D = sheet.TextureId;
                 prog.ViewMatrix = render.CameraMatrixOriginf;
                 prog.ProjectionMatrix = render.CurrentProjectionMatrix;
 
-                // Smoke: normal blending, lit like the world around the camera.
-                render.GlToggleBlend(true, EnumBlendMode.Standard);
+                // Models: solid, full bright, a little glow from their element tint.
+                if (batch.Models.Count > 0) DrawModels(render, prog);
+
+                // Smoke: lit like the world around the camera, no glow.
+                render.GLDepthMask(false);
+                prog.Tex2D = sheet.TextureId;
                 prog.ExtraGlow = 0;
                 DrawAll(render, prog, batch.Smoke);
 
-                // Fire and lightning: added on top of what is behind them, full bright and glowing.
-                render.GlToggleBlend(true, EnumBlendMode.Brighten);
+                // Fire and lightning: full bright, with bloom.
                 prog.RgbaLightIn = FullLight;
                 prog.RgbaAmbientIn = FullAmbient;
-                prog.ExtraGlow = 255;
                 DrawAll(render, prog, batch.Glow);
                 prog.Stop();
             }
@@ -265,14 +293,60 @@ namespace ShinobiArts
         void DrawAll(IRenderAPI render, IStandardShaderProgram prog, List<FxDraw> draws)
         {
             float[] view = render.CameraMatrixOriginf;
+            int glow = -1;
             foreach (var d in draws)
             {
                 if (!BuildMatrix(d, view)) continue;
+                if (d.Glow != glow) prog.ExtraGlow = glow = d.Glow;
                 prog.ModelMatrix = model;
                 tint.Set(d.R, d.G, d.B, d.A);
                 prog.RgbaTint = tint;
                 render.RenderMesh(cells[(int)d.Sprite]);
             }
+        }
+
+        void DrawModels(IRenderAPI render, IStandardShaderProgram prog)
+        {
+            prog.RgbaLightIn = FullLight;
+            prog.RgbaAmbientIn = FullAmbient;
+            foreach (var m in batch.Models)
+            {
+                var mesh = GetModel(m.Model);
+                if (mesh == null) continue;
+                prog.ExtraGlow = m.Glow;
+                tint.Set(m.R, m.G, m.B, 1f);
+                prog.RgbaTint = tint;
+                // Item models are 0..1 with the shuriken lying flat around (0.5, 1/16, 0.5).
+                prog.ModelMatrix = modelMat.Identity()
+                    .Translate(m.X, m.Y, m.Z)
+                    .RotateY(m.Yaw)
+                    .RotateX(m.Tilt)
+                    .RotateY(m.Spin)
+                    .Scale(m.Scale, m.Scale, m.Scale)
+                    .Translate(-0.5f, -1f / 16f, -0.5f).Values;
+                render.RenderMultiTextureMesh(mesh, "tex");
+            }
+        }
+
+        MultiTextureMeshRef GetModel(FxModel which)
+        {
+            if (models.TryGetValue(which, out var mesh)) return mesh;
+            if (missingModels.Contains(which)) return null;
+            Item item = which switch
+            {
+                FxModel.Shuriken => capi.World.GetItem(new AssetLocation("shinobiarts", "shuriken-iron")),
+                _ => null
+            };
+            if (item == null)
+            {
+                missingModels.Add(which);
+                capi.Logger.Warning("[shinobiarts] Jutsu effect model {0} has no item to draw; using sprites only.", which);
+                return null;
+            }
+            capi.Tesselator.TesselateItem(item, out MeshData data);
+            mesh = capi.Render.UploadMultiTextureMesh(data);
+            models[which] = mesh;
+            return mesh;
         }
 
         /// <summary>Fills <see cref="model"/> (column-major) so the unit quad (-1..1) lands where the draw asks.</summary>
@@ -405,14 +479,14 @@ namespace ShinobiArts
         // ---------------- test command ----------------
 
         /// <summary>
-        /// .jutsufx [fire|lightning|chain|cone fire|cone lightning|impact fire|impact lightning|particles|status]:
+        /// .jutsufx [fire|lightning|jutsu &lt;code&gt;|chain|cone fire|cone lightning|impact fire|impact lightning|particles|status]:
         /// plays each effect in front of you without a target or chakra, and switches between the renderer and the
         /// old particles to compare them.
         /// </summary>
         void RegisterCommand(ICoreClientAPI api)
         {
             api.ChatCommands.Create(CommandName)
-                .WithDescription("Shinobi Arts test: .jutsufx fire | lightning (a bolt flies 12 blocks ahead) | chain | cone fire | cone lightning | impact fire | impact lightning | particles (switch the glowing effects off/on to compare) | status.")
+                .WithDescription("Shinobi Arts test: .jutsufx fire | lightning (a bolt flies 12 blocks ahead) | jutsu <kaenshuriken|hisen|housenka|raishuriken|raikousen> | chain | cone fire | cone lightning | impact fire | impact lightning | particles (switch the glowing effects off/on to compare) | status.")
                 .WithArgs(api.ChatCommands.Parsers.OptionalWord("effect"), api.ChatCommands.Parsers.OptionalWord("element"))
                 .HandleWith(args =>
                 {
@@ -431,7 +505,12 @@ namespace ShinobiArts
                             return TextCommandResult.Success($"Jutsu effects renderer: {(failed ? "turned off after an error (see client log)" : forceParticles ? "switched off with .jutsufx particles" : "on")}; {effects.Count} live effect(s).");
                         case NatureSystem.Fire:
                         case NatureSystem.Lightning:
-                            return TestBolt(what, eye, dir);
+                            return TestBolt(what, BoltLook.Plain, eye, dir);
+                        case "jutsu":
+                            string code = args.ArgCount > 1 ? (args[1] as string)?.ToLowerInvariant() : null;
+                            var def = code == null ? null : ElementalJutsu.Get(code);
+                            if (def == null || !HasLook(def.Nature)) return TextCommandResult.Error("Give a fire or lightning jutsu code: kaenshuriken, hisen, housenka, raishuriken, raikousen.");
+                            return TestBolt(def.Nature, def.Look, eye, dir);
                         case "chain":
                             OnPacket(new JutsuFxPacket { Kind = JutsuFxKind.Chain, Element = NatureSystem.Lightning, FromX = eye.X + dir.X * 3 - dir.Z * 2, FromY = eye.Y, FromZ = eye.Z + dir.Z * 3 + dir.X * 2, ToX = eye.X + dir.X * 5 + dir.Z * 2, ToY = eye.Y - 0.3, ToZ = eye.Z + dir.Z * 5 - dir.X * 2 });
                             return TextCommandResult.Success("Chain lightning arc.");
@@ -449,7 +528,7 @@ namespace ShinobiArts
                 });
         }
 
-        TextCommandResult TestBolt(string element, Vec3d eye, Vec3d dir)
+        TextCommandResult TestBolt(string element, BoltLook look, Vec3d eye, Vec3d dir)
         {
             const float FlightMs = 1200f;
             const double Distance = 12;
@@ -469,9 +548,9 @@ namespace ShinobiArts
                 if (t >= 1f) return null;
                 return pos.Set(start.X + (end.X - start.X) * t, start.Y + (end.Y - start.Y) * t, start.Z + (end.Z - start.Z) * t);
             }
-            Add(element == NatureSystem.Lightning ? new LightningFx.BoltTrail(Head) : new FireFx.BoltTrail(Head));
+            Add(TrailFor(element, look, Head));
             capi.Event.RegisterCallback(_ => OnPacket(impact), (int)FlightMs);
-            return TextCommandResult.Success("Test " + element + " bolt.");
+            return TextCommandResult.Success("Test " + element + " bolt (" + look + " look).");
         }
 
         public override void Dispose()
@@ -479,6 +558,8 @@ namespace ShinobiArts
             if (registered) capi?.Event.UnregisterRenderer(this, EnumRenderStage.Opaque);
             registered = false;
             effects.Clear();
+            foreach (var mesh in models.Values) mesh?.Dispose();
+            models.Clear();
             if (cells != null)
             {
                 foreach (var cell in cells) cell?.Dispose();

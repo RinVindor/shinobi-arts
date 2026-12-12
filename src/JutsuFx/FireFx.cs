@@ -17,6 +17,10 @@ namespace ShinobiArts
         public static readonly Vec4f Outer = new(1f, 0.45f, 0.1f, 1f);
         public static readonly Vec4f FlameTint = new(1f, 1f, 1f, 1f);
         public static readonly Vec4f SmokeTint = new(1f, 1f, 1f, 0.75f);
+        public static readonly Vec4f ShurikenTint = new(1f, 0.5f, 0.3f, 1f);
+
+        /// <summary>Size of each Hōsenka fireball compared with a plain fire bolt.</summary>
+        public const float SmallScale = 0.6f;
 
         static readonly Random rand = new();
 
@@ -54,9 +58,15 @@ namespace ShinobiArts
             readonly FxTrail trail = new();
             readonly int offset = rand.Next(4);
             readonly Vec3d sample = new();
+            readonly float scale;
 
             /// <param name="head">Current position, or null once the bolt is gone.</param>
-            public BoltTrail(Func<Vec3d> head) { this.head = head; }
+            /// <param name="scale">1 for a plain fire bolt, <see cref="SmallScale"/> for each Hōsenka fireball.</param>
+            public BoltTrail(Func<Vec3d> head, float scale = 1f)
+            {
+                this.head = head;
+                this.scale = scale;
+            }
 
             public override bool Render(FxBatch batch, float ageMs)
             {
@@ -64,21 +74,87 @@ namespace ShinobiArts
                 if (pos == null) return false;
                 trail.Push(pos, ageMs, KeepMs);
 
-                double len = Math.Min(TrailBlocks, trail.Length);
-                int i = 0;
-                for (double dist = len; dist > FlameSpacing * 0.5; dist -= FlameSpacing, i++)
-                {
-                    if (!trail.PointBack(dist, sample)) continue;
-                    float k = (float)(dist / TrailBlocks);                  // 0 at the head, 1 at the tail
-                    sample.Y += k * 0.35;                                  // flames rise as they fall behind
-                    batch.Upright(Frame(ageMs, offset + i), sample, 0.55f * (1f - k * 0.55f), FlameTint, 1f - k);
-                    if ((i & 1) == 0) batch.Sprite(JutsuFxSprite.Orb, sample, 0.6f * (1f - k * 0.4f), Outer, 0.35f * (1f - k));
-                }
+                FlameTrail(batch, trail, sample, ageMs, offset, TrailBlocks * scale, FlameSpacing * scale, 0.55f * scale);
 
                 float pulse = 1f + 0.08f * MathF.Sin(ageMs / 40f);
-                batch.Sprite(JutsuFxSprite.Orb, pos, 0.85f * pulse, Outer, 0.85f);
-                batch.Upright(Frame(ageMs, offset), pos, 0.6f, FlameTint, 1f);
-                batch.Sprite(JutsuFxSprite.Orb, pos, 0.36f, Core, 1f);
+                batch.Sprite(JutsuFxSprite.Orb, pos, 0.8f * pulse * scale, Outer, 0.7f);
+                batch.Upright(Frame(ageMs, offset), pos, 0.6f * scale, FlameTint, 1f);
+                batch.Sprite(JutsuFxSprite.Orb, pos, 0.32f * scale, Core, 1f, 0f, 255);
+                return true;
+            }
+        }
+
+        /// <summary>Flames along a trail, shrinking, rising and fading towards its tail.</summary>
+        static void FlameTrail(FxBatch batch, FxTrail trail, Vec3d sample, float ageMs, int offset, double maxBlocks, double spacing, float headSize)
+        {
+            double len = Math.Min(maxBlocks, trail.Length);
+            int i = 0;
+            for (double dist = len; dist > spacing * 0.5; dist -= spacing, i++)
+            {
+                if (!trail.PointBack(dist, sample)) continue;
+                float k = (float)(dist / maxBlocks);                       // 0 at the head, 1 at the tail
+                sample.Y += k * 0.35 * headSize / 0.55;                    // flames rise as they fall behind
+                batch.Upright(Frame(ageMs, offset + i), sample, headSize * (1f - k * 0.55f), FlameTint, 1f - k);
+                if ((i & 1) == 0) batch.Sprite(JutsuFxSprite.Orb, sample, headSize * 1.1f * (1f - k * 0.4f), Outer, 0.3f * (1f - k));
+            }
+        }
+
+        /// <summary>Katon: Kaen Shuriken (Blazing Shuriken): a spinning shuriken glowing red, trailing small flames.</summary>
+        public sealed class ShurikenTrail : FxEffect
+        {
+            const float KeepMs = 220f;
+
+            readonly Func<Vec3d> head;
+            readonly FxTrail trail = new();
+            readonly int offset = rand.Next(4);
+            readonly Vec3d sample = new();
+            float yaw;
+
+            public ShurikenTrail(Func<Vec3d> head) { this.head = head; }
+
+            public override bool Render(FxBatch batch, float ageMs)
+            {
+                Vec3d pos = head();
+                if (pos == null) return false;
+                trail.Push(pos, ageMs, KeepMs);
+                Vec3d dir = trail.Direction();
+                if (dir != null) yaw = (float)Math.Atan2(dir.X, dir.Z);
+
+                batch.Model(FxModel.Shuriken, pos, yaw, 0.2f, ageMs * 0.035f, 0.9f, ShurikenTint, 170);
+                batch.Sprite(JutsuFxSprite.Orb, pos, 0.7f, Outer, 0.45f);
+                FlameTrail(batch, trail, sample, ageMs, offset, 1.4, 0.2, 0.32f);
+                return true;
+            }
+        }
+
+        /// <summary>Katon: Hisen (Ray of Fire): a long, thin streak of fire.</summary>
+        public sealed class RayTrail : FxEffect
+        {
+            const float KeepMs = 300f;
+            const double TrailBlocks = 4.5;
+
+            readonly Func<Vec3d> head;
+            readonly FxTrail trail = new();
+            readonly int offset = rand.Next(4);
+            readonly Vec3d tail = new();
+            readonly Vec3d sample = new();
+
+            public RayTrail(Func<Vec3d> head) { this.head = head; }
+
+            public override bool Render(FxBatch batch, float ageMs)
+            {
+                Vec3d pos = head();
+                if (pos == null) return false;
+                trail.Push(pos, ageMs, KeepMs);
+                double len = Math.Min(TrailBlocks, trail.Length);
+                if (len > 0.15 && trail.PointBack(len, tail))
+                {
+                    batch.Streak(JutsuFxSprite.SoftStreak, pos, tail, 0.55f, Outer, 0.75f);
+                    batch.Streak(JutsuFxSprite.HardStreak, pos, tail, 0.22f, Core, 1f, 255);
+                }
+                FlameTrail(batch, trail, sample, ageMs, offset, TrailBlocks, 0.6, 0.3f);
+                batch.Sprite(JutsuFxSprite.Orb, pos, 0.4f, Outer, 0.8f);
+                batch.Sprite(JutsuFxSprite.Orb, pos, 0.2f, Core, 1f, 0f, 255);
                 return true;
             }
         }
@@ -113,7 +189,7 @@ namespace ShinobiArts
                 float s = scale;
 
                 float flashT = GameMath.Clamp(ageMs / 260f, 0f, 1f);
-                batch.Sprite(JutsuFxSprite.Orb, at, (0.6f + 1.8f * flashT) * s, Outer, 1f - flashT);
+                batch.Sprite(JutsuFxSprite.Orb, at, (0.6f + 1.8f * flashT) * s, Outer, 0.7f * (1f - flashT));
                 batch.Sprite(JutsuFxSprite.Orb, at, (0.4f + 0.6f * flashT) * s, Core, 1f - flashT);
 
                 float ringT = GameMath.Clamp(ageMs / 450f, 0f, 1f);
