@@ -8,7 +8,7 @@ namespace ShinobiArts
     /// <summary>
     /// Client-side player animations: the hand-seal poses while weaving and the arms-back ninja run while sprinting.
     /// </summary>
-    public class NinjaAnimations : ModSystem
+    public class NinjaAnimations : ModSystem, IRenderer
     {
         public const string SealReady = "shinobiarts-sealready";
 
@@ -19,6 +19,12 @@ namespace ShinobiArts
         public const string NinjaRun = "shinobiarts-ninjarun";
 
         private static readonly string[] ArmElements = new string[4] { "UpperArmR", "LowerArmR", "UpperArmL", "LowerArmL" };
+
+        /// <summary>
+        /// Arm weight of the vanilla sprint and sprint-fp animations (entities/humanoid/player.json, 1.22.7 and
+        /// 1.23.0-pre3). A first-person animation that weighs the arms more than this is a hand action, not running.
+        /// </summary>
+        private const float SprintArmWeight = 2f;
 
         private ICoreClientAPI capi;
 
@@ -54,6 +60,17 @@ namespace ShinobiArts
             metaRun = RunMeta(lean: true);
             metaRunFp = RunMeta(lean: false);
             api.Event.RegisterGameTickListener(OnRunTick, 100);
+            api.Event.RegisterRenderer(this, EnumRenderStage.Before, "shinobiarts-fprun");
+        }
+
+        /// <summary>Before the player's animator runs (order 0.4), so a hand action never blends with the run arms.</summary>
+        public double RenderOrder => 0.35;
+
+        public int RenderRange => 0;
+
+        public override void Dispose()
+        {
+            capi?.Event.UnregisterRenderer(this, EnumRenderStage.Before);
         }
 
         static AnimationMetaData SealMeta(string code, float easeIn)
@@ -186,7 +203,7 @@ namespace ShinobiArts
 
         /// <summary>
         /// Every 100 ms, starts or stops the ninja run on each online player's third-person animator,
-        /// and on the local player's first-person arms when that option is on.
+        /// and on the local player's first-person arms when that option is on and the hands are free.
         /// </summary>
         private void OnRunTick(float dt)
         {
@@ -208,7 +225,8 @@ namespace ShinobiArts
                 bool isSelf = player == localPlayer;
                 PlayerAnimationManager fpAnim = isSelf ? playerEntity.SelfFpAnimManager : null;
                 bool wantsRun = config.NinjaRunAnimation && WantsNinjaRun(playerEntity, tpAnim, isSelf);
-                bool wantsFpArms = (wantsRun & isSelf & firstPerson) && config.NinjaRunFirstPersonArms;
+                bool wantsFpArms = (wantsRun & isSelf & firstPerson) && config.NinjaRunFirstPersonArms
+                    && !FpHandsBusy(playerEntity, fpAnim);
                 bool tpRunning = tpAnim.IsAnimationActive(NinjaRun);
                 if (wantsRun && !tpRunning)
                 {
@@ -234,9 +252,47 @@ namespace ShinobiArts
         }
 
         /// <summary>
+        /// Every frame in first person: drops the run arms at once when a hand action starts. The run pose weighs the
+        /// arms 100, so blended with a punch (weight 20) or a tool swing it left the arms half way between the two,
+        /// with the shoulders and sleeves showing on both sides of the screen.
+        /// </summary>
+        public void OnRenderFrame(float dt, EnumRenderStage stage)
+        {
+            EntityPlayer self = Self;
+            PlayerAnimationManager fpAnim = self?.SelfFpAnimManager;
+            if (fpAnim == null || !fpAnim.ActiveAnimationsByAnimCode.ContainsKey(NinjaRun)) return;
+            if (!FpHandsBusy(self, fpAnim)) return;
+            fpAnim.StopSelfAnimation(NinjaRun);
+            RunningAnimation state = fpAnim.Animator?.GetAnimationState(NinjaRun);
+            if (state != null) state.EasingFactor = 0f;
+        }
+
+        /// <summary>
+        /// True when the first-person hands are doing something other than running: a mouse button is held, an item
+        /// is being used, or another animation poses the arms (breaking, hitting, tools, held items, emotes).
+        /// </summary>
+        private static bool FpHandsBusy(EntityPlayer self, PlayerAnimationManager fpAnim)
+        {
+            EntityControls controls = self.Controls;
+            if (controls.LeftMouseDown || controls.RightMouseDown || controls.HandUse != EnumHandInteract.None) return true;
+            foreach (KeyValuePair<string, AnimationMetaData> active in fpAnim.ActiveAnimationsByAnimCode)
+            {
+                if (active.Key == NinjaRun) continue;
+                AnimationMetaData meta = active.Value;
+                if (meta == null) continue;
+                if (meta.BlendMode != EnumAnimationBlendMode.Average) return true;
+                if (meta.ElementWeight == null) continue;
+                foreach (string element in ArmElements)
+                {
+                    if (meta.ElementWeight.TryGetValue(element, out float weight) && weight > SprintArmWeight) return true;
+                }
+            }
+            return false;
+        }
+
+        /// <summary>
         /// True while the player sprints on land and alive; the local player does not run while weaving seals.
         /// </summary>
-
         private bool WantsNinjaRun(EntityPlayer e, PlayerAnimationManager tp, bool isSelf)
         {
             if (!e.Alive || e.Swimming || e.FeetInLiquid || e.Controls.IsClimbing)
