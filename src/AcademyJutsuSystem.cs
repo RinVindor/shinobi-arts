@@ -274,6 +274,8 @@ namespace ShinobiArts
                 var c = (EntityShadowClone)sapi.World.ClassRegistry.CreateEntity(type);
                 c.Caster = e;
                 c.LocalOffset = slots[i].SubCopy(casterOffset);
+                c.WatchedAttributes.SetDouble(EntityShadowClone.OffsetXAttr, c.LocalOffset.X);
+                c.WatchedAttributes.SetDouble(EntityShadowClone.OffsetZAttr, c.LocalOffset.Z);
                 c.ExpireMs = sapi.World.ElapsedMilliseconds + (long)(seconds * 1000);
                 Vec3d at = spots[i];
                 c.Pos.SetFrom(e.Pos);
@@ -363,6 +365,9 @@ namespace ShinobiArts
         public const string EyeTierAttr = "shinobiarts:cloneeyetier";
         /// <summary>WatchedAttribute: true for clones that stay put (Mist Servant), so they animate from their own movement.</summary>
         public const string AnchoredAttr = "shinobiarts:cloneanchored";
+        /// <summary>WatchedAttributes: the clone's spot beside the caster (caster's own frame), so each screen can place it.</summary>
+        public const string OffsetXAttr = "shinobiarts:cloneoffx";
+        public const string OffsetZAttr = "shinobiarts:cloneoffz";
 
         /// <summary>
         /// Server: makes the clone look like the caster does right now: skin parts, the caster's id
@@ -471,17 +476,22 @@ namespace ShinobiArts
         public void Place()
         {
             if (Caster == null) return;
-            double yaw = Caster.Pos.Yaw;
-            double cos = Math.Cos(yaw), sin = Math.Sin(yaw);
-            // Rotate the local offset by the caster's facing.
-            double ox = LocalOffset.X * cos + LocalOffset.Z * sin;
-            double oz = -LocalOffset.X * sin + LocalOffset.Z * cos;
-            Pos.SetPos(Caster.Pos.X + ox, Caster.Pos.Y, Caster.Pos.Z + oz);
+            PlaceBeside(Caster, LocalOffset.X, LocalOffset.Z);
             Pos.Yaw = Caster.Pos.Yaw;
             Pos.HeadYaw = Caster.Pos.HeadYaw;
             // Not the pitch: for creature-style models it tilts the whole body (looking down tipped clones over).
             Pos.Pitch = 0;
             Pos.Roll = 0;
+        }
+
+        /// <summary>Sets the clone's position to its spot beside the caster, the offset turned with the caster's facing.</summary>
+        void PlaceBeside(Entity caster, double offX, double offZ)
+        {
+            double yaw = caster.Pos.Yaw;
+            double cos = Math.Cos(yaw), sin = Math.Sin(yaw);
+            double ox = offX * cos + offZ * sin;
+            double oz = -offX * sin + offZ * cos;
+            Pos.SetPos(caster.Pos.X + ox, caster.Pos.Y, caster.Pos.Z + oz);
         }
 
         Vec3d lastClientPos;
@@ -520,6 +530,13 @@ namespace ShinobiArts
             var caster = WatchedAttributes.GetBool(AnchoredAttr) ? null : CasterOnClient;
             if (caster != null)
             {
+                // Stand beside the caster as this screen draws them, every frame. Positions sent by the
+                // server arrive a few tenths of a second late, so clones started, stopped and turned after
+                // the caster did, most of all on the caster's own screen.
+                if (WatchedAttributes.HasAttribute(OffsetXAttr))
+                {
+                    PlaceBeside(caster, WatchedAttributes.GetDouble(OffsetXAttr), WatchedAttributes.GetDouble(OffsetZAttr));
+                }
                 MirrorTurn(caster);
                 if (MirrorAnimations(caster))
                 {

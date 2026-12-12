@@ -2,6 +2,10 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.89.3 (2026-12-12)
+
+- Clones (Bunshin no Jutsu) now move in step with you. Their spot came from the server, which arrives a few tenths of a second late, so they started, stopped and turned after you did. Each screen now places them beside you every frame.
+
 ## 0.89.1 (2026-12-12)
 
 - Clones (Bunshin no Jutsu) now play every animation exactly as you do, at the same moment. They used to start each animation from the beginning, walk at their own pace, and show some animations (among them parts of the ninja run) in a plain form without your blending, so they fell out of step with you and struck different poses.
