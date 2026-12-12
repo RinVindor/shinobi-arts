@@ -7,7 +7,7 @@ namespace ShinobiArts
     /// <summary>
     /// Wind looks for <see cref="JutsuFxSystem"/>, in the style of the anime: wind is see-through white air, drawn as
     /// curved blades, swirling rings, curling wisps and speed lines, with tan dust and leaves thrown up where it hits.
-    /// Kazegama flies as a spinning crescent blade, Reppūshō as a ball of swirling air pushing rings ahead of it,
+    /// Kazegama flies as a big crescent blade leaving a trail of fading blades, Reppūshō as a ball of swirling air pushing rings ahead of it,
     /// Fūton cones (Gufūran, Kamaitachi) send blades slicing through the cone, and Ichijin is a broad gust of rings,
     /// wisps and leaves. Everything here is lit like the world around it.
     /// </summary>
@@ -56,17 +56,28 @@ namespace ShinobiArts
             batch.LitSprite(JutsuFxSprite.Leaf, tmp, 0.09f + (i % 3) * 0.02f, LeafTints[i % LeafTints.Length], alpha, ageMs / 120f + i * 2.1f, 0);
         }
 
-        /// <summary>Fūton: Kazegama (Wind Scythe): a spinning crescent blade of air with fading echoes behind it.</summary>
+        /// <summary>
+        /// Fūton: Kazegama (Wind Scythe): a big crescent blade of air facing along its flight, so the caster and the
+        /// target both see its full shape, with a misty haze around it and a trail of fading blades left hanging along
+        /// its path for a moment after it passes (it flies very fast, so the trail is what you mostly see).
+        /// </summary>
         public sealed class BladeTrail : FxEffect
         {
-            const float KeepMs = 240f;
+            /// <summary>How long the path behind the blade stays visible.</summary>
+            const float KeepMs = 420f;
+            /// <summary>How long the trail lingers after the blade itself is gone.</summary>
+            const float LingerMs = 320f;
+            const double EchoSpacing = 0.45;
+            const float BladeSize = 1.05f;
 
             readonly Func<Vec3d> head;
             readonly FxTrail trail = new();
             readonly Vec3d dir;
-            readonly double tilt = Rand(-0.45f, 0.45f);
+            readonly double rock = Rand(-0.35f, 0.35f);
             readonly Vec3d sample = new();
             readonly Vec3d tail = new();
+            Vec3d lastDir;
+            float goneAt = -1f;
 
             public BladeTrail(Func<Vec3d> head, Vec3d flightDir)
             {
@@ -76,34 +87,53 @@ namespace ShinobiArts
 
             public override bool Render(FxBatch batch, float ageMs)
             {
-                Vec3d pos = head();
-                if (pos == null) return false;
-                trail.Push(pos, ageMs, KeepMs);
-                Vec3d d = trail.Direction() ?? dir;
-                if (d == null) return true;
-
-                // The blade rocks a little around its flight line as it cuts through the air.
-                Vec3d normal = BladeNormal(d, tilt + 0.15 * Math.Sin(ageMs / 70.0));
-                float pulse = 1f + 0.06f * MathF.Sin(ageMs / 35f);
-                batch.LitPlane(JutsuFxSprite.WindCrescent, pos, d, normal, 0.75f * pulse, AirTint, 0.9f, 25);
-                // Echoes left behind, smaller and fainter.
-                for (int k = 1; k <= 3; k++)
+                Vec3d pos = goneAt < 0 ? head() : null;
+                if (pos == null && goneAt < 0) goneAt = ageMs;
+                float linger = 1f;
+                if (goneAt >= 0)
                 {
-                    if (!trail.PointBack(k * 0.35, sample)) break;
-                    batch.LitPlane(JutsuFxSprite.WindCrescent, sample, d, normal, 0.75f - k * 0.12f, AirTint, 0.55f - k * 0.15f, 15);
+                    linger = 1f - (ageMs - goneAt) / LingerMs;
+                    if (linger <= 0f || trail.Head == null) return false;
                 }
-                // Speed lines streaming off the blade's tips.
-                double len = Math.Min(1.4, trail.Length);
+                else trail.Push(pos, ageMs, KeepMs);
+                Vec3d d = trail.Direction() ?? lastDir ?? dir;
+                if (d == null) return true;
+                lastDir = d;
+
+                // The blade faces along its flight, curve up, rocking a little as it cuts the air.
+                LightningFx.Perpendiculars(d, out Vec3d side, out Vec3d up);
+                double angle = rock + 0.12 * Math.Sin(ageMs / 60.0);
+                Vec3d top = up * Math.Cos(angle) + side * Math.Sin(angle);
+                if (pos != null)
+                {
+                    float pulse = 1f + 0.06f * MathF.Sin(ageMs / 35f);
+                    batch.LitPlane(JutsuFxSprite.WindCrescent, pos, top, d, BladeSize * pulse, AirTint, 1f, 30);
+                    batch.LitPlane(JutsuFxSprite.WindCrescent, pos, top, d, BladeSize * 0.7f * pulse, AirTint, 0.6f, 30);
+                    batch.LitSprite(JutsuFxSprite.Smoke, pos, 0.75f, AirTint, 0.3f, ageMs / 150f);
+                }
+
+                // Fading blades left hanging along the path: the newest are biggest and brightest.
+                double len = trail.Length;
+                int k = 0;
+                for (double back = pos != null ? EchoSpacing : 0; back < len; back += EchoSpacing, k++)
+                {
+                    if (!trail.PointBack(back, sample)) break;
+                    float f = 1f - (float)(back / Math.Max(len, EchoSpacing));
+                    batch.LitPlane(JutsuFxSprite.WindCrescent, sample, top, d, BladeSize * (0.6f + 0.35f * f), AirTint, 0.65f * f * linger, 20);
+                }
+
+                // Speed lines from the blade's tips back along the path, and a soft streak of disturbed air.
                 if (len > 0.2 && trail.PointBack(len, tail))
                 {
-                    Vec3d across = normal.Cross(d).Normalize();
+                    Vec3d front = pos ?? trail.Head;
+                    Vec3d across = top.Cross(d).Normalize();
                     for (int s = -1; s <= 1; s += 2)
                     {
-                        var a = pos + across * (0.55 * s) - d * 0.15;
-                        var b = tail + across * (0.4 * s);
-                        batch.LitStreak(JutsuFxSprite.HardStreak, a, b, 0.07f, AirTint, 0.5f, 15);
+                        var a = front + across * (0.85 * s) - top * 0.25;
+                        var b = tail + across * (0.6 * s) - top * 0.2;
+                        batch.LitStreak(JutsuFxSprite.HardStreak, a, b, 0.1f, AirTint, 0.6f * linger, 20);
                     }
-                    batch.LitStreak(JutsuFxSprite.SoftStreak, pos, tail, 0.35f, AirTint, 0.25f, 10);
+                    batch.LitStreak(JutsuFxSprite.SoftStreak, front + top * 0.3, tail + top * 0.3, 0.6f, AirTint, 0.3f * linger, 10);
                 }
                 return true;
             }

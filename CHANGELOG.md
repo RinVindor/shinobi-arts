@@ -2,6 +2,10 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.93.1 (2026-12-12)
+
+- **Kazegama is easier to see.** The wind blade is bigger and now faces along its flight, so the caster and the target see its full crescent instead of a thin edge. It leaves a trail of fading blades and speed lines hanging along its path for a moment after it passes.
+
 ## 0.93.0 (2026-12-12)
 
 Wind jutsu get their own look, in the style of the anime: see-through white air instead of pale blue squares, lit like the world around it.
