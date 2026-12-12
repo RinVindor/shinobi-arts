@@ -38,14 +38,5 @@ namespace ShinobiArts
             Glow = 0;
             Texture = FxTexture.Glow;
         }
-
-        /// <summary>Sets one colour for start, middle and end.</summary>
-        public FxParticle Colors(float r, float g, float b, float a)
-        {
-            Start.Set(r, g, b, a);
-            Middle.Set(r, g, b, a);
-            End.Set(r, g, b, 0);
-            return this;
-        }
     }
 }
