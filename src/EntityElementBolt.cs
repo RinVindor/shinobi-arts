@@ -40,7 +40,7 @@ namespace ShinobiArts
 
     /// <summary>
     /// An elemental bolt: an invisible entity drawn in its element's style, by the
-    /// effects renderer (JutsuFxSystem) for fire and lightning and with particles for the rest. The server moves it, checks hits and clashes with other bolts.
+    /// effects renderer (JutsuFxSystem) for fire, lightning and water and with particles for the rest. The server moves it, checks hits and clashes with other bolts.
     /// It never sets blocks on fire or changes the world.
     /// </summary>
     public class EntityElementBolt : Entity
@@ -67,7 +67,13 @@ namespace ShinobiArts
             set => WatchedAttributes.SetString("element", value);
         }
 
-        /// <summary>Watched attribute: how a fire or lightning bolt looks in flight (<see cref="BoltLook"/>).</summary>
+        /// <summary>Water bolts put out fires within this many blocks of where they land; shark bolts within <see cref="SharkDouseRadius"/>.</summary>
+        const float WaterDouseRadius = 1.5f, SharkDouseRadius = 2.5f;
+
+        /// <summary>True for water bolts (plain water and the shark jutsu), which douse fires and burning targets.</summary>
+        static bool IsWater(string element) => element == NatureSystem.Water || element == WaterFx.SharkLook;
+
+        /// <summary>Watched attribute: how a bolt looks in flight (<see cref="BoltLook"/>).</summary>
         public const string LookAttr = "saBoltLook";
 
         public BoltLook Look
@@ -231,7 +237,7 @@ namespace ShinobiArts
             target.ReceiveDamage(src, damage);
 
             if (tuning.Ignite) target.Ignite();
-            if (tuning.Extinguish) target.IsOnFire = false;
+            if (tuning.Extinguish || IsWater(element)) target.IsOnFire = false;
             if (tuning.SlowAmount > 0 && tuning.SlowSeconds > 0) Slow(world, target, tuning.SlowAmount, tuning.SlowSeconds);
         }
 
@@ -283,10 +289,11 @@ namespace ShinobiArts
 
             if (World.Api is ICoreServerAPI sapi && JutsuFxSystem.HasLook(Element)) JutsuFxSystem.SendImpact(sapi, Element, at, hitSomething);
             else BurstParticles(World, Element, at);
+            if (IsWater(Element)) WaterDouse.Around(World, at, Element == WaterFx.SharkLook ? SharkDouseRadius : WaterDouseRadius);
 
             string sound = Element switch
             {
-                NatureSystem.Water or "shark" => "sounds/environment/largesplash1",
+                NatureSystem.Water or WaterFx.SharkLook => "sounds/environment/largesplash1",
                 "ice" => "sounds/block/glass",
                 NatureSystem.Wind => "sounds/effect/swoosh",
                 _ => hitSomething ? "sounds/effect/smallexplosion" : "sounds/effect/extinguish1"
@@ -333,7 +340,7 @@ namespace ShinobiArts
         static (int, int) Colors(string element) => element switch
         {
             NatureSystem.Water => (ColorUtil.ToRgba(220, 80, 150, 255), ColorUtil.ToRgba(120, 200, 230, 255)),
-            "shark" => (ColorUtil.ToRgba(230, 70, 130, 255), ColorUtil.ToRgba(150, 210, 235, 255)),
+            WaterFx.SharkLook => (ColorUtil.ToRgba(230, 70, 130, 255), ColorUtil.ToRgba(150, 210, 235, 255)),
             "ice" => (ColorUtil.ToRgba(240, 255, 250, 235), ColorUtil.ToRgba(160, 245, 220, 190)),
             NatureSystem.Earth => (ColorUtil.ToRgba(255, 120, 95, 70), ColorUtil.ToRgba(110, 150, 130, 100)),
             NatureSystem.Wind => (ColorUtil.ToRgba(140, 210, 255, 220), ColorUtil.ToRgba(70, 240, 255, 245)),
@@ -344,7 +351,7 @@ namespace ShinobiArts
         void ClientTick()
         {
             Vec3d p = Pos.XYZ;
-            // Fire and lightning: the effects renderer draws the bolt; only a few embers or sparks stay particles.
+            // Fire, lightning and water: the effects renderer draws the bolt; fire and lightning keep a few embers or sparks as particles.
             if (JutsuFxSystem.HasLook(Element))
             {
                 var fx = fxSystem ??= World.Api.ModLoader.GetModSystem<JutsuFxSystem>();
@@ -352,14 +359,14 @@ namespace ShinobiArts
                 if (drawnByFx && fx.Active)
                 {
                     if (Element == NatureSystem.Lightning) LightningFx.FlightSparks(World, p);
-                    else FireFx.FlightEmbers(World, p);
+                    else if (Element == NatureSystem.Fire) FireFx.FlightEmbers(World, p);
                     return;
                 }
             }
             switch (Element)
             {
                 case NatureSystem.Water: DrawWater(p); break;
-                case "shark": DrawShark(p); break;
+                case WaterFx.SharkLook: DrawShark(p); break;
                 case "ice": DrawIce(p); break;
                 case NatureSystem.Earth: DrawEarth(p); break;
                 case NatureSystem.Wind: DrawWind(p); break;

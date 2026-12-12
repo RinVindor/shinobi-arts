@@ -1,7 +1,7 @@
 namespace ShinobiArts
 {
     /// <summary>
-    /// How a fire or lightning bolt looks in flight, chosen by the jutsu that fired it (ElementalJutsuDef.Look).
+    /// How a bolt looks in flight, chosen by the jutsu that fired it (ElementalJutsuDef.Look).
     /// Synced to clients as an int on the bolt entity, so keep the numbers stable.
     /// </summary>
     public enum BoltLook
@@ -13,6 +13,8 @@ namespace ShinobiArts
         /// <summary>A thin, fast ray (Hisen, Raikōsen).</summary>
         Ray = 2,
         /// <summary>A smaller fireball, one of a volley (Hōsenka).</summary>
-        Small = 3
+        Small = 3,
+        /// <summary>A thin needle of water, one of a volley (Hakisuitoge).</summary>
+        Needle = 4
     }
 }

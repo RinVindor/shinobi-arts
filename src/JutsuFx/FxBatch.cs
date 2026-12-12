@@ -11,7 +11,9 @@ namespace ShinobiArts
         /// <summary>Faces the camera but stays upright (flames).</summary>
         Upright,
         /// <summary>A quad stretched from A to B, turned around that line to face the camera.</summary>
-        Streak
+        Streak,
+        /// <summary>Lying flat (horizontal), turned around the vertical by Roll: pools and ripples on the ground.</summary>
+        Flat
     }
 
     /// <summary>One sprite to draw this frame. Positions are relative to the camera.</summary>
@@ -38,13 +40,14 @@ namespace ShinobiArts
         /// <summary>Turn around the vertical axis (radians), tilt of the spin plane (radians) and spin within it (radians).</summary>
         public float Yaw, Tilt, Spin;
         public float Scale;
-        public float R, G, B;
+        public float R, G, B, A;
         public int Glow;
     }
 
     /// <summary>
-    /// The sprites and models effects add each frame. Glowing sprites are drawn full bright with bloom; smoke is lit
-    /// like the world around it and drawn under the glowing ones. Models are drawn first, solid.
+    /// The sprites and models effects add each frame. Glowing sprites are drawn full bright with bloom; lit sprites
+    /// (smoke, water) take the light of the world around them and are drawn under the glowing ones. Models are drawn
+    /// first.
     /// </summary>
     public sealed class FxBatch
     {
@@ -52,7 +55,7 @@ namespace ShinobiArts
         public const int DefaultGlow = 200;
 
         internal readonly List<FxDraw> Glow = new();
-        internal readonly List<FxDraw> Smoke = new();
+        internal readonly List<FxDraw> Lit = new();
         internal readonly List<FxModelDraw> Models = new();
         Vec3d cam = new();
 
@@ -60,14 +63,14 @@ namespace ShinobiArts
         {
             cam = cameraPos;
             Glow.Clear();
-            Smoke.Clear();
+            Lit.Clear();
             Models.Clear();
         }
 
-        internal int Count => Glow.Count + Smoke.Count + Models.Count;
+        internal int Count => Glow.Count + Lit.Count + Models.Count;
 
         /// <summary>A model at <paramref name="at"/>, spinning flat in a plane turned to <paramref name="yaw"/> and tilted by <paramref name="tilt"/>.</summary>
-        public void Model(FxModel model, Vec3d at, float yaw, float tilt, float spin, float scale, Vec4f tint, int glow)
+        public void Model(FxModel model, Vec3d at, float yaw, float tilt, float spin, float scale, Vec4f tint, int glow, float alpha = 1f)
         {
             Models.Add(new FxModelDraw
             {
@@ -82,23 +85,40 @@ namespace ShinobiArts
                 R = tint.R,
                 G = tint.G,
                 B = tint.B,
+                A = GameMath.Clamp(alpha, 0f, 1f),
                 Glow = glow
             });
         }
 
         /// <summary>A camera-facing sprite. <paramref name="size"/> is half its width in blocks.</summary>
         public void Sprite(JutsuFxSprite sprite, Vec3d at, float size, Vec4f tint, float alpha, float roll = 0f, int glow = DefaultGlow)
-            => Add(sprite, FxShape.Billboard, at, at, size, roll, tint, alpha, glow);
+            => Add(sprite, FxShape.Billboard, at, at, size, roll, tint, alpha, glow, false);
+
+        /// <summary>A camera-facing sprite lit like the world (water, spray), with a little <paramref name="glow"/>.</summary>
+        public void LitSprite(JutsuFxSprite sprite, Vec3d at, float size, Vec4f tint, float alpha, float roll = 0f, int glow = 0)
+            => Add(sprite, FxShape.Billboard, at, at, size, roll, tint, alpha, glow, true);
+
+        /// <summary>An upright sprite lit like the world (splashes).</summary>
+        public void LitUpright(JutsuFxSprite sprite, Vec3d at, float size, Vec4f tint, float alpha, int glow = 0)
+            => Add(sprite, FxShape.Upright, at, at, size, 0f, tint, alpha, glow, true);
+
+        /// <summary>A stretched sprite lit like the world (jets and needles of water).</summary>
+        public void LitStreak(JutsuFxSprite sprite, Vec3d from, Vec3d to, float width, Vec4f tint, float alpha, int glow = 0)
+            => Add(sprite, FxShape.Streak, from, to, width * 0.5f, 0f, tint, alpha, glow, true);
+
+        /// <summary>A sprite lying flat on the ground (pools, ripples), lit like the world. <paramref name="size"/> is its radius.</summary>
+        public void Flat(JutsuFxSprite sprite, Vec3d at, float size, Vec4f tint, float alpha, float roll = 0f, int glow = 0)
+            => Add(sprite, FxShape.Flat, at, at, size, roll, tint, alpha, glow, true);
 
         /// <summary>A camera-facing sprite that stays upright, for flames.</summary>
         public void Upright(JutsuFxSprite sprite, Vec3d at, float size, Vec4f tint, float alpha, int glow = DefaultGlow)
-            => Add(sprite, FxShape.Upright, at, at, size, 0f, tint, alpha, glow);
+            => Add(sprite, FxShape.Upright, at, at, size, 0f, tint, alpha, glow, false);
 
         /// <summary>A sprite stretched from <paramref name="from"/> to <paramref name="to"/>, <paramref name="width"/> blocks wide.</summary>
         public void Streak(JutsuFxSprite sprite, Vec3d from, Vec3d to, float width, Vec4f tint, float alpha, int glow = DefaultGlow)
-            => Add(sprite, FxShape.Streak, from, to, width * 0.5f, 0f, tint, alpha, glow);
+            => Add(sprite, FxShape.Streak, from, to, width * 0.5f, 0f, tint, alpha, glow, false);
 
-        void Add(JutsuFxSprite sprite, FxShape shape, Vec3d a, Vec3d b, float size, float roll, Vec4f tint, float alpha, int glow)
+        void Add(JutsuFxSprite sprite, FxShape shape, Vec3d a, Vec3d b, float size, float roll, Vec4f tint, float alpha, int glow, bool lit)
         {
             if (alpha <= 0.01f || size <= 0.001f) return;
             var draw = new FxDraw
@@ -119,7 +139,7 @@ namespace ShinobiArts
                 A = tint.A * GameMath.Clamp(alpha, 0f, 1f),
                 Glow = sprite == JutsuFxSprite.Smoke ? 0 : glow
             };
-            if (sprite == JutsuFxSprite.Smoke) Smoke.Add(draw);
+            if (lit || sprite == JutsuFxSprite.Smoke) Lit.Add(draw);
             else Glow.Add(draw);
         }
     }

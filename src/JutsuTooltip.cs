@@ -188,7 +188,7 @@ namespace ShinobiArts
                     }
                 case HiddenMistJutsu.Code:
                     Add("Chakra", N(HiddenMistJutsu.Cost(cfg, e)) + " per cast");
-                    Add("Area", N(HiddenMistJutsu.Radius(cfg, e)) + " blocks around where you stand, " + N(HiddenMistJutsu.Height(cfg)) + " blocks high; it stays put");
+                    Add("Area", N(HiddenMistJutsu.Radius(cfg, e)) + " blocks around where you stand, " + N(HiddenMistJutsu.Height(cfg, e)) + " blocks high; it stays put");
                     Add("Effect", "Thick mist: anyone inside can barely see, and creatures inside lose their target and can't sense anything in it. You see further through your own mist; the Byakugan sees through it");
                     Add("Lasts", N(HiddenMistJutsu.Seconds(cfg, e)) + " seconds in calm air; wind breaks it up faster");
                     Add("Cooldown", N(HiddenMistJutsu.Cooldown(cfg, e)) + " s");

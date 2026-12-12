@@ -2,6 +2,25 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.91.1 (2026-12-12)
+
+- **Water puts out fire.** Water jutsu douse fires where they land, as rain does: grass and forest fires, campfires and firepits, forges (cooling a hot work item too) and lit torches, plus burning coal piles. Mizudama, Hakisuitoge and the shark jutsu douse around their impact (shark hits reach farther); Mizurappa douses along its whole cone. Every water hit also puts out a burning creature or player.
+- **More water left behind.** Water impacts leave a bigger pool plus smaller pools where the spray lands, and Mizurappa leaves pools across the whole cone. Pools now last about 4 seconds before fading out over 2.
+- **Hidden Mist grows with mastery.** Its radius gains 20% of the base per mastery tier (twice as wide at Master) and its height 15% per tier. Config `HiddenMistRadiusPerTier`, `HiddenMistHeightPerTier`. The tooltip shows the size for your tier.
+- **Shark facing.** The water shark no longer appears facing you and spins round: it faces its flight from the first frame.
+
+## 0.91.0 (2026-12-12)
+
+Water jutsu get their own look, in the style of the anime: see-through water with white foam and spray, lit like the world around it instead of glowing.
+
+- **Suiton: Mizudama** flies as a wobbling sphere of water shedding droplets.
+- **Suiton: Hakisuitoge** needles are thin glinting jets of water.
+- **Suiton: Suikōdan** (and the Hoshigaki clan's shark volley) is a shark made of water that sways as it swims and pushes a bow wave of foam.
+- **Impacts** throw up a crown of spray, droplets that arc out and fall, a burst of foam and a little mist, and leave a pool spreading on the ground that fades after a few seconds. Shark hits are bigger.
+- **Suiton: Mizurappa** pours out as jets of water that fill the cone and crash down into pools.
+- `.jutsufx water`, `shark`, `cone water`, `impact water` and `impact shark` show them without a target.
+- Handbook: fixed a cut-off sentence on the Beatdown cone and a misplaced heading on the natures page.
+
 ## 0.90.2 (2026-12-12)
 
 - Fire and lightning effects are now drawn after clouds, water and other see-through things, so clouds far behind a jutsu no longer paint over it.

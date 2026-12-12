@@ -132,6 +132,7 @@ namespace ShinobiArts
                 Nature = "water",
                 Rank = "C",
                 Kind = ElementalKind.Volley,
+                Look = BoltLook.Needle,
                 English = "Spitting Water Spines Technique",
                 Romaji = "Suiton: Hakisuitoge no Jutsu",
                 NeedsSeals = false,

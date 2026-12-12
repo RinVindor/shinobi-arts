@@ -16,7 +16,12 @@ namespace ShinobiArts
         Smoke = 7,
         SoftStreak = 8,
         HardStreak = 9,
-        Flare = 10
+        Flare = 10,
+        Water = 11,
+        Foam = 12,
+        Splash = 13,
+        Pool = 14,
+        WaterSheet = 15
     }
 
     /// <summary>Helpers for the sprite cells.</summary>
