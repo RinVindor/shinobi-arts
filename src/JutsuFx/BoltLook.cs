@@ -15,6 +15,8 @@ namespace ShinobiArts
         /// <summary>A smaller fireball, one of a volley (Hōsenka).</summary>
         Small = 3,
         /// <summary>A thin needle of water, one of a volley (Hakisuitoge).</summary>
-        Needle = 4
+        Needle = 4,
+        /// <summary>A curved blade of wind (Kazegama).</summary>
+        Blade = 5
     }
 }

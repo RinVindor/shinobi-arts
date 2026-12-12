@@ -164,6 +164,7 @@ namespace ShinobiArts
             {
                 Code = "kazegama",
                 Band = RangeBand.Close,
+                Look = BoltLook.Blade,
                 MaxRange = 6f,
                 Nature = "wind",
                 Rank = "D",

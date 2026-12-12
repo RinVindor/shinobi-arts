@@ -58,7 +58,7 @@ namespace ShinobiArts
 
         /// <summary>True for the natures (and bolt looks) this renderer draws; the others still use particles.</summary>
         public static bool HasLook(string element) => element == NatureSystem.Fire || element == NatureSystem.Lightning
-            || element == NatureSystem.Water || element == WaterFx.SharkLook;
+            || element == NatureSystem.Water || element == WaterFx.SharkLook || element == NatureSystem.Wind;
 
         /// <summary>Client: the renderer is working and not switched off with .jutsufx particles.</summary>
         public bool Active => capi != null && !failed && !forceParticles;
@@ -159,6 +159,7 @@ namespace ShinobiArts
         static FxEffect TrailFor(string element, BoltLook look, Func<Vec3d> head, Vec3d flightDir)
         {
             if (element == WaterFx.SharkLook) return new WaterFx.SharkTrail(head, flightDir);
+            if (element == NatureSystem.Wind) return look == BoltLook.Blade ? new WindFx.BladeTrail(head, flightDir) : new WindFx.GaleTrail(head, flightDir);
             if (element == NatureSystem.Water) return look == BoltLook.Needle ? new WaterFx.NeedleTrail(head) : new WaterFx.BoltTrail(head);
             if (element == NatureSystem.Lightning)
             {
@@ -200,6 +201,19 @@ namespace ShinobiArts
                 return;
             }
             bool lightning = p.Element == NatureSystem.Lightning;
+            if (p.Element == NatureSystem.Wind)
+            {
+                if (p.Kind == JutsuFxKind.Impact)
+                {
+                    Add(new WindFx.Impact(capi.World, from));
+                    Shake(from, 0.05f);
+                }
+                else if (p.Kind == JutsuFxKind.Cone)
+                {
+                    Add(new WindFx.Cone(capi.World, from, to, p.Size, p.Code));
+                }
+                return;
+            }
             if (p.Element == NatureSystem.Water || p.Element == WaterFx.SharkLook)
             {
                 bool shark = p.Element == WaterFx.SharkLook;
@@ -273,6 +287,7 @@ namespace ShinobiArts
                 case JutsuFxKind.Cone:
                     var variant = ElementalBeatdown.Get(p.Code);
                     if (variant != null) ElementalBeatdownSystem.ConeParticles(capi.World, variant, from, to, p.Size);
+                    else if (p.Element == NatureSystem.Wind) WindFx.FallbackFan(capi.World, from, to, p.Size);
                     break;
             }
         }
@@ -462,6 +477,27 @@ namespace ShinobiArts
                         uz = dz;
                         break;
                     }
+                case FxShape.Plane:
+                    {
+                        // Up = forward with its part along the normal removed; right = up x normal.
+                        float fx = d.Bx - d.Ax, fy = d.By - d.Ay, fz = d.Bz - d.Az;
+                        float along = fx * d.Nx + fy * d.Ny + fz * d.Nz;
+                        fx -= along * d.Nx;
+                        fy -= along * d.Ny;
+                        fz -= along * d.Nz;
+                        float flen = MathF.Sqrt(fx * fx + fy * fy + fz * fz);
+                        if (flen < 1e-5f) return false;
+                        fx /= flen;
+                        fy /= flen;
+                        fz /= flen;
+                        rx = (fy * d.Nz - fz * d.Ny) * d.Size;
+                        ry = (fz * d.Nx - fx * d.Nz) * d.Size;
+                        rz = (fx * d.Ny - fy * d.Nx) * d.Size;
+                        ux = fx * d.Size;
+                        uy = fy * d.Size;
+                        uz = fz * d.Size;
+                        break;
+                    }
                 case FxShape.Flat:
                     {
                         float cos = MathF.Cos(d.Roll) * d.Size, sin = MathF.Sin(d.Roll) * d.Size;
@@ -554,7 +590,7 @@ namespace ShinobiArts
         void RegisterCommand(ICoreClientAPI api)
         {
             api.ChatCommands.Create(CommandName)
-                .WithDescription("Shinobi Arts test: .jutsufx fire | lightning | water | shark (a bolt flies 12 blocks ahead) | jutsu <kaenshuriken|hisen|housenka|raishuriken|raikousen|mizudama|hakisuitoge> | chain | cone fire|lightning|water | impact fire|lightning|water|shark | particles (switch the effects off/on to compare) | status.")
+                .WithDescription("Shinobi Arts test: .jutsufx fire | lightning | water | shark | wind (a bolt flies 12 blocks ahead) | jutsu <kaenshuriken|hisen|housenka|raishuriken|raikousen|mizudama|hakisuitoge|kazegama|reppushou> | chain | cone fire|lightning|water|wind | kamaitachi | ichijin | impact fire|lightning|water|shark|wind | particles (switch the effects off/on to compare) | status.")
                 .WithArgs(api.ChatCommands.Parsers.OptionalWord("effect"), api.ChatCommands.Parsers.OptionalWord("element"))
                 .HandleWith(args =>
                 {
@@ -564,6 +600,7 @@ namespace ShinobiArts
                         NatureSystem.Lightning => NatureSystem.Lightning,
                         NatureSystem.Water => NatureSystem.Water,
                         WaterFx.SharkLook => WaterFx.SharkLook,
+                        NatureSystem.Wind => NatureSystem.Wind,
                         _ => NatureSystem.Fire
                     };
                     var me = capi.World.Player?.Entity;
@@ -581,11 +618,16 @@ namespace ShinobiArts
                         case NatureSystem.Lightning:
                         case NatureSystem.Water:
                         case WaterFx.SharkLook:
+                        case NatureSystem.Wind:
                             return TestBolt(what, BoltLook.Plain, eye, dir);
+                        case WindFx.GustCode:
+                        case WindFx.SickleCode:
+                            OnPacket(new JutsuFxPacket { Kind = JutsuFxKind.Cone, Element = NatureSystem.Wind, Code = what, FromX = eye.X + dir.X * 0.6, FromY = eye.Y + dir.Y * 0.6 - 0.3, FromZ = eye.Z + dir.Z * 0.6, ToX = eye.X + dir.X * 10, ToY = eye.Y + dir.Y * 10 - 0.3, ToZ = eye.Z + dir.Z * 10, Size = what == WindFx.GustCode ? 18f : 35f });
+                            return TextCommandResult.Success("Wind cone (" + what + ").");
                         case "jutsu":
                             string code = args.ArgCount > 1 ? (args[1] as string)?.ToLowerInvariant() : null;
                             var def = code == null ? null : ElementalJutsu.Get(code);
-                            if (def == null || !HasLook(def.Nature)) return TextCommandResult.Error("Give a fire, lightning or water jutsu code: kaenshuriken, hisen, housenka, raishuriken, raikousen, mizudama, hakisuitoge.");
+                            if (def == null || !HasLook(def.Nature)) return TextCommandResult.Error("Give a fire, lightning, water or wind jutsu code: kaenshuriken, hisen, housenka, raishuriken, raikousen, mizudama, hakisuitoge, kazegama, reppushou.");
                             if (def.Kind == ElementalKind.Ray)
                             {
                                 Vec3d rayEnd = eye + dir * 12;
@@ -605,7 +647,7 @@ namespace ShinobiArts
                             OnPacket(new JutsuFxPacket { Kind = JutsuFxKind.Impact, Element = element, FromX = at.X, FromY = at.Y, FromZ = at.Z, HitSomething = true });
                             return TextCommandResult.Success("Impact (" + element + ").");
                         default:
-                            return TextCommandResult.Error("Unknown effect. Try: fire, lightning, water, shark, chain, cone fire|lightning|water, impact fire|lightning|water|shark, particles, status.");
+                            return TextCommandResult.Error("Unknown effect. Try: fire, lightning, water, shark, wind, chain, cone fire|lightning|water|wind, kamaitachi, ichijin, impact fire|lightning|water|shark|wind, particles, status.");
                     }
                 });
         }

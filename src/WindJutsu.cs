@@ -322,10 +322,11 @@ namespace ShinobiArts
                 }
             }
 
-            // The blast itself: wind streaks fanning out, and a whoosh.
+            // The blast itself: blades of wind slicing out (drawn by the effects renderer on each client), and a whoosh.
             var eye = e.Pos.XYZ.Add(e.LocalEyePos);
             sapi.World.PlaySoundAt(new AssetLocation("game", "sounds/effect/swoosh"), eye.X, eye.Y, eye.Z, null, true, 32, 1f);
-            SpawnFan(feet.AddCopy(0, 0.6, 0), flat, range, Math.Acos(cosHalf), 1f);
+            var fanFrom = feet.AddCopy(0, 0.6, 0);
+            JutsuFxSystem.SendCone(sapi, NatureSystem.Wind, WindJutsu.Kamaitachi, fanFrom, fanFrom + flat * range, (float)(Math.Acos(cosHalf) * GameMath.RAD2DEG));
 
             // Cut plants outward, a band every 50 ms.
             int delay = 0;
@@ -519,7 +520,8 @@ namespace ShinobiArts
             double cosHalf = Math.Cos(halfAngle);
 
             sapi.World.PlaySoundAt(new AssetLocation("game", "sounds/effect/swoosh"), eye.X, eye.Y, eye.Z, null, true, 32, 1.2f);
-            SpawnFan(eye.AddCopy(aim.X * 0.6, -0.3, aim.Z * 0.6), aim, range, halfAngle * 0.6, 0.7f);
+            var gustFrom = eye.AddCopy(aim.X * 0.6, -0.3, aim.Z * 0.6);
+            JutsuFxSystem.SendCone(sapi, NatureSystem.Wind, WindJutsu.Ichijin, gustFrom, gustFrom + aim * range, (float)(halfAngle * 0.6 * GameMath.RAD2DEG));
 
             // Boats: the one whose sails the aim passes closest to (a big ship's hull reaches wide).
             Entity best = null;
@@ -738,31 +740,6 @@ namespace ShinobiArts
             if (__originalMethod?.DeclaringType != ClassInfo(__instance.GetType()).mostDerived) return; // base call from an override: only once
             if (Anchored(__instance)) return;
             __result.X += __0 * drive;
-        }
-
-        // ---- Visuals ----
-
-        void SpawnFan(Vec3d from, Vec3d dir, float range, double halfAngle, float strength)
-        {
-            var flat = new Vec3d(dir.X, 0, dir.Z);
-            if (flat.Length() < 0.05) flat = new Vec3d(1, 0, 0);
-            flat.Normalize();
-            int rays = 7;
-            for (int i = 0; i < rays; i++)
-            {
-                double a = -halfAngle + 2 * halfAngle * i / (rays - 1);
-                double cos = Math.Cos(a), sin = Math.Sin(a);
-                var d = new Vec3d(flat.X * cos - flat.Z * sin, dir.Y, flat.X * sin + flat.Z * cos).Normalize();
-                float v = 10f + range * 0.4f;
-                sapi.World.SpawnParticles(new SimpleParticleProperties((int)(10 * strength), (int)(16 * strength), ColorUtil.ToRgba(100, 235, 245, 250),
-                    from.AddCopy(-0.2, -0.2, -0.2), from.AddCopy(0.2, 0.4, 0.2),
-                    new Vec3f((float)d.X * v * 0.8f, (float)d.Y * v * 0.8f, (float)d.Z * v * 0.8f), new Vec3f((float)d.X * v, (float)d.Y * v + 0.2f, (float)d.Z * v),
-                    range / v * 0.9f, 0f, 0.3f, 0.8f, EnumParticleModel.Quad)
-                {
-                    WindAffected = false,
-                    OpacityEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEAR, -80f)
-                });
-            }
         }
     }
 }

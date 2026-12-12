@@ -2,6 +2,18 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.93.0 (2026-12-12)
+
+Wind jutsu get their own look, in the style of the anime: see-through white air instead of pale blue squares, lit like the world around it.
+
+- **Fūton: Kazegama** flies as a spinning crescent blade of wind with fading echoes and speed lines.
+- **Fūton: Reppūshō** is a ball of swirling air pushing rings of wind along its path.
+- **Wind hits** burst out in a ring of air with two crossing slashes, throwing tan dust along the ground and leaves tumbling away.
+- **Fūton: Gufūran** sends crescent blades slicing out through the cone inside spinning rings of air, with speed lines, dust and leaves.
+- **Fūton: Kamaitachi** sweeps low, level blades of wind across the ground.
+- **Fūton: Ichijin** is a broad gust of swirling rings, curls of air and leaves.
+- Test them with `.jutsufx wind`, `.jutsufx jutsu kazegama`, `.jutsufx cone wind`, `.jutsufx kamaitachi`, `.jutsufx ichijin` and `.jutsufx impact wind`.
+
 ## 0.92.1 (2026-12-12)
 
 - **`/shinobi firejutsu on|off`** (admin) switches whether fire jutsu set blocks alight, in game, and saves it to the config file. With no argument it shows the current setting.

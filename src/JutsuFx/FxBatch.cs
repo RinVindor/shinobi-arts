@@ -13,7 +13,12 @@ namespace ShinobiArts
         /// <summary>A quad stretched from A to B, turned around that line to face the camera.</summary>
         Streak,
         /// <summary>Lying flat (horizontal), turned around the vertical by Roll: pools and ripples on the ground.</summary>
-        Flat
+        Flat,
+        /// <summary>
+        /// In its own plane at A, facing along the normal N, with the top of the sprite pointing from A towards B:
+        /// wind blades and swirl rings turned any way in the world.
+        /// </summary>
+        Plane
     }
 
     /// <summary>One sprite to draw this frame. Positions are relative to the camera.</summary>
@@ -23,6 +28,8 @@ namespace ShinobiArts
         public FxShape Shape;
         public float Ax, Ay, Az;
         public float Bx, By, Bz;
+        /// <summary>Plane only: unit normal of the sprite's plane.</summary>
+        public float Nx, Ny, Nz;
         /// <summary>Half size for sprites, half width for streaks.</summary>
         public float Size;
         public float Roll;
@@ -109,6 +116,35 @@ namespace ShinobiArts
         /// <summary>A sprite lying flat on the ground (pools, ripples), lit like the world. <paramref name="size"/> is its radius.</summary>
         public void Flat(JutsuFxSprite sprite, Vec3d at, float size, Vec4f tint, float alpha, float roll = 0f, int glow = 0)
             => Add(sprite, FxShape.Flat, at, at, size, roll, tint, alpha, glow, true);
+
+        /// <summary>
+        /// A sprite lying in the plane through <paramref name="at"/> with unit normal <paramref name="normal"/>, its top
+        /// pointing along <paramref name="forward"/> (moved into the plane), lit like the world. <paramref name="size"/> is half its width.
+        /// </summary>
+        public void LitPlane(JutsuFxSprite sprite, Vec3d at, Vec3d forward, Vec3d normal, float size, Vec4f tint, float alpha, int glow = 0)
+        {
+            if (alpha <= 0.01f || size <= 0.001f) return;
+            Lit.Add(new FxDraw
+            {
+                Sprite = sprite,
+                Shape = FxShape.Plane,
+                Ax = (float)(at.X - cam.X),
+                Ay = (float)(at.Y - cam.Y),
+                Az = (float)(at.Z - cam.Z),
+                Bx = (float)(at.X + forward.X - cam.X),
+                By = (float)(at.Y + forward.Y - cam.Y),
+                Bz = (float)(at.Z + forward.Z - cam.Z),
+                Nx = (float)normal.X,
+                Ny = (float)normal.Y,
+                Nz = (float)normal.Z,
+                Size = size,
+                R = tint.R,
+                G = tint.G,
+                B = tint.B,
+                A = tint.A * GameMath.Clamp(alpha, 0f, 1f),
+                Glow = glow
+            });
+        }
 
         /// <summary>A camera-facing sprite that stays upright, for flames.</summary>
         public void Upright(JutsuFxSprite sprite, Vec3d at, float size, Vec4f tint, float alpha, int glow = DefaultGlow)
