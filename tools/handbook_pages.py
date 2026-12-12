@@ -133,6 +133,7 @@ PAGES = [
      "<strong>Toggles</strong><br>"
      "Some jutsu stay on (Chakra Running, Water Walking, Byakugan). Press the key again to turn them off. They only drain chakra while in use.<br><br>"
      "<strong>Water Walking</strong> lets you stand, walk and run on water (hold Sneak to sink in). Your steps still disturb the surface: each step leaves a ripple and a little splash, sprinting kicks up more, and landing a jump makes a big splash. The better your mastery, the lighter your step and the smaller the ripples. Other players see your ripples too. Each part (rings, splashes, sound, the faint ripple while standing still) can be switched off in ModConfig/shinobiarts.json (WaterRipple...).<br><br>"
+     "<strong>Clone</strong> (Bunshin no Jutsu) makes copies of you that stand beside you and follow you. To everyone watching they are you: they wear your clothes, hold what you hold, have your eyes (Sharingan or Byakugan if it was on) and move exactly as you do, at the same moment: walking, running, jumping, swinging, aiming and weaving seals, turning their body and head and looking up or down as you do. They carry your name tag too, with the same rules as yours (hidden while you sneak), and pointing at one shows your name. When you cast it you may swap places with one of them. Any hit makes a clone vanish in smoke.<br><br>"
      "<i>Taijutsu never uses hand seals.</i>"),
 
     ("04", "window", "Shinobi Arts: Jutsu bar and Ninja Arts window",
