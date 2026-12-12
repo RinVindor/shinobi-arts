@@ -25,7 +25,9 @@ namespace ShinobiArts
         WindCrescent = 16,
         WindRing = 17,
         WindWisp = 18,
-        Leaf = 19
+        Leaf = 19,
+        Crack = 20,
+        Clod = 21
     }
 
     /// <summary>Helpers for the sprite cells.</summary>

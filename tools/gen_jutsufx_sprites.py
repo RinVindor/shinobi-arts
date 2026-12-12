@@ -25,6 +25,8 @@ The sheet is 8 x 8 cells of 64 px (cells past the last sprite are empty). The ce
     17   wind ring (broken swirling strokes around the centre, for gusts, tornado rings and blasts)
     18   wind wisp (one curling stroke of air with a tapering tail)
     19   leaf (white with a darker midrib; tinted green or brown in game)
+    20   ground cracks (seen from above: jagged cracks running out from a broken centre; tinted dark in game)
+    21   clod (a lumpy, solid clump of earth with shading; tinted soil or mud colour in game)
 
 White sprites are tinted per element in game. Water sprites (11-15) are drawn lit like the world, not full bright.
 """
@@ -283,11 +285,50 @@ def leaf():
     return rgba(shade, shade, shade, a)
 
 
+def crack():
+    x, y = grid()
+    r = np.sqrt(x * x + y * y)
+    theta = np.arctan2(y, x)
+    rng = np.random.default_rng(907)
+    a = np.zeros_like(r)
+    # Main cracks: jagged lines out from the centre, forking once.
+    for k in range(7):
+        base = k * 2 * math.pi / 7 + rng.uniform(-0.3, 0.3)
+        length = rng.uniform(0.6, 0.95)
+        jag = value_noise(911 + k, 6) - 0.5
+        ang = base + jag * 0.5 * r
+        d = np.abs(((theta - ang + math.pi) % (2 * math.pi)) - math.pi) * r
+        width = 0.035 * (1 - r / length) + 0.006
+        a = np.maximum(a, (1 - smoothstep(width * 0.5, width, d)) * (r < length))
+        fork = base + rng.choice([-1, 1]) * 0.45
+        start = length * 0.45
+        dfork = np.abs(((theta - fork - jag * 0.3 + math.pi) % (2 * math.pi)) - math.pi) * r
+        wf = 0.02 * (1 - (r - start) / (length * 0.6 + 1e-3)) + 0.005
+        a = np.maximum(a, (1 - smoothstep(wf * 0.5, wf, dfork)) * (r > start) * (r < start + length * 0.5))
+    # Broken centre: a darker crater with a rough edge.
+    crater = 1 - smoothstep(0.12, 0.2 + (value_noise(977, 5) - 0.5) * 0.08, r)
+    a = np.clip(np.maximum(a, crater * 0.9), 0, 1)
+    return white(a)
+
+
+def clod():
+    x, y = grid()
+    r = np.sqrt(x * x + y * y)
+    noise = value_noise(1013, 5)
+    edge = 0.62 + (noise - 0.5) * 0.35
+    body = 1 - smoothstep(edge - 0.06, edge, r)
+    # Lit from the top left, with grainy bumps.
+    light = np.clip(0.65 + 0.35 * (-x * 0.5 + y * 0.6) / 0.8, 0.35, 1)
+    grain = 0.85 + 0.15 * value_noise(1031, 14)
+    shade = np.clip(light * grain, 0, 1)
+    return rgba(shade, shade, shade, body)
+
+
 def main():
     cells = [flame(0), flame(1), flame(2), flame(3), orb(), spark(), ring(), smoke(),
              streak(0.22, 0.6, 0.35), streak(0.07, 0.28, 0.45), flare(),
              water_blob(), foam(), splash(), pool(), water_sheet(),
-             wind_crescent(), wind_ring(), wind_wisp(), leaf()]
+             wind_crescent(), wind_ring(), wind_wisp(), leaf(), crack(), clod()]
     sheet = np.zeros((CELL * GRID, CELL * GRID, 4))
     for i, cell in enumerate(cells):
         # Give fully transparent pixels the sprite's edge colour (orange for flames, white for the rest)

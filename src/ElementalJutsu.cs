@@ -676,15 +676,19 @@ namespace ShinobiArts
                 (e.Player as IServerPlayer)?.SendIngameError("shinobiarts-noground", "There's no ground there to split.");
                 return;
             }
-            sapi.World.BlockAccessor.GetBlock(new BlockPos((int)Math.Floor(target.X), (int)Math.Floor(target.Y - 0.3), (int)Math.Floor(target.Z), e.Pos.Dimension));
-            int color = ColorUtil.ToRgba(255, 110, 95, 70);
             float radius = stats.Radius;
-            // Earth chunks thrown up, then a slower cloud of dust.
-            sapi.World.SpawnParticles(new SimpleParticleProperties(60f, 80f, color, target.AddCopy((0f - radius) * 0.7, 0.0, (0f - radius) * 0.7), target.AddCopy(radius * 0.7, 0.2, radius * 0.7), new Vec3f(-1.5f, 5f, -1.5f), new Vec3f(1.5f, 9f, 1.5f), 1.5f, 1.2f, 0.4f, 1.2f));
-            sapi.World.SpawnParticles(new SimpleParticleProperties(20f, 30f, ColorUtil.ToRgba(120, 150, 130, 100), target.AddCopy(0f - radius, 0f, 0f - radius), target.AddCopy(radius, 0.5, radius), new Vec3f(-0.6f, 0.4f, -0.6f), new Vec3f(0.6f, 1.6f, 0.6f), 2f, -0.02f, 0.8f, 1.6f, EnumParticleModel.Quad)
+            // Slabs of ground heaving up, rocks, dust and a crack: drawn by each client's effects renderer
+            // (or the old particles where it is off).
+            JutsuFxSystem.Send(sapi, new JutsuFxPacket
             {
-                SizeEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEAR, 1f),
-                OpacityEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEAR, -60f)
+                Kind = JutsuFxKind.Impact,
+                Element = NatureSystem.Earth,
+                Code = EarthFx.EruptionCode,
+                FromX = target.X,
+                FromY = target.Y,
+                FromZ = target.Z,
+                Size = radius,
+                HitSomething = true
             });
             sapi.World.PlaySoundAt(new AssetLocation("game", "sounds/effect/rockslide"), target.X, target.Y, target.Z);
             bool hitAny = false;

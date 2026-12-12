@@ -350,9 +350,15 @@ namespace ShinobiArts
             readonly Vec3d[] points = new Vec3d[Samples];
             readonly float[] widths = new float[Samples];
             readonly Vec3d tmp = new();
+            readonly Vec4f streamTint, sprayTint, foamTint, poolTint;
 
-            public Cone(IWorldAccessor world, Vec3d start, Vec3d farCentre, float halfAngleDeg)
+            /// <param name="palette">Optional tints (stream, spray, foam, pool) for other liquids, such as Doton's mud; water by default.</param>
+            public Cone(IWorldAccessor world, Vec3d start, Vec3d farCentre, float halfAngleDeg, Vec4f[] palette = null)
             {
+                streamTint = palette?[0] ?? WaterTint;
+                sprayTint = palette?[1] ?? SprayTint;
+                foamTint = palette?[2] ?? FoamTint;
+                poolTint = palette?[3] ?? PoolTint;
                 this.start = start.Clone();
                 Vec3d axis = farCentre - start;
                 length = axis.Length();
@@ -389,7 +395,7 @@ namespace ShinobiArts
             {
                 if (ageMs > LifeMs) return false;
                 float spit = 1f - GameMath.Clamp(ageMs / (EmitMs + 100f), 0f, 1f);
-                batch.LitSprite(JutsuFxSprite.Water, start, 0.35f, SprayTint, 0.7f * spit, ageMs * 0.01f, 30);
+                batch.LitSprite(JutsuFxSprite.Water, start, 0.35f, sprayTint, 0.7f * spit, ageMs * 0.01f, 30);
 
                 for (int i = 0; i < Streams; i++)
                 {
@@ -415,16 +421,16 @@ namespace ShinobiArts
                         Vec3d a = points[k - 1], b = points[k];
                         tmp.Set(b.X + (b.X - a.X) * 0.35, b.Y + (b.Y - a.Y) * 0.35, b.Z + (b.Z - a.Z) * 0.35);
                         float w = (widths[k - 1] + widths[k]) * 0.5f;
-                        batch.LitStreak(JutsuFxSprite.WaterSheet, tmp, a, w, WaterTint, alpha, 20);
+                        batch.LitStreak(JutsuFxSprite.WaterSheet, tmp, a, w, streamTint, alpha, 20);
                         // A bright core down the middle reads as a solid round jet from any side.
-                        batch.LitStreak(JutsuFxSprite.WaterSheet, tmp, a, w * 0.45f, SprayTint, alpha * 0.6f, 25);
+                        batch.LitStreak(JutsuFxSprite.WaterSheet, tmp, a, w * 0.45f, sprayTint, alpha * 0.6f, 25);
                         // Droplets peeling off the outside of the stream.
                         if (((i + k) & 1) == 0)
                         {
                             double flick = Math.Sin(i * 3.1 + k * 1.7 + ageMs * 0.02) * w * 0.7;
                             double lift = Math.Cos(i * 2.3 + k * 2.9 + ageMs * 0.017) * w * 0.5;
                             tmp.Set(b.X + flick, b.Y + lift, b.Z - flick);
-                            batch.LitSprite(JutsuFxSprite.Water, tmp, 0.07f + w * 0.12f, SprayTint, alpha, k, 25);
+                            batch.LitSprite(JutsuFxSprite.Water, tmp, 0.07f + w * 0.12f, sprayTint, alpha, k, 25);
                         }
                     }
                     // The front of the stream hits the far end: spray and a splash.
@@ -432,11 +438,11 @@ namespace ShinobiArts
                     {
                         Vec3d tip = points[Samples - 1];
                         float splashT = GameMath.Clamp((local - TravelMs * 0.85f) / 300f, 0f, 1f);
-                        batch.LitSprite(JutsuFxSprite.Foam, tip, widths[Samples - 1] * 0.8f, FoamTint, 0.6f * (1f - splashT), i * 1.3f, 20);
+                        batch.LitSprite(JutsuFxSprite.Foam, tip, widths[Samples - 1] * 0.8f, foamTint, 0.6f * (1f - splashT), i * 1.3f, 20);
                         if ((i & 1) == 0)
                         {
                             tmp.Set(tip.X, tip.Y - 0.2, tip.Z);
-                            batch.LitUpright(JutsuFxSprite.Splash, tmp, widths[Samples - 1] * 1.1f, SprayTint, 0.8f * (1f - splashT), 15);
+                            batch.LitUpright(JutsuFxSprite.Splash, tmp, widths[Samples - 1] * 1.1f, sprayTint, 0.8f * (1f - splashT), 15);
                         }
                     }
                 }
@@ -449,7 +455,7 @@ namespace ShinobiArts
                     float grow = GameMath.Clamp(local / 450f, 0f, 1f);
                     grow = 1f - (1f - grow) * (1f - grow);
                     float fade = GameMath.Clamp((LifeMs - ageMs) / PoolFadeMs, 0f, 1f);
-                    batch.Flat(JutsuFxSprite.Pool, poolAt[i], poolSize[i] * (0.3f + 0.7f * grow), PoolTint, 0.95f * fade, i * 1.9f, 4);
+                    batch.Flat(JutsuFxSprite.Pool, poolAt[i], poolSize[i] * (0.3f + 0.7f * grow), poolTint, 0.95f * fade, i * 1.9f, 4);
                 }
                 return true;
             }

@@ -42,6 +42,8 @@ namespace ShinobiArts
     public struct FxModelDraw
     {
         public FxModel Model;
+        /// <summary>When above 0, draw this block (a small chunk of it, centred) instead of <see cref="Model"/>.</summary>
+        public int BlockId;
         /// <summary>Position relative to the camera.</summary>
         public float X, Y, Z;
         /// <summary>Turn around the vertical axis (radians), tilt of the spin plane (radians) and spin within it (radians).</summary>
@@ -94,6 +96,30 @@ namespace ShinobiArts
                 B = tint.B,
                 A = GameMath.Clamp(alpha, 0f, 1f),
                 Glow = glow
+            });
+        }
+
+        /// <summary>
+        /// A block drawn as a tumbling chunk (rocks and clods of earth): the block <paramref name="blockId"/>, centred on
+        /// <paramref name="at"/>, turned by yaw, tilt and spin and shrunk to <paramref name="scale"/> blocks across.
+        /// </summary>
+        public void Chunk(int blockId, Vec3d at, float yaw, float tilt, float spin, float scale, Vec4f tint, float alpha = 1f)
+        {
+            if (blockId <= 0 || scale <= 0.001f || alpha <= 0.01f) return;
+            Models.Add(new FxModelDraw
+            {
+                BlockId = blockId,
+                X = (float)(at.X - cam.X),
+                Y = (float)(at.Y - cam.Y),
+                Z = (float)(at.Z - cam.Z),
+                Yaw = yaw,
+                Tilt = tilt,
+                Spin = spin,
+                Scale = scale,
+                R = tint.R,
+                G = tint.G,
+                B = tint.B,
+                A = GameMath.Clamp(alpha, 0f, 1f)
             });
         }
 

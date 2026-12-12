@@ -2,6 +2,14 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.95.0 (2026-12-12)
+
+- **Earth jutsu look like real rock and earth.** Earth effects now throw small chunks of the actual ground they hit (soil, sand, gravel or stone; granite where there is none), lit like the world, with thick tan dust, clods of dirt and dark cracks left in the ground.
+- Earth bolts fly as a tumbling boulder trailing dust and shedding clods, and burst into rocks that bounce once and settle, with a dust cloud rolling out along the ground and a crack where they struck.
+- Doton: Doryū Heki (Earth Split) heaves slabs of ground up in a ring that runs outward from the middle, holds them for a couple of seconds and sinks them back, while rocks shoot up and rain down and a wall of dust rolls out.
+- Doton: Doronami (Mud Wave) pours out a heavy wave of brown mud, leaving muddy pools, with lumps of earth and clods carried out in it.
+- Test the looks with `.jutsufx earth`, `.jutsufx douheki`, `.jutsufx cone earth` and `.jutsufx impact earth`. Water and smoke no longer turn full bright while a shuriken or Shark Bomb model is in the air.
+
 ## 0.94.1 (2026-12-12)
 
 - **Denser tornado.** Dai Tatsumaki's funnel has more than twice as many spinning rings, drawn more solid, a dusty haze through its body (dustier near the ground) and more curls and speed lines spiralling up it.
