@@ -419,8 +419,30 @@ namespace ShinobiArts
                 switch (j.Kind)
                 {
                     case ElementalKind.Projectile:
-                        DescribeProjectile(lines, AbilitySystem.BuildBoltStats(e, j.Nature, j.Code, jutsuConfig), 1);
-                        break;
+                        {
+                            BoltStats stats = AbilitySystem.BuildBoltStats(e, j.Nature, j.Code, jutsuConfig);
+                            ElementalJutsuSystem.ApplyRangeBand(e, j, jutsuConfig, stats);
+                            DescribeProjectile(lines, stats, 1);
+                            lines.Insert(lines.Count - 2, "Target: The creature you aim at (it can dodge)");
+                            break;
+                        }
+                    case ElementalKind.Ray:
+                        {
+                            BoltStats stats = AbilitySystem.BuildBoltStats(e, j.Nature, j.Code, jutsuConfig);
+                            ElementalJutsuSystem.ApplyRangeBand(e, j, jutsuConfig, stats);
+                            DescribeProjectile(lines, stats, 1);
+                            lines.Insert(lines.Count - 2, "Target: Ray, an instant line that hits the first creature on it");
+                            break;
+                        }
+                    case ElementalKind.Volley:
+                        {
+                            BoltStats stats = AbilitySystem.BuildBoltStats(e, j.Nature, j.Code, jutsuConfig);
+                            ElementalJutsuSystem.ApplyRangeBand(e, j, jutsuConfig, stats);
+                            int count = ElementalJutsuSystem.SpreadCount(e, j, stats);
+                            DescribeProjectile(lines, stats, count);
+                            lines.Insert(lines.Count - 2, $"Target: {count} shots, each at a creature in front of you (they can dodge)");
+                            break;
+                        }
                     case ElementalKind.Spread:
                         {
                             BoltStats stats = AbilitySystem.BuildBoltStats(e, j.Nature, j.Code, jutsuConfig);

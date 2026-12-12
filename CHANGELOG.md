@@ -2,6 +2,18 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.90.1 (2026-12-12)
+
+Elemental jutsu now follow their ND20 shape and range.
+
+- **Rays**: Katon: Hisen and Raiton: Raikōsen are now instant rays. A beam of flame or a crackling beam of lightning runs from your hands to the first creature or block on the line, instead of a small fast projectile.
+- **Aimed at a target**: attack jutsu fly at the creature you are looking at, if one is near your aim and in range, as ND20 attacks do. They never home in, so a target that moves in time is missed.
+- **Volleys**: each Katon: Hōsenka fireball and each Suiton: Hakisuitoge needle flies at a creature in front of you, best aimed first; extra shots double up on them. With nobody in sight they fan out straight ahead as before.
+- **ND20 range**: Close jutsu (Kaen Shuriken, Raishuriken, Mizudama, Hakisuitoge, Kazegama) reach 2 blocks at Beginner plus 2 per mastery tier; Medium jutsu (Hisen, Raikōsen, Hōsenka, Reppūshō) 4 blocks plus 4 per tier. Kazegama's line never reaches past 6 blocks (30 ft). Range perks still add to this.
+- Tooltips show each jutsu's target (aimed, ray or volley) and its range for your tier.
+- `.jutsufx jutsu hisen` and `.jutsufx jutsu raikousen` play the new beams.
+- Handbook: Chakra page explains aiming, rays, volleys and ranges.
+
 ## 0.90.0 (2026-12-12)
 
 Fire and lightning get real glowing effects instead of flat coloured squares, and each fire and lightning jutsu its own look. They are drawn by a new effects renderer that only runs while an effect is on screen; if it ever fails, the game log says so and the old particles come back.

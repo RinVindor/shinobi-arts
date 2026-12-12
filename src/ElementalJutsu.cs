@@ -14,10 +14,16 @@ namespace ShinobiArts
     /// <summary>How an elemental jutsu is delivered.</summary>
     public enum ElementalKind
     {
+        /// <summary>One bolt, launched at the creature the caster aims at (ND20 "Target: One creature").</summary>
         Projectile,
+        /// <summary>A fan of bolts straight ahead (kept for configs; the built-in jutsu now use Volley).</summary>
         Spread,
         Shield,
-        Eruption
+        Eruption,
+        /// <summary>An instant line from the caster to the first thing it meets (ND20 "Target: Ray").</summary>
+        Ray,
+        /// <summary>Several bolts, each launched at a creature in front of the caster (ND20 extra projectiles that may pick new targets).</summary>
+        Volley
     }
 
     /// <summary>Definition of one elemental (nature) jutsu; its tuning lives in ShinobiConfig.ElementalJutsu.</summary>
@@ -53,6 +59,12 @@ namespace ShinobiArts
         /// <summary>How its bolts look in flight (fire and lightning only).</summary>
         public BoltLook Look;
 
+        /// <summary>ND20 range band; when set, the range comes from it and the mastery tier instead of the config.</summary>
+        public RangeBand Band;
+
+        /// <summary>Hard cap on the range in blocks, from the ND20 text (0 = none), e.g. Kazegama's line "cannot reach beyond 30 ft".</summary>
+        public float MaxRange;
+
         public int UnlockLevel => Rank == "C" ? 5 : 2;
     }
 
@@ -64,6 +76,7 @@ namespace ShinobiArts
             new ElementalJutsuDef
             {
                 Code = "kaenshuriken",
+                Band = RangeBand.Close,
                 Look = BoltLook.Shuriken,
                 Nature = "fire",
                 Rank = "D",
@@ -76,10 +89,11 @@ namespace ShinobiArts
             new ElementalJutsuDef
             {
                 Code = "hisen",
+                Band = RangeBand.Medium,
                 Look = BoltLook.Ray,
                 Nature = "fire",
                 Rank = "C",
-                Kind = ElementalKind.Projectile,
+                Kind = ElementalKind.Ray,
                 English = "Ray of Fire Technique",
                 Romaji = "Katon: Hisen no Jutsu",
                 NeedsSeals = true
@@ -87,10 +101,11 @@ namespace ShinobiArts
             new ElementalJutsuDef
             {
                 Code = "housenka",
+                Band = RangeBand.Medium,
                 Look = BoltLook.Small,
                 Nature = "fire",
                 Rank = "C",
-                Kind = ElementalKind.Spread,
+                Kind = ElementalKind.Volley,
                 English = "Mythical Phoenix Fire Technique",
                 Romaji = "Katon: Hōsenka no Jutsu",
                 NeedsSeals = true,
@@ -102,6 +117,7 @@ namespace ShinobiArts
             new ElementalJutsuDef
             {
                 Code = "mizudama",
+                Band = RangeBand.Close,
                 Nature = "water",
                 Rank = "D",
                 Kind = ElementalKind.Projectile,
@@ -112,9 +128,10 @@ namespace ShinobiArts
             new ElementalJutsuDef
             {
                 Code = "hakisuitoge",
+                Band = RangeBand.Close,
                 Nature = "water",
                 Rank = "C",
-                Kind = ElementalKind.Spread,
+                Kind = ElementalKind.Volley,
                 English = "Spitting Water Spines Technique",
                 Romaji = "Suiton: Hakisuitoge no Jutsu",
                 NeedsSeals = false,
@@ -145,6 +162,8 @@ namespace ShinobiArts
             new ElementalJutsuDef
             {
                 Code = "kazegama",
+                Band = RangeBand.Close,
+                MaxRange = 6f,
                 Nature = "wind",
                 Rank = "D",
                 Kind = ElementalKind.Projectile,
@@ -155,6 +174,7 @@ namespace ShinobiArts
             new ElementalJutsuDef
             {
                 Code = "reppushou",
+                Band = RangeBand.Medium,
                 Nature = "wind",
                 Rank = "C",
                 Kind = ElementalKind.Projectile,
@@ -165,6 +185,7 @@ namespace ShinobiArts
             new ElementalJutsuDef
             {
                 Code = "raishuriken",
+                Band = RangeBand.Close,
                 Look = BoltLook.Shuriken,
                 Nature = "lightning",
                 Rank = "D",
@@ -177,10 +198,11 @@ namespace ShinobiArts
             new ElementalJutsuDef
             {
                 Code = "raikousen",
+                Band = RangeBand.Medium,
                 Look = BoltLook.Ray,
                 Nature = "lightning",
                 Rank = "C",
-                Kind = ElementalKind.Projectile,
+                Kind = ElementalKind.Ray,
                 English = "Ray of Lightning Technique",
                 Romaji = "Raiton: Raikōsen no Jutsu",
                 NeedsSeals = false,
@@ -349,6 +371,8 @@ namespace ShinobiArts
 
         private ICoreServerAPI sapi;
 
+        private static readonly Random rand = new();
+
         private ChakraSystem chakra;
 
         private SkillSystem skills;
@@ -427,10 +451,18 @@ namespace ShinobiArts
                 dir = caster.Pos.GetViewVector().ToVec3d();
             }
             dir.Normalize();
+            ApplyRangeBand(caster, j, baseStats, stats);
+            Vec3d eye = caster.Pos.XYZ.Add(caster.LocalEyePos);
             switch (j.Kind)
             {
                 case ElementalKind.Projectile:
-                    SpawnBolt(caster, j, stats, dir);
+                    SpawnBolt(caster, j, stats, JutsuAim.AimAtBest(sapi.World, caster, eye, dir, stats.Range));
+                    break;
+                case ElementalKind.Ray:
+                    FireRay(caster, j, stats, JutsuAim.AimAtBest(sapi.World, caster, eye, dir, stats.Range));
+                    break;
+                case ElementalKind.Volley:
+                    LaunchVolley(caster, j, stats, eye, dir);
                     break;
                 case ElementalKind.Spread:
                     {
@@ -452,6 +484,107 @@ namespace ShinobiArts
             }
             skills.AddSkillUse(caster, SkillSystem.Ninjutsu, Config.BoltCastXp);
             prof.Add(caster, j.Code, Config.ProficiencyPerBoltCast);
+        }
+
+        /// <summary>
+        /// ND20 range: Close/Medium/Long by mastery tier, scaled by the same range perks and nature bonuses the
+        /// configured range got, and capped by the jutsu's own limit.
+        /// </summary>
+        public static void ApplyRangeBand(Entity caster, ElementalJutsuDef j, BoltStats baseStats, BoltStats stats)
+        {
+            if (j.Band == RangeBand.None) return;
+            float bonus = baseStats.Range > 0 ? stats.Range / baseStats.Range : 1f;
+            stats.Range = JutsuRange.Blocks(j.Band, ProficiencySystem.GetTier(caster, j.Code)) * bonus;
+            if (j.MaxRange > 0) stats.Range = Math.Min(stats.Range, j.MaxRange);
+        }
+
+        /// <summary>
+        /// Volley (Hōsenka fireballs, Hakisuitoge needles): each projectile is launched at a creature in front of the
+        /// caster, best aimed first, wrapping round when there are more projectiles than targets. With no target in
+        /// sight they fan out straight ahead. Nothing homes in.
+        /// </summary>
+        void LaunchVolley(EntityPlayer caster, ElementalJutsuDef j, BoltStats stats, Vec3d eye, Vec3d dir)
+        {
+            int count = SpreadCount(caster, j, stats);
+            var targets = JutsuAim.Targets(sapi.World, caster, eye, dir, stats.Range, JutsuAim.VolleyHalfAngle);
+            for (int i = 0; i < count; i++)
+            {
+                Vec3d shot;
+                if (targets.Count > 0)
+                {
+                    shot = (JutsuAim.BodyCentre(targets[i % targets.Count]) - eye).Normalize();
+                    // A small scatter so several shots at one creature don't fly as one.
+                    if (i >= targets.Count) shot = Fan(shot, (rand.NextDouble() - 0.5) * 4 * GameMath.DEG2RAD, i);
+                }
+                else
+                {
+                    double offset = count == 1 ? 0.0 : ((double)i / (count - 1) - 0.5) * 2.0;
+                    shot = Fan(dir, offset * stats.SpreadDegrees * GameMath.DEG2RAD, i);
+                }
+                SpawnBolt(caster, j, stats, shot, i == 0);
+            }
+        }
+
+        /// <summary>
+        /// Ray (Hisen, Raikōsen): an instant line from the caster's hands that strikes the first creature on it, or
+        /// stops at the first solid block or the end of its range. Every nearby client draws the beam.
+        /// </summary>
+        void FireRay(EntityPlayer caster, ElementalJutsuDef j, BoltStats stats, Vec3d dir)
+        {
+            const double Step = 0.25, Pad = 0.2;
+            Vec3d eye = caster.Pos.XYZ.Add(caster.LocalEyePos);
+            Vec3d start = eye + dir * 0.7 + new Vec3d(0, -0.2, 0);
+            var candidates = sapi.World.GetEntitiesAround(eye, stats.Range + 2, stats.Range + 2, x => JutsuAim.IsTarget(caster, x));
+            var ba = sapi.World.BlockAccessor;
+            var pos = new BlockPos(caster.Pos.Dimension);
+            Entity hit = null;
+            Vec3d end = eye + dir * stats.Range;
+            for (double d = 0.5; d <= stats.Range && hit == null; d += Step)
+            {
+                Vec3d p = eye + dir * d;
+                foreach (var x in candidates)
+                {
+                    var box = x.SelectionBox ?? x.CollisionBox;
+                    if (box == null) continue;
+                    if (p.X >= x.Pos.X + box.X1 - Pad && p.X <= x.Pos.X + box.X2 + Pad
+                        && p.Y >= x.Pos.Y + box.Y1 - Pad && p.Y <= x.Pos.Y + box.Y2 + Pad
+                        && p.Z >= x.Pos.Z + box.Z1 - Pad && p.Z <= x.Pos.Z + box.Z2 + Pad)
+                    {
+                        hit = x;
+                        end = p;
+                        break;
+                    }
+                }
+                if (hit != null) break;
+                pos.Set((int)Math.Floor(p.X), (int)Math.Floor(p.Y), (int)Math.Floor(p.Z));
+                var boxes = ba.GetBlock(pos)?.GetCollisionBoxes(ba, pos);
+                if (boxes == null) continue;
+                double lx = p.X - pos.X, ly = p.Y - pos.Y, lz = p.Z - pos.Z;
+                bool solid = false;
+                foreach (var b in boxes)
+                {
+                    if (b != null && b.Contains(lx, ly, lz)) { solid = true; break; }
+                }
+                if (solid)
+                {
+                    end = p - dir * Step;
+                    break;
+                }
+            }
+
+            if (hit != null)
+            {
+                float pvp = Config.PvpAdvantageBonus * (PerkSystem.GetRank(caster, PerkSystem.ElementalHarmony) > 0 ? 2f : 1f);
+                EntityElementBolt.ApplyHit(sapi.World, caster, caster, j.Nature, stats, pvp, hit, stats.Damage);
+                skills.AddSkillUse(caster, SkillSystem.Ninjutsu, Config.BoltHitXp);
+                prof.Add(caster, j.Code, Config.ProficiencyPerBoltHit);
+            }
+
+            if (JutsuFxSystem.HasLook(j.Nature)) JutsuFxSystem.SendRay(sapi, j.Nature, start, end, hit != null);
+            else EntityElementBolt.BurstParticles(sapi.World, j.Nature, end);
+            string sound = j.Nature == NatureSystem.Fire ? "sounds/torch-ignite" : "sounds/effect/swoosh";
+            sapi.World.PlaySoundAt(new AssetLocation("game", sound), start.X, start.Y, start.Z, null, true, 16, 1f);
+            if (hit != null) sapi.World.PlaySoundAt(new AssetLocation("game", "sounds/effect/smallexplosion"), end.X, end.Y, end.Z, null, true, 24, 0.6f);
         }
 
         /// <summary>Projectiles per cast of a spread jutsu: its base count, plus one per tier where it grows, up to MaxCount.</summary>

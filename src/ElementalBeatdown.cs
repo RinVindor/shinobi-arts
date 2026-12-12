@@ -391,27 +391,7 @@ namespace ShinobiArts
         }
 
         /// <summary>True when a solid block sits between the two points (a cone needs line of effect).</summary>
-        bool Blocked(Vec3d from, Vec3d to)
-        {
-            Vec3d d = to - from;
-            double len = d.Length();
-            if (len < 0.5) return false;
-            d.Normalize();
-            var ba = sapi.World.BlockAccessor;
-            var pos = new BlockPos(0, 0, 0, 0);
-            for (double s = 0.5; s < len - 0.3; s += 0.25)
-            {
-                Vec3d p = from + d * s;
-                pos.Set((int)Math.Floor(p.X), (int)Math.Floor(p.Y), (int)Math.Floor(p.Z));
-                var block = ba.GetBlock(pos);
-                var boxes = block?.GetCollisionBoxes(ba, pos);
-                if (boxes == null) continue;
-                double lx = p.X - pos.X, ly = p.Y - pos.Y, lz = p.Z - pos.Z;
-                foreach (var b in boxes)
-                    if (b != null && b.Contains(lx, ly, lz)) return true;
-            }
-            return false;
-        }
+        bool Blocked(Vec3d from, Vec3d to) => JutsuAim.Blocked(sapi.World, from, to);
 
         void Effects(BeatdownVariant v, Vec3d eye, Vec3d dir, float length)
         {

@@ -159,6 +159,46 @@ namespace ShinobiArts
             }
         }
 
+        /// <summary>Katon: Hisen (Ray of Fire): an instant beam of flame that flares and burns out.</summary>
+        public sealed class Beam : FxEffect
+        {
+            const float LifeMs = 450f;
+            const float GrowMs = 60f;
+            const double FlameSpacing = 0.6;
+
+            readonly Vec3d from, to;
+            readonly double length;
+            readonly int offset = rand.Next(4);
+            readonly Vec3d tmp = new();
+
+            public Beam(Vec3d from, Vec3d to)
+            {
+                this.from = from;
+                this.to = to;
+                length = from.DistanceTo(to);
+            }
+
+            public override bool Render(FxBatch batch, float ageMs)
+            {
+                if (ageMs > LifeMs) return false;
+                float grow = GameMath.Clamp(ageMs / GrowMs, 0f, 1f);
+                float fade = ageMs < LifeMs * 0.45f ? 1f : 1f - (ageMs - LifeMs * 0.45f) / (LifeMs * 0.55f);
+                batch.Streak(JutsuFxSprite.SoftStreak, from, to, 0.75f * grow, Outer, 0.8f * fade);
+                batch.Streak(JutsuFxSprite.HardStreak, from, to, 0.28f * grow, Core, fade, 255);
+                int i = 0;
+                for (double d = FlameSpacing * 0.5; d < length; d += FlameSpacing, i++)
+                {
+                    double t = d / length;
+                    double rise = ageMs / 1000.0 * 0.8;
+                    tmp.Set(from.X + (to.X - from.X) * t, from.Y + (to.Y - from.Y) * t + rise, from.Z + (to.Z - from.Z) * t);
+                    batch.Upright(Frame(ageMs, offset + i), tmp, 0.32f * grow, FlameTint, fade);
+                }
+                batch.Sprite(JutsuFxSprite.Orb, from, 0.45f, Outer, fade);
+                batch.Sprite(JutsuFxSprite.Orb, from, 0.22f, Core, fade, 0f, 255);
+                return true;
+            }
+        }
+
         /// <summary>Impact: a flash, a ring of heat, flames bursting out and a little smoke.</summary>
         public sealed class Impact : FxEffect
         {

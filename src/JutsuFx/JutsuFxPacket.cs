@@ -10,7 +10,9 @@ namespace ShinobiArts
         /// <summary>Lightning jumping from From to To.</summary>
         Chain = 1,
         /// <summary>An Elemental Beatdown cone from From to To (the cone's far centre); Size is the half angle in degrees.</summary>
-        Cone = 2
+        Cone = 2,
+        /// <summary>A Ray jutsu from From to To; HitSomething when it struck a creature.</summary>
+        Ray = 3
     }
 
     /// <summary>Server -> client: play a jutsu effect. Sent only to players near it.</summary>
@@ -27,7 +29,7 @@ namespace ShinobiArts
         [ProtoMember(7)] public double ToY;
         [ProtoMember(8)] public double ToZ;
         [ProtoMember(9)] public float Size;
-        /// <summary>Impact: the bolt hit an entity. Cone: unused.</summary>
+        /// <summary>Impact and Ray: it hit an entity. Cone: unused.</summary>
         [ProtoMember(10)] public bool HitSomething;
         /// <summary>Cone: the Beatdown variant code, so clients without the renderer can draw its particles.</summary>
         [ProtoMember(11)] public string Code;

@@ -206,6 +206,36 @@ namespace ShinobiArts
             }
         }
 
+        /// <summary>Raiton: Raikōsen (Ray of Lightning): an instant jagged beam that crackles, then fades.</summary>
+        public sealed class Beam : FxEffect
+        {
+            const float LifeMs = 420f;
+            const float FadeMs = 170f;
+
+            readonly Vec3d from, to;
+            readonly int salt = rand.Next();
+            readonly float amp;
+
+            public Beam(Vec3d from, Vec3d to)
+            {
+                this.from = from;
+                this.to = to;
+                amp = GameMath.Clamp((float)from.DistanceTo(to) * 0.03f, 0.08f, 0.3f);
+            }
+
+            public override bool Render(FxBatch batch, float ageMs)
+            {
+                if (ageMs > LifeMs) return false;
+                float alpha = ageMs < LifeMs - FadeMs ? 1f : (LifeMs - ageMs) / FadeMs;
+                int seed = Seed(salt, ageMs);
+                batch.Streak(JutsuFxSprite.SoftStreak, from, to, 0.7f, Glow, 0.4f * alpha);
+                Jagged(batch, from, to, seed, amp, 0.06f, alpha, true);
+                batch.Sprite(JutsuFxSprite.Orb, from, 0.5f, Glow, 0.8f * alpha);
+                batch.Sprite(JutsuFxSprite.Flare, from, 0.5f, Core, alpha, (seed % 628) / 100f, 255);
+                return true;
+            }
+        }
+
         /// <summary>Impact: a flash, a fast ring and short bolts darting out.</summary>
         public sealed class Impact : FxEffect
         {
