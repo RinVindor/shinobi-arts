@@ -251,26 +251,66 @@ namespace ShinobiArts
             int tier = ProficiencySystem.GetTier(e, AbilitySystem.Bunshin);
             float seconds = (Config.BunshinSeconds + Config.BunshinSecondsPerTier * tier) * JutsuMods.DurationMul(e, AbilitySystem.Bunshin);
 
-            // Side-by-side and behind, in the caster's own frame.
-            var offsets = new[] { new Vec3d(-1.6, 0, 0), new Vec3d(1.6, 0, 0), new Vec3d(0, 0, -1.8) };
-            var list = new List<EntityShadowClone>();
-            for (int i = 0; i < count; i++)
+            // The group stands in a formation: the caster's spot, then side-by-side and behind, in the
+            // caster's own frame. The caster takes a random free spot in it and the clones fill the
+            // rest, so the real one isn't always in the middle.
+            var slots = new List<Vec3d> { new Vec3d(0, 0, 0), new Vec3d(-1.6, 0, 0), new Vec3d(1.6, 0, 0), new Vec3d(0, 0, -1.8) };
+            slots = slots.Take(count + 1).ToList();
+            // World spots from where the caster stood when casting (before any move).
+            var spots = slots.Select(o => WorldSpot(e, o)).ToList();
+            int casterSlot = PickCasterSlot(e, spots);
+            Vec3d casterOffset = slots[casterSlot];
+            if (casterSlot != 0)
             {
+                Smoke(e.Pos.XYZ);
+                e.TeleportToDouble(spots[casterSlot].X, spots[casterSlot].Y, spots[casterSlot].Z);
+            }
+
+            var list = new List<EntityShadowClone>();
+            for (int i = 0; i < slots.Count; i++)
+            {
+                if (i == casterSlot) continue;
                 var c = (EntityShadowClone)sapi.World.ClassRegistry.CreateEntity(type);
                 c.Caster = e;
-                c.LocalOffset = offsets[i];
+                c.LocalOffset = slots[i].SubCopy(casterOffset);
                 c.ExpireMs = sapi.World.ElapsedMilliseconds + (long)(seconds * 1000);
+                Vec3d at = spots[i];
                 c.Pos.SetFrom(e.Pos);
-                // Look like the caster: same skin parts (body, face, hair, eyes...); gear is read live on the client.
-                if (e.WatchedAttributes.HasAttribute("skinConfig")) c.WatchedAttributes["skinConfig"] = e.WatchedAttributes["skinConfig"].Clone();
-                c.WatchedAttributes.SetLong("casterId", e.EntityId);
-                c.Place();
+                c.Pos.SetPos(at.X, at.Y, at.Z);
+                c.Pos.Pitch = 0;
+                c.Pos.Roll = 0;
+                // Look like the caster: skin parts, eye technique; gear and held items are read live on each screen.
+                c.CopyLookFrom(e);
                 sapi.World.SpawnEntity(c);
                 Smoke(c.Pos.XYZ);
                 list.Add(c);
             }
             clones[e.EntityId] = list;
             prof.Add(e, AbilitySystem.Bunshin, Config.ProficiencyPerBoltCast);
+        }
+
+        /// <summary>A spot in the clone formation, rotated by the caster's facing, in world coordinates.</summary>
+        static Vec3d WorldSpot(Entity e, Vec3d local)
+        {
+            double yaw = e.Pos.Yaw;
+            double cos = Math.Cos(yaw), sin = Math.Sin(yaw);
+            return new Vec3d(e.Pos.X + local.X * cos + local.Z * sin, e.Pos.Y, e.Pos.Z - local.X * sin + local.Z * cos);
+        }
+
+        /// <summary>A random formation spot the caster fits into (0 = stay where they are).</summary>
+        int PickCasterSlot(Entity e, List<Vec3d> spots)
+        {
+            if (!Config.BunshinShuffleCaster) return 0;
+            var free = new List<int> { 0 };
+            for (int i = 1; i < spots.Count; i++)
+            {
+                // Only spots the caster fits into, with ground under them (no hopping off ledges).
+                Vec3d at = spots[i];
+                bool blocked = sapi.World.CollisionTester.IsColliding(sapi.World.BlockAccessor, e.CollisionBox, at, false);
+                bool ground = sapi.World.CollisionTester.IsColliding(sapi.World.BlockAccessor, e.CollisionBox, at.AddCopy(0, -0.6, 0), false);
+                if (!blocked && ground) free.Add(i);
+            }
+            return free[sapi.World.Rand.Next(free.Count)];
         }
 
         /// <summary>Server (admin): dismisses clones and an unused Kawarimi.</summary>
@@ -315,6 +355,36 @@ namespace ShinobiArts
         public override bool StoreWithChunk => false;
         public override bool IsInteractable => true;
         public override bool ApplyGravity => false;
+
+        /// <summary>WatchedAttribute: code of the eye technique (Sharingan, Byakugan...) the caster had on when the clone appeared, "" for none.</summary>
+        public const string EyeAttr = "shinobiarts:cloneeye";
+        /// <summary>WatchedAttribute: the caster's mastery tier of that eye technique when the clone appeared (sets the tomoe count).</summary>
+        public const string EyeTierAttr = "shinobiarts:cloneeyetier";
+        /// <summary>WatchedAttribute: true for clones that stay put (Mist Servant), so they animate from their own movement.</summary>
+        public const string AnchoredAttr = "shinobiarts:cloneanchored";
+
+        /// <summary>
+        /// Server: makes the clone look like the caster does right now: skin parts, the caster's id
+        /// (gear and held items are read live from it on each screen) and any eye technique that is on.
+        /// </summary>
+        public void CopyLookFrom(Entity caster)
+        {
+            if (caster.WatchedAttributes.HasAttribute("skinConfig")) WatchedAttributes["skinConfig"] = caster.WatchedAttributes["skinConfig"].Clone();
+            WatchedAttributes.SetLong("casterId", caster.EntityId);
+            var eye = VisionJutsu.Active(caster);
+            WatchedAttributes.SetString(EyeAttr, eye?.Code ?? "");
+            WatchedAttributes.SetInt(EyeTierAttr, eye == null ? 0 : ProficiencySystem.GetTier(caster, eye.Code));
+        }
+
+        /// <summary>Client: the caster as this screen knows them, or null if not loaded here.</summary>
+        EntityAgent CasterOnClient => World?.Side == EnumAppSide.Client
+            ? World.GetEntityById(WatchedAttributes.GetLong("casterId")) as EntityAgent
+            : null;
+
+        // Hold whatever the caster holds, drawn on each screen. The clone never owns the items:
+        // on the server it holds nothing, and setting a slot does nothing.
+        public override ItemSlot RightHandItemSlot { get => CasterOnClient?.RightHandItemSlot; set { } }
+        public override ItemSlot LeftHandItemSlot { get => CasterOnClient?.LeftHandItemSlot; set { } }
 
         /// <summary>
         /// Borrow the player model: the clone uses the game's player look (body shape,
@@ -427,6 +497,15 @@ namespace ShinobiArts
             }
             lastClientPos = now;
 
+            // Clones beside the caster copy what the caster is doing (walking, swinging, aiming,
+            // weaving seals...), so watchers can't tell them apart.
+            var caster = WatchedAttributes.GetBool(AnchoredAttr) ? null : CasterOnClient;
+            if (caster?.AnimManager?.ActiveAnimationsByAnimCode != null && MirrorAnimations(caster))
+            {
+                LogStatusOnce(dt, "mirror");
+                return;
+            }
+
             string want = smoothedSpeed < 0.6 ? "idle" : smoothedSpeed > 5.0 ? "sprint" : "walk";
             if (want != clientAnim && clientAnim != null) AnimManager.StopAnimation(clientAnim);
             clientAnim = want;
@@ -440,7 +519,12 @@ namespace ShinobiArts
                     string.Join(",", Properties.Client?.AnimationsByMetaCode?.Keys.Take(20) ?? Enumerable.Empty<string>()));
             }
 
-            // One status line ~3 s after the clone appears, to see why it might stay stiff.
+            LogStatusOnce(dt, want);
+        }
+
+        /// <summary>One status line ~3 s after the clone appears, to see why it might stay stiff or look wrong.</summary>
+        void LogStatusOnce(float dt, string want)
+        {
             animStatusTimer += dt;
             if (!loggedStatus && animStatusTimer > 3)
             {
@@ -453,6 +537,42 @@ namespace ShinobiArts
             }
             clientTicks++;
         }
+
+        readonly HashSet<string> mirrorWant = new();
+        readonly List<string> mirrorStop = new();
+
+        /// <summary>
+        /// Client: plays the caster's active animations on the clone and stops the rest.
+        /// First-person variants ("walk-fp") are swapped for the third-person ones the clone is seen with.
+        /// Returns false if none of the caster's animations could be played (then the clone animates from its own movement).
+        /// </summary>
+        bool MirrorAnimations(EntityAgent caster)
+        {
+            mirrorWant.Clear();
+            foreach (var code in caster.AnimManager.ActiveAnimationsByAnimCode.Keys)
+            {
+                string c = code;
+                if (c.EndsWith(FirstPersonSuffix, StringComparison.Ordinal))
+                {
+                    string third = c.Substring(0, c.Length - FirstPersonSuffix.Length);
+                    if (Properties.Client?.AnimationsByMetaCode?.ContainsKey(third) == true || ClientAnims.ShapeHas(this, third)) c = third;
+                }
+                mirrorWant.Add(c);
+            }
+            if (mirrorWant.Count == 0) return false;
+
+            bool any = false;
+            foreach (var c in mirrorWant) any |= ClientAnims.Play(this, c);
+            if (!any) return false;
+
+            mirrorStop.Clear();
+            foreach (var c in AnimManager.ActiveAnimationsByAnimCode.Keys) if (!mirrorWant.Contains(c)) mirrorStop.Add(c);
+            foreach (var c in mirrorStop) AnimManager.StopAnimation(c);
+            clientAnim = null;
+            return true;
+        }
+
+        const string FirstPersonSuffix = "-fp";
 
         /// <summary>
         /// One line on what the clone is wearing as a body: model, skin parts applied, whether the
