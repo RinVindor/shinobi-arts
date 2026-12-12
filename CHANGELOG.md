@@ -2,6 +2,10 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.94.1 (2026-12-12)
+
+- **Denser tornado.** Dai Tatsumaki's funnel has more than twice as many spinning rings, drawn more solid, a dusty haze through its body (dustier near the ground) and more curls and speed lines spiralling up it.
+
 ## 0.94.0 (2026-12-12)
 
 - **New jutsu: Fūton: Dai Tatsumaki no Jutsu (Great Tornado Technique)**, B-rank Wind Ninjutsu (ND20 Redux p.152), hand seals Tiger, Dragon, Snake, Horse, Ram, Bird (ND20 names none, so they are assigned), learned from a scroll at Ninjutsu 7. A tornado forms where you aim (up to 18 blocks away) and drifts on along your aim for 4 seconds (8 at Master). It pulls creatures in, lifts and spins them, cuts everyone inside each second (players too, but players are not lifted) and flings the creatures out when it dies. It tears up grass and flowers under it. The funnel is 2.5 blocks wide each way at Beginner and 4.5 at Master, 9 tall. Config: `TornadoChakraCost`, `TornadoCooldown`, `TornadoRange`, `TornadoRadius`, `TornadoRadiusAtMaster`, `TornadoHeight`, `TornadoSeconds`, `TornadoSecondsAtMaster`, `TornadoDamagePerSecond`, `TornadoPullRange`, `TornadoStrength`, `TornadoDriftSpeed`, `TornadoTearsPlants`.

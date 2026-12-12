@@ -475,9 +475,9 @@ namespace ShinobiArts
         /// </summary>
         public sealed class Tornado : FxEffect
         {
-            const int Layers = 11;
-            const int Wisps = 10;
-            const int Spirals = 12;
+            const int Layers = 26;
+            const int Wisps = 14;
+            const int Spirals = 18;
             const int Dusts = 8;
             const int Debris = 16;
             const float GrowMs = 500f;
@@ -490,6 +490,7 @@ namespace ShinobiArts
             readonly Vec3d tmp = new();
             readonly Vec3d tmp2 = new();
             readonly Vec3d spinDir = new();
+            readonly Vec4f haze = new();
 
             public Tornado(IWorldAccessor world, Vec3d start, Vec3d end, float radius, float height, float seconds)
             {
@@ -532,11 +533,16 @@ namespace ShinobiArts
                     float r = RadiusAt(h01) * (0.6f + 0.4f * grow);
                     float spin = ageMs / (110f - 40f * h01) + i * 0.9f;
                     spinDir.Set(Math.Cos(spin), 0, Math.Sin(spin));
-                    batch.LitPlane(JutsuFxSprite.WindRing, tmp, spinDir, Up, r, AirTint, 0.55f * show, 15);
+                    batch.LitPlane(JutsuFxSprite.WindRing, tmp, spinDir, Up, r, AirTint, 0.8f * show, 15);
                     spinDir.Set(Math.Cos(-spin * 0.7 + 1.3), 0, Math.Sin(-spin * 0.7 + 1.3));
-                    batch.LitPlane(JutsuFxSprite.WindRing, tmp, spinDir, Up, r * 0.78f, AirTint, 0.35f * show, 10);
-                    // A soft haze so the funnel reads as a body of air, not only rings.
-                    if ((i & 1) == 0) batch.LitSprite(JutsuFxSprite.Smoke, tmp, r * 0.9f, AirTint, 0.12f * show, spin * 0.1f);
+                    batch.LitPlane(JutsuFxSprite.WindRing, tmp, spinDir, Up, r * 0.78f, AirTint, 0.6f * show, 10);
+                    // A dusty haze so the funnel reads as a solid body of churning air, not only rings; dustier low down.
+                    if ((i & 1) == 0)
+                    {
+                        haze.Set(AirTint.R + (DustTint.R - AirTint.R) * (1 - h01) * 0.6f, AirTint.G + (DustTint.G - AirTint.G) * (1 - h01) * 0.6f,
+                            AirTint.B + (DustTint.B - AirTint.B) * (1 - h01) * 0.6f, 1f);
+                        batch.LitSprite(JutsuFxSprite.Smoke, tmp, r * 0.95f, haze, 0.32f * show, spin * 0.1f);
+                    }
                 }
 
                 // Curls of wind riding up and round the funnel.
