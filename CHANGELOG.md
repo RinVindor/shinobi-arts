@@ -2,6 +2,10 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.89.2 (2026-12-12)
+
+- First person: clicking while sprinting (breaking grass, punching, swinging a tool) no longer shows your shoulders and sleeves on both sides of the screen. The ninja run's arms-back pose now steps aside the moment your hands do something, so you see the same hand swing as without the mod, and it comes back once your hands are free. Holding an item while sprinting in first person also keeps the normal held-item view.
+
 ## 0.88.0 (2026-12-12)
 
 - Clones (Bunshin no Jutsu) now copy what you do: walking, running (the ninja run too), jumping, swinging, aiming and hand seals, instead of only walking. Mist Servants, which stay where they were put, still walk on their own.
