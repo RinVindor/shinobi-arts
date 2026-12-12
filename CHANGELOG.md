@@ -2,6 +2,11 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.97.1 (2026-12-12)
+
+- **Leap poses fixed and per direction.** The leap pose now ends the moment your feet touch a block (it could stay on after landing, sliding along with one leg down) and only starts once you are clearly off the ground. Jumping back or sideways gets its own pose instead of the forward one, and each pose has a rising and a falling half: knees up on the way up, legs reaching for the ground on the way down.
+- **New backstep and sidestep cycles.** Moving back or sideways now plays new leg cycles made for the mod (a backpedal and a side shuffle) in place of the game's stiff unused ones.
+
 ## 0.97.0 (2026-12-12)
 
 - **Jutsu rock.** Earth jutsu now make their stone from a new brown, anime-style rock block (flat-shaded facets with dark cracks), so jutsu stone is easy to tell from the world's: Earth-Style Wall, Earth Split's spires, Earth Shield's layer of stone, earth bolt boulders and the rocks thrown by earth hits. It drops nothing when broken. Config: `EarthJutsuRockBlock` (empty = the natural stone under the spot, as before).
