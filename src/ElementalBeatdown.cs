@@ -415,11 +415,31 @@ namespace ShinobiArts
 
         void Effects(BeatdownVariant v, Vec3d eye, Vec3d dir, float length)
         {
+            Vec3d start = eye + dir * 0.6;
+            Vec3d farCentre = eye + dir * length;
+            float halfAngle = (float)ElementalBeatdown.HalfAngle(Config);
+            // Katon and Raiton (the plain Fire and Lightning variants): flames or forked lightning drawn by the
+            // effects renderer on each client. Releases keep their particles for now.
+            string look = v.Bloodline == null && JutsuFxSystem.HasLook(v.Nature) ? v.Nature : null;
+            if (look != null) JutsuFxSystem.SendCone(sapi, look, v.Code, start, farCentre, halfAngle);
+            else ConeParticles(sapi.World, v, start, farCentre, halfAngle);
+            if (v.Sound != null)
+                sapi.World.PlaySoundAt(new AssetLocation("game", v.Sound), eye.X, eye.Y, eye.Z, null, true, 24f);
+        }
+
+        /// <summary>
+        /// The cone of particles every variant used before the effects renderer: still the look for the variants it
+        /// does not draw, and its fallback on clients where it is off.
+        /// </summary>
+        public static void ConeParticles(IWorldAccessor world, BeatdownVariant v, Vec3d start, Vec3d farCentre, float halfAngleDeg)
+        {
+            Vec3d dir = farCentre - start;
+            float length = (float)dir.Length() + 0.6f;
+            dir.Normalize();
             int c1 = ColorUtil.ToRgba(255, v.Color1[2], v.Color1[1], v.Color1[0]);
             int c2 = ColorUtil.ToRgba(220, v.Color2[2], v.Color2[1], v.Color2[0]);
             float speed = Math.Max(4f, length * 3.2f);
-            float spread = (float)Math.Tan(ElementalBeatdown.HalfAngle(Config) * GameMath.DEG2RAD) * speed;
-            Vec3d start = eye + dir * 0.6;
+            float spread = (float)Math.Tan(halfAngleDeg * GameMath.DEG2RAD) * speed;
             var model = v.Cubes ? EnumParticleModel.Cube : EnumParticleModel.Quad;
             for (int i = 0; i < 2; i++)
             {
@@ -433,10 +453,8 @@ namespace ShinobiArts
                 p.OpacityEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEAR, -180f);
                 if (v.DamageType == EnumDamageType.Fire || v.DamageType == EnumDamageType.Electricity || v.DamageType == EnumDamageType.Heat)
                     p.VertexFlags = 200;
-                sapi.World.SpawnParticles(p);
+                world.SpawnParticles(p);
             }
-            if (v.Sound != null)
-                sapi.World.PlaySoundAt(new AssetLocation("game", v.Sound), eye.X, eye.Y, eye.Z, null, true, 24f);
         }
     }
 }

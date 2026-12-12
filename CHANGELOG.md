@@ -2,6 +2,19 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.89.0 (2026-12-12)
+
+Fire and lightning get real glowing effects instead of flat coloured squares. They are drawn by a new effects renderer that only runs while an effect is on screen; if it ever fails, the game log says so and the old particles come back.
+
+- **Fire bolts** fly as a glowing core with a trail of flickering flames (a 4-frame flame animation) and a few falling embers. Where they land they burst into a flash, an expanding ring of heat, flames and a little smoke.
+- **Lightning bolts** fly as a blue-white jagged bolt that re-forms every 50 ms so it crackles, with a few sparks. Where they land they flash and throw short bolts out.
+- **Chain lightning** now jumps to the next target as a crackling arc instead of a line of dots.
+- **Katon: Gokakyu** (Grand Fireball) rolls out as glowing flames that fill the cone, and **Raiton: Denha** (Static Burst) as forked lightning fanning across it. The other Beatdown cones keep their particles for now.
+- Standing close to a fire or lightning impact gives a short camera shake.
+- Bolts use far fewer particles (a core, a trail and a few sparks instead of 5 to 20 particles a tick), and impact and cone effects are now made on each player's own game instead of being sent as particles by the server.
+- New test command `.jutsufx fire | lightning | chain | cone fire | cone lightning | impact fire | impact lightning | particles | status` plays each effect in front of you, and `.jutsufx particles` switches back to the old particles to compare.
+- Handbook: Chakra page (how fire and lightning look) and Command cheat sheet (`.jutsufx`).
+
 ## 0.88.0 (2026-12-12)
 
 - Clones (Bunshin no Jutsu) now copy what you do: walking, running (the ninja run too), jumping, swinging, aiming and hand seals, instead of only walking. Mist Servants, which stay where they were put, still walk on their own.

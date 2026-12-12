@@ -39,8 +39,8 @@ namespace ShinobiArts
     }
 
     /// <summary>
-    /// An elemental bolt: an invisible entity drawn with particles in its element's
-    /// style. The server moves it, checks hits and clashes with other bolts.
+    /// An elemental bolt: an invisible entity drawn in its element's style, by the
+    /// effects renderer (JutsuFxSystem) for fire and lightning and with particles for the rest. The server moves it, checks hits and clashes with other bolts.
     /// It never sets blocks on fire or changes the world.
     /// </summary>
     public class EntityElementBolt : Entity
@@ -55,6 +55,9 @@ namespace ShinobiArts
 
         float age;
         bool done;
+        /// <summary>Client: the shared effects renderer draws this bolt (fire and lightning).</summary>
+        bool drawnByFx;
+        JutsuFxSystem fxSystem;
         readonly HashSet<long> alreadyHit = new();
         static readonly Random rand = new Random();
 
@@ -233,14 +236,21 @@ namespace ShinobiArts
             alreadyHit.Add(next.EntityId);
             HitEntity(next, Tuning.ChainDamage, false);
 
-            // A crackling line between the two.
+            // A crackling arc between the two.
             Vec3d a = first.Pos.XYZ.Add(0, first.LocalEyePos.Y * 0.7, 0);
             Vec3d b = next.Pos.XYZ.Add(0, next.LocalEyePos.Y * 0.7, 0);
+            if (World.Api is ICoreServerAPI sapi && JutsuFxSystem.HasLook(Element)) JutsuFxSystem.SendChain(sapi, Element, a, b);
+            else ChainParticles(World, a, b);
+        }
+
+        /// <summary>The particle line chain lightning used before the effects renderer (now its fallback).</summary>
+        public static void ChainParticles(IWorldAccessor world, Vec3d a, Vec3d b)
+        {
             int n = (int)Math.Max(4, a.DistanceTo(b) * 4);
             for (int i = 0; i <= n; i++)
             {
                 Vec3d q = a + (b - a) * (i / (double)n);
-                World.SpawnParticles(new SimpleParticleProperties(2, 3, ColorUtil.ToRgba(255, 210, 220, 255),
+                world.SpawnParticles(new SimpleParticleProperties(2, 3, ColorUtil.ToRgba(255, 210, 220, 255),
                     q.AddCopy(-0.1, -0.1, -0.1), q.AddCopy(0.1, 0.1, 0.1), new Vec3f(-0.3f, -0.3f, -0.3f), new Vec3f(0.3f, 0.3f, 0.3f),
                     0.25f, 0f, 0.15f, 0.3f, EnumParticleModel.Cube)
                 { VertexFlags = 255 });
@@ -253,30 +263,8 @@ namespace ShinobiArts
             if (done) return;
             done = true;
 
-            var (c1, c2) = Colors();
-            var burst = new SimpleParticleProperties(
-                30, 45, c1,
-                at.AddCopy(-0.4, -0.4, -0.4), at.AddCopy(0.4, 0.4, 0.4),
-                new Vec3f(-3f, -1f, -3f), new Vec3f(3f, 4f, 3f),
-                0.5f, Element == NatureSystem.Earth || Element == NatureSystem.Water ? 0.6f : -0.1f,
-                0.3f, 1.0f, Element == NatureSystem.Earth ? EnumParticleModel.Cube : EnumParticleModel.Quad)
-            {
-                VertexFlags = Glows ? 255 : 0,
-                SizeEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEAR, -0.8f),
-                OpacityEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEAR, -200f)
-            };
-            World.SpawnParticles(burst);
-
-            var puff = new SimpleParticleProperties(
-                10, 15, c2,
-                at.AddCopy(-0.3, -0.3, -0.3), at.AddCopy(0.3, 0.3, 0.3),
-                new Vec3f(-0.5f, 0.3f, -0.5f), new Vec3f(0.5f, 1.2f, 0.5f),
-                1.2f, -0.05f, 0.5f, 1.2f, EnumParticleModel.Quad)
-            {
-                SizeEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEAR, 1f),
-                OpacityEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEAR, -80f)
-            };
-            World.SpawnParticles(puff);
+            if (World.Api is ICoreServerAPI sapi && JutsuFxSystem.HasLook(Element)) JutsuFxSystem.SendImpact(sapi, Element, at, hitSomething);
+            else BurstParticles(World, Element, at);
 
             string sound = Element switch
             {
@@ -290,12 +278,41 @@ namespace ShinobiArts
             Die(EnumDespawnReason.Removed);
         }
 
+        /// <summary>Impact particles for an element: used by the elements the effects renderer does not draw, and as its fallback.</summary>
+        public static void BurstParticles(IWorldAccessor world, string element, Vec3d at)
+        {
+            var (c1, c2) = Colors(element);
+            var burst = new SimpleParticleProperties(
+                30, 45, c1,
+                at.AddCopy(-0.4, -0.4, -0.4), at.AddCopy(0.4, 0.4, 0.4),
+                new Vec3f(-3f, -1f, -3f), new Vec3f(3f, 4f, 3f),
+                0.5f, element == NatureSystem.Earth || element == NatureSystem.Water ? 0.6f : -0.1f,
+                0.3f, 1.0f, element == NatureSystem.Earth ? EnumParticleModel.Cube : EnumParticleModel.Quad)
+            {
+                VertexFlags = Glows(element) ? 255 : 0,
+                SizeEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEAR, -0.8f),
+                OpacityEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEAR, -200f)
+            };
+            world.SpawnParticles(burst);
+
+            var puff = new SimpleParticleProperties(
+                10, 15, c2,
+                at.AddCopy(-0.3, -0.3, -0.3), at.AddCopy(0.3, 0.3, 0.3),
+                new Vec3f(-0.5f, 0.3f, -0.5f), new Vec3f(0.5f, 1.2f, 0.5f),
+                1.2f, -0.05f, 0.5f, 1.2f, EnumParticleModel.Quad)
+            {
+                SizeEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEAR, 1f),
+                OpacityEvolve = EvolvingNatFloat.create(EnumTransformFunction.LINEAR, -80f)
+            };
+            world.SpawnParticles(puff);
+        }
+
         // ---------------- Look (both sides use these) ----------------
 
-        bool Glows => Element == NatureSystem.Fire || Element == NatureSystem.Lightning;
+        static bool Glows(string element) => element == NatureSystem.Fire || element == NatureSystem.Lightning;
 
-        /// <summary>Main and secondary colours for this element (alpha, r, g, b).</summary>
-        (int, int) Colors() => Element switch
+        /// <summary>Main and secondary colours for an element (alpha, r, g, b).</summary>
+        static (int, int) Colors(string element) => element switch
         {
             NatureSystem.Water => (ColorUtil.ToRgba(220, 80, 150, 255), ColorUtil.ToRgba(120, 200, 230, 255)),
             "shark" => (ColorUtil.ToRgba(230, 70, 130, 255), ColorUtil.ToRgba(150, 210, 235, 255)),
@@ -309,6 +326,18 @@ namespace ShinobiArts
         void ClientTick()
         {
             Vec3d p = Pos.XYZ;
+            // Fire and lightning: the effects renderer draws the bolt; only a few embers or sparks stay particles.
+            if (JutsuFxSystem.HasLook(Element))
+            {
+                var fx = fxSystem ??= World.Api.ModLoader.GetModSystem<JutsuFxSystem>();
+                if (!drawnByFx && fx != null) drawnByFx = fx.TrackBolt(this);
+                if (drawnByFx && fx.Active)
+                {
+                    if (Element == NatureSystem.Lightning) LightningFx.FlightSparks(World, p);
+                    else FireFx.FlightEmbers(World, p);
+                    return;
+                }
+            }
             switch (Element)
             {
                 case NatureSystem.Water: DrawWater(p); break;
