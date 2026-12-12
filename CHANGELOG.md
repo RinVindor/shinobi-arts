@@ -2,6 +2,13 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.88.0 (2026-12-12)
+
+- Clones (Bunshin no Jutsu) now copy what you do: walking, running (the ninja run too), jumping, swinging, aiming and hand seals, instead of only walking. Mist Servants, which stay where they were put, still walk on their own.
+- Clones hold whatever you hold in each hand, live, so a weapon or tool gives no hint which one is real. Mist Servants do too.
+- Clones show the Sharingan or Byakugan look you had on when you cast them (red eyes, tomoe for your mastery, Byakugan veins), for as long as they last. Mist Servants do too.
+- When you cast Bunshin you swap to a random free spot among your clones, with smoke where you stood, so you aren't always the one in the middle. Spots inside blocks or over a drop are skipped. Config `BunshinShuffleCaster` (default on) turns it off.
+
 ## 0.87.0 (2026-12-12)
 
 Perks now work on kinds of jutsu (skill, subtype, descriptor, nature, clan) instead of single jutsu, so jutsu added later are covered too.

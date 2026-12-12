@@ -305,6 +305,9 @@ namespace ShinobiArts
 
         public float BunshinSecondsPerTier = 15f;
 
+        /// <summary>Bunshin: the caster swaps to a random free spot among their clones, so the real one isn't always in the middle.</summary>
+        public bool BunshinShuffleCaster = true;
+
         public float HengeChakraCost = 2f;
 
         public float HengeChakraPerSecond = 0.3f;

@@ -634,8 +634,8 @@ namespace ShinobiArts
                 c.ExpireMs = sapi.World.ElapsedMilliseconds + (long)(secs * 1000);
                 c.Pos.SetPos(e.Pos.X + fx * 2.5 + sx * lateral, e.Pos.Y, e.Pos.Z + fz * 2.5 + sz * lateral);
                 c.Pos.Yaw = (float)yaw;
-                if (e.WatchedAttributes.HasAttribute("skinConfig")) c.WatchedAttributes["skinConfig"] = e.WatchedAttributes["skinConfig"].Clone();
-                c.WatchedAttributes.SetLong("casterId", e.EntityId);
+                c.CopyLookFrom(e);
+                c.WatchedAttributes.SetBool(EntityShadowClone.AnchoredAttr, true);
                 sapi.World.SpawnEntity(c);
                 Mist(c.Pos.XYZ, 30);
                 list.Add(c);

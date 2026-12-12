@@ -49,6 +49,8 @@ namespace ShinobiArts
             api.Event.LeaveWorld += Clear;
         }
 
+        readonly List<EntityShadowClone> clonesNow = new();
+
         void Tick(float dt)
         {
             var seen = new HashSet<long>();
@@ -57,46 +59,63 @@ namespace ShinobiArts
                 var e = p?.Entity;
                 if (e == null) continue;
                 seen.Add(e.EntityId);
+                var mode = e.Alive ? VisionJutsu.Active(e) : null;
+                int tier = mode == null ? 0 : ProficiencySystem.GetTier(e, mode.Code);
+                Show(e, mode, tier);
+            }
 
-                string want = cfg.DoujutsuEyes && e.Alive ? VisionJutsu.Active(e)?.EyeTexture : null;
-
-                if (tracked.TryGetValue(e.EntityId, out var t) && t.Entity != e)
-                {
-                    Untrack(t); // same id, new entity (relog): hook the new one
-                    tracked.Remove(e.EntityId);
-                    t = null;
-                }
-                if (t == null)
-                {
-                    if (want == null) continue; // nothing to show, no need to hook
-                    t = Track(e);
-                    if (t == null) continue;
-                }
-
-                if (t.Shown != want)
-                {
-                    t.Shown = want;
-                    try { t.Clothing.reloadSkin(); }
-                    catch (System.Exception ex) { capi.Logger.Warning("[shinobiarts] Could not redraw eyes: {0}", ex.Message); }
-                }
-
-                string active = want != null ? VisionJutsu.Active(e)?.Code : null;
-                int tomoe = active == VisionJutsu.Sharingan
-                    ? EntityBehaviorDoujutsuFace.TomoeForTier(ProficiencySystem.GetTier(e, VisionJutsu.Sharingan))
-                    : 0;
-                bool veins = active == VisionJutsu.Byakugan;
-                if (t.Face.Tomoe != tomoe || t.Face.Veins != veins)
-                {
-                    t.Face.Tomoe = tomoe;
-                    t.Face.Veins = veins;
-                    e.MarkShapeModified();
-                }
+            // Clones show the eyes their caster had on when they appeared.
+            clonesNow.Clear();
+            lock (EntityShadowClone.ClientClones) clonesNow.AddRange(EntityShadowClone.ClientClones);
+            foreach (var c in clonesNow)
+            {
+                if (c == null || !c.Alive) continue;
+                seen.Add(c.EntityId);
+                string code = c.WatchedAttributes.GetString(EntityShadowClone.EyeAttr);
+                var mode = string.IsNullOrEmpty(code) ? null : VisionJutsu.Get(code);
+                Show(c, mode, c.WatchedAttributes.GetInt(EntityShadowClone.EyeTierAttr));
             }
 
             // Players who left or went out of range.
             List<long> gone = null;
             foreach (var kv in tracked) if (!seen.Contains(kv.Key)) (gone ??= new()).Add(kv.Key);
             if (gone != null) foreach (var id in gone) { Untrack(tracked[id]); tracked.Remove(id); }
+        }
+
+        /// <summary>Puts the eye look of `mode` (null = none) at mastery `tier` on a player or clone, redrawing only on change.</summary>
+        void Show(Entity e, VisionMode mode, int tier)
+        {
+            string want = cfg.DoujutsuEyes ? mode?.EyeTexture : null;
+
+            if (tracked.TryGetValue(e.EntityId, out var t) && t.Entity != e)
+            {
+                Untrack(t); // same id, new entity (relog): hook the new one
+                tracked.Remove(e.EntityId);
+                t = null;
+            }
+            if (t == null)
+            {
+                if (want == null) return; // nothing to show, no need to hook
+                t = Track(e);
+                if (t == null) return;
+            }
+
+            if (t.Shown != want)
+            {
+                t.Shown = want;
+                try { t.Clothing.reloadSkin(); }
+                catch (System.Exception ex) { capi.Logger.Warning("[shinobiarts] Could not redraw eyes: {0}", ex.Message); }
+            }
+
+            string active = want != null ? mode.Code : null;
+            int tomoe = active == VisionJutsu.Sharingan ? EntityBehaviorDoujutsuFace.TomoeForTier(tier) : 0;
+            bool veins = active == VisionJutsu.Byakugan;
+            if (t.Face.Tomoe != tomoe || t.Face.Veins != veins)
+            {
+                t.Face.Tomoe = tomoe;
+                t.Face.Veins = veins;
+                e.MarkShapeModified();
+            }
         }
 
         Tracked Track(Entity e)

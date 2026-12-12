@@ -7,7 +7,7 @@ namespace ShinobiArts
     {
         private static readonly Dictionary<string, string> byCode = new Dictionary<string, string>
         {
-            [AbilitySystem.Bunshin] = "Makes illusory copies of you. An attack aimed at you may hit a clone instead, though the clones can't fight.",
+            [AbilitySystem.Bunshin] = "Makes illusory copies of you that look, hold and move exactly as you do, and you swap to a random spot among them. An attack aimed at you may hit a clone instead, though the clones can't fight.",
             [AbilitySystem.Henge] = "Disguises you as a nearby creature or object. You keep the shape until you end it or run out of chakra.",
             [AbilitySystem.Kawarimi] = "Readies a swap: the next hit you would take lands on a log instead, and you reappear a few blocks away.",
             ["kaenshuriken"] = "Throws a quick, cheap spinning star of fire at short range.",
