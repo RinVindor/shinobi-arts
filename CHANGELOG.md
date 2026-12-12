@@ -4,7 +4,7 @@ Player-facing changes per version, newest first. Versions before 0.84.0 were bui
 
 ## 0.86.5 (2026-12-12)
 
-- Support for Insulated Japanese Architecture (1.0.16), the fork of Japanese Architecture. Its mod id differs, so none of the Japanese Architecture fixes reached it. With the fork installed, the Toro (stone lantern) recipe makes 1 lantern instead of 8, and half tatami from a rush mat over a plank can be crafted. The fork already seals rooms with its walls and already fixes the offset Shoji double door and the lacquer names, so those fixes stay off for it.
+- Support for Insulated Japanese Architecture (1.0.16), the fork of Japanese Architecture. Its mod id differs, so none of the Japanese Architecture fixes reached it. With the fork installed, half tatami from a rush mat over a plank can be crafted. The fork already seals rooms with its walls and already fixes the offset Shoji double door and the lacquer names, so those fixes stay off for it. Its Toro recipe is left as the fork makes it (8 lanterns).
 - `/shinobi compat` reports either mod, and the "Other mods" handbook page lists the fork.
 
 ## 0.86.4 (2026-12-11)

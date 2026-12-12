@@ -11,7 +11,7 @@ namespace ShinobiArts
     /// fork Insulated Japanese Architecture (mod id <c>insuljapanesearchi</c>).
     /// <para>
     /// The fork insulates its own walls, names its lacquers and turns off the offset Shoji double door,
-    /// so only the Toro and rush-mat tatami recipe fixes are patched for it.
+    /// so only the rush-mat tatami recipe fix is patched for it. Its Toro recipe is left as the fork makes it.
     /// </para>
     /// <para>
     /// The fixes themselves are JSON patches in <c>patches/compat/japanesearchitecture/</c>, each
@@ -81,7 +81,7 @@ namespace ShinobiArts
                 }
                 sb.Append("Insulated Japanese Architecture ").Append(insulated.Info.Version).Append(": installed.");
                 sb.Append("\nRoom sealing: handled by the mod itself.");
-                AppendRecipeFixes(sb, InsulatedModId);
+                sb.Append("\nTatami from a rush mat: ").Append(HasRecipeWithIngredient(InsulatedModId, "tatamihalf", "rushmat") ? "craftable" : "missing");
             }
             return TextCommandResult.Success(sb.ToString());
         }
