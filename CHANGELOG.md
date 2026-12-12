@@ -2,6 +2,10 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.97.0 (2026-12-12)
+
+- **Jutsu rock.** Earth jutsu now make their stone from a new brown, anime-style rock block (flat-shaded facets with dark cracks), so jutsu stone is easy to tell from the world's: Earth-Style Wall, Earth Split's spires, Earth Shield's layer of stone, earth bolt boulders and the rocks thrown by earth hits. It drops nothing when broken. Config: `EarthJutsuRockBlock` (empty = the natural stone under the spot, as before).
+
 ## 0.96.1 (2026-12-12)
 
 - **Ninja run only going forward.** The arms-back run now plays only while you sprint forward (straight or diagonally). Sprinting back or sideways uses the normal sprint instead.
