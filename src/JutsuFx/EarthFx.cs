@@ -639,8 +639,17 @@ namespace ShinobiArts
                 "UpperFootL", "LowerFootL", "UpperFootR", "LowerFootR"
             };
             const float FormMs = 350f;
-            /// <summary>How much bigger than the body part the stone is, in blocks on each side.</summary>
-            const float Skin = 0.025f;
+            /// <summary>
+            /// How much bigger than the body part the stone is, in blocks on each side: thick enough on the body to
+            /// cover clothes, belts, sashes and necklaces drawn over it, thinner on the limbs.
+            /// </summary>
+            static float SkinFor(string part) => part switch
+            {
+                "LowerTorso" or "UpperTorso" => 0.075f,
+                "Neck" => 0.08f,
+                "Head" => 0.055f,
+                _ => 0.05f
+            };
 
             readonly ICoreClientAPI capi;
             readonly Entity entity;
@@ -682,7 +691,7 @@ namespace ShinobiArts
                     float sy = (float)Math.Abs(el.To[1] - el.From[1]) / 16f;
                     float sz = (float)Math.Abs(el.To[2] - el.From[2]) / 16f;
                     if (sx < 0.01f || sy < 0.01f || sz < 0.01f) continue;
-                    float grow = (Skin * 2f) * form;
+                    float grow = (SkinFor(Parts[i]) * 2f) * (0.5f + 0.5f * form);
                     // Body part space starts at its "from" corner, in blocks: centre the stone on the part.
                     work.Set(renderer.ModelMat)
                         .Mul(pose.AnimModelMatrix)

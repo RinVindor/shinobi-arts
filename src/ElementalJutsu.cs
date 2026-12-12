@@ -695,7 +695,7 @@ namespace ShinobiArts
                     hits++;
                     float damage = stats.Damage;
                     // Creatures slowed by another jutsu ("prone") take extra damage.
-                    EntityFloatStats walkSpeed = victim.Stats["walkspeed"];
+                    EntityFloatStats walkSpeed = victim.Stats.Find("walkspeed");
                     if (walkSpeed != null && walkSpeed.ValuesByKey.ContainsKey("shinobiarts-slow"))
                     {
                         damage *= 1f + stats.ProneBonus;
@@ -725,7 +725,7 @@ namespace ShinobiArts
                 skills.AddSkillUse(e, SkillSystem.Ninjutsu, Config.BoltHitXp);
                 prof.Add(e, j.Code, Config.ProficiencyPerBoltHit);
             }
-            sapi.Logger.Debug("[shinobiarts] Earth Split by {0} at {1:0.#},{2:0.#},{3:0.#} (radius {4:0.#}): {5} creature(s) nearby, {6} hit", e.GetName(), target.X, target.Y, target.Z, radius, nearby.Length, hits);
+            sapi.Logger.Notification("[shinobiarts] Earth Split by {0} at {1:0.#},{2:0.#},{3:0.#} (radius {4:0.#}): {5} creature(s) nearby, {6} hit", e.GetName(), target.X, target.Y, target.Z, radius, nearby.Length, hits);
 
             // Spires of rock left standing as real stone for a while, then the drawn crack, rocks and dust.
             var spires = RaiseSpires(e, target, radius, out int rockId);

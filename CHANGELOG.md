@@ -2,6 +2,11 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.99.2 (2026-12-12)
+
+- **Earth Split works next to any creature.** Hitting a creature that has no walking speed (some animals) threw an error that stopped the jutsu halfway, so the spires and the look never appeared and later creatures in the blast were skipped. The same safe check now guards every walking-speed and fall-damage lookup, which also fixes an error on joining a world that skipped the rest of the join setup.
+- **Earth Shield's stone is thicker**, so belts, sashes, necklaces and other clothing no longer poke through it.
+
 ## 0.99.1 (2026-12-12)
 
 - **Leap poses fixed and per direction.** The leap pose now ends the moment your feet touch a block (it could stay on after landing, sliding along with one leg down) and only starts once you are clearly off the ground. Jumping back or sideways gets its own pose instead of the forward one, and each pose has a rising and a falling half: knees up on the way up, legs reaching for the ground on the way down.

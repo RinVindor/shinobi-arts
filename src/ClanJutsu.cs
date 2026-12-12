@@ -473,7 +473,7 @@ namespace ShinobiArts
                 }
                 // Only touch the walkspeed stat when the wanted bonus differs from the one already set.
                 float wantedSpeed = (entity.Alive && AbilitySystem.IsActive(entity, ClanJutsu.Shikyaku)) ? ClanJutsu.ShikyakuSpeed(Config, entity) : 0f;
-                EntityFloatStats walkspeed = entity.Stats["walkspeed"];
+                EntityFloatStats walkspeed = entity.Stats.Find("walkspeed");
                 if (Math.Abs(((walkspeed != null && walkspeed.ValuesByKey.TryGetValue(ShikyakuStatKey, out var current)) ? current.Value : 0f) - wantedSpeed) > 0.001f)
                 {
                     if (wantedSpeed != 0f)

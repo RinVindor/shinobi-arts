@@ -238,7 +238,7 @@ namespace ShinobiArts
         /// <summary>Removes this mod's fallDamageFactor modifier from a player that still has one.</summary>
         private void ApplyFallDamageReduction(EntityPlayer e)
         {
-            EntityFloatStats fallDamage = e.Stats["fallDamageFactor"];
+            EntityFloatStats fallDamage = e.Stats.Find("fallDamageFactor");
             if (fallDamage != null && fallDamage.ValuesByKey.ContainsKey(ChannelName))
             {
                 e.Stats.Remove("fallDamageFactor", ChannelName);

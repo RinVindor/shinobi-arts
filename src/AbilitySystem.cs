@@ -940,7 +940,7 @@ namespace ShinobiArts
         /// <summary>Clears any leftover "shinobiarts-run" walk-speed modifier; chakra running speed is applied by <see cref="ChakraRunningPatch"/>.</summary>
         private void UpdateRunSpeed(EntityPlayer e)
         {
-            EntityFloatStats walkSpeed = e.Stats["walkspeed"];
+            EntityFloatStats walkSpeed = e.Stats.Find("walkspeed");
             if (walkSpeed != null && walkSpeed.ValuesByKey.ContainsKey("shinobiarts-run"))
             {
                 e.Stats.Remove("walkspeed", "shinobiarts-run");
