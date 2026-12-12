@@ -2,6 +2,10 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.90.2 (2026-12-12)
+
+- Fire and lightning effects are now drawn after clouds, water and other see-through things, so clouds far behind a jutsu no longer paint over it.
+
 ## 0.90.1 (2026-12-12)
 
 Elemental jutsu now follow their ND20 shape and range.
