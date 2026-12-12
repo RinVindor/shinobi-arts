@@ -5,7 +5,7 @@ Run from the source root:
 
     python3 tools/gen_jutsufx_sprites.py
 
-The sheet is 4 x 4 cells of 64 px. The cell order must match JutsuFxSprite in src/JutsuFx/JutsuFxSprite.cs:
+The sheet is 8 x 8 cells of 64 px (cells past the last sprite are empty). The cell order must match JutsuFxSprite in src/JutsuFx/JutsuFxSprite.cs:
 
     0-3  flame flipbook (coloured, drawn upright: base at the bottom, tip at the top)
     4    soft glow orb (white, tinted in game)
@@ -20,6 +20,13 @@ The sheet is 4 x 4 cells of 64 px. The cell order must match JutsuFxSprite in sr
     13   splash crown (drawn upright: spikes of water thrown up from the base)
     14   pool (seen from above: rippled puddle with a foamy edge, drawn flat on the ground)
     15   water sheet (along the cell's vertical axis: streaky water with a foam edge, for waves and jets)
+    16   wind crescent (a curved blade of air, convex side up: thick in the middle, tapering to two points, with
+         speed lines along the curve; drawn in its own plane, flying towards the top of the cell)
+    17   wind ring (broken swirling strokes around the centre, for gusts, tornado rings and blasts)
+    18   wind wisp (one curling stroke of air with a tapering tail)
+    19   leaf (white with a darker midrib; tinted green or brown in game)
+    20   ground cracks (seen from above: jagged cracks running out from a broken centre; tinted dark in game)
+    21   clod (a lumpy, solid clump of earth with shading; tinted soil or mud colour in game)
 
 White sprites are tinted per element in game. Water sprites (11-15) are drawn lit like the world, not full bright.
 """
@@ -32,7 +39,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "resources/assets/shinobiarts/textures/effect/jutsufx.png")
 CELL = 64
-GRID = 4
+GRID = 8
 
 
 def grid():
@@ -179,15 +186,19 @@ def splash():
 
 
 def pool():
+    # A dense sheet of standing water: nearly opaque so overlapping pools merge into one puddle instead of
+    # showing see-through rings, with soft ripples, a ragged edge and only a faint wet rim.
     x, y = grid()
     d = np.sqrt(x * x + y * y)
     noise = value_noise(523, 6)
-    edge = 0.86 + (noise - 0.5) * 0.14
-    body = 1 - smoothstep(edge - 0.08, edge, d)
-    ripples = 0.5 + 0.5 * np.cos(d * 26 - noise * 3)
-    foam_edge = np.exp(-((d - (edge - 0.07)) / 0.06) ** 2) * (0.5 + 0.5 * smoothstep(0.3, 0.6, value_noise(557, 12)))
-    a = np.clip(body * (0.3 + 0.2 * ripples) + foam_edge * 0.8, 0, 1) * body
-    shade = np.clip(0.75 + 0.15 * ripples + foam_edge * 0.25, 0, 1)
+    fine = value_noise(541, 16)
+    edge = 0.84 + (noise - 0.5) * 0.2
+    body = 1 - smoothstep(edge - 0.12, edge, d)
+    # Choppy surface: crossing wavelets broken up by noise, not tidy rings.
+    ripples = 0.5 + 0.25 * np.cos(x * 19 + fine * 5) * np.cos(y * 23 - noise * 6) + 0.25 * (value_noise(569, 10) - 0.5) * 2
+    rim = np.exp(-((d - (edge - 0.07)) / 0.04) ** 2)
+    a = np.clip(0.9 + 0.05 * (ripples - 0.5), 0, 1) * body
+    shade = np.clip(0.84 + 0.1 * (ripples - 0.5) + rim * 0.1, 0, 1)
     return rgba(shade, shade, shade, a)
 
 
@@ -208,10 +219,116 @@ def water_sheet():
     return rgba(shade, shade, shade, a)
 
 
+def wind_crescent():
+    x, y = grid()
+    # Arc of a circle centred below the cell; the band is thickest at the top and tapers to points at the sides.
+    cy = -1.15
+    r = np.sqrt(x * x + (y - cy) ** 2)
+    theta = np.arctan2(x, y - cy)                      # 0 at the top of the arc
+    span = 0.72
+    along = np.clip(1 - (theta / span) ** 2, 0, 1)     # 1 in the middle, 0 at the tips
+    half = 0.03 + 0.24 * along ** 0.8
+    mid = 1.4
+    d = np.abs(r - mid)
+    band = 1 - smoothstep(half * 0.6, half, d)
+    band *= smoothstep(0.0, 0.08, along)
+    # Speed lines along the curve and a bright leading (outer) edge.
+    lines = 0.55 + 0.45 * np.cos((r - mid) / np.maximum(half, 1e-3) * 7.5 + theta * 3) ** 2
+    lead = np.exp(-((r - (mid + half * 0.55)) / 0.035) ** 2) * along
+    a = np.clip(band * (0.35 + 0.35 * lines) + lead * 0.9, 0, 1) * smoothstep(0.0, 0.05, along)
+    return white(a)
+
+
+def wind_ring():
+    x, y = grid()
+    r = np.sqrt(x * x + y * y)
+    theta = np.arctan2(y, x)
+    a = np.zeros_like(r)
+    # Three strokes spiralling outward, each tapering from head to tail, plus a faint inner swirl.
+    for k in range(3):
+        t = ((theta - k * 2 * math.pi / 3) % (2 * math.pi)) / (2 * math.pi)   # 0..1 along the stroke
+        radius = 0.5 + 0.32 * t
+        width = 0.02 + 0.07 * (1 - t) ** 0.7
+        stroke = 1 - smoothstep(width * 0.5, width, np.abs(r - radius))
+        a = np.maximum(a, stroke * (1 - t) ** 0.6 * smoothstep(0.0, 0.04, t))
+    inner = np.exp(-((r - 0.32) / 0.05) ** 2) * (0.35 + 0.25 * np.cos(theta * 5))
+    a = np.clip(np.maximum(a, inner * 0.6), 0, 1) * (1 - smoothstep(0.88, 0.97, r))
+    return white(a)
+
+
+def wind_wisp():
+    x, y = grid()
+    # A hook-shaped curl: arc of radius 0.45 around (0.15, 0.05) sweeping 270 degrees, tail running off to the left.
+    cx, cy = 0.15, 0.05
+    r = np.sqrt((x - cx) ** 2 + (y - cy) ** 2)
+    theta = np.arctan2(y - cy, x - cx)
+    t = ((theta - 0.6) % (2 * math.pi)) / (1.5 * math.pi)  # 0 at the head, 1 at the tail
+    on_arc = (t <= 1)
+    radius = 0.28 + 0.3 * t
+    width = 0.025 + 0.08 * (1 - np.clip(t, 0, 1)) ** 0.8
+    curl = (1 - smoothstep(width * 0.5, width, np.abs(r - radius))) * on_arc * (1 - np.clip(t, 0, 1)) ** 0.4
+    tail_y = cy - 0.58
+    tail = (1 - smoothstep(0.012, 0.03, np.abs(y - tail_y - 0.04 * (x - cx)))) * smoothstep(-0.95, -0.2, x) * (x < cx) * 0.6
+    return white(np.clip(np.maximum(curl, tail * smoothstep(-0.95, cx, x)), 0, 1))
+
+
+def leaf():
+    x, y = grid()
+    # Pointed oval leaf along the vertical axis with a short stem.
+    w = 0.42 * np.sqrt(np.clip(1 - (y / 0.82) ** 2, 0, 1)) * (1 - 0.25 * y)
+    body = 1 - smoothstep(w - 0.06, w, np.abs(x))
+    body *= (np.abs(y) < 0.82)
+    stem = (1 - smoothstep(0.02, 0.04, np.abs(x))) * (y < -0.7) * (y > -0.98)
+    vein = 1 - 0.35 * np.exp(-(x / 0.03) ** 2) - 0.15 * np.exp(-((np.abs(x) - (y + 0.8) * 0.3) % 0.25 / 0.03) ** 2) * (np.abs(x) < w)
+    shade = np.clip(0.78 + 0.22 * (1 - np.abs(x) / 0.45) * vein, 0, 1) * vein
+    a = np.clip(body + stem, 0, 1)
+    return rgba(shade, shade, shade, a)
+
+
+def crack():
+    x, y = grid()
+    r = np.sqrt(x * x + y * y)
+    theta = np.arctan2(y, x)
+    rng = np.random.default_rng(907)
+    a = np.zeros_like(r)
+    # Main cracks: jagged lines out from the centre, forking once.
+    for k in range(7):
+        base = k * 2 * math.pi / 7 + rng.uniform(-0.3, 0.3)
+        length = rng.uniform(0.6, 0.95)
+        jag = value_noise(911 + k, 6) - 0.5
+        ang = base + jag * 0.5 * r
+        d = np.abs(((theta - ang + math.pi) % (2 * math.pi)) - math.pi) * r
+        width = 0.035 * (1 - r / length) + 0.006
+        a = np.maximum(a, (1 - smoothstep(width * 0.5, width, d)) * (r < length))
+        fork = base + rng.choice([-1, 1]) * 0.45
+        start = length * 0.45
+        dfork = np.abs(((theta - fork - jag * 0.3 + math.pi) % (2 * math.pi)) - math.pi) * r
+        wf = 0.02 * (1 - (r - start) / (length * 0.6 + 1e-3)) + 0.005
+        a = np.maximum(a, (1 - smoothstep(wf * 0.5, wf, dfork)) * (r > start) * (r < start + length * 0.5))
+    # Broken centre: a darker crater with a rough edge.
+    crater = 1 - smoothstep(0.12, 0.2 + (value_noise(977, 5) - 0.5) * 0.08, r)
+    a = np.clip(np.maximum(a, crater * 0.9), 0, 1)
+    return white(a)
+
+
+def clod():
+    x, y = grid()
+    r = np.sqrt(x * x + y * y)
+    noise = value_noise(1013, 5)
+    edge = 0.62 + (noise - 0.5) * 0.35
+    body = 1 - smoothstep(edge - 0.06, edge, r)
+    # Lit from the top left, with grainy bumps.
+    light = np.clip(0.65 + 0.35 * (-x * 0.5 + y * 0.6) / 0.8, 0.35, 1)
+    grain = 0.85 + 0.15 * value_noise(1031, 14)
+    shade = np.clip(light * grain, 0, 1)
+    return rgba(shade, shade, shade, body)
+
+
 def main():
     cells = [flame(0), flame(1), flame(2), flame(3), orb(), spark(), ring(), smoke(),
              streak(0.22, 0.6, 0.35), streak(0.07, 0.28, 0.45), flare(),
-             water_blob(), foam(), splash(), pool(), water_sheet()]
+             water_blob(), foam(), splash(), pool(), water_sheet(),
+             wind_crescent(), wind_ring(), wind_wisp(), leaf(), crack(), clod()]
     sheet = np.zeros((CELL * GRID, CELL * GRID, 4))
     for i, cell in enumerate(cells):
         # Give fully transparent pixels the sprite's edge colour (orange for flames, white for the rest)

@@ -186,7 +186,9 @@ namespace ShinobiArts
 
                 float drain = Config.HengeChakraPerSecond * dt * ProficiencySystem.CostMul(e, AbilitySystem.Henge)
                     * PerkSystem.BranchCostMul(e, SkillSystem.Ninjutsu);
-                if (!sapi.ModLoader.GetModSystem<ChakraSystem>().TrySpendExact(e, drain, 0))
+                bool paid;
+                using (ChakraSenseSystem.Scope(AbilitySystem.Henge)) paid = sapi.ModLoader.GetModSystem<ChakraSystem>().TrySpendExact(e, drain, 0);
+                if (!paid)
                 {
                     (p as IServerPlayer)?.SendIngameError("shinobiarts-nochakra", "Out of chakra. Your transformation fades.");
                     End(e, poof: true);

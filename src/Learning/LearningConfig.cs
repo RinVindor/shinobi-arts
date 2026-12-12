@@ -40,10 +40,12 @@ namespace ShinobiArts
                    DevelopLevelsRankB = 3, DevelopLevelsRankA = 4, DevelopLevelsRankS = 5;
 
         /// <summary>
-        /// Skill XP (earned in the jutsu's own skill line) needed per ND20 rank to finish a jutsu accepted
-        /// from a level-up offer. Rank 3 = 3 x this. Every jutsu in progress in that skill line gains from the same XP.
+        /// Development points needed per ND20 rank to finish a jutsu accepted from a level-up offer (rank 3 = 3 x this).
+        /// Chakra spent on jutsu of the same skill line gives that many points to every jutsu in progress in that line,
+        /// and chakra regained while meditating gives that many points to every jutsu in progress when you stand up.
+        /// Changing this keeps each jutsu's progress as a share of the new total.
         /// </summary>
-        public float DevelopXpPerRank = 1250f;
+        public float DevelopPointsPerRank = 300f;
 
         /// <summary>Minutes of lessons per ND20 rank (rank 4 = 80 minutes, before the teacher's mastery bonus).</summary>
         public float TeachMinutesPerRank = 20f;
@@ -293,10 +295,10 @@ namespace ShinobiArts
                 cfg.WitnessEnabled = false;
                 cfg.ScrollConsumed = true;
             }
-            cfg.DevelopXpPerRank = Math.Max(1f, cfg.DevelopXpPerRank);
+            cfg.DevelopPointsPerRank = Math.Max(1f, cfg.DevelopPointsPerRank);
             cfg.TeachMinutesPerRank = Math.Max(0.1f, cfg.TeachMinutesPerRank);
             cfg.ScrollMinutesPerRank = Math.Max(0.1f, cfg.ScrollMinutesPerRank);
-            cfg.ConfigVersion = 2;
+            cfg.ConfigVersion = 3;
 
             try { api.StoreModConfig(cfg, file); } catch { }
             return cfg;

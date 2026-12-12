@@ -47,18 +47,21 @@ namespace ShinobiArts
         LoadedTexture sheet;
         readonly Dictionary<FxModel, MultiTextureMeshRef> models = new();
         readonly HashSet<FxModel> missingModels = new();
+        readonly Dictionary<int, MultiTextureMeshRef> blockModels = new();
         readonly Matrixf modelMat = new();
         readonly float[] model = new float[16];
         readonly Vec4f tint = new();
         static readonly Vec4f FullLight = new(1f, 1f, 1f, 1f);
         static readonly Vec3f FullAmbient = new(1f, 1f, 1f);
+        Vec4f worldLight = new(1f, 1f, 1f, 1f);
+        Vec3f worldAmbient = new(1f, 1f, 1f);
 
         public double RenderOrder => 0.62;
         public int RenderRange => 99;
 
         /// <summary>True for the natures (and bolt looks) this renderer draws; the others still use particles.</summary>
         public static bool HasLook(string element) => element == NatureSystem.Fire || element == NatureSystem.Lightning
-            || element == NatureSystem.Water || element == WaterFx.SharkLook;
+            || element == NatureSystem.Water || element == WaterFx.SharkLook || element == NatureSystem.Wind || element == NatureSystem.Earth;
 
         /// <summary>Client: the renderer is working and not switched off with .jutsufx particles.</summary>
         public bool Active => capi != null && !failed && !forceParticles;
@@ -73,6 +76,26 @@ namespace ShinobiArts
             capi = api;
             api.Network.GetChannel(ChannelName).SetMessageHandler<JutsuFxPacket>(OnPacket);
             RegisterCommand(api);
+            api.Event.RegisterGameTickListener(WatchStoneSkins, 500);
+        }
+
+        /// <summary>Entities wearing Earth Shield's stone skin right now (each has a <see cref="EarthFx.StoneSkin"/>).</summary>
+        readonly HashSet<long> stoneSkins = new();
+
+        /// <summary>Client: gives every nearby player whose Earth Shield holds its layer of stone (cheap: players only, twice a second).</summary>
+        void WatchStoneSkins(float dt)
+        {
+            if (!Active) return;
+            var me = capi.World.Player?.Entity;
+            if (me == null) return;
+            foreach (var plr in capi.World.AllOnlinePlayers)
+            {
+                var e = plr?.Entity;
+                if (e == null) continue;
+                bool shielded = ElementalJutsuSystem.HasShield(e) && e.Pos.SquareDistanceTo(me.Pos.XYZ) < SendRange * SendRange;
+                if (!shielded) { stoneSkins.Remove(e.EntityId); continue; }
+                if (stoneSkins.Add(e.EntityId)) Add(new EarthFx.StoneSkin(capi, e, () => stoneSkins.Remove(e.EntityId)));
+            }
         }
 
         // ---------------- server ----------------
@@ -139,6 +162,22 @@ namespace ShinobiArts
             Size = halfAngleDeg
         });
 
+        /// <summary>Server: a Fūton tornado standing at <paramref name="start"/> that drifts to <paramref name="end"/> over <paramref name="seconds"/>.</summary>
+        public static void SendTornado(ICoreServerAPI sapi, Vec3d start, Vec3d end, float radius, float height, float seconds) => Send(sapi, new JutsuFxPacket
+        {
+            Kind = JutsuFxKind.Tornado,
+            Element = NatureSystem.Wind,
+            FromX = start.X,
+            FromY = start.Y,
+            FromZ = start.Z,
+            ToX = end.X,
+            ToY = end.Y,
+            ToZ = end.Z,
+            Size = radius,
+            Height = height,
+            Duration = seconds
+        });
+
         // ---------------- client ----------------
 
         /// <summary>
@@ -150,15 +189,17 @@ namespace ShinobiArts
             if (!Active || !HasLook(bolt.Element)) return false;
             long id = bolt.EntityId;
             Vec3d Head() => bolt.Alive && capi.World.GetEntityById(id) != null ? bolt.Pos.XYZ : null;
-            Add(TrailFor(bolt.Element, bolt.Look, Head, bolt.Pos.Motion));
+            Add(TrailFor(capi.World, bolt.Element, bolt.Look, Head, bolt.Pos.Motion));
             return true;
         }
 
         /// <summary>The in-flight look for a bolt: by jutsu where it has its own, else the element's plain bolt.</summary>
         /// <param name="flightDir">Direction the bolt is flying when it is first seen (its motion), so models face the right way at once.</param>
-        static FxEffect TrailFor(string element, BoltLook look, Func<Vec3d> head, Vec3d flightDir)
+        static FxEffect TrailFor(IWorldAccessor world, string element, BoltLook look, Func<Vec3d> head, Vec3d flightDir)
         {
+            if (element == NatureSystem.Earth) return new EarthFx.BoltTrail(world, head);
             if (element == WaterFx.SharkLook) return new WaterFx.SharkTrail(head, flightDir);
+            if (element == NatureSystem.Wind) return look == BoltLook.Blade ? new WindFx.BladeTrail(head, flightDir) : new WindFx.GaleTrail(head, flightDir);
             if (element == NatureSystem.Water) return look == BoltLook.Needle ? new WaterFx.NeedleTrail(head) : new WaterFx.BoltTrail(head);
             if (element == NatureSystem.Lightning)
             {
@@ -200,6 +241,47 @@ namespace ShinobiArts
                 return;
             }
             bool lightning = p.Element == NatureSystem.Lightning;
+            if (p.Element == NatureSystem.Wind)
+            {
+                if (p.Kind == JutsuFxKind.Impact)
+                {
+                    Add(new WindFx.Impact(capi.World, from));
+                    Shake(from, 0.05f);
+                }
+                else if (p.Kind == JutsuFxKind.Cone)
+                {
+                    Add(new WindFx.Cone(capi.World, from, to, p.Size, p.Code));
+                }
+                else if (p.Kind == JutsuFxKind.Tornado)
+                {
+                    Add(new WindFx.Tornado(capi.World, from, to, p.Size, p.Height, p.Duration));
+                    Shake(from, 0.08f);
+                }
+                return;
+            }
+            if (p.Element == NatureSystem.Earth)
+            {
+                if (p.Kind == JutsuFxKind.Impact)
+                {
+                    if (p.Code == EarthFx.EruptionCode)
+                    {
+                        Add(new EarthFx.Eruption(capi.World, from, p.Size, p.Columns, p.BlockId, p.Duration));
+                        Shake(from, 0.22f);
+                    }
+                    else
+                    {
+                        Add(new EarthFx.Impact(capi.World, from));
+                        Shake(from, 0.1f);
+                    }
+                }
+                else if (p.Kind == JutsuFxKind.Cone)
+                {
+                    // Doronami: a wave of mud (the water stream in earth colours) carrying lumps of earth.
+                    Add(new WaterFx.Cone(capi.World, from, to, p.Size, EarthFx.MudPalette));
+                    Add(new EarthFx.MudChunks(capi.World, from, to, p.Size));
+                }
+                return;
+            }
             if (p.Element == NatureSystem.Water || p.Element == WaterFx.SharkLook)
             {
                 bool shark = p.Element == WaterFx.SharkLook;
@@ -261,7 +343,8 @@ namespace ShinobiArts
             switch (p.Kind)
             {
                 case JutsuFxKind.Impact:
-                    EntityElementBolt.BurstParticles(capi.World, p.Element, from);
+                    if (p.Code == EarthFx.EruptionCode) EarthFx.FallbackEruption(capi.World, from, p.Size);
+                    else EntityElementBolt.BurstParticles(capi.World, p.Element, from);
                     break;
                 case JutsuFxKind.Chain:
                     EntityElementBolt.ChainParticles(capi.World, from, to);
@@ -273,6 +356,10 @@ namespace ShinobiArts
                 case JutsuFxKind.Cone:
                     var variant = ElementalBeatdown.Get(p.Code);
                     if (variant != null) ElementalBeatdownSystem.ConeParticles(capi.World, variant, from, to, p.Size);
+                    else if (p.Element == NatureSystem.Wind) WindFx.FallbackFan(capi.World, from, to, p.Size);
+                    break;
+                case JutsuFxKind.Tornado:
+                    WindFx.FallbackFan(capi.World, from, from.AddCopy(0, Math.Max(3, p.Height), 0), 25f);
                     break;
             }
         }
@@ -316,8 +403,17 @@ namespace ShinobiArts
                 prog.ViewMatrix = render.CameraMatrixOriginf;
                 prog.ProjectionMatrix = render.CurrentProjectionMatrix;
 
-                // Models: solid, full bright, a little glow from their element tint.
-                if (batch.Models.Count > 0) DrawModels(render, prog);
+                // The world's light where the camera is, for things that should sit in the scene (rocks, water, smoke).
+                worldLight = capi.World.BlockAccessor.GetLightRGBs((int)cam.X, (int)cam.Y, (int)cam.Z);
+                worldAmbient = capi.Ambient.BlendedAmbientColor;
+
+                // Models: solid, a little glow from their element tint.
+                if (batch.Models.Count > 0)
+                {
+                    DrawModels(render, prog);
+                    prog.RgbaLightIn = worldLight;
+                    prog.RgbaAmbientIn = worldAmbient;
+                }
 
                 // Smoke and water: lit like the world around the camera, little or no glow.
                 render.GLDepthMask(false);
@@ -363,25 +459,56 @@ namespace ShinobiArts
 
         void DrawModels(IRenderAPI render, IStandardShaderProgram prog)
         {
-            prog.RgbaLightIn = FullLight;
-            prog.RgbaAmbientIn = FullAmbient;
             foreach (var m in batch.Models)
             {
-                var mesh = GetModel(m.Model);
+                // Rocks and earth are lit like the world; item models (shuriken, shark) stay full bright.
+                prog.RgbaLightIn = m.BlockId > 0 ? worldLight : FullLight;
+                prog.RgbaAmbientIn = m.BlockId > 0 ? worldAmbient : FullAmbient;
+                var mesh = m.BlockId > 0 ? GetBlockModel(m.BlockId) : GetModel(m.Model);
                 if (mesh == null) continue;
+                // Blocks are 0..1 cubes: turn them about their centre.
+                float pivotY = m.BlockId > 0 ? 0.5f : 1f / 16f;
                 prog.ExtraGlow = m.Glow;
                 tint.Set(m.R, m.G, m.B, m.A);
                 prog.RgbaTint = tint;
+                if (m.Matrix != null)
+                {
+                    prog.ModelMatrix = m.Matrix;
+                    render.RenderMultiTextureMesh(mesh, "tex");
+                    continue;
+                }
                 // Item models are 0..1 with the shuriken lying flat around (0.5, 1/16, 0.5).
                 prog.ModelMatrix = modelMat.Identity()
                     .Translate(m.X, m.Y, m.Z)
                     .RotateY(m.Yaw)
                     .RotateX(m.Tilt)
                     .RotateY(m.Spin)
-                    .Scale(m.Scale, m.Scale, m.Scale)
-                    .Translate(-0.5f, -1f / 16f, -0.5f).Values;
+                    .Scale(m.Scale, m.Tall > 0 ? m.Scale * m.Tall : m.Scale, m.Scale)
+                    .Translate(-0.5f, -pivotY, -0.5f).Values;
                 render.RenderMultiTextureMesh(mesh, "tex");
             }
+        }
+
+        /// <summary>A block's mesh, tessellated once and kept while the renderer lives (only the few blocks effects use).</summary>
+        MultiTextureMeshRef GetBlockModel(int blockId)
+        {
+            if (blockModels.TryGetValue(blockId, out var mesh)) return mesh;
+            var block = capi.World.GetBlock(blockId);
+            mesh = null;
+            if (block != null && block.Id != 0)
+            {
+                try
+                {
+                    capi.Tesselator.TesselateBlock(block, out MeshData data);
+                    if (data != null && data.VerticesCount > 0) mesh = capi.Render.UploadMultiTextureMesh(data);
+                }
+                catch (Exception ex)
+                {
+                    capi.Logger.Warning("[shinobiarts] Jutsu effect could not draw block {0}: {1}", block.Code, ex.Message);
+                }
+            }
+            blockModels[blockId] = mesh;
+            return mesh;
         }
 
         MultiTextureMeshRef GetModel(FxModel which)
@@ -460,6 +587,27 @@ namespace ShinobiArts
                         ux = dx;
                         uy = dy;
                         uz = dz;
+                        break;
+                    }
+                case FxShape.Plane:
+                    {
+                        // Up = forward with its part along the normal removed; right = up x normal.
+                        float fx = d.Bx - d.Ax, fy = d.By - d.Ay, fz = d.Bz - d.Az;
+                        float along = fx * d.Nx + fy * d.Ny + fz * d.Nz;
+                        fx -= along * d.Nx;
+                        fy -= along * d.Ny;
+                        fz -= along * d.Nz;
+                        float flen = MathF.Sqrt(fx * fx + fy * fy + fz * fz);
+                        if (flen < 1e-5f) return false;
+                        fx /= flen;
+                        fy /= flen;
+                        fz /= flen;
+                        rx = (fy * d.Nz - fz * d.Ny) * d.Size;
+                        ry = (fz * d.Nx - fx * d.Nz) * d.Size;
+                        rz = (fx * d.Ny - fy * d.Nx) * d.Size;
+                        ux = fx * d.Size;
+                        uy = fy * d.Size;
+                        uz = fz * d.Size;
                         break;
                     }
                 case FxShape.Flat:
@@ -554,7 +702,7 @@ namespace ShinobiArts
         void RegisterCommand(ICoreClientAPI api)
         {
             api.ChatCommands.Create(CommandName)
-                .WithDescription("Shinobi Arts test: .jutsufx fire | lightning | water | shark (a bolt flies 12 blocks ahead) | jutsu <kaenshuriken|hisen|housenka|raishuriken|raikousen|mizudama|hakisuitoge> | chain | cone fire|lightning|water | impact fire|lightning|water|shark | particles (switch the effects off/on to compare) | status.")
+                .WithDescription("Shinobi Arts test: .jutsufx fire | lightning | water | shark | wind | earth (a bolt flies 12 blocks ahead) | jutsu <kaenshuriken|hisen|housenka|raishuriken|raikousen|mizudama|hakisuitoge|kazegama|reppushou> | chain | cone fire|lightning|water|wind|earth | kamaitachi | ichijin | tornado | douheki | impact fire|lightning|water|shark|wind|earth | particles (switch the effects off/on to compare) | status.")
                 .WithArgs(api.ChatCommands.Parsers.OptionalWord("effect"), api.ChatCommands.Parsers.OptionalWord("element"))
                 .HandleWith(args =>
                 {
@@ -564,6 +712,8 @@ namespace ShinobiArts
                         NatureSystem.Lightning => NatureSystem.Lightning,
                         NatureSystem.Water => NatureSystem.Water,
                         WaterFx.SharkLook => WaterFx.SharkLook,
+                        NatureSystem.Wind => NatureSystem.Wind,
+                        NatureSystem.Earth => NatureSystem.Earth,
                         _ => NatureSystem.Fire
                     };
                     var me = capi.World.Player?.Entity;
@@ -581,11 +731,41 @@ namespace ShinobiArts
                         case NatureSystem.Lightning:
                         case NatureSystem.Water:
                         case WaterFx.SharkLook:
+                        case NatureSystem.Wind:
+                        case NatureSystem.Earth:
                             return TestBolt(what, BoltLook.Plain, eye, dir);
+                        case EarthFx.EruptionCode:
+                            {
+                                var eFlat = new Vec3d(dir.X, 0, dir.Z);
+                                if (eFlat.Length() < 0.05) eFlat.Set(1, 0, 0);
+                                eFlat.Normalize();
+                                var eAt = eye + eFlat * 7;
+                                double eG = WaterFx.GroundBelow(capi.World, eAt, 6);
+                                if (double.IsNaN(eG)) eG = me.Pos.Y;
+                                OnPacket(new JutsuFxPacket { Kind = JutsuFxKind.Impact, Element = NatureSystem.Earth, Code = EarthFx.EruptionCode, FromX = eAt.X, FromY = eG, FromZ = eAt.Z, Size = 2.5f, HitSomething = true });
+                                return TextCommandResult.Success("Earth Split (Dōheki).");
+                            }
+                        case "tornado":
+                            {
+                                var tFlat = new Vec3d(dir.X, 0, dir.Z);
+                                if (tFlat.Length() < 0.05) tFlat.Set(1, 0, 0);
+                                tFlat.Normalize();
+                                var tAt = eye + tFlat * 8;
+                                double tG = WaterFx.GroundBelow(capi.World, tAt, 6);
+                                if (double.IsNaN(tG)) tG = me.Pos.Y;
+                                var tEnd = tAt + tFlat * 5;
+                                OnPacket(new JutsuFxPacket { Kind = JutsuFxKind.Tornado, Element = NatureSystem.Wind, FromX = tAt.X, FromY = tG, FromZ = tAt.Z, ToX = tEnd.X, ToY = tG, ToZ = tEnd.Z, Size = 3f, Height = 9f, Duration = 5f });
+                                return TextCommandResult.Success("Tornado (Dai Tatsumaki).");
+                            }
+                        case WindFx.GustCode:
+                        case WindFx.SickleCode:
+                            OnPacket(new JutsuFxPacket { Kind = JutsuFxKind.Cone, Element = NatureSystem.Wind, Code = what, FromX = eye.X + dir.X * 0.6, FromY = eye.Y + dir.Y * 0.6 - 0.3, FromZ = eye.Z + dir.Z * 0.6, ToX = eye.X + dir.X * 10, ToY = eye.Y + dir.Y * 10 - 0.3, ToZ = eye.Z + dir.Z * 10, Size = what == WindFx.GustCode ? 18f : 35f });
+                            return TextCommandResult.Success("Wind cone (" + what + ").");
                         case "jutsu":
                             string code = args.ArgCount > 1 ? (args[1] as string)?.ToLowerInvariant() : null;
                             var def = code == null ? null : ElementalJutsu.Get(code);
-                            if (def == null || !HasLook(def.Nature)) return TextCommandResult.Error("Give a fire, lightning or water jutsu code: kaenshuriken, hisen, housenka, raishuriken, raikousen, mizudama, hakisuitoge.");
+                            if (def != null && def.Nature == NatureSystem.Earth) return TextCommandResult.Error("For earth try: .jutsufx earth | douheki | cone earth | impact earth.");
+                            if (def == null || !HasLook(def.Nature)) return TextCommandResult.Error("Give a fire, lightning, water or wind jutsu code: kaenshuriken, hisen, housenka, raishuriken, raikousen, mizudama, hakisuitoge, kazegama, reppushou.");
                             if (def.Kind == ElementalKind.Ray)
                             {
                                 Vec3d rayEnd = eye + dir * 12;
@@ -605,7 +785,7 @@ namespace ShinobiArts
                             OnPacket(new JutsuFxPacket { Kind = JutsuFxKind.Impact, Element = element, FromX = at.X, FromY = at.Y, FromZ = at.Z, HitSomething = true });
                             return TextCommandResult.Success("Impact (" + element + ").");
                         default:
-                            return TextCommandResult.Error("Unknown effect. Try: fire, lightning, water, shark, chain, cone fire|lightning|water, impact fire|lightning|water|shark, particles, status.");
+                            return TextCommandResult.Error("Unknown effect. Try: fire, lightning, water, shark, wind, earth, chain, cone fire|lightning|water|wind|earth, kamaitachi, ichijin, tornado, douheki, impact fire|lightning|water|shark|wind|earth, particles, status.");
                     }
                 });
         }
@@ -630,7 +810,7 @@ namespace ShinobiArts
                 if (t >= 1f) return null;
                 return pos.Set(start.X + (end.X - start.X) * t, start.Y + (end.Y - start.Y) * t, start.Z + (end.Z - start.Z) * t);
             }
-            Add(TrailFor(element, look, Head, dir));
+            Add(TrailFor(capi.World, element, look, Head, dir));
             capi.Event.RegisterCallback(_ => OnPacket(impact), (int)FlightMs);
             return TextCommandResult.Success("Test " + element + " bolt (" + look + " look).");
         }
@@ -642,6 +822,9 @@ namespace ShinobiArts
             effects.Clear();
             foreach (var mesh in models.Values) mesh?.Dispose();
             models.Clear();
+            EarthFx.ResetCache();
+            foreach (var mesh in blockModels.Values) mesh?.Dispose();
+            blockModels.Clear();
             if (cells != null)
             {
                 foreach (var cell in cells) cell?.Dispose();

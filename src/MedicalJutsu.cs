@@ -138,7 +138,9 @@ namespace ShinobiArts
                 // so each point of your own health costs more chakra.
                 float cost = amount * MedicalJutsu.ChakraPerHealth(Config, e) / (self ? Config.MysticalPalmSelfHealShare : 1f);
 
-                if (!chakra.TrySpendExact(e, cost, Config.ContinuousChakraGrowthPerSecond * dt))
+                bool paid;
+                using (ChakraSenseSystem.Scope(MedicalJutsu.MysticalPalm)) paid = chakra.TrySpendExact(e, cost, Config.ContinuousChakraGrowthPerSecond * dt);
+                if (!paid)
                 {
                     abilities.Deactivate(e, MedicalJutsu.MysticalPalm);
                     (p as IServerPlayer)?.SendIngameError("shinobiarts-nochakra", "Out of chakra. Mystical Palm ended.");

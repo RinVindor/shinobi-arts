@@ -268,5 +268,859 @@
       ]
     },
     "file": "game:shapes/entity/humanoid/seraph-faceless.json"
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "Shinobi Arts: leap fwd rise",
+      "code": "shinobiarts-leap-fwd-rise",
+      "quantityframes": 30,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Repeat",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": -3,
+              "rotationY": 0,
+              "rotationZ": -60
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 75
+            },
+            "UpperFootL": {
+              "rotationX": 3,
+              "rotationY": 0,
+              "rotationZ": 30
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 65
+            }
+          }
+        },
+        {
+          "frame": 15,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": -3,
+              "rotationY": 0,
+              "rotationZ": -63
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 80
+            },
+            "UpperFootL": {
+              "rotationX": 3,
+              "rotationY": 0,
+              "rotationZ": 32
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 70
+            }
+          }
+        }
+      ]
+    },
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json"
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "Shinobi Arts: leap fwd fall",
+      "code": "shinobiarts-leap-fwd-fall",
+      "quantityframes": 30,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Repeat",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": -3,
+              "rotationY": 0,
+              "rotationZ": -40
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 25
+            },
+            "UpperFootL": {
+              "rotationX": 3,
+              "rotationY": 0,
+              "rotationZ": 18
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 35
+            }
+          }
+        },
+        {
+          "frame": 15,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": -3,
+              "rotationY": 0,
+              "rotationZ": -43
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 30
+            },
+            "UpperFootL": {
+              "rotationX": 3,
+              "rotationY": 0,
+              "rotationZ": 20
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 40
+            }
+          }
+        }
+      ]
+    },
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json"
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "Shinobi Arts: leap back rise",
+      "code": "shinobiarts-leap-back-rise",
+      "quantityframes": 30,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Repeat",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": -3,
+              "rotationY": 0,
+              "rotationZ": 35
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 70
+            },
+            "UpperFootL": {
+              "rotationX": 3,
+              "rotationY": 0,
+              "rotationZ": -25
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 45
+            }
+          }
+        },
+        {
+          "frame": 15,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": -3,
+              "rotationY": 0,
+              "rotationZ": 32
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 75
+            },
+            "UpperFootL": {
+              "rotationX": 3,
+              "rotationY": 0,
+              "rotationZ": -23
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 50
+            }
+          }
+        }
+      ]
+    },
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json"
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "Shinobi Arts: leap back fall",
+      "code": "shinobiarts-leap-back-fall",
+      "quantityframes": 30,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Repeat",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": -3,
+              "rotationY": 0,
+              "rotationZ": 20
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 30
+            },
+            "UpperFootL": {
+              "rotationX": 3,
+              "rotationY": 0,
+              "rotationZ": -15
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 20
+            }
+          }
+        },
+        {
+          "frame": 15,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": -3,
+              "rotationY": 0,
+              "rotationZ": 17
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 35
+            },
+            "UpperFootL": {
+              "rotationX": 3,
+              "rotationY": 0,
+              "rotationZ": -13
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 25
+            }
+          }
+        }
+      ]
+    },
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json"
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "Shinobi Arts: leap left rise",
+      "code": "shinobiarts-leap-left-rise",
+      "quantityframes": 30,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Repeat",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": 8,
+              "rotationY": 0,
+              "rotationZ": -15
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 55
+            },
+            "UpperFootL": {
+              "rotationX": -28,
+              "rotationY": 0,
+              "rotationZ": -10
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 30
+            }
+          }
+        },
+        {
+          "frame": 15,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": 8,
+              "rotationY": 0,
+              "rotationZ": -18
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 60
+            },
+            "UpperFootL": {
+              "rotationX": -28,
+              "rotationY": 0,
+              "rotationZ": -8
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 35
+            }
+          }
+        }
+      ]
+    },
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json"
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "Shinobi Arts: leap left fall",
+      "code": "shinobiarts-leap-left-fall",
+      "quantityframes": 30,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Repeat",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": 5,
+              "rotationY": 0,
+              "rotationZ": -8
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 25
+            },
+            "UpperFootL": {
+              "rotationX": -18,
+              "rotationY": 0,
+              "rotationZ": -5
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 12
+            }
+          }
+        },
+        {
+          "frame": 15,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": 5,
+              "rotationY": 0,
+              "rotationZ": -11
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 30
+            },
+            "UpperFootL": {
+              "rotationX": -18,
+              "rotationY": 0,
+              "rotationZ": -3
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 17
+            }
+          }
+        }
+      ]
+    },
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json"
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "Shinobi Arts: leap right rise",
+      "code": "shinobiarts-leap-right-rise",
+      "quantityframes": 30,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Repeat",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": 28,
+              "rotationY": 0,
+              "rotationZ": -10
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 30
+            },
+            "UpperFootL": {
+              "rotationX": -8,
+              "rotationY": 0,
+              "rotationZ": -15
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 55
+            }
+          }
+        },
+        {
+          "frame": 15,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": 28,
+              "rotationY": 0,
+              "rotationZ": -13
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 35
+            },
+            "UpperFootL": {
+              "rotationX": -8,
+              "rotationY": 0,
+              "rotationZ": -13
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 60
+            }
+          }
+        }
+      ]
+    },
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json"
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "Shinobi Arts: leap right fall",
+      "code": "shinobiarts-leap-right-fall",
+      "quantityframes": 30,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Repeat",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": 18,
+              "rotationY": 0,
+              "rotationZ": -5
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 12
+            },
+            "UpperFootL": {
+              "rotationX": -5,
+              "rotationY": 0,
+              "rotationZ": -8
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 25
+            }
+          }
+        },
+        {
+          "frame": 15,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": 18,
+              "rotationY": 0,
+              "rotationZ": -8
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 17
+            },
+            "UpperFootL": {
+              "rotationX": -5,
+              "rotationY": 0,
+              "rotationZ": -6
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 30
+            }
+          }
+        }
+      ]
+    },
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json"
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "Shinobi Arts: backstep",
+      "code": "shinobiarts-backstep",
+      "quantityframes": 24,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Repeat",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": -3,
+              "rotationY": 0,
+              "rotationZ": 25
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 5
+            },
+            "UpperFootL": {
+              "rotationX": 3,
+              "rotationY": 0,
+              "rotationZ": -25
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 10
+            }
+          }
+        },
+        {
+          "frame": 6,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": -3,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 8
+            },
+            "UpperFootL": {
+              "rotationX": 3,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 70
+            }
+          }
+        },
+        {
+          "frame": 12,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": -3,
+              "rotationY": 0,
+              "rotationZ": -25
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 10
+            },
+            "UpperFootL": {
+              "rotationX": 3,
+              "rotationY": 0,
+              "rotationZ": 25
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 5
+            }
+          }
+        },
+        {
+          "frame": 18,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": -3,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 70
+            },
+            "UpperFootL": {
+              "rotationX": 3,
+              "rotationY": 0,
+              "rotationZ": 0
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 8
+            }
+          }
+        }
+      ]
+    },
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json"
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "Shinobi Arts: sidestep left",
+      "code": "shinobiarts-sidestepl",
+      "quantityframes": 24,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Repeat",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -5
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 8
+            },
+            "UpperFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -5
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 8
+            }
+          }
+        },
+        {
+          "frame": 6,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": 5.0,
+              "rotationY": 0,
+              "rotationZ": -5
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 10
+            },
+            "UpperFootL": {
+              "rotationX": -22,
+              "rotationY": 0,
+              "rotationZ": -15
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 40
+            }
+          }
+        },
+        {
+          "frame": 12,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": 10,
+              "rotationY": 0,
+              "rotationZ": -5
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 8
+            },
+            "UpperFootL": {
+              "rotationX": -15.399999999999999,
+              "rotationY": 0,
+              "rotationZ": -5
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 8
+            }
+          }
+        },
+        {
+          "frame": 18,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": -6,
+              "rotationY": 0,
+              "rotationZ": -15
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 45
+            },
+            "UpperFootL": {
+              "rotationX": -6,
+              "rotationY": 0,
+              "rotationZ": -5
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 10
+            }
+          }
+        }
+      ]
+    },
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json"
+  },
+  {
+    "op": "add",
+    "path": "/animations/-",
+    "value": {
+      "name": "Shinobi Arts: sidestep right",
+      "code": "shinobiarts-sidestepr",
+      "quantityframes": 24,
+      "onActivityStopped": "EaseOut",
+      "onAnimationEnd": "Repeat",
+      "keyframes": [
+        {
+          "frame": 0,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -5
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 8
+            },
+            "UpperFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -5
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 8
+            }
+          }
+        },
+        {
+          "frame": 6,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": 22,
+              "rotationY": 0,
+              "rotationZ": -15
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 40
+            },
+            "UpperFootL": {
+              "rotationX": -5.0,
+              "rotationY": 0,
+              "rotationZ": -5
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 10
+            }
+          }
+        },
+        {
+          "frame": 12,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": 15.399999999999999,
+              "rotationY": 0,
+              "rotationZ": -5
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 8
+            },
+            "UpperFootL": {
+              "rotationX": -10,
+              "rotationY": 0,
+              "rotationZ": -5
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 8
+            }
+          }
+        },
+        {
+          "frame": 18,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": 6,
+              "rotationY": 0,
+              "rotationZ": -5
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 10
+            },
+            "UpperFootL": {
+              "rotationX": 6,
+              "rotationY": 0,
+              "rotationZ": -15
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 45
+            }
+          }
+        }
+      ]
+    },
+    "file": "game:shapes/entity/humanoid/seraph-faceless.json"
   }
 ]

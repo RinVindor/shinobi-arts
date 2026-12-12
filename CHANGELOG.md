@@ -2,6 +2,88 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.99.1 (2026-12-12)
+
+- **Leap poses fixed and per direction.** The leap pose now ends the moment your feet touch a block (it could stay on after landing, sliding along with one leg down) and only starts once you are clearly off the ground. Jumping back or sideways gets its own pose instead of the forward one, and each pose has a rising and a falling half: knees up on the way up, legs reaching for the ground on the way down.
+- **New backstep and sidestep cycles.** Moving back or sideways now plays new leg cycles made for the mod (a backpedal and a side shuffle) in place of the game's stiff unused ones.
+## 0.99.0 (2026-12-12)
+
+- **Jutsu develop from chakra, not experience.** A jutsu accepted from a level-up offer now needs **rank x 300 development points** (was rank x 1,250 skill experience). Every point of chakra you spend on a jutsu gives 1 point to each jutsu you are developing in the same skill line, including the upkeep of switched-on jutsu. Chakra you regain while meditating is added up and given to **every** jutsu you are developing, in any line, when you stand up (or are interrupted). Progress already made is kept as the same share of the new total. Config: `DevelopPointsPerRank` in `shinobiarts-learning.json` (replaces `DevelopXpPerRank`); changing it later also keeps progress as a share.
+- **Test mode develops jutsu too.** In test mode chakra never goes down, so casts gave no cast experience and developed nothing. A cast's normal cost now counts as spent for development, and meditating counts the chakra it would have restored.
+- **Exact points on hover.** Hover a bar under Developing in the Overview tab to see its points earned and needed. While you meditate, the line below the bars shows how many points you will get when you stand up.
+- **The Ninja Arts window updates while open.** Skill experience, levels, points, jutsu mastery, development and attunement redraw by themselves (at most every 1.5 seconds, keeping your scroll position) instead of only when you reopen a tab.
+- `/jutsu status` lists development as points earned and needed.
+
+## 0.97.0 (2026-12-12)
+
+- **Jutsu rock.** Earth jutsu now make their stone from a new brown, anime-style rock block (flat-shaded facets with dark cracks), so jutsu stone is easy to tell from the world's: Earth-Style Wall, Earth Split's spires, Earth Shield's layer of stone, earth bolt boulders and the rocks thrown by earth hits. It drops nothing when broken. Config: `EarthJutsuRockBlock` (empty = the natural stone under the spot, as before).
+
+## 0.96.1 (2026-12-12)
+
+- **Ninja run only going forward.** The arms-back run now plays only while you sprint forward (straight or diagonally). Sprinting back or sideways uses the normal sprint instead.
+- **Sidestep and backstep legs.** Walking or sprinting back, left or right without forward now plays the game's own backstep and sidestep leg cycles (they are in the player model but the game never used them), instead of a forward stride. Config `DirectionalWalkAnimation`.
+- **Leap pose.** While you are in the air and moving, your legs hold a leap pose (front knee up, back leg trailing) instead of cycling the walk. Holding forward still carries the jump as far as before. A sprint-forward ninja run carries on through the jump. Config `LeapPoseAnimation`.
+
+## 0.96.0 (2026-12-12)
+
+- **Earth Split hits what you aim at.** Aiming at a creature now splits the ground under its feet. Before, the aim line carried on past the creature's body to the ground far behind it, so the blast usually landed out of reach. Creatures are hit if any part of them stands in the blast.
+- **Earth Split leaves real rock.** Its spires are now solid columns of the local stone (1 to 4 blocks tall, tallest in the middle) that stand for 8 seconds and then crumble back into the ground, with dust and falling stones. They only fill air and plants and never close in on a creature or player. Config: `EarthSplitSpireSeconds` (0 = no blocks, the look only), `EarthSplitMaxSpireBlocks`.
+- **Earth Shield covers you in stone.** While it holds, every part of your body is wrapped in a thin layer of stone (the rock under your feet) that follows your movements. Others see it, and you see it in third person.
+- **Underground Displacement senses 5 blocks around at Beginner, +1 per mastery tier** (was a flat 8). Config: `BurrowSenseRange`, `BurrowSenseRangePerTier`; config version 7 changes an untouched 8 to 5.
+- Underground Displacement can no longer carry you below the bottom of the world.
+
+## 0.95.1 (2026-12-12)
+
+- **Earth Split looks like jagged rock spires.** Dōheki now bursts up tall, pointed spires of the local stone, leaning outward in a ring around the spot (the middle ones stand straighter), instead of short blocks of ground.
+- Earth bolts fly as a bigger boulder of the local stone.
+
+## 0.95.0 (2026-12-12)
+
+- **Earth jutsu look like real rock and earth.** Earth effects now throw small chunks of the actual ground they hit (soil, sand, gravel or stone; granite where there is none), lit like the world, with thick tan dust, clods of dirt and dark cracks left in the ground.
+- Earth bolts fly as a tumbling boulder trailing dust and shedding clods, and burst into rocks that bounce once and settle, with a dust cloud rolling out along the ground and a crack where they struck.
+- Doton: Dōheki (Earth Split) heaves slabs of ground up in a ring that runs outward from the middle, holds them for a couple of seconds and sinks them back, while rocks shoot up and rain down and a wall of dust rolls out.
+- Doton: Doronami (Mud Wave) pours out a heavy wave of brown mud, leaving muddy pools, with lumps of earth and clods carried out in it.
+- Test the looks with `.jutsufx earth`, `.jutsufx douheki`, `.jutsufx cone earth` and `.jutsufx impact earth`. Water and smoke no longer turn full bright while a shuriken or Shark Bomb model is in the air.
+
+## 0.94.1 (2026-12-12)
+
+- **Denser tornado.** Dai Tatsumaki's funnel has more than twice as many spinning rings, drawn more solid, a dusty haze through its body (dustier near the ground) and more curls and speed lines spiralling up it.
+
+## 0.94.0 (2026-12-12)
+
+- **New jutsu: Fūton: Dai Tatsumaki no Jutsu (Great Tornado Technique)**, B-rank Wind Ninjutsu (ND20 Redux p.152), hand seals Tiger, Dragon, Snake, Horse, Ram, Bird (ND20 names none, so they are assigned), learned from a scroll at Ninjutsu 7. A tornado forms where you aim (up to 18 blocks away) and drifts on along your aim for 4 seconds (8 at Master). It pulls creatures in, lifts and spins them, cuts everyone inside each second (players too, but players are not lifted) and flings the creatures out when it dies. It tears up grass and flowers under it. The funnel is 2.5 blocks wide each way at Beginner and 4.5 at Master, 9 tall. Config: `TornadoChakraCost`, `TornadoCooldown`, `TornadoRange`, `TornadoRadius`, `TornadoRadiusAtMaster`, `TornadoHeight`, `TornadoSeconds`, `TornadoSecondsAtMaster`, `TornadoDamagePerSecond`, `TornadoPullRange`, `TornadoStrength`, `TornadoDriftSpeed`, `TornadoTearsPlants`.
+- It looks like a funnel of spinning rings of air, narrow at the ground and wide at the top and swaying, with curls of wind and speed lines spiralling up it, dust whirling round its foot and leaves carried up and round. Test the look with `.jutsufx tornado`.
+
+## 0.93.1 (2026-12-12)
+
+- **Kazegama is easier to see.** The wind blade is bigger and now faces along its flight, so the caster and the target see its full crescent instead of a thin edge. It leaves a trail of fading blades and speed lines hanging along its path for a moment after it passes.
+
+## 0.93.0 (2026-12-12)
+
+Wind jutsu get their own look, in the style of the anime: see-through white air instead of pale blue squares, lit like the world around it.
+
+- **Fūton: Kazegama** flies as a spinning crescent blade of wind with fading echoes and speed lines.
+- **Fūton: Reppūshō** is a ball of swirling air pushing rings of wind along its path.
+- **Wind hits** burst out in a ring of air with two crossing slashes, throwing tan dust along the ground and leaves tumbling away.
+- **Fūton: Gufūran** sends crescent blades slicing out through the cone inside spinning rings of air, with speed lines, dust and leaves.
+- **Fūton: Kamaitachi** sweeps low, level blades of wind across the ground.
+- **Fūton: Ichijin** is a broad gust of swirling rings, curls of air and leaves.
+- Test them with `.jutsufx wind`, `.jutsufx jutsu kazegama`, `.jutsufx cone wind`, `.jutsufx kamaitachi`, `.jutsufx ichijin` and `.jutsufx impact wind`.
+
+## 0.92.1 (2026-12-12)
+
+- **`/shinobi firejutsu on|off`** (admin) switches whether fire jutsu set blocks alight, in game, and saves it to the config file. With no argument it shows the current setting.
+
+## 0.92.0 (2026-12-12)
+
+- **Fire jutsu can set the world alight (off by default).** With the new config switch `FireJutsuIgnitesBlocks` on, fire bolts and Katon: Gōkakyū start fires where they land, the way a torch or lightning does: grass, leaves, wood, hay and other things that burn catch fire, and firepits, torches, coal piles and other lightable blocks are lit. How far the fire spreads follows the world's own fire spread setting. Land claims are respected. `FireJutsuIgniteRadius` (default 1.5 blocks) and `FireJutsuMaxFires` (default 4 per impact) set how much catches.
+- **Water douses burning ground storage** (stacked firewood and the like) too.
+
+## 0.91.2 (2026-12-12)
+
+- **Denser puddles.** Water left on the ground by water jutsu is now a solid, deep blue sheet of water with a choppy surface, instead of see-through rings. Overlapping pools join into one puddle. The pools around an impact sit closer and are a little bigger, and Mizurappa's pools follow the middle of the cone so they form one long puddle.
+- **Mizurappa sprays like a hose.** It now pours out as round streams of water, thin at the mouth and fanning out wide, that sag as they travel and keep flowing for a moment before the tail leaves the caster, with droplets peeling off. No more flat discs of foam at the front.
+
 ## 0.91.1 (2026-12-12)
 
 - **Water puts out fire.** Water jutsu douse fires where they land, as rain does: grass and forest fires, campfires and firepits, forges (cooling a hot work item too) and lit torches, plus burning coal piles. Mizudama, Hakisuitoge and the shark jutsu douse around their impact (shark hits reach farther); Mizurappa douses along its whole cone. Every water hit also puts out a burning creature or player.

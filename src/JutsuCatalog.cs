@@ -189,6 +189,8 @@ namespace ShinobiArts
                 [WindJutsu.Kamaitachi] = S("Horse", "Tiger", "Snake", "Dragon", "Bird"),
                 [ShadowPossession.Code] = S("Dog", "Snake", "Hare", "Ox", "Rat"),
                 [WindJutsu.Ichijin] = S("Rat", "Horse", "Boar", "Ram", "Bird"),
+                // ND20 Redux p.152 lists hand seals (H) but names none: B rank, 6 seals, Wind closer Bird.
+                [WindJutsu.DaiTatsumaki] = S("Tiger", "Dragon", "Snake", "Horse", "Ram", "Bird"),
                 [VisionJutsu.OwlEyes] = S("Hare", "Rat", "Dog"),
                 ["mizudama"] = S("Tiger", "Ox", "Ram"),
                 ["kazegama"] = S("Horse", "Dog", "Bird"),

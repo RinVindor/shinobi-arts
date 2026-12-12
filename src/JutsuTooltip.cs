@@ -96,7 +96,7 @@ namespace ShinobiArts
                     Add("Chakra", N(drain) + " per second while underground; nothing while standing on the surface");
                     Add("Effect", "Sink into the ground and move through it at " + Pct(EarthBurrow.Speed(cfg, e)) + " speed, leaving it untouched. Steer by looking; Space rises, Sneak sinks");
                     Add("Passes", EarthBurrow.CanPassStone(cfg, e) ? "Soil, sand, gravel, stone and ore" : "Soil, sand and gravel (stone and ore at Master)");
-                    Add("Senses", "Within " + N(cfg.BurrowSenseDepth) + " blocks of the surface, outlines of anyone above you within " + N(cfg.BurrowSenseRange) + " blocks (gold = in Headhunter reach)");
+                    Add("Senses", "Within " + N(cfg.BurrowSenseDepth) + " blocks of the surface, outlines of anyone above you within " + N(EarthBurrow.SenseRange(cfg, e)) + " blocks (gold = in Headhunter reach)");
                     Add("Lasts", "Until you come out of the ground, press again to surface, or run out of chakra");
                     break;
                 case EarthBurrow.Headhunter:
@@ -161,6 +161,14 @@ namespace ShinobiArts
                         Add("Cooldown", N(WindJutsu.Cooldown(cfg, e, WindJutsu.Kamaitachi)) + " s");
                         break;
                     }
+                case WindJutsu.DaiTatsumaki:
+                    Add("Chakra", N(WindJutsu.Cost(cfg, e, WindJutsu.DaiTatsumaki)) + " per cast");
+                    Add("Range", N(WindJutsu.TornadoRange(cfg, e)) + " blocks where you aim");
+                    Add("Area", $"A tornado {N(WindJutsu.TornadoRadius(cfg, e))} blocks wide each way and {N(WindJutsu.TornadoHeight(cfg, e))} tall, lasting {N(WindJutsu.TornadoSeconds(cfg, e))} s");
+                    Add("Damage", N(WindJutsu.TornadoDamage(cfg, e)) + " per second to each creature or player inside");
+                    Add("Effect", "Pulls creatures in, lifts and spins them, flings them out at the end; players are cut but not lifted");
+                    Add("Cooldown", N(WindJutsu.Cooldown(cfg, e, WindJutsu.DaiTatsumaki)) + " s");
+                    break;
                 case WindJutsu.Ichijin:
                     Add("Chakra", N(WindJutsu.Cost(cfg, e, WindJutsu.Ichijin)) + " per cast");
                     Add("Range", N(WindJutsu.GustRange(cfg, e)) + " blocks where you aim");
@@ -468,6 +476,7 @@ namespace ShinobiArts
                             lines.Add("Chakra: " + N(stats.ChakraCost) + " per cast");
                             lines.Add($"Range: Ground up to {N(stats.Range)} blocks away, {N(stats.Radius)} block blast radius");
                             lines.Add($"Damage: {N(stats.Damage)} to everything in the blast (+{Pct(stats.ProneBonus)} vs slowed or stunned)");
+                            if (cfg.EarthSplitSpireSeconds > 0) lines.Add("Leaves: Spires of solid rock around the spot for " + N(cfg.EarthSplitSpireSeconds) + " s");
                             lines.Add("Lasts: Instant");
                             lines.Add("Cooldown: " + N(stats.Cooldown) + " s");
                             break;

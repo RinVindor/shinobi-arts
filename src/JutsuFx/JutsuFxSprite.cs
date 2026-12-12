@@ -1,7 +1,7 @@
 namespace ShinobiArts
 {
     /// <summary>
-    /// Cells of the effects sprite sheet textures/effect/jutsufx.png (4 x 4 cells, drawn by tools/gen_jutsufx_sprites.py).
+    /// Cells of the effects sprite sheet textures/effect/jutsufx.png (8 x 8 cells, drawn by tools/gen_jutsufx_sprites.py).
     /// The numbers are cell indexes, left to right, top to bottom, and must match that script.
     /// </summary>
     public enum JutsuFxSprite
@@ -21,13 +21,19 @@ namespace ShinobiArts
         Foam = 12,
         Splash = 13,
         Pool = 14,
-        WaterSheet = 15
+        WaterSheet = 15,
+        WindCrescent = 16,
+        WindRing = 17,
+        WindWisp = 18,
+        Leaf = 19,
+        Crack = 20,
+        Clod = 21
     }
 
     /// <summary>Helpers for the sprite cells.</summary>
     public static class JutsuFxSprites
     {
-        public const int GridSize = 4;
+        public const int GridSize = 8;
         public const int CellCount = GridSize * GridSize;
         public const int FlameFrames = 4;
 

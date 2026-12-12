@@ -13,7 +13,12 @@ namespace ShinobiArts
         /// <summary>A quad stretched from A to B, turned around that line to face the camera.</summary>
         Streak,
         /// <summary>Lying flat (horizontal), turned around the vertical by Roll: pools and ripples on the ground.</summary>
-        Flat
+        Flat,
+        /// <summary>
+        /// In its own plane at A, facing along the normal N, with the top of the sprite pointing from A towards B:
+        /// wind blades and swirl rings turned any way in the world.
+        /// </summary>
+        Plane
     }
 
     /// <summary>One sprite to draw this frame. Positions are relative to the camera.</summary>
@@ -23,6 +28,8 @@ namespace ShinobiArts
         public FxShape Shape;
         public float Ax, Ay, Az;
         public float Bx, By, Bz;
+        /// <summary>Plane only: unit normal of the sprite's plane.</summary>
+        public float Nx, Ny, Nz;
         /// <summary>Half size for sprites, half width for streaks.</summary>
         public float Size;
         public float Roll;
@@ -35,6 +42,12 @@ namespace ShinobiArts
     public struct FxModelDraw
     {
         public FxModel Model;
+        /// <summary>When above 0, draw this block (a small chunk of it, centred) instead of <see cref="Model"/>.</summary>
+        public int BlockId;
+        /// <summary>Stretch along the model's own up axis (tall rock spires); 0 means none.</summary>
+        public float Tall;
+        /// <summary>When set, the whole model matrix (camera-relative), used as is instead of position, turns and scale.</summary>
+        public float[] Matrix;
         /// <summary>Position relative to the camera.</summary>
         public float X, Y, Z;
         /// <summary>Turn around the vertical axis (radians), tilt of the spin plane (radians) and spin within it (radians).</summary>
@@ -90,6 +103,41 @@ namespace ShinobiArts
             });
         }
 
+        /// <summary>
+        /// A block drawn as a tumbling chunk (rocks and clods of earth): the block <paramref name="blockId"/>, centred on
+        /// <paramref name="at"/>, turned by yaw, tilt and spin and shrunk to <paramref name="scale"/> blocks across.
+        /// </summary>
+        public void Chunk(int blockId, Vec3d at, float yaw, float tilt, float spin, float scale, Vec4f tint, float alpha = 1f, float tall = 1f)
+        {
+            if (blockId <= 0 || scale <= 0.001f || alpha <= 0.01f) return;
+            Models.Add(new FxModelDraw
+            {
+                BlockId = blockId,
+                Tall = tall,
+                X = (float)(at.X - cam.X),
+                Y = (float)(at.Y - cam.Y),
+                Z = (float)(at.Z - cam.Z),
+                Yaw = yaw,
+                Tilt = tilt,
+                Spin = spin,
+                Scale = scale,
+                R = tint.R,
+                G = tint.G,
+                B = tint.B,
+                A = GameMath.Clamp(alpha, 0f, 1f)
+            });
+        }
+
+        /// <summary>
+        /// A block drawn with a ready-made camera-relative model matrix that maps the 0..1 block cube where it should
+        /// go (Earth Shield's stone over each part of a body).
+        /// </summary>
+        public void BlockWithMatrix(int blockId, float[] matrix, Vec4f tint, float alpha = 1f)
+        {
+            if (blockId <= 0 || matrix == null || alpha <= 0.01f) return;
+            Models.Add(new FxModelDraw { BlockId = blockId, Matrix = matrix, Scale = 1f, R = tint.R, G = tint.G, B = tint.B, A = GameMath.Clamp(alpha, 0f, 1f) });
+        }
+
         /// <summary>A camera-facing sprite. <paramref name="size"/> is half its width in blocks.</summary>
         public void Sprite(JutsuFxSprite sprite, Vec3d at, float size, Vec4f tint, float alpha, float roll = 0f, int glow = DefaultGlow)
             => Add(sprite, FxShape.Billboard, at, at, size, roll, tint, alpha, glow, false);
@@ -109,6 +157,35 @@ namespace ShinobiArts
         /// <summary>A sprite lying flat on the ground (pools, ripples), lit like the world. <paramref name="size"/> is its radius.</summary>
         public void Flat(JutsuFxSprite sprite, Vec3d at, float size, Vec4f tint, float alpha, float roll = 0f, int glow = 0)
             => Add(sprite, FxShape.Flat, at, at, size, roll, tint, alpha, glow, true);
+
+        /// <summary>
+        /// A sprite lying in the plane through <paramref name="at"/> with unit normal <paramref name="normal"/>, its top
+        /// pointing along <paramref name="forward"/> (moved into the plane), lit like the world. <paramref name="size"/> is half its width.
+        /// </summary>
+        public void LitPlane(JutsuFxSprite sprite, Vec3d at, Vec3d forward, Vec3d normal, float size, Vec4f tint, float alpha, int glow = 0)
+        {
+            if (alpha <= 0.01f || size <= 0.001f) return;
+            Lit.Add(new FxDraw
+            {
+                Sprite = sprite,
+                Shape = FxShape.Plane,
+                Ax = (float)(at.X - cam.X),
+                Ay = (float)(at.Y - cam.Y),
+                Az = (float)(at.Z - cam.Z),
+                Bx = (float)(at.X + forward.X - cam.X),
+                By = (float)(at.Y + forward.Y - cam.Y),
+                Bz = (float)(at.Z + forward.Z - cam.Z),
+                Nx = (float)normal.X,
+                Ny = (float)normal.Y,
+                Nz = (float)normal.Z,
+                Size = size,
+                R = tint.R,
+                G = tint.G,
+                B = tint.B,
+                A = tint.A * GameMath.Clamp(alpha, 0f, 1f),
+                Glow = glow
+            });
+        }
 
         /// <summary>A camera-facing sprite that stays upright, for flames.</summary>
         public void Upright(JutsuFxSprite sprite, Vec3d at, float size, Vec4f tint, float alpha, int glow = DefaultGlow)

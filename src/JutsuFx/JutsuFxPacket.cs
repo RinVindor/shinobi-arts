@@ -12,7 +12,9 @@ namespace ShinobiArts
         /// <summary>An Elemental Beatdown cone from From to To (the cone's far centre); Size is the half angle in degrees.</summary>
         Cone = 2,
         /// <summary>A Ray jutsu from From to To; HitSomething when it struck a creature.</summary>
-        Ray = 3
+        Ray = 3,
+        /// <summary>A tornado standing at From and drifting to To over Duration seconds; Size is its radius, Height its height.</summary>
+        Tornado = 4
     }
 
     /// <summary>Server -> client: play a jutsu effect. Sent only to players near it.</summary>
@@ -33,5 +35,13 @@ namespace ShinobiArts
         [ProtoMember(10)] public bool HitSomething;
         /// <summary>Cone: the Beatdown variant code, so clients without the renderer can draw its particles.</summary>
         [ProtoMember(11)] public string Code;
+        /// <summary>Tornado: how long it lasts, in seconds. Earth Split: how long its spires stand.</summary>
+        [ProtoMember(12)] public float Duration;
+        /// <summary>Tornado: funnel height in blocks.</summary>
+        [ProtoMember(13)] public float Height;
+        /// <summary>Earth Split: the rock spires placed as real blocks, as (x, ground-top y, z, height) groups; Duration is how long they stand.</summary>
+        [ProtoMember(14)] public int[] Columns;
+        /// <summary>Earth Split: the stone the spires are made of.</summary>
+        [ProtoMember(15)] public int BlockId;
     }
 }

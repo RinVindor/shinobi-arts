@@ -13,7 +13,7 @@ namespace ShinobiArts
         /// <summary>Version of the file's defaults; Migrate brings older files up to CurrentConfigVersion.</summary>
         public int ConfigVersion;
 
-        public const int CurrentConfigVersion = 6;
+        public const int CurrentConfigVersion = 7;
 
         public float LeapDoubleTapSeconds = 0.35f;
 
@@ -171,6 +171,18 @@ namespace ShinobiArts
         /// <summary>Hidden Mist: height gained per mastery tier, as a share of HiddenMistHeight.</summary>
         public float HiddenMistHeightPerTier = 0.15f;
 
+        /// <summary>
+        /// Fire jutsu (fire bolts and Katon: Gōkakyū) set flammable blocks alight where they land and light firepits
+        /// and torches. Off by default. How far the fire spreads follows the world's own fire spread setting.
+        /// </summary>
+        public bool FireJutsuIgnitesBlocks = false;
+
+        /// <summary>Radius around a fire bolt's impact that can catch fire, in blocks.</summary>
+        public float FireJutsuIgniteRadius = 1.5f;
+
+        /// <summary>Most fires one fire bolt impact (or one stretch of the Gōkakyū cone) starts.</summary>
+        public int FireJutsuMaxFires = 4;
+
         public float HiddenMistCalmWind = 0.3f;
 
         public float HiddenMistWindFade = 4f;
@@ -235,6 +247,47 @@ namespace ShinobiArts
 
         public float IchijinCreaturePush = 0.6f;
 
+        /// <summary>Fūton: Dai Tatsumaki no Jutsu (Great Tornado). ND20 Redux p.152: Rank 7 (B), cost 8.</summary>
+        /// <summary>Earth Split leaves its rock spires standing as real stone blocks for this many seconds (0 = no blocks, only the look).</summary>
+        public float EarthSplitSpireSeconds = 8f;
+        /// <summary>Most blocks one Earth Split's spires may place.</summary>
+        public int EarthSplitMaxSpireBlocks = 48;
+
+        public float TornadoChakraCost = 8f;
+
+        public float TornadoCooldown = 14f;
+
+        /// <summary>How far away the tornado can be raised, in blocks (Long range).</summary>
+        public float TornadoRange = 18f;
+
+        /// <summary>Funnel radius at Beginner and at Master, in blocks (ND20: 20 ft radius = 6 blocks at full strength).</summary>
+        public float TornadoRadius = 2.5f;
+
+        public float TornadoRadiusAtMaster = 4.5f;
+
+        /// <summary>Funnel height, in blocks.</summary>
+        public float TornadoHeight = 9f;
+
+        /// <summary>How long the tornado lasts at Beginner and at Master, in seconds.</summary>
+        public float TornadoSeconds = 4f;
+
+        public float TornadoSecondsAtMaster = 8f;
+
+        /// <summary>Damage each second to every creature or player inside the funnel (ND20 3d6+3d4 over the whole cast).</summary>
+        public float TornadoDamagePerSecond = 2.5f;
+
+        /// <summary>How far outside the funnel creatures are pulled in, as a multiple of its radius.</summary>
+        public float TornadoPullRange = 2.2f;
+
+        /// <summary>Strength of the pull, swirl and lift on creatures (1 = default).</summary>
+        public float TornadoStrength = 1f;
+
+        /// <summary>How fast the tornado drifts on along your aim, in blocks per second.</summary>
+        public float TornadoDriftSpeed = 1.2f;
+
+        /// <summary>The tornado tears up grass, flowers and reeds under it (what Kamaitachi cuts).</summary>
+        public bool TornadoTearsPlants = true;
+
         public float EarthWallChakraCost = 12f;
 
         public float EarthWallCooldown = 20f;
@@ -256,6 +309,11 @@ namespace ShinobiArts
         public int EarthWallStoneSearchDepth = 8;
 
         public string EarthWallFallbackBlock = "game:rock-granite";
+        /// <summary>
+        /// The block Earth-Style Wall and Earth Split's spires are made of: the mod's brown anime-style jutsu rock, so
+        /// jutsu stone is easy to tell from the world's. Empty = the natural stone found under the spot, as before.
+        /// </summary>
+        public string EarthJutsuRockBlock = "shinobiarts:jutsurock";
 
         public float WaterWaveChakraCost = 10f;
 
@@ -290,6 +348,12 @@ namespace ShinobiArts
         public bool NinjaRunAnimation = true;
 
         public bool NinjaRunFirstPersonArms = true;
+
+        /// <summary>While airborne and moving, the legs hold a leap pose for the direction of travel instead of cycling the walk or sprint.</summary>
+        public bool LeapPoseAnimation = true;
+
+        /// <summary>Walking or sprinting back or sideways without forward plays backstep and sidestep leg cycles.</summary>
+        public bool DirectionalWalkAnimation = true;
 
         public float KawarimiChakraCost = 3f;
 
@@ -721,7 +785,9 @@ namespace ShinobiArts
         public int BurrowSurfaceSearch = 48;
         /// <summary>Sense who stands above you when the top of your head is at most this many blocks under the surface.</summary>
         public float BurrowSenseDepth = 3f;
-        public float BurrowSenseRange = 8f;
+        /// <summary>Sideways range (blocks) of that sense at Beginner, plus <see cref="BurrowSenseRangePerTier"/> per mastery tier.</summary>
+        public float BurrowSenseRange = 5f;
+        public float BurrowSenseRangePerTier = 1f;
         /// <summary>Underground fog (dark and close).</summary>
         public float BurrowFogDensity = 0.6f;
         public float BurrowFogMin = 0.75f;
@@ -989,7 +1055,7 @@ namespace ShinobiArts
         /// </summary>
         private static void Migrate(ShinobiConfig cfg)
         {
-            if (cfg.ConfigVersion >= 6)
+            if (cfg.ConfigVersion >= 7)
             {
                 return;
             }
@@ -1071,7 +1137,12 @@ namespace ShinobiArts
                 if (cfg.SecondNatureNinjutsuLevel == 10) cfg.SecondNatureNinjutsuLevel = 5;
                 if (cfg.ThirdNatureNinjutsuLevel == 25) cfg.ThirdNatureNinjutsuLevel = 13;
             }
-            cfg.ConfigVersion = 6;
+            if (cfg.ConfigVersion < 7)
+            {
+                // Config version 7 (0.96.0): Underground Displacement senses 5 blocks around at Beginner, +1 per mastery tier.
+                Swap(ref cfg.BurrowSenseRange, 8f, 5f);
+            }
+            cfg.ConfigVersion = 7;
             static void Swap5(ref float v, float oldDefault, float newDefault)
             {
                 if (Math.Abs(v - oldDefault) < 0.0001f)

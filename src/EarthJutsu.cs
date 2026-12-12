@@ -208,7 +208,7 @@ namespace ShinobiArts
 
             float cost = cfg.StoneMiningChakraPerBlock * ProficiencySystem.CostMul(e, EarthJutsu.StoneMining)
                 * PerkSystem.BranchCostMul(e, SkillSystem.Ninjutsu);
-            sapi.ModLoader.GetModSystem<ChakraSystem>().Spend(e, cost, 0f);
+            using (ChakraSenseSystem.Scope(EarthJutsu.StoneMining)) sapi.ModLoader.GetModSystem<ChakraSystem>().Spend(e, cost, 0f);
             sapi.ModLoader.GetModSystem<SkillSystem>().AddSkillUse(e, SkillSystem.Ninjutsu, cfg.StoneMiningXpPerBlock);
             sapi.ModLoader.GetModSystem<ProficiencySystem>().Add(e, EarthJutsu.StoneMining, cfg.StoneMiningProficiencyPerBlock);
         }

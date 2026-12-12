@@ -345,7 +345,7 @@ namespace ShinobiArts
             float length = ElementalBeatdown.Length(Config, e, v);
             double cosHalf = Math.Cos(ElementalBeatdown.HalfAngle(Config) * GameMath.DEG2RAD);
 
-            Effects(v, eye, dir, length);
+            Effects(v, eye, dir, length, e);
 
             float damage = ElementalBeatdown.Damage(Config, e, v);
             bool anyHit = false;
@@ -393,7 +393,7 @@ namespace ShinobiArts
         /// <summary>True when a solid block sits between the two points (a cone needs line of effect).</summary>
         bool Blocked(Vec3d from, Vec3d to) => JutsuAim.Blocked(sapi.World, from, to);
 
-        void Effects(BeatdownVariant v, Vec3d eye, Vec3d dir, float length)
+        void Effects(BeatdownVariant v, Vec3d eye, Vec3d dir, float length, Entity caster)
         {
             Vec3d start = eye + dir * 0.6;
             Vec3d farCentre = eye + dir * length;
@@ -411,6 +411,16 @@ namespace ShinobiArts
                 {
                     double along = length * i / 4.0;
                     WaterDouse.Around(sapi.World, eye + dir * along, (float)Math.Max(1.5, along * tan));
+                }
+            }
+            // Katon: Gōkakyū sets the cone alight when the config allows it.
+            if (v.Bloodline == null && v.Nature == NatureSystem.Fire && Config.FireJutsuIgnitesBlocks)
+            {
+                double tan = Math.Tan(halfAngle * GameMath.DEG2RAD);
+                for (int i = 1; i <= 4; i++)
+                {
+                    double along = length * i / 4.0;
+                    FireIgnite.Around(sapi.World, Config, eye + dir * along, (float)Math.Max(1.5, along * tan), caster, Config.FireJutsuMaxFires);
                 }
             }
             if (v.Sound != null)
