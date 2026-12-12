@@ -2,6 +2,12 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.86.6 (2026-12-12)
+
+- Clones (Bunshin no Jutsu and Mist Servant) can no longer appear as a human trader. Their backup look, used only if copying your model fails, is now the plain player body instead of a trader.
+- If a clone appears before its caster has loaded on your screen, it still shows the caster's skin, face and hair, and puts on their clothes as soon as the caster loads, instead of showing an unpainted body.
+- The game log notes each clone's look (model, skin parts and whether the caster was found), to help track down clones that don't look like their caster.
+
 ## 0.86.5 (2026-12-12)
 
 - Support for Insulated Japanese Architecture (1.0.16), the fork of Japanese Architecture. Its mod id differs, so none of the Japanese Architecture fixes reached it. With the fork installed, half tatami from a rush mat over a plank can be crafted. The fork already seals rooms with its walls and already fixes the offset Shoji double door and the lacquer names, so those fixes stay off for it. Its Toro recipe is left as the fork makes it (8 lanterns).
