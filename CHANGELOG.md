@@ -2,6 +2,10 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.99.4 (2026-12-12)
+
+- **Underground Displacement passes stone and ore from Adept** (was Master). Config `BurrowStoneTier` (config version 8 changes an untouched 5 to 3).
+
 ## 0.99.3 (2026-12-12)
 
 - **Underground Displacement shows where you can't go.** While burrowing, the blocks within 2 blocks of you that you can't pass (stone before Master, anything built, the bottom of the world) are outlined in red, seen through the earth, so you can tell which ways are open as you move. Only the faces of solid masses next to passable earth are marked. Config: `BurrowBlockedRange` (0 = off).

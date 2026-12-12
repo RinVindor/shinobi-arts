@@ -97,7 +97,7 @@ namespace ShinobiArts
 
         public static string Improves(string code) => code switch
         {
-            Burrow => "moves faster underground, lower chakra drain, passes through stone and ore at Master; seals become automatic at Adept",
+            Burrow => "moves faster underground, lower chakra drain, passes through stone and ore at Adept, when seals also become automatic",
             Headhunter => "reaches further, holds longer, shorter cooldown, cheaper; seals become automatic at Adept",
             _ => null
         };
@@ -313,7 +313,7 @@ namespace ShinobiArts
             {
                 player.SendIngameError("shinobiarts-burrow", stone
                     ? "The ground under you is too hard or built on. Stand on earth or rock."
-                    : "You need soft earth under you (soil, sand or gravel). Rock opens up to you at Master.");
+                    : "You need soft earth under you (soil, sand or gravel). Rock opens up to you at Adept.");
                 return false;
             }
 
