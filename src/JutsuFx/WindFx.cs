@@ -9,7 +9,7 @@ namespace ShinobiArts
     /// curved blades, swirling rings, curling wisps and speed lines, with tan dust and leaves thrown up where it hits.
     /// Kazegama flies as a big crescent blade leaving a trail of fading blades, Reppūshō as a ball of swirling air pushing rings ahead of it,
     /// Fūton cones (Gufūran, Kamaitachi) send blades slicing through the cone, and Ichijin is a broad gust of rings,
-    /// wisps and leaves. Everything here is lit like the world around it.
+    /// wisps and leaves, and Dai Tatsumaki a drifting funnel of spinning rings. Everything here is lit like the world around it.
     /// </summary>
     public static class WindFx
     {
@@ -462,6 +462,132 @@ namespace ShinobiArts
                     double carry = (1 - Math.Exp(-t * 2.2)) / 2.2;
                     tmp2.Set(leafStart[i].X + leafVel[i].X * carry, leafStart[i].Y + leafVel[i].Y * carry - 1.1 * t * t, leafStart[i].Z + leafVel[i].Z * carry);
                     Leaf(batch, tmp2, i, ageMs, Math.Min(1f, (LifeMs - ageMs) / 350f), tmp);
+                }
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Fūton: Dai Tatsumaki no Jutsu (Great Tornado): a funnel of spinning rings of air, narrow at the ground and
+        /// wide at the top and swaying as it goes, with curls of wind and speed lines spiralling up it, a ring of dust
+        /// whirling round its foot and leaves and grass carried up and round. It drifts from where it formed to where
+        /// it dies, grows in quickly and fades out at the end.
+        /// </summary>
+        public sealed class Tornado : FxEffect
+        {
+            const int Layers = 11;
+            const int Wisps = 10;
+            const int Spirals = 12;
+            const int Dusts = 8;
+            const int Debris = 16;
+            const float GrowMs = 500f;
+            const float FadeMs = 600f;
+
+            readonly Vec3d start, end;
+            readonly float radius, height, lifeMs;
+            readonly float seed = Rand(0f, 100f);
+            readonly Vec3d basePos = new();
+            readonly Vec3d tmp = new();
+            readonly Vec3d tmp2 = new();
+            readonly Vec3d spinDir = new();
+
+            public Tornado(IWorldAccessor world, Vec3d start, Vec3d end, float radius, float height, float seconds)
+            {
+                this.start = start.Clone();
+                this.end = end.Clone();
+                this.radius = Math.Max(1f, radius);
+                this.height = Math.Max(3f, height);
+                lifeMs = Math.Max(1000f, seconds * 1000f);
+            }
+
+            /// <summary>Funnel radius at height fraction <paramref name="h01"/> (0 ground, 1 top).</summary>
+            float RadiusAt(float h01) => radius * (0.3f + 0.75f * MathF.Pow(h01, 0.85f));
+
+            /// <summary>Sideways sway of the funnel at height fraction <paramref name="h01"/>: the top leans and wanders.</summary>
+            void Centre(float h01, float ageMs, Vec3d into)
+            {
+                float lean = h01 * h01 * radius * 0.35f;
+                into.Set(basePos.X + MathF.Sin(ageMs / 700f + seed + h01 * 2.5f) * lean,
+                    basePos.Y + h01 * height,
+                    basePos.Z + MathF.Cos(ageMs / 900f + seed * 1.3f + h01 * 2f) * lean);
+            }
+
+            public override bool Render(FxBatch batch, float ageMs)
+            {
+                if (ageMs > lifeMs) return false;
+                float k = ageMs / lifeMs;
+                basePos.Set(start.X + (end.X - start.X) * k, start.Y + (end.Y - start.Y) * k, start.Z + (end.Z - start.Z) * k);
+                float grow = GameMath.Clamp(ageMs / GrowMs, 0f, 1f);
+                grow = 1f - (1f - grow) * (1f - grow);
+                float fade = GameMath.Clamp((lifeMs - ageMs) / FadeMs, 0f, 1f);
+                float show = grow * fade;
+                // While forming, the funnel reaches up from the ground.
+                float reach = 0.25f + 0.75f * grow;
+
+                // The funnel: stacked rings spinning fast, two per layer turning at different speeds.
+                for (int i = 0; i < Layers; i++)
+                {
+                    float h01 = i / (Layers - 1f) * reach;
+                    Centre(h01, ageMs, tmp);
+                    float r = RadiusAt(h01) * (0.6f + 0.4f * grow);
+                    float spin = ageMs / (110f - 40f * h01) + i * 0.9f;
+                    spinDir.Set(Math.Cos(spin), 0, Math.Sin(spin));
+                    batch.LitPlane(JutsuFxSprite.WindRing, tmp, spinDir, Up, r, AirTint, 0.55f * show, 15);
+                    spinDir.Set(Math.Cos(-spin * 0.7 + 1.3), 0, Math.Sin(-spin * 0.7 + 1.3));
+                    batch.LitPlane(JutsuFxSprite.WindRing, tmp, spinDir, Up, r * 0.78f, AirTint, 0.35f * show, 10);
+                    // A soft haze so the funnel reads as a body of air, not only rings.
+                    if ((i & 1) == 0) batch.LitSprite(JutsuFxSprite.Smoke, tmp, r * 0.9f, AirTint, 0.12f * show, spin * 0.1f);
+                }
+
+                // Curls of wind riding up and round the funnel.
+                for (int i = 0; i < Wisps; i++)
+                {
+                    float h01 = ((i / (float)Wisps) + ageMs / 1800f) % 1f * reach;
+                    float a = ageMs / 160f + i * 2.4f;
+                    Centre(h01, ageMs, tmp2);
+                    float r = RadiusAt(h01);
+                    tmp.Set(tmp2.X + Math.Cos(a) * r, tmp2.Y, tmp2.Z + Math.Sin(a) * r);
+                    float edge = MathF.Min(1f, MathF.Min(h01, reach - h01) * 6f);
+                    batch.LitSprite(JutsuFxSprite.WindWisp, tmp, 0.35f + r * 0.25f, AirTint, 0.7f * show * edge, a + MathF.PI / 2f, 15);
+                }
+
+                // Speed lines spiralling up the funnel wall.
+                for (int i = 0; i < Spirals; i++)
+                {
+                    float h01 = ((i / (float)Spirals) + ageMs / 1300f) % 1f * reach;
+                    float h02 = Math.Min(reach, h01 + 0.07f);
+                    float a = ageMs / 140f + i * 1.7f;
+                    Centre(h01, ageMs, tmp2);
+                    float r1 = RadiusAt(h01) * 1.02f;
+                    tmp.Set(tmp2.X + Math.Cos(a) * r1, tmp2.Y, tmp2.Z + Math.Sin(a) * r1);
+                    Centre(h02, ageMs, tmp2);
+                    float r2 = RadiusAt(h02) * 1.02f;
+                    tmp2.Set(tmp2.X + Math.Cos(a + 0.7) * r2, tmp2.Y, tmp2.Z + Math.Sin(a + 0.7) * r2);
+                    batch.LitStreak(JutsuFxSprite.HardStreak, tmp, tmp2, 0.07f, AirTint, 0.55f * show, 15);
+                }
+
+                // Dust whirling round the foot.
+                for (int i = 0; i < Dusts; i++)
+                {
+                    float a = -ageMs / 260f + i * GameMath.TWOPI / Dusts;
+                    float r = radius * (0.7f + 0.25f * MathF.Sin(ageMs / 400f + i));
+                    tmp.Set(basePos.X + Math.Cos(a) * r, basePos.Y + 0.4 + 0.3 * Math.Sin(ageMs / 300.0 + i), basePos.Z + Math.Sin(a) * r);
+                    batch.LitSprite(JutsuFxSprite.Smoke, tmp, 0.8f + 0.3f * (i % 3), DustTint, 0.5f * show, a);
+                }
+                // A flat swirl on the ground where the wind scours it.
+                tmp.Set(basePos.X, basePos.Y + 0.05, basePos.Z);
+                spinDir.Set(Math.Cos(ageMs / 120.0), 0, Math.Sin(ageMs / 120.0));
+                batch.LitPlane(JutsuFxSprite.WindRing, tmp, spinDir, Up, radius * 1.5f, AirTint, 0.45f * show, 10);
+
+                // Leaves and grass carried up and round.
+                for (int i = 0; i < Debris; i++)
+                {
+                    float h01 = ((i * 0.618f) + ageMs / 2200f) % 1f * reach;
+                    float a = ageMs / 180f + i * 2.9f;
+                    Centre(h01, ageMs, tmp2);
+                    float r = RadiusAt(h01) * (0.5f + 0.4f * ((i * 7) % 5) / 4f);
+                    tmp2.Set(tmp2.X + Math.Cos(a) * r, tmp2.Y, tmp2.Z + Math.Sin(a) * r);
+                    Leaf(batch, tmp2, i, ageMs, show, tmp);
                 }
                 return true;
             }

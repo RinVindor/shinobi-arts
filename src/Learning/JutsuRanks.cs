@@ -66,6 +66,7 @@ namespace ShinobiArts
             ["ichijin"] = E(4, JutsuPath.Scroll, "ND20 p.166"),
             ["raikousen"] = E(5, JutsuPath.Pool, "ND20 p.189"),
             ["kamaitachi"] = E(5, JutsuPath.Scroll, "ND20 p.176"),
+            ["daitatsumaki"] = E(7, JutsuPath.Scroll, "ND20 p.152"),
             ["dochuuengyou"] = E(5, JutsuPath.Scroll, "ND20 p.171"),
             ["chisendoutanchi"] = E(8, JutsuPath.Scroll, "ND20 p.187"),
             ["doryuheki"] = E(8, JutsuPath.Scroll, "ND20 p.155"),

@@ -161,6 +161,14 @@ namespace ShinobiArts
                         Add("Cooldown", N(WindJutsu.Cooldown(cfg, e, WindJutsu.Kamaitachi)) + " s");
                         break;
                     }
+                case WindJutsu.DaiTatsumaki:
+                    Add("Chakra", N(WindJutsu.Cost(cfg, e, WindJutsu.DaiTatsumaki)) + " per cast");
+                    Add("Range", N(WindJutsu.TornadoRange(cfg, e)) + " blocks where you aim");
+                    Add("Area", $"A tornado {N(WindJutsu.TornadoRadius(cfg, e))} blocks wide each way and {N(WindJutsu.TornadoHeight(cfg, e))} tall, lasting {N(WindJutsu.TornadoSeconds(cfg, e))} s");
+                    Add("Damage", N(WindJutsu.TornadoDamage(cfg, e)) + " per second to each creature or player inside");
+                    Add("Effect", "Pulls creatures in, lifts and spins them, flings them out at the end; players are cut but not lifted");
+                    Add("Cooldown", N(WindJutsu.Cooldown(cfg, e, WindJutsu.DaiTatsumaki)) + " s");
+                    break;
                 case WindJutsu.Ichijin:
                     Add("Chakra", N(WindJutsu.Cost(cfg, e, WindJutsu.Ichijin)) + " per cast");
                     Add("Range", N(WindJutsu.GustRange(cfg, e)) + " blocks where you aim");

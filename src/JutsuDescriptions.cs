@@ -27,6 +27,7 @@ namespace ShinobiArts
             [TerrainJutsu.EarthWall] = "Raises a wall of stone in front of you, built from the rock around it. It crumbles away after a while.",
             [TerrainJutsu.WaterWave] = "Sends a wall of water rolling forward that sweeps up everyone it hits. The water drains away behind it.",
             [WindJutsu.Kamaitachi] = "A wide fan of cutting wind that mows down grass, flowers and reeds in front of you and cuts anyone in it. From Adept it fells trees too.",
+            [WindJutsu.DaiTatsumaki] = "Raises a tornado where you aim. It drifts on for a few seconds, pulling creatures in, lifting and spinning them, cutting everyone inside, and flinging the creatures out when it dies. It tears up grass under it.",
             [WindJutsu.Ichijin] = "A strong gust of wind. Aim it at a boat's raised sails to drive the boat forward fast; creatures in its path are blown back.",
             ["sharingan"] = "Uchiha Kekkei Genkai: red eyes that read movement. While on you sometimes slip attacks from in front, see through Hand Motion Confusion, shake off genjutsu faster, and learn jutsu much faster just by watching them (Secret ones too).",
             [Genjutsu.SharinganGenjutsu] = "Uchiha: with your Sharingan active, catch the eye of the creature or player you look at and drop them senseless where they stand. Another ninja must be looking at you.",

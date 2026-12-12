@@ -2,6 +2,11 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.94.0 (2026-12-12)
+
+- **New jutsu: Fūton: Dai Tatsumaki no Jutsu (Great Tornado Technique)**, B-rank Wind Ninjutsu (ND20 Redux p.152), hand seals Tiger, Dragon, Snake, Horse, Ram, Bird (ND20 names none, so they are assigned), learned from a scroll at Ninjutsu 7. A tornado forms where you aim (up to 18 blocks away) and drifts on along your aim for 4 seconds (8 at Master). It pulls creatures in, lifts and spins them, cuts everyone inside each second (players too, but players are not lifted) and flings the creatures out when it dies. It tears up grass and flowers under it. The funnel is 2.5 blocks wide each way at Beginner and 4.5 at Master, 9 tall. Config: `TornadoChakraCost`, `TornadoCooldown`, `TornadoRange`, `TornadoRadius`, `TornadoRadiusAtMaster`, `TornadoHeight`, `TornadoSeconds`, `TornadoSecondsAtMaster`, `TornadoDamagePerSecond`, `TornadoPullRange`, `TornadoStrength`, `TornadoDriftSpeed`, `TornadoTearsPlants`.
+- It looks like a funnel of spinning rings of air, narrow at the ground and wide at the top and swaying, with curls of wind and speed lines spiralling up it, dust whirling round its foot and leaves carried up and round. Test the look with `.jutsufx tornado`.
+
 ## 0.93.1 (2026-12-12)
 
 - **Kazegama is easier to see.** The wind blade is bigger and now faces along its flight, so the caster and the target see its full crescent instead of a thin edge. It leaves a trail of fading blades and speed lines hanging along its path for a moment after it passes.

@@ -247,6 +247,42 @@ namespace ShinobiArts
 
         public float IchijinCreaturePush = 0.6f;
 
+        /// <summary>Fūton: Dai Tatsumaki no Jutsu (Great Tornado). ND20 Redux p.152: Rank 7 (B), cost 8.</summary>
+        public float TornadoChakraCost = 8f;
+
+        public float TornadoCooldown = 14f;
+
+        /// <summary>How far away the tornado can be raised, in blocks (Long range).</summary>
+        public float TornadoRange = 18f;
+
+        /// <summary>Funnel radius at Beginner and at Master, in blocks (ND20: 20 ft radius = 6 blocks at full strength).</summary>
+        public float TornadoRadius = 2.5f;
+
+        public float TornadoRadiusAtMaster = 4.5f;
+
+        /// <summary>Funnel height, in blocks.</summary>
+        public float TornadoHeight = 9f;
+
+        /// <summary>How long the tornado lasts at Beginner and at Master, in seconds.</summary>
+        public float TornadoSeconds = 4f;
+
+        public float TornadoSecondsAtMaster = 8f;
+
+        /// <summary>Damage each second to every creature or player inside the funnel (ND20 3d6+3d4 over the whole cast).</summary>
+        public float TornadoDamagePerSecond = 2.5f;
+
+        /// <summary>How far outside the funnel creatures are pulled in, as a multiple of its radius.</summary>
+        public float TornadoPullRange = 2.2f;
+
+        /// <summary>Strength of the pull, swirl and lift on creatures (1 = default).</summary>
+        public float TornadoStrength = 1f;
+
+        /// <summary>How fast the tornado drifts on along your aim, in blocks per second.</summary>
+        public float TornadoDriftSpeed = 1.2f;
+
+        /// <summary>The tornado tears up grass, flowers and reeds under it (what Kamaitachi cuts).</summary>
+        public bool TornadoTearsPlants = true;
+
         public float EarthWallChakraCost = 12f;
 
         public float EarthWallCooldown = 20f;

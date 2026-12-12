@@ -563,6 +563,10 @@ namespace ShinobiArts
                 {
                     wind.CastKamaitachi(player, packet);
                 }
+                else if (ability.Code == WindJutsu.DaiTatsumaki)
+                {
+                    wind.CastTornado(player, packet);
+                }
                 else
                 {
                     wind.CastIchijin(player, packet);
@@ -1013,6 +1017,7 @@ namespace ShinobiArts
                     return FuinjutsuSystem.Cost(Config, e, a.Code);
                 case WindJutsu.Ichijin:
                 case WindJutsu.Kamaitachi:
+                case WindJutsu.DaiTatsumaki:
                     return WindJutsu.Cost(Config, e, a.Code);
                 case TerrainJutsu.EarthWall:
                 case TerrainJutsu.WaterWave:

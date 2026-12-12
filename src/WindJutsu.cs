@@ -12,7 +12,7 @@ using Vintagestory.API.Server;
 namespace ShinobiArts
 {
     /// <summary>
-    /// Two Wind utility jutsu.
+    /// Wind jutsu with their own systems (the wind bolts and cone are elemental jutsu).
     ///
     /// Fūton: Kamaitachi (Sickling Wind Blast). C-rank Ninjutsu (Wind), hand seals.
     /// Source: ND20 Redux v1.30 p.176 "Kamaitachi (Sickling Wind Blast)": Rank 5 (C), cost 6, 30 ft cone of
@@ -28,17 +28,27 @@ namespace ShinobiArts
     /// Here: aim it at a boat's raised sails (vanilla sailboat, Seaworthy ships, any boat built on the
     /// vanilla EntityBoat) and the gust drives the boat forward fast for a few seconds. Creatures caught in
     /// the gust are blown back.
+    ///
+    /// Fūton: Dai Tatsumaki no Jutsu (Great Tornado Technique). B-rank Ninjutsu (Wind), hand seals.
+    /// Source: ND20 Redux v1.30 p.152: Rank 7 (B), cost 8, Long range, an 80 ft high, 20 ft radius cylinder of
+    /// wind like a tornado, 3d6+3d4 wind damage, small creatures knocked upwards; Components C, H (no seals named,
+    /// so they are assigned). Here: a tornado forms where you aim and drifts slowly onward for a few seconds. It
+    /// pulls nearby creatures in, lifts and spins them, cuts everyone in it (players too) and throws the creatures
+    /// out when it ends. It tears up grass and flowers under it. Players are cut but not lifted (moving a player
+    /// from the server rubber-bands).
     /// </summary>
     public static class WindJutsu
     {
         public const string Kamaitachi = "kamaitachi";
         public const string Ichijin = "ichijin";
+        public const string DaiTatsumaki = "daitatsumaki";
+        public const int TornadoUnlockLevel = 7; // B rank (ND20 Rank 7)
         public const int UnlockLevel = 5; // C rank, like the other C elementals
 
         /// <summary>WatchedAttribute on a boat: extra forward drive from a gust (per physics step, scaled by dt). Absent when none.</summary>
         public const string BoatGustAttr = "shinobiarts:gust";
 
-        public static bool Is(string code) => code == Kamaitachi || code == Ichijin;
+        public static bool Is(string code) => code == Kamaitachi || code == Ichijin || code == DaiTatsumaki;
 
         public static IEnumerable<JutsuInfo> CatalogEntries()
         {
@@ -58,6 +68,16 @@ namespace ShinobiArts
                 English = "Gust of Wind Technique",
                 Romaji = "Fūton: Ichijin no Jutsu",
                 Rank = "C",
+                Skill = SkillSystem.Ninjutsu,
+                NeedsSeals = true,
+                Element = NatureSystem.Wind
+            };
+            yield return new JutsuInfo
+            {
+                Code = DaiTatsumaki,
+                English = "Great Tornado Technique",
+                Romaji = "Fūton: Dai Tatsumaki no Jutsu",
+                Rank = "B",
                 Skill = SkillSystem.Ninjutsu,
                 NeedsSeals = true,
                 Element = NatureSystem.Wind
@@ -86,12 +106,23 @@ namespace ShinobiArts
                 DefaultSlot = 0,
                 Nature = NatureSystem.Wind
             };
+            yield return new NinjaAbility
+            {
+                Code = DaiTatsumaki,
+                Name = "Great Tornado",
+                Skill = SkillSystem.Ninjutsu,
+                UnlockLevel = TornadoUnlockLevel,
+                Kind = AbilityKind.Temporary,
+                DefaultSlot = 0,
+                Nature = NatureSystem.Wind
+            };
         }
 
         public static string Improves(string code) => code switch
         {
             Kamaitachi => "wider and longer swath, more damage, fells trees from Adept (more trees at Expert and Master), shorter cooldown, cheaper; seals become automatic at Adept",
             Ichijin => "stronger and longer push on sails, reaches further, shorter cooldown, cheaper; seals become automatic at Adept",
+            DaiTatsumaki => "wider, longer-lasting tornado that cuts harder and reaches further, shorter cooldown, cheaper; seals become automatic at Adept",
             _ => null
         };
 
@@ -99,11 +130,11 @@ namespace ShinobiArts
         public static float Tier01(Entity e, string code) => ProficiencySystem.GetTier(e, code) / (float)(ProficiencySystem.TierNames.Length - 1);
 
         public static float Cost(ShinobiConfig cfg, Entity e, string code)
-            => (code == Kamaitachi ? cfg.KamaitachiChakraCost : cfg.IchijinChakraCost)
+            => (code switch { Kamaitachi => cfg.KamaitachiChakraCost, DaiTatsumaki => cfg.TornadoChakraCost, _ => cfg.IchijinChakraCost })
                * ProficiencySystem.CostMul(e, code) * PerkSystem.BranchCostMul(e, SkillSystem.Ninjutsu);
 
         public static float Cooldown(ShinobiConfig cfg, Entity e, string code)
-            => (code == Kamaitachi ? cfg.KamaitachiCooldown : cfg.IchijinCooldown) * Math.Max(0.2f, 2f - ProficiencySystem.Power(e, code))
+            => (code switch { Kamaitachi => cfg.KamaitachiCooldown, DaiTatsumaki => cfg.TornadoCooldown, _ => cfg.IchijinCooldown }) * Math.Max(0.2f, 2f - ProficiencySystem.Power(e, code))
                * JutsuMods.CooldownMul(e, code);
 
         // ---- Kamaitachi numbers ----
@@ -126,6 +157,16 @@ namespace ShinobiArts
         public static float GustSeconds(ShinobiConfig cfg, Entity e) => cfg.IchijinSailSeconds * ProficiencySystem.Power(e, Ichijin) * JutsuMods.DurationMul(e, Ichijin);
         /// <summary>Gust drive as multiples of a vanilla sailboat's full-sail drive.</summary>
         public static float GustSailPower(ShinobiConfig cfg, Entity e) => cfg.IchijinSailBoost * ProficiencySystem.Power(e, Ichijin);
+
+        // ---- Dai Tatsumaki numbers ----
+        public static float TornadoRange(ShinobiConfig cfg, Entity e) => cfg.TornadoRange * (0.8f + 0.2f * ProficiencySystem.Power(e, DaiTatsumaki)) * JutsuMods.ReachMul(e, DaiTatsumaki);
+        public static float TornadoRadius(ShinobiConfig cfg, Entity e)
+            => (cfg.TornadoRadius + (cfg.TornadoRadiusAtMaster - cfg.TornadoRadius) * Tier01(e, DaiTatsumaki)) * JutsuMods.AreaMul(e, DaiTatsumaki);
+        public static float TornadoHeight(ShinobiConfig cfg, Entity e) => cfg.TornadoHeight * (0.85f + 0.15f * ProficiencySystem.Power(e, DaiTatsumaki));
+        public static float TornadoSeconds(ShinobiConfig cfg, Entity e)
+            => (cfg.TornadoSeconds + (cfg.TornadoSecondsAtMaster - cfg.TornadoSeconds) * Tier01(e, DaiTatsumaki)) * JutsuMods.DurationMul(e, DaiTatsumaki);
+        /// <summary>Damage each second to everyone inside the funnel.</summary>
+        public static float TornadoDamage(ShinobiConfig cfg, Entity e) => cfg.TornadoDamagePerSecond * ProficiencySystem.Power(e, DaiTatsumaki) * JutsuMods.DamageMul(e, DaiTatsumaki);
     }
 
     /// <summary>Server: casts both jutsu. Both sides: Harmony postfix that adds a gust's drive to boats.</summary>
@@ -173,6 +214,9 @@ namespace ShinobiArts
         {
             if (sapi != null && gustTickId != 0) sapi.Event.UnregisterGameTickListener(gustTickId);
             gustTickId = 0;
+            if (sapi != null && tornadoTickId != 0) sapi.Event.UnregisterGameTickListener(tornadoTickId);
+            tornadoTickId = 0;
+            tornadoes.Clear();
             foreach (var g in gusts.Values) g.boat?.WatchedAttributes?.RemoveAttribute(WindJutsu.BoatGustAttr);
             gusts.Clear();
             if (serverInstance == this) serverInstance = null;
@@ -577,6 +621,227 @@ namespace ShinobiArts
                     double size = Math.Max(0.3, (v.CollisionBox?.XSize ?? 0.6) * (v.CollisionBox?.YSize ?? 1));
                     double k = push * (1 - d / range * 0.5) / Math.Sqrt(size);
                     v.Pos.Motion.Add(aim.X * k, 0.1 + 0.05 * k, aim.Z * k);
+                }
+            }
+        }
+
+        // ================= Fūton: Dai Tatsumaki no Jutsu =================
+
+        /// <summary>A live tornado.</summary>
+        sealed class Tornado
+        {
+            public IServerPlayer Caster;
+            public Vec3d Start, End;
+            public long StartMs, EndMs;
+            public float Radius, Height, Damage;
+            public long NextDamageMs, NextTearMs;
+            public bool HitAny;
+            /// <summary>Creatures caught in the funnel, to fling out at the end.</summary>
+            public readonly HashSet<long> Caught = new();
+        }
+
+        readonly List<Tornado> tornadoes = new();
+        long tornadoTickId;
+        const int TornadoTickMs = 50;
+
+        public void CastTornado(IServerPlayer player, ToggleAbilityPacket packet)
+        {
+            if (!Prepare(player, WindJutsu.DaiTatsumaki, "Great Tornado")) return;
+            var e = player.Entity;
+            var cfg = Config;
+            var aim = AimDir(e, packet);
+            var eye = e.Pos.XYZ.Add(e.LocalEyePos);
+            float range = Math.Max(4f, WindJutsu.TornadoRange(cfg, e));
+            var ba = sapi.World.BlockAccessor;
+
+            // Where it forms: the first solid block along the aim, or the end of the range; then down to the ground.
+            Vec3d at = eye.Clone();
+            var pos = new BlockPos(0, 0, 0, 0);
+            for (double d = 1; d <= range; d += 0.5)
+            {
+                var p = eye + aim * d;
+                pos.Set((int)Math.Floor(p.X), (int)Math.Floor(p.Y), (int)Math.Floor(p.Z));
+                var b = ba.GetBlock(pos);
+                var boxes = b?.GetCollisionBoxes(ba, pos);
+                if (boxes != null && boxes.Length > 0) break;
+                at = p;
+            }
+            double ground = WaterFx.GroundBelow(sapi.World, at, 12);
+            if (double.IsNaN(ground))
+            {
+                player.SendIngameError("shinobiarts-noground", "There is no ground there for a tornado to stand on.");
+                return;
+            }
+            var start = new Vec3d(at.X, ground, at.Z);
+
+            // It drifts on along the aim until a wall or a drop stops it; the path is worked out now so the
+            // clients can draw it without updates.
+            float seconds = Math.Max(1f, WindJutsu.TornadoSeconds(cfg, e));
+            var flat = new Vec3d(aim.X, 0, aim.Z);
+            if (flat.Length() < 0.05) flat = new Vec3d(1, 0, 0);
+            flat.Normalize();
+            double travel = cfg.TornadoDriftSpeed * seconds;
+            var end = start.Clone();
+            for (double d = 0.5; d <= travel; d += 0.5)
+            {
+                var p = start + flat * d;
+                double g = WaterFx.GroundBelow(sapi.World, new Vec3d(p.X, end.Y + 1.5, p.Z), 3);
+                if (double.IsNaN(g) || g > end.Y + 1.1) break;
+                end.Set(p.X, g, p.Z);
+            }
+
+            long now = sapi.World.ElapsedMilliseconds;
+            var t = new Tornado
+            {
+                Caster = player,
+                Start = start,
+                End = end,
+                StartMs = now,
+                EndMs = now + (long)(seconds * 1000),
+                Radius = Math.Max(1f, WindJutsu.TornadoRadius(cfg, e)),
+                Height = Math.Max(3f, WindJutsu.TornadoHeight(cfg, e)),
+                Damage = WindJutsu.TornadoDamage(cfg, e),
+                NextDamageMs = now + 500,
+                NextTearMs = now + 300
+            };
+            tornadoes.Add(t);
+            if (tornadoTickId == 0) tornadoTickId = sapi.Event.RegisterGameTickListener(TornadoTick, TornadoTickMs);
+            JutsuFxSystem.SendTornado(sapi, start, end, t.Radius, t.Height, seconds);
+            sapi.World.PlaySoundAt(new AssetLocation("game", "sounds/effect/swoosh"), start.X, start.Y + 1, start.Z, null, true, 48, 1.4f);
+        }
+
+        void TornadoTick(float dt)
+        {
+            long now = sapi.World.ElapsedMilliseconds;
+            var cfg = Config;
+            for (int i = tornadoes.Count - 1; i >= 0; i--)
+            {
+                var t = tornadoes[i];
+                if (now >= t.EndMs || t.Caster?.Entity == null)
+                {
+                    FlingOut(t);
+                    tornadoes.RemoveAt(i);
+                    continue;
+                }
+                double k = (now - t.StartMs) / (double)Math.Max(1, t.EndMs - t.StartMs);
+                var basePos = new Vec3d(t.Start.X + (t.End.X - t.Start.X) * k, t.Start.Y + (t.End.Y - t.Start.Y) * k, t.Start.Z + (t.End.Z - t.Start.Z) * k);
+                // Grows over its first half second.
+                double grow = Math.Min(1.0, (now - t.StartMs) / 500.0);
+                double radius = t.Radius * (0.4 + 0.6 * grow);
+                double pull = radius * Math.Max(1f, cfg.TornadoPullRange);
+                bool hurt = now >= t.NextDamageMs;
+                if (hurt) t.NextDamageMs = now + 1000;
+                var caster = t.Caster.Entity;
+                var mid = basePos.AddCopy(0, t.Height / 2, 0);
+                foreach (var v in sapi.World.GetEntitiesAround(mid, (float)pull + 1, t.Height / 2 + 2, x => x != caster && x.Alive && x.IsInteractable && x is EntityAgent))
+                {
+                    double dx = v.Pos.X - basePos.X, dz = v.Pos.Z - basePos.Z;
+                    double dist = Math.Sqrt(dx * dx + dz * dz);
+                    double above = v.Pos.Y - basePos.Y;
+                    if (dist > pull || above < -1.5 || above > t.Height + 1) continue;
+                    bool inside = dist <= radius;
+                    if (inside && hurt)
+                    {
+                        float hit = t.Damage;
+                        if (v is EntityPlayer && NatureSystem.Beats(NatureSystem.Wind, NatureSystem.GetPrimary(v))) hit *= 1f + cfg.PvpAdvantageBonus;
+                        v.ReceiveDamage(new DamageSource
+                        {
+                            Source = EnumDamageSource.Player,
+                            SourceEntity = caster,
+                            CauseEntity = caster,
+                            SourcePos = mid,
+                            Type = EnumDamageType.SlashingAttack
+                        }, hit);
+                        if (!t.HitAny)
+                        {
+                            t.HitAny = true;
+                            sapi.ModLoader.GetModSystem<ProficiencySystem>().Add(caster, WindJutsu.DaiTatsumaki, cfg.ProficiencyPerBoltHit);
+                            sapi.ModLoader.GetModSystem<SkillSystem>().AddSkillUse(caster, SkillSystem.Ninjutsu, cfg.BoltHitXp);
+                        }
+                    }
+                    // Players are cut but not moved: pushing a player from the server rubber-bands.
+                    if (v is EntityPlayer) continue;
+                    MoveInTornado(v, dx, dz, dist, above, radius, pull, t, cfg.TornadoStrength);
+                    if (inside) t.Caught.Add(v.EntityId);
+                }
+                if (cfg.TornadoTearsPlants && now >= t.NextTearMs)
+                {
+                    t.NextTearMs = now + 400;
+                    TearPlants(t.Caster, basePos, radius);
+                }
+            }
+            if (tornadoes.Count == 0 && tornadoTickId != 0)
+            {
+                sapi.Event.UnregisterGameTickListener(tornadoTickId);
+                tornadoTickId = 0;
+            }
+        }
+
+        /// <summary>Pull towards the funnel, swirl around it and, inside it, lift (motion is in blocks per game tick).</summary>
+        static void MoveInTornado(Entity v, double dx, double dz, double dist, double above, double radius, double pull, Tornado t, float strength)
+        {
+            var m = v.Pos.Motion;
+            double size = Math.Max(0.3, (v.CollisionBox?.XSize ?? 0.6) * (v.CollisionBox?.YSize ?? 1));
+            double s = strength / Math.Sqrt(size);
+            if (dist < 0.05) { dx = 0.05; dist = 0.05; }
+            double inX = -dx / dist, inZ = -dz / dist;      // towards the axis
+            double tanX = -inZ, tanZ = inX;                   // around it, counter-clockwise seen from above
+            if (dist > radius)
+            {
+                // Outside: dragged in, harder the closer you are.
+                double drag = 0.05 * s * (1 - (dist - radius) / Math.Max(0.5, pull - radius));
+                m.X += inX * drag + tanX * drag * 0.5;
+                m.Z += inZ * drag + tanZ * drag * 0.5;
+                return;
+            }
+            // Inside: carried round the funnel a little in from its wall, and lifted to near its top.
+            double want = radius * 0.55;
+            double toward = (dist - want) * 0.06;
+            double swirl = 0.22 * s;
+            m.X += (inX * toward + tanX * swirl - m.X) * 0.35;
+            m.Z += (inZ * toward + tanZ * swirl - m.Z) * 0.35;
+            double top = t.Height * 0.75;
+            double lift = above < top ? 0.12 * s : 0.02;
+            m.Y += (lift - m.Y) * 0.4;
+        }
+
+        /// <summary>At the end, everything still in the funnel is flung outward.</summary>
+        void FlingOut(Tornado t)
+        {
+            if (t.Caught.Count == 0) return;
+            var cfg = Config;
+            foreach (long id in t.Caught)
+            {
+                var v = sapi.World.GetEntityById(id);
+                if (v == null || !v.Alive || v is EntityPlayer) continue;
+                double dx = v.Pos.X - t.End.X, dz = v.Pos.Z - t.End.Z;
+                double dist = Math.Max(0.1, Math.Sqrt(dx * dx + dz * dz));
+                double s = cfg.TornadoStrength * 0.6;
+                v.Pos.Motion.Add(dx / dist * s, 0.15, dz / dist * s);
+            }
+            t.Caught.Clear();
+        }
+
+        /// <summary>Tears up grass, flowers and reeds under the funnel (a few blocks at a time).</summary>
+        void TearPlants(IServerPlayer player, Vec3d basePos, double radius)
+        {
+            var ba = sapi.World.BlockAccessor;
+            int r = (int)Math.Ceiling(radius);
+            var pos = new BlockPos(0, 0, 0, 0);
+            int torn = 0;
+            for (int dx = -r; dx <= r && torn < 12; dx++)
+            {
+                for (int dz = -r; dz <= r && torn < 12; dz++)
+                {
+                    if (dx * dx + dz * dz > radius * radius) continue;
+                    for (int dy = -1; dy <= 2; dy++)
+                    {
+                        pos.Set((int)Math.Floor(basePos.X) + dx, (int)Math.Floor(basePos.Y) + dy, (int)Math.Floor(basePos.Z) + dz);
+                        if (!IsCuttablePlant(ba.GetBlock(pos)) || !CanBreak(player, pos)) continue;
+                        ba.BreakBlock(pos, player);
+                        ba.MarkBlockDirty(pos);
+                        torn++;
+                    }
                 }
             }
         }

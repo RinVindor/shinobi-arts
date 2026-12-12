@@ -139,6 +139,22 @@ namespace ShinobiArts
             Size = halfAngleDeg
         });
 
+        /// <summary>Server: a Fūton tornado standing at <paramref name="start"/> that drifts to <paramref name="end"/> over <paramref name="seconds"/>.</summary>
+        public static void SendTornado(ICoreServerAPI sapi, Vec3d start, Vec3d end, float radius, float height, float seconds) => Send(sapi, new JutsuFxPacket
+        {
+            Kind = JutsuFxKind.Tornado,
+            Element = NatureSystem.Wind,
+            FromX = start.X,
+            FromY = start.Y,
+            FromZ = start.Z,
+            ToX = end.X,
+            ToY = end.Y,
+            ToZ = end.Z,
+            Size = radius,
+            Height = height,
+            Duration = seconds
+        });
+
         // ---------------- client ----------------
 
         /// <summary>
@@ -211,6 +227,11 @@ namespace ShinobiArts
                 else if (p.Kind == JutsuFxKind.Cone)
                 {
                     Add(new WindFx.Cone(capi.World, from, to, p.Size, p.Code));
+                }
+                else if (p.Kind == JutsuFxKind.Tornado)
+                {
+                    Add(new WindFx.Tornado(capi.World, from, to, p.Size, p.Height, p.Duration));
+                    Shake(from, 0.08f);
                 }
                 return;
             }
@@ -288,6 +309,9 @@ namespace ShinobiArts
                     var variant = ElementalBeatdown.Get(p.Code);
                     if (variant != null) ElementalBeatdownSystem.ConeParticles(capi.World, variant, from, to, p.Size);
                     else if (p.Element == NatureSystem.Wind) WindFx.FallbackFan(capi.World, from, to, p.Size);
+                    break;
+                case JutsuFxKind.Tornado:
+                    WindFx.FallbackFan(capi.World, from, from.AddCopy(0, Math.Max(3, p.Height), 0), 25f);
                     break;
             }
         }
@@ -590,7 +614,7 @@ namespace ShinobiArts
         void RegisterCommand(ICoreClientAPI api)
         {
             api.ChatCommands.Create(CommandName)
-                .WithDescription("Shinobi Arts test: .jutsufx fire | lightning | water | shark | wind (a bolt flies 12 blocks ahead) | jutsu <kaenshuriken|hisen|housenka|raishuriken|raikousen|mizudama|hakisuitoge|kazegama|reppushou> | chain | cone fire|lightning|water|wind | kamaitachi | ichijin | impact fire|lightning|water|shark|wind | particles (switch the effects off/on to compare) | status.")
+                .WithDescription("Shinobi Arts test: .jutsufx fire | lightning | water | shark | wind (a bolt flies 12 blocks ahead) | jutsu <kaenshuriken|hisen|housenka|raishuriken|raikousen|mizudama|hakisuitoge|kazegama|reppushou> | chain | cone fire|lightning|water|wind | kamaitachi | ichijin | tornado | impact fire|lightning|water|shark|wind | particles (switch the effects off/on to compare) | status.")
                 .WithArgs(api.ChatCommands.Parsers.OptionalWord("effect"), api.ChatCommands.Parsers.OptionalWord("element"))
                 .HandleWith(args =>
                 {
@@ -620,6 +644,18 @@ namespace ShinobiArts
                         case WaterFx.SharkLook:
                         case NatureSystem.Wind:
                             return TestBolt(what, BoltLook.Plain, eye, dir);
+                        case "tornado":
+                            {
+                                var tFlat = new Vec3d(dir.X, 0, dir.Z);
+                                if (tFlat.Length() < 0.05) tFlat.Set(1, 0, 0);
+                                tFlat.Normalize();
+                                var tAt = eye + tFlat * 8;
+                                double tG = WaterFx.GroundBelow(capi.World, tAt, 6);
+                                if (double.IsNaN(tG)) tG = me.Pos.Y;
+                                var tEnd = tAt + tFlat * 5;
+                                OnPacket(new JutsuFxPacket { Kind = JutsuFxKind.Tornado, Element = NatureSystem.Wind, FromX = tAt.X, FromY = tG, FromZ = tAt.Z, ToX = tEnd.X, ToY = tG, ToZ = tEnd.Z, Size = 3f, Height = 9f, Duration = 5f });
+                                return TextCommandResult.Success("Tornado (Dai Tatsumaki).");
+                            }
                         case WindFx.GustCode:
                         case WindFx.SickleCode:
                             OnPacket(new JutsuFxPacket { Kind = JutsuFxKind.Cone, Element = NatureSystem.Wind, Code = what, FromX = eye.X + dir.X * 0.6, FromY = eye.Y + dir.Y * 0.6 - 0.3, FromZ = eye.Z + dir.Z * 0.6, ToX = eye.X + dir.X * 10, ToY = eye.Y + dir.Y * 10 - 0.3, ToZ = eye.Z + dir.Z * 10, Size = what == WindFx.GustCode ? 18f : 35f });
@@ -647,7 +683,7 @@ namespace ShinobiArts
                             OnPacket(new JutsuFxPacket { Kind = JutsuFxKind.Impact, Element = element, FromX = at.X, FromY = at.Y, FromZ = at.Z, HitSomething = true });
                             return TextCommandResult.Success("Impact (" + element + ").");
                         default:
-                            return TextCommandResult.Error("Unknown effect. Try: fire, lightning, water, shark, wind, chain, cone fire|lightning|water|wind, kamaitachi, ichijin, impact fire|lightning|water|shark|wind, particles, status.");
+                            return TextCommandResult.Error("Unknown effect. Try: fire, lightning, water, shark, wind, chain, cone fire|lightning|water|wind, kamaitachi, ichijin, tornado, impact fire|lightning|water|shark|wind, particles, status.");
                     }
                 });
         }
