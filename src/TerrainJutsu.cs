@@ -287,6 +287,12 @@ namespace ShinobiArts
         /// </summary>
         List<(Block block, int weight)> StoneMix(IBlockAccessor ba, BlockPos center, int baseY, int dim, ShinobiConfig cfg)
         {
+            // The anime-style jutsu rock, when configured and loaded.
+            if (!string.IsNullOrEmpty(cfg.EarthJutsuRockBlock))
+            {
+                var jutsuRock = sapi.World.GetBlock(new AssetLocation(cfg.EarthJutsuRockBlock));
+                if (jutsuRock != null && jutsuRock.Id != 0) return new List<(Block block, int weight)> { (jutsuRock, 1) };
+            }
             var counts = new Dictionary<int, int>();
             int r = Math.Max(1, cfg.EarthWallStoneSearchRadius);
             int depth = Math.Max(1, cfg.EarthWallStoneSearchDepth);

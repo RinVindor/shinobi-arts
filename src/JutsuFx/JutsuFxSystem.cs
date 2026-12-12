@@ -822,6 +822,7 @@ namespace ShinobiArts
             effects.Clear();
             foreach (var mesh in models.Values) mesh?.Dispose();
             models.Clear();
+            EarthFx.ResetCache();
             foreach (var mesh in blockModels.Values) mesh?.Dispose();
             blockModels.Clear();
             if (cells != null)

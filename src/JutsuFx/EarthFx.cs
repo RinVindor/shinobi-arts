@@ -39,16 +39,26 @@ namespace ShinobiArts
         static readonly Random rand = new();
         static readonly Vec3d Up = new(0, 1, 0);
         static int fallbackBlock = -1;
+        static int jutsuRockBlock = -1;
+
+        /// <summary>Forgets the cached block ids (they differ between worlds).</summary>
+        public static void ResetCache() { fallbackBlock = -1; jutsuRockBlock = -1; }
 
         static float Rand(float min, float max) => min + (float)rand.NextDouble() * (max - min);
 
         /// <summary>
         /// The block to break chunks off for an effect at <paramref name="at"/>: the soil, sand, gravel or stone under
         /// it, or plain granite when the ground there is something else (or too far down). With
-        /// <paramref name="rock"/>, only the rock (the local stone, looking deeper), for boulders and spires.
+        /// <paramref name="rock"/>: the mod's anime-style jutsu rock (else the local stone, looking deeper), for boulders, thrown rocks, spires and Earth Shield.
         /// </summary>
         public static int ChunkBlock(IWorldAccessor world, Vec3d at, bool rock = false)
         {
+            // Boulders, spires and Earth Shield are the mod's anime-style jutsu rock when it is loaded.
+            if (rock)
+            {
+                if (jutsuRockBlock < 0) jutsuRockBlock = world.GetBlock(new AssetLocation("shinobiarts", "jutsurock"))?.BlockId ?? 0;
+                if (jutsuRockBlock > 0) return jutsuRockBlock;
+            }
             var ba = world.BlockAccessor;
             var pos = new BlockPos((int)Math.Floor(at.X), (int)Math.Floor(at.Y), (int)Math.Floor(at.Z), 0);
             for (int i = 0; i < (rock ? 10 : 4); i++, pos.Y--)
@@ -260,7 +270,7 @@ namespace ShinobiArts
                 this.scale = scale;
                 ground = WaterFx.GroundBelow(world, at, 3);
                 nearGround = !double.IsNaN(ground) && at.Y - ground < 1.6;
-                int block = ChunkBlock(world, at);
+                int block = ChunkBlock(world, at, true);
                 for (int i = 0; i < Rocks; i++)
                 {
                     double turn = (i + rand.NextDouble() * 0.7) * GameMath.TWOPI / Rocks;
@@ -373,7 +383,7 @@ namespace ShinobiArts
                 this.radius = Math.Max(1f, radius);
                 double g = WaterFx.GroundBelow(world, at.AddCopy(0, 0.5, 0), 2);
                 ground = double.IsNaN(g) ? at.Y : g;
-                block = ChunkBlock(world, new Vec3d(at.X, ground - 0.5, at.Z));
+                block = ChunkBlock(world, new Vec3d(at.X, ground - 0.5, at.Z), true);
                 rockBlock = ChunkBlock(world, new Vec3d(at.X, ground - 0.5, at.Z), true);
 
                 // Spires of rock jutting up, in a rough ring with one or two in the middle.

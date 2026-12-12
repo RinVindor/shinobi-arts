@@ -809,9 +809,14 @@ namespace ShinobiArts
             return columns.ToArray();
         }
 
-        /// <summary>The natural stone under the spot (looking down to bedrock), or granite.</summary>
+        /// <summary>The jutsu rock (config), else the natural stone under the spot (looking down to bedrock), else granite.</summary>
         Block SpireRock(IBlockAccessor ba, Vec3d target, int dim)
         {
+            if (!string.IsNullOrEmpty(Config.EarthJutsuRockBlock))
+            {
+                var jutsuRock = sapi.World.GetBlock(new AssetLocation(Config.EarthJutsuRockBlock));
+                if (jutsuRock != null && jutsuRock.Id != 0) return jutsuRock;
+            }
             var pos = new BlockPos((int)Math.Floor(target.X), (int)Math.Floor(target.Y), (int)Math.Floor(target.Z), dim);
             for (int i = 0; i < 64 && pos.Y > 0; i++, pos.Y--)
             {

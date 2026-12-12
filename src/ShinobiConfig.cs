@@ -309,6 +309,11 @@ namespace ShinobiArts
         public int EarthWallStoneSearchDepth = 8;
 
         public string EarthWallFallbackBlock = "game:rock-granite";
+        /// <summary>
+        /// The block Earth-Style Wall and Earth Split's spires are made of: the mod's brown anime-style jutsu rock, so
+        /// jutsu stone is easy to tell from the world's. Empty = the natural stone found under the spot, as before.
+        /// </summary>
+        public string EarthJutsuRockBlock = "shinobiarts:jutsurock";
 
         public float WaterWaveChakraCost = 10f;
 

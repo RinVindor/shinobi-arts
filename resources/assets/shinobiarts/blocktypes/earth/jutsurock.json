@@ -1,0 +1,27 @@
+{
+	"code": "jutsurock",
+	"class": "Block",
+	"drawtype": "cube",
+	"blockmaterial": "Stone",
+	"textures": {
+		"all": {
+			"base": "shinobiarts:block/jutsurock1",
+			"alternates": [
+				{ "base": "shinobiarts:block/jutsurock2" },
+				{ "base": "shinobiarts:block/jutsurock3" }
+			]
+		}
+	},
+	"resistance": 4,
+	"requiredMiningTier": 2,
+	"drops": [],
+	"sounds": {
+		"place": "game:block/rock-hit-pickaxe",
+		"break": "game:block/rock-break-pickaxe",
+		"hit": "game:block/rock-hit-pickaxe",
+		"walk": "game:walk/stone"
+	},
+	"creativeinventory": {
+		"general": [ "*" ]
+	}
+}
