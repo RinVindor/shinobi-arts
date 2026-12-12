@@ -403,6 +403,16 @@ namespace ShinobiArts
             string look = v.Bloodline == null && JutsuFxSystem.HasLook(v.Nature) ? v.Nature : null;
             if (look != null) JutsuFxSystem.SendCone(sapi, look, v.Code, start, farCentre, halfAngle);
             else ConeParticles(sapi.World, v, start, farCentre, halfAngle);
+            // Suiton: Mizurappa puts out fires along the cone, like rain.
+            if (v.Bloodline == null && v.Nature == NatureSystem.Water)
+            {
+                double tan = Math.Tan(halfAngle * GameMath.DEG2RAD);
+                for (int i = 1; i <= 4; i++)
+                {
+                    double along = length * i / 4.0;
+                    WaterDouse.Around(sapi.World, eye + dir * along, (float)Math.Max(1.5, along * tan));
+                }
+            }
             if (v.Sound != null)
                 sapi.World.PlaySoundAt(new AssetLocation("game", v.Sound), eye.X, eye.Y, eye.Z, null, true, 24f);
         }

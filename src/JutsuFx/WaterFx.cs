@@ -140,8 +140,21 @@ namespace ShinobiArts
             readonly Vec3d sample = new();
             readonly Vec3d bow = new();
             float yaw, tilt;
+            bool aimed;
 
-            public SharkTrail(Func<Vec3d> head) { this.head = head; }
+            /// <param name="flightDir">The bolt's motion when first seen; until a direction is known the shark is not drawn.</param>
+            public SharkTrail(Func<Vec3d> head, Vec3d flightDir)
+            {
+                this.head = head;
+                if (flightDir != null && flightDir.Length() > 1e-6) Aim(flightDir.Clone().Normalize());
+            }
+
+            void Aim(Vec3d dir)
+            {
+                yaw = (float)Math.Atan2(dir.X, dir.Z);
+                tilt = (float)-Math.Asin(GameMath.Clamp(dir.Y, -1, 1));
+                aimed = true;
+            }
 
             public override bool Render(FxBatch batch, float ageMs)
             {
@@ -149,11 +162,8 @@ namespace ShinobiArts
                 if (pos == null) return false;
                 trail.Push(pos, ageMs, KeepMs);
                 Vec3d dir = trail.Direction();
-                if (dir != null)
-                {
-                    yaw = (float)Math.Atan2(dir.X, dir.Z);
-                    tilt = (float)-Math.Asin(GameMath.Clamp(dir.Y, -1, 1));
-                }
+                if (dir != null) Aim(dir);
+                if (!aimed) return true;
                 double fx = Math.Sin(yaw) * Math.Cos(tilt), fy = -Math.Sin(tilt), fz = Math.Cos(yaw) * Math.Cos(tilt);
 
                 // The shark: its tail sways as it swims.
@@ -185,10 +195,12 @@ namespace ShinobiArts
         /// </summary>
         public sealed class Impact : FxEffect
         {
-            const float LifeMs = 2600f;
+            const float LifeMs = 6000f;
+            const float PoolFadeMs = 2200f;
             const float BurstMs = 900f;
             const int Drops = 16;
             const int Foams = 6;
+            const int SidePools = 3;
 
             readonly Vec3d at;
             readonly float scale;
@@ -198,6 +210,9 @@ namespace ShinobiArts
             readonly float[] dropSize = new float[Drops];
             readonly Vec3d[] foamDir = new Vec3d[Foams];
             readonly float poolRoll = Rand(0f, GameMath.TWOPI);
+            readonly Vec3d[] sidePoolAt = new Vec3d[SidePools];
+            readonly float[] sidePoolSize = new float[SidePools];
+            readonly float[] sidePoolDelay = new float[SidePools];
             readonly Vec3d tmp = new();
 
             /// <param name="scale">1 for a water bolt, <see cref="SharkImpactScale"/> for a shark.</param>
@@ -216,6 +231,18 @@ namespace ShinobiArts
                 }
                 for (int i = 0; i < Foams; i++)
                     foamDir[i] = new Vec3d(rand.NextDouble() * 2 - 1, rand.NextDouble() * 0.6, rand.NextDouble() * 2 - 1).Normalize();
+                // Smaller pools where the thrown water lands around the main one.
+                for (int i = 0; i < SidePools; i++)
+                {
+                    double turn = rand.NextDouble() * GameMath.TWOPI;
+                    double away = Rand(1.0f, 1.9f) * scale;
+                    var p = new Vec3d(at.X + Math.Cos(turn) * away, at.Y, at.Z + Math.Sin(turn) * away);
+                    double g = GroundBelow(world, p, 3.5);
+                    if (double.IsNaN(g)) continue;
+                    sidePoolAt[i] = new Vec3d(p.X, g + 0.032 + i * 0.002, p.Z);
+                    sidePoolSize[i] = Rand(0.5f, 0.9f) * scale;
+                    sidePoolDelay[i] = Rand(250f, 600f);
+                }
             }
 
             public override bool Render(FxBatch batch, float ageMs)
@@ -274,11 +301,18 @@ namespace ShinobiArts
                 {
                     float poolGrow = GameMath.Clamp(ageMs / 350f, 0f, 1f);
                     poolGrow = 1f - (1f - poolGrow) * (1f - poolGrow);
-                    float poolFade = GameMath.Clamp((LifeMs - ageMs) / 1100f, 0f, 1f);
-                    batch.Flat(JutsuFxSprite.Pool, groundAt, (0.35f + 1.0f * poolGrow) * s, WaterTint, 0.85f * poolFade, poolRoll, 10);
+                    float poolFade = GameMath.Clamp((LifeMs - ageMs) / PoolFadeMs, 0f, 1f);
+                    batch.Flat(JutsuFxSprite.Pool, groundAt, (0.5f + 1.6f * poolGrow) * s, WaterTint, 0.85f * poolFade, poolRoll, 10);
                     float ringT = GameMath.Clamp(ageMs / 800f, 0f, 1f);
                     tmp.Set(groundAt.X, groundAt.Y + 0.01, groundAt.Z);
-                    batch.Flat(JutsuFxSprite.Ring, tmp, (0.3f + 1.7f * ringT) * s, FoamTint, 0.7f * (1f - ringT), poolRoll, 10);
+                    batch.Flat(JutsuFxSprite.Ring, tmp, (0.3f + 2.4f * ringT) * s, FoamTint, 0.7f * (1f - ringT), poolRoll, 10);
+                }
+                for (int i = 0; i < SidePools; i++)
+                {
+                    if (sidePoolAt[i] == null || ageMs < sidePoolDelay[i]) continue;
+                    float grow = GameMath.Clamp((ageMs - sidePoolDelay[i]) / 300f, 0f, 1f);
+                    float fade = GameMath.Clamp((LifeMs - ageMs) / PoolFadeMs, 0f, 1f);
+                    batch.Flat(JutsuFxSprite.Pool, sidePoolAt[i], sidePoolSize[i] * (0.3f + 0.7f * grow), WaterTint, 0.8f * fade, poolRoll + i * 2.1f, 10);
                 }
                 return true;
             }
@@ -290,10 +324,11 @@ namespace ShinobiArts
         /// </summary>
         public sealed class Cone : FxEffect
         {
-            const float LifeMs = 2200f;
+            const float LifeMs = 6000f;
+            const float PoolFadeMs = 2200f;
             const float TravelMs = 520f;
             const int Jets = 24;
-            const int Pools = 4;
+            const int Pools = 9;
 
             readonly Vec3d start;
             readonly Vec3d[] dirs = new Vec3d[Jets];
@@ -320,12 +355,12 @@ namespace ShinobiArts
                 }
                 for (int i = 0; i < Pools; i++)
                 {
-                    double along = length * (0.45 + 0.55 * i / (Pools - 1.0));
-                    Vec3d p = start + LightningFx.RandomInCone(dir, halfAngleDeg * 0.6f) * along;
+                    double along = length * (0.3 + 0.7 * i / (Pools - 1.0));
+                    Vec3d p = start + LightningFx.RandomInCone(dir, halfAngleDeg * 0.85f) * along;
                     double g = GroundBelow(world, p, 4);
                     if (double.IsNaN(g)) continue;
                     poolAt[i] = new Vec3d(p.X, g + 0.03 + i * 0.002, p.Z);
-                    poolSize[i] = (float)Math.Min(2.4, 0.6 + along * tanHalf * 0.6);
+                    poolSize[i] = (float)Math.Min(3.2, 0.9 + along * tanHalf * 0.8);
                 }
             }
 
@@ -360,11 +395,11 @@ namespace ShinobiArts
                 for (int i = 0; i < Pools; i++)
                 {
                     if (poolAt[i] == null) continue;
-                    float local = ageMs - TravelMs * (0.55f + 0.45f * i / (Pools - 1f));
+                    float local = ageMs - TravelMs * (0.4f + 0.6f * i / (Pools - 1f));
                     if (local < 0) continue;
                     float grow = GameMath.Clamp(local / 400f, 0f, 1f);
                     grow = 1f - (1f - grow) * (1f - grow);
-                    float fade = GameMath.Clamp((LifeMs - ageMs) / 900f, 0f, 1f);
+                    float fade = GameMath.Clamp((LifeMs - ageMs) / PoolFadeMs, 0f, 1f);
                     batch.Flat(JutsuFxSprite.Pool, poolAt[i], poolSize[i] * (0.3f + 0.7f * grow), WaterTint, 0.8f * fade, i * 1.9f, 10);
                 }
                 return true;

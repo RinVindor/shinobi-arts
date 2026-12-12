@@ -165,6 +165,12 @@ namespace ShinobiArts
 
         public float HiddenMistHeight = 9f;
 
+        /// <summary>Hidden Mist: radius gained per mastery tier, as a share of HiddenMistRadius (0.2 = twice as wide at Master).</summary>
+        public float HiddenMistRadiusPerTier = 0.2f;
+
+        /// <summary>Hidden Mist: height gained per mastery tier, as a share of HiddenMistHeight.</summary>
+        public float HiddenMistHeightPerTier = 0.15f;
+
         public float HiddenMistCalmWind = 0.3f;
 
         public float HiddenMistWindFade = 4f;

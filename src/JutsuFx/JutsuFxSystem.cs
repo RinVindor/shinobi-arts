@@ -150,14 +150,15 @@ namespace ShinobiArts
             if (!Active || !HasLook(bolt.Element)) return false;
             long id = bolt.EntityId;
             Vec3d Head() => bolt.Alive && capi.World.GetEntityById(id) != null ? bolt.Pos.XYZ : null;
-            Add(TrailFor(bolt.Element, bolt.Look, Head));
+            Add(TrailFor(bolt.Element, bolt.Look, Head, bolt.Pos.Motion));
             return true;
         }
 
         /// <summary>The in-flight look for a bolt: by jutsu where it has its own, else the element's plain bolt.</summary>
-        static FxEffect TrailFor(string element, BoltLook look, Func<Vec3d> head)
+        /// <param name="flightDir">Direction the bolt is flying when it is first seen (its motion), so models face the right way at once.</param>
+        static FxEffect TrailFor(string element, BoltLook look, Func<Vec3d> head, Vec3d flightDir)
         {
-            if (element == WaterFx.SharkLook) return new WaterFx.SharkTrail(head);
+            if (element == WaterFx.SharkLook) return new WaterFx.SharkTrail(head, flightDir);
             if (element == NatureSystem.Water) return look == BoltLook.Needle ? new WaterFx.NeedleTrail(head) : new WaterFx.BoltTrail(head);
             if (element == NatureSystem.Lightning)
             {
@@ -629,7 +630,7 @@ namespace ShinobiArts
                 if (t >= 1f) return null;
                 return pos.Set(start.X + (end.X - start.X) * t, start.Y + (end.Y - start.Y) * t, start.Z + (end.Z - start.Z) * t);
             }
-            Add(TrailFor(element, look, Head));
+            Add(TrailFor(element, look, Head, dir));
             capi.Event.RegisterCallback(_ => OnPacket(impact), (int)FlightMs);
             return TextCommandResult.Success("Test " + element + " bolt (" + look + " look).");
         }

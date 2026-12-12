@@ -62,7 +62,7 @@ namespace ShinobiArts
         }
 
         public static string Improves(string code)
-            => code == Code ? "lasts longer, wider mist, shorter cooldown, cheaper; seals become automatic at Adept" : null;
+            => code == Code ? "lasts longer, a wider and taller mist each tier, shorter cooldown, cheaper; seals become automatic at Adept" : null;
 
         // ---- Numbers (current proficiency and perks) ----
 
@@ -74,9 +74,14 @@ namespace ShinobiArts
 
         public static float Seconds(ShinobiConfig cfg, Entity e) => cfg.HiddenMistSeconds * ProficiencySystem.Power(e, Code) * JutsuMods.DurationMul(e, Code);
 
-        public static float Radius(ShinobiConfig cfg, Entity e) => cfg.HiddenMistRadius * (0.8f + 0.2f * ProficiencySystem.Power(e, Code)) * JutsuMods.AreaMul(e, Code);
+        /// <summary>Mastery tiers counted for the mist's size, perk bonus tiers included.</summary>
+        static int SizeTiers(Entity e) => ProficiencySystem.GetTier(e, Code) + PerkSystem.BonusTiers(e, Code);
 
-        public static float Height(ShinobiConfig cfg) => Math.Max(2f, cfg.HiddenMistHeight);
+        /// <summary>Radius in blocks: grows by HiddenMistRadiusPerTier of the base with each mastery tier (twice the base at Master by default).</summary>
+        public static float Radius(ShinobiConfig cfg, Entity e) => cfg.HiddenMistRadius * (1f + cfg.HiddenMistRadiusPerTier * SizeTiers(e)) * JutsuMods.AreaMul(e, Code);
+
+        /// <summary>Height in blocks: grows by HiddenMistHeightPerTier of the base with each mastery tier.</summary>
+        public static float Height(ShinobiConfig cfg, Entity e) => Math.Max(2f, cfg.HiddenMistHeight * (1f + cfg.HiddenMistHeightPerTier * SizeTiers(e)));
     }
 
     /// <summary>Server: casts and runs the mist clouds. Client: draws the fog for the local player.</summary>
@@ -163,7 +168,7 @@ namespace ShinobiArts
             {
                 Center = e.Pos.XYZ,
                 Radius = Math.Max(2f, HiddenMistJutsu.Radius(cfg, e)),
-                Height = HiddenMistJutsu.Height(cfg),
+                Height = HiddenMistJutsu.Height(cfg, e),
                 StartMs = now,
                 LifeLeftMs = life,
                 TotalMs = life,
@@ -276,7 +281,7 @@ namespace ShinobiArts
             float r = c.Radius;
             var min = c.Center.AddCopy(-r * 0.85, -0.5, -r * 0.85);
             var max = c.Center.AddCopy(r * 0.85, c.Height * 0.7, r * 0.85);
-            int n = burst ? 160 : (int)(20 + r * 3);
+            int n = burst ? (int)Math.Min(400, 160 * r / 15f) : (int)(20 + r * 3);
             sapi.World.SpawnParticles(new SimpleParticleProperties(n, n + 10, ColorUtil.ToRgba(150, 225, 230, 235),
                 min, max, new Vec3f(-0.08f, -0.02f, -0.08f), new Vec3f(0.08f, 0.04f, 0.08f),
                 4.5f, -0.002f, 4f, 7f, EnumParticleModel.Quad)

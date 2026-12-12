@@ -67,6 +67,12 @@ namespace ShinobiArts
             set => WatchedAttributes.SetString("element", value);
         }
 
+        /// <summary>Water bolts put out fires within this many blocks of where they land; shark bolts within <see cref="SharkDouseRadius"/>.</summary>
+        const float WaterDouseRadius = 1.5f, SharkDouseRadius = 2.5f;
+
+        /// <summary>True for water bolts (plain water and the shark jutsu), which douse fires and burning targets.</summary>
+        static bool IsWater(string element) => element == NatureSystem.Water || element == WaterFx.SharkLook;
+
         /// <summary>Watched attribute: how a bolt looks in flight (<see cref="BoltLook"/>).</summary>
         public const string LookAttr = "saBoltLook";
 
@@ -231,7 +237,7 @@ namespace ShinobiArts
             target.ReceiveDamage(src, damage);
 
             if (tuning.Ignite) target.Ignite();
-            if (tuning.Extinguish) target.IsOnFire = false;
+            if (tuning.Extinguish || IsWater(element)) target.IsOnFire = false;
             if (tuning.SlowAmount > 0 && tuning.SlowSeconds > 0) Slow(world, target, tuning.SlowAmount, tuning.SlowSeconds);
         }
 
@@ -283,6 +289,7 @@ namespace ShinobiArts
 
             if (World.Api is ICoreServerAPI sapi && JutsuFxSystem.HasLook(Element)) JutsuFxSystem.SendImpact(sapi, Element, at, hitSomething);
             else BurstParticles(World, Element, at);
+            if (IsWater(Element)) WaterDouse.Around(World, at, Element == WaterFx.SharkLook ? SharkDouseRadius : WaterDouseRadius);
 
             string sound = Element switch
             {
