@@ -2,6 +2,10 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.103.1 (2026-12-13)
+
+- **Wind and water jutsu clear a felled tree's leaves too.** Kamaitachi, Kazegama and the water wave used the axe's tree finder, which leaves much of the canopy hanging in the air. The natural leaves joined to a felled tree (up to 6 blocks out) now come down with it. Leaves touching another tree's trunk, placed leaves and claimed land are left alone.
+
 ## 0.103.0 (2026-12-13)
 
 Jutsu now work on the world around you. Every effect respects land claims, and each has its own config switch. New handbook page: Jutsu and the world.

@@ -186,6 +186,7 @@ namespace ShinobiArts
             var ba = world.BlockAccessor;
             float leavesMul = 1, branchyMul = 0.8f;
             int broken = 0;
+            var felled = new HashSet<BlockPos>();
             while (tree.Count > 0)
             {
                 var p = tree.Pop();
@@ -196,15 +197,70 @@ namespace ShinobiArts
                 if (!isLeaves && b.BlockMaterial != EnumBlockMaterial.Wood) continue; // something else moved in since
                 ba.BreakBlock(p, player, isLeaves ? leavesMul : (isBranchy ? branchyMul : 1));
                 broken++;
+                felled.Add(p);
                 if (isLeaves && leavesMul > 0.03f) leavesMul *= 0.85f;
                 if (isBranchy && branchyMul > 0.015f) branchyMul *= 0.7f;
             }
+            if (felled.Count > 0) broken += ClearLeaves(sapi, player, felled, ref leavesMul);
             if (broken > 0)
             {
                 world.PlaySoundAt(new AssetLocation("game", broken > 35 ? "sounds/effect/treefell" : "sounds/block/chop2"), at.X + 0.5, at.Y + 0.5, at.Z + 0.5, null, false, 32,
                     GameMath.Clamp(broken / 100f, 0.4f, 1f));
             }
             return broken;
+        }
+
+        /// <summary>How far, in blocks of leaves, the canopy of a felled tree is cleared from the felled blocks.</summary>
+        const int LeafReach = 6;
+
+        /// <summary>Most canopy leaves cleared for one tree, on top of what the axe's tree finder returned.</summary>
+        const int MaxExtraLeaves = 1500;
+
+        /// <summary>
+        /// The axe's tree finder misses much of a canopy (leaves of other growth stages, leaves level with or below the
+        /// cut). Clears the natural leaves joined to the felled blocks, up to <see cref="LeafReach"/> blocks out, leaving
+        /// any leaf that touches another tree's trunk. Placed leaves and claimed land are left alone.
+        /// </summary>
+        static int ClearLeaves(ICoreServerAPI sapi, IServerPlayer player, HashSet<BlockPos> wood, ref float leavesMul)
+        {
+            var world = sapi.World;
+            var ba = world.BlockAccessor;
+            var seen = new HashSet<BlockPos>(wood);
+            var queue = new Queue<(BlockPos pos, int depth)>();
+            foreach (var w in wood) queue.Enqueue((w, 0));
+            int cleared = 0;
+            while (queue.Count > 0 && cleared < MaxExtraLeaves)
+            {
+                var (at, depth) = queue.Dequeue();
+                if (depth >= LeafReach) continue;
+                foreach (var d in Vec3i.DirectAndIndirectNeighbours)
+                {
+                    var n = new BlockPos(at.X + d.X, at.Y + d.Y, at.Z + d.Z, at.dimension);
+                    if (!seen.Add(n)) continue;
+                    if (!IsNaturalLeaves(ba.GetBlock(n))) continue;
+                    if (TouchesOtherTrunk(ba, n, wood)) continue;
+                    if (player != null && world.Claims.TestAccess(player, n, EnumBlockAccessFlags.BuildOrBreak) != EnumWorldAccessResponse.Granted) continue;
+                    ba.BreakBlock(n, player, leavesMul);
+                    if (leavesMul > 0.03f) leavesMul *= 0.85f;
+                    cleared++;
+                    queue.Enqueue((n, depth + 1));
+                }
+            }
+            return cleared;
+        }
+
+        /// <summary>Leaves that grew on a tree (not placed by a player).</summary>
+        static bool IsNaturalLeaves(Block b)
+            => b != null && b.Id != 0 && b.BlockMaterial == EnumBlockMaterial.Leaves && b.Code != null && !b.Code.Path.Contains("placed");
+
+        static bool TouchesOtherTrunk(IBlockAccessor ba, BlockPos leaf, HashSet<BlockPos> wood)
+        {
+            foreach (var f in BlockFacing.ALLFACES)
+            {
+                var n = leaf.AddCopy(f);
+                if (!wood.Contains(n) && IsNaturalLog(ba.GetBlock(n))) return true;
+            }
+            return false;
         }
 
         /// <summary>
