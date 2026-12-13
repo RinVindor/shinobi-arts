@@ -2,6 +2,23 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.103.1 (2026-12-13)
+
+- **Wind and water jutsu clear a felled tree's leaves too.** Kamaitachi, Kazegama and the water wave used the axe's tree finder, which leaves much of the canopy hanging in the air. The natural leaves joined to a felled tree (up to 6 blocks out) now come down with it. Leaves touching another tree's trunk, placed leaves and claimed land are left alone.
+
+## 0.103.0 (2026-12-13)
+
+Jutsu now work on the world around you. Every effect respects land claims, and each has its own config switch. New handbook page: Jutsu and the world.
+
+- **New fire jutsu: Katon: Tsūfūka no Jutsu (Gout of Fire Technique)**, D rank (ND20 p.205), known from the start by Fire users. A toggle that breathes a short, steady flame on the block you look at for up to a minute, draining chakra while it burns. It heats metal for smithing (an anvil's work item, a forge's contents, ingots and tools on the ground) up to a limit that grows with mastery: 550 °C at Beginner to 1100 °C at Master, hot enough for steel. It also lights fires and melts snow and ice.
+- **New earth jutsu: Doton: Kaikon no Jutsu (Land Cultivation Technique)**, D rank, offered from Ninjutsu 2. Turns the soil around the spot you look at into farmland that keeps the soil's fertility, 3×3 at Beginner up to 7×7 at Master. At Master it also gives farmland some nutrients back, never above what that soil started with.
+- **Fire jutsu light firepits, forges and torches and melt snow and lake ice** by default. Wildfire (grass, trees, planks) stays behind `FireJutsuIgnitesBlocks`, still off by default. New switches `FireJutsuLightsFires`, `FireJutsuMeltsSnow`.
+- **Water jutsu quench hot metal and water farmland** like a watering can (`WaterJutsuQuenches`, `WaterJutsuWatersFarmland`).
+- **Suiton: Suishōha uproots** grass, crops, bushes and trees in its path (bigger trees with mastery) and carries the drops along (`WaterWaveUproots`).
+- **Futon: Kamaitachi cuts every crop, ripe or not, and berry bushes.** `KamaitachiCutsCrops` is now on (config version 9 turns it on), new `KamaitachiCutsBushes`.
+- **Futon: Kazegama fells the first grown tree its blade hits**: up to 150 blocks at Beginner, 1000 at Master (`KazegamaFellsTrees`).
+- **Futon: Ichijin fans a forge** like a few strokes of a bellows when aimed into it (`IchijinBellowsAir`).
+- Admin test command `/sa world info | heat | water | melt | till | restore | bellows | fell | switches` works on the block you look at.
 ## 0.102.0 (2026-12-13)
 
 - **Hooks for other mods to cast jutsu.** A new `CastingApi` lets a client-side add-on (such as voice casting) list the jutsu the player knows, start one exactly as its jutsu bar key would (hand seals, auto-seal tier and toggles included), see which seals a running weave still needs and form them, give a weave extra time, and use Kai to break a genjutsu. Every cast still goes through the server's normal checks. No change for players who don't use such an add-on.

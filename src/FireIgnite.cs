@@ -8,12 +8,13 @@ using Vintagestory.GameContent;
 namespace ShinobiArts
 {
     /// <summary>
-    /// Server: fire jutsu set the world alight where they land, when <see cref="ShinobiConfig.FireJutsuIgnitesBlocks"/>
-    /// is on (off by default). It starts fires the way the game does for torches, lightning and lava: a fire block in
-    /// an empty space next to something that burns, started through <see cref="BEBehaviorBurning.OnFirePlaced(BlockPos, BlockPos, string, bool)"/>.
-    /// Firepits, torches, coal piles and other lightable blocks are lit through the game's own
-    /// <see cref="IIgnitable"/> hook. Whether the fire then spreads is up to the world's own fire spread setting.
-    /// Land claims are respected for players.
+    /// Server: fire jutsu light things where they land. Two separate switches:
+    /// <see cref="ShinobiConfig.FireJutsuLightsFires"/> (on by default) lights firepits, forges, ovens, torches, coal
+    /// piles, kilns and other lightable blocks through the game's own <see cref="IIgnitable"/> hook;
+    /// <see cref="ShinobiConfig.FireJutsuIgnitesBlocks"/> (off by default) sets the world alight: grass, leaves, wood,
+    /// planks and hay catch fire the way the game starts fires for lightning and lava, a fire block in an empty space
+    /// next to something that burns, started through <see cref="BEBehaviorBurning.OnFirePlaced(BlockPos, BlockPos, string, bool)"/>.
+    /// Whether that fire then spreads is up to the world's own fire spread setting. Land claims are respected for players.
     /// </summary>
     public static class FireIgnite
     {
@@ -24,11 +25,11 @@ namespace ShinobiArts
 
         /// <summary>
         /// Lights up to <paramref name="maxFires"/> fires within <paramref name="radius"/> blocks of <paramref name="center"/>,
-        /// nearest first. Does nothing unless the config switch is on. Returns how many were lit.
+        /// nearest first, as far as the two config switches allow. Returns how many were lit.
         /// </summary>
         public static int Around(IWorldAccessor world, ShinobiConfig cfg, Vec3d center, float radius, Entity caster, int maxFires)
         {
-            if (world.Side != EnumAppSide.Server || cfg == null || !cfg.FireJutsuIgnitesBlocks || radius <= 0 || maxFires <= 0) return 0;
+            if (world.Side != EnumAppSide.Server || !AnyOn(cfg) || radius <= 0 || maxFires <= 0) return 0;
             Block fire = world.GetBlock(new AssetLocation("game", "fire"));
             if (fire == null) return 0;
             var ba = world.BlockAccessor;
@@ -49,7 +50,7 @@ namespace ShinobiArts
                 var ignitable = block.GetInterface<IIgnitable>(world, pos);
                 if (ignitable != null)
                 {
-                    if (caster is EntityAgent agent && ignitable.OnTryIgniteBlock(agent, pos, IgniteSeconds) == EnumIgniteState.IgniteNow)
+                    if (cfg.FireJutsuLightsFires && caster is EntityAgent agent && ignitable.OnTryIgniteBlock(agent, pos, IgniteSeconds) == EnumIgniteState.IgniteNow)
                     {
                         var handling = EnumHandling.PassThrough;
                         ignitable.OnTryIgniteBlockOver(agent, pos, IgniteSeconds, ref handling);
@@ -59,7 +60,7 @@ namespace ShinobiArts
                 }
 
                 // Anything that burns (grass, leaves, logs, planks, hay): fire in an empty space beside it.
-                if (!Burns(world, block, pos)) continue;
+                if (!cfg.FireJutsuIgnitesBlocks || !Burns(world, block, pos)) continue;
                 foreach (var face in BlockFacing.ALLFACES)
                 {
                     var firePos = pos.AddCopy(face);
@@ -73,6 +74,9 @@ namespace ShinobiArts
             }
             return lit;
         }
+
+        /// <summary>True when fire jutsu may light anything at all.</summary>
+        public static bool AnyOn(ShinobiConfig cfg) => cfg != null && (cfg.FireJutsuLightsFires || cfg.FireJutsuIgnitesBlocks);
 
         static bool Burns(IWorldAccessor world, Block block, BlockPos pos)
         {

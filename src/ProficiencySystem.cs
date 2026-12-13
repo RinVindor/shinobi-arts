@@ -133,6 +133,11 @@ namespace ShinobiArts
             {
                 return summoningImproves;
             }
+            string worldImproves = WorldJutsu.Improves(code);
+            if (worldImproves != null)
+            {
+                return worldImproves;
+            }
             string windImproves = WindJutsu.Improves(code);
             if (windImproves != null)
             {

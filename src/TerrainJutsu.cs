@@ -110,6 +110,8 @@ namespace ShinobiArts
         public static float WaveRange(ShinobiConfig cfg, Entity e)
             => (cfg.WaterWaveRange + (cfg.WaterWaveRangeAtMaster - cfg.WaterWaveRange) * Tier(e, WaterWave)) * JutsuMods.ReachMul(e, WaterWave);
         public static float WaveDamage(ShinobiConfig cfg, Entity e) => cfg.WaterWaveDamage * ProficiencySystem.Power(e, WaterWave) * JutsuMods.DamageMul(e, WaterWave);
+        /// <summary>Biggest tree (logs and leaves) the wave uproots at the caster's mastery.</summary>
+        public static int WaveTreeBlocks(ShinobiConfig cfg, Entity e) => Lerp(cfg.WaterWaveTreeBlocks, cfg.WaterWaveTreeBlocksAtMaster, Tier(e, WaterWave));
     }
 
     /// <summary>Server tells a caught player which way the wave is sweeping them (players move themselves on their own client).</summary>
@@ -355,7 +357,13 @@ namespace ShinobiArts
             public readonly Dictionary<long, Entity> Caught = new();
             public int Hits;
             public TemporaryBlocks.LiquidGuard Guard;
+            public int TreeBlocks;
+            /// <summary>Tree blocks already looked at, so each tree is tried once.</summary>
+            public readonly HashSet<BlockPos> TreesTried = new();
         }
+
+        /// <summary>The wave takes crops and berry bushes along with the grass.</summary>
+        static readonly CutRules WaveRules = new CutRules(true, true);
 
         public void CastWaterWave(IServerPlayer player)
         {
@@ -379,6 +387,7 @@ namespace ShinobiArts
                 StepMs = (int)(1000f / Math.Max(1f, cfg.WaterWaveSpeed)),
                 Damage = TerrainJutsu.WaveDamage(cfg, e),
                 Water = WaterBlock(cfg, facing),
+                TreeBlocks = cfg.WaterWaveUproots ? TerrainJutsu.WaveTreeBlocks(cfg, e) : 0,
                 NextStepMs = sapi.World.ElapsedMilliseconds
             };
             if (w.Water == null)
@@ -457,6 +466,7 @@ namespace ShinobiArts
                 if (w.LaneY[lane] < 0) continue;
                 int s = lane - half;
                 int x = ox + w.DirX * w.Dist + w.SideX * s, z = oz + w.DirZ * w.Dist + w.SideZ * s;
+                if (cfg.WaterWaveUproots) Uproot(w, x, w.LaneY[lane], z, dim, height);
                 int y = Surface(ba, x, w.LaneY[lane], z, dim, 1, 3);   // climbs one block, runs downhill
                 if (y < 0) { w.LaneY[lane] = -1; continue; }             // hit a wall: this part of the wave breaks
                 if (w.Guard != null && y - 6 < w.Guard.MinY) tb.ExtendGuardDown(w.Guard, y - 10);
@@ -480,8 +490,18 @@ namespace ShinobiArts
                 new Vec3f(w.DirX * 2f - 1f, 1f, w.DirZ * 2f - 1f), new Vec3f(w.DirX * 4f + 1f, 3f, w.DirZ * 4f + 1f), 1.5f, 1f, 0.3f, 0.7f, EnumParticleModel.Quad));
             if (w.Dist % 4 == 0) sapi.World.PlaySoundAt(new AssetLocation("game", "sounds/environment/smallsplash"), front.X, front.Y, front.Z, null, true, 24, 1f);
 
-            // Catch whoever the front reaches.
+            // Catch whoever the front reaches, and sweep loose items (the uprooted plants' drops) along.
             var caster = w.Caster.Entity;
+            if (cfg.WaterWaveUproots)
+            {
+                foreach (var item in sapi.World.GetEntitiesAround(front, half + 1.5f, height + 3, x => x is EntityItem && x.Alive))
+                {
+                    double along = (item.Pos.X - w.Origin.X) * w.DirX + (item.Pos.Z - w.Origin.Z) * w.DirZ;
+                    double lat = (item.Pos.X - w.Origin.X) * w.SideX + (item.Pos.Z - w.Origin.Z) * w.SideZ;
+                    if (along < w.Dist - 1.5 || along > w.Dist + 1 || Math.Abs(lat) > half + 0.8) continue;
+                    w.Caught[item.EntityId] = item;
+                }
+            }
             foreach (var v in sapi.World.GetEntitiesAround(front, half + 1.5f, height + 3, x => x != caster && x.Alive && x.IsInteractable && x is EntityAgent))
             {
                 double along = (v.Pos.X - w.Origin.X) * w.DirX + (v.Pos.Z - w.Origin.Z) * w.DirZ;
@@ -491,6 +511,32 @@ namespace ShinobiArts
                 if (w.Hit.Add(v.EntityId)) HitTarget(w, v);
             }
             return true;
+        }
+
+        /// <summary>
+        /// Clears the column the front is about to fill: grass, crops and berry bushes are torn out, and a tree whose
+        /// trunk stands there is uprooted when it is small enough. Never rock or built blocks. Drops fall where the
+        /// plants stood and are swept along by the wave.
+        /// </summary>
+        void Uproot(Wave w, int x, int groundY, int z, int dim, int height)
+        {
+            var ba = sapi.World.BlockAccessor;
+            var cfg = Config;
+            var plants = new List<BlockPos>();
+            for (int k = -1; k <= height; k++)
+            {
+                var pos = new BlockPos(x, groundY + k, z, dim);
+                Block b = ba.GetBlock(pos);
+                if (w.TreeBlocks > 0 && PlantCutting.IsNaturalLog(b))
+                {
+                    if (!w.TreesTried.Contains(pos)) PlantCutting.TryFell(sapi, w.Caster, pos, w.TreeBlocks, w.TreesTried);
+                    continue;
+                }
+                if (!PlantCutting.IsCuttable(sapi.World, cfg, b, WaveRules)) continue;
+                if (sapi.World.Claims.TestAccess(w.Caster, pos, EnumBlockAccessFlags.BuildOrBreak) != EnumWorldAccessResponse.Granted) continue;
+                plants.Add(pos);
+            }
+            if (plants.Count > 0) PlantCutting.Cut(sapi, cfg, w.Caster, plants, WaveRules, dust: false);
         }
 
         void HitTarget(Wave w, Entity v)

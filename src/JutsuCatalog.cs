@@ -207,7 +207,11 @@ namespace ShinobiArts
                 [EarthBurrow.Burrow] = S("Tiger", "Rat", "Dog", "Ram", "Snake"),
                 [EarthBurrow.Headhunter] = S("Rat", "Dog", "Snake"),
                 [VisionJutsu.CatEyes] = S("Hare", "Snake", "Horse", "Ox", "Dog"),
-                [AirSupplyJutsu.Code] = S("Ram", "Snake", "Horse", "Ox", "Dog", "Ram")
+                [AirSupplyJutsu.Code] = S("Ram", "Snake", "Horse", "Ox", "Dog", "Ram"),
+                // ND20 lists Half-Seals and Narutopedia has no entry: three seals ending on Fire's closer
+                [WorldJutsu.Tsuufuuka] = S("Snake", "Ram", "Tiger"),
+                // No source names seals: three seals ending on Earth's closer
+                [WorldJutsu.Kaikon] = S("Boar", "Dog", "Snake")
             };
             byCodeBuiltFrom = -1;
             elementSeal = new Dictionary<string, string>
@@ -239,6 +243,7 @@ namespace ShinobiArts
             all.AddRange(HiddenMistJutsu.CatalogEntries());
             all.AddRange(TerrainJutsu.CatalogEntries());
             all.AddRange(WindJutsu.CatalogEntries());
+            all.AddRange(WorldJutsu.CatalogEntries());
             all.AddRange(ShadowPossession.CatalogEntries());
             all.AddRange(Summoning.CatalogEntries());
             all.AddRange(FuinSeals.CatalogEntries());

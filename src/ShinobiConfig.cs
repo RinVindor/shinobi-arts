@@ -13,7 +13,7 @@ namespace ShinobiArts
         /// <summary>Version of the file's defaults; Migrate brings older files up to CurrentConfigVersion.</summary>
         public int ConfigVersion;
 
-        public const int CurrentConfigVersion = 8;
+        public const int CurrentConfigVersion = 9;
 
         public float LeapDoubleTapSeconds = 0.35f;
 
@@ -172,10 +172,71 @@ namespace ShinobiArts
         public float HiddenMistHeightPerTier = 0.15f;
 
         /// <summary>
-        /// Fire jutsu (fire bolts and Katon: Gōkakyū) set flammable blocks alight where they land and light firepits
-        /// and torches. Off by default. How far the fire spreads follows the world's own fire spread setting.
+        /// Fire jutsu (fire bolts, Katon: Gōkakyū, Gout of Fire) set flammable blocks (grass, leaves, wood, planks,
+        /// hay) alight where they land. Off by default. How far the fire spreads follows the world's own fire spread setting.
         /// </summary>
         public bool FireJutsuIgnitesBlocks = false;
+
+        /// <summary>Fire jutsu light firepits, forges, ovens, torches, coal piles and kilns they reach (without setting anything else alight).</summary>
+        public bool FireJutsuLightsFires = true;
+
+        /// <summary>Fire jutsu melt snow layers, the snow on plants and ground, and lake ice they reach.</summary>
+        public bool FireJutsuMeltsSnow = true;
+
+        /// <summary>Water jutsu cool hot metal they reach (anvil work items, casts in molds, ingots on the ground), like water from a bucket.</summary>
+        public bool WaterJutsuQuenches = true;
+
+        /// <summary>Water jutsu water the farmland they reach.</summary>
+        public bool WaterJutsuWatersFarmland = true;
+
+        /// <summary>How much one water hit waters farmland, in seconds of pouring from a watering can (2 s soaks dry farmland).</summary>
+        public float WaterJutsuFarmlandWatering = 1.5f;
+
+        /// <summary>Katon: Tsuufuuka (Gout of Fire): chakra per second while the flame burns.</summary>
+        public float TsuufuukaChakraPerSecond = 0.5f;
+
+        public float TsuufuukaXpPerSecond = 0.25f;
+
+        /// <summary>Gout of Fire: how far the flame reaches from the mouth, in blocks.</summary>
+        public float TsuufuukaReach = 3f;
+
+        /// <summary>Gout of Fire: longest the flame burns before it ends by itself (ND20: up to 10 rounds).</summary>
+        public float TsuufuukaMaxSeconds = 60f;
+
+        /// <summary>Gout of Fire: whether the flame heats metal on the block it plays on.</summary>
+        public bool TsuufuukaHeatsMetal = true;
+
+        /// <summary>Gout of Fire: degrees Celsius a second added to metal at Beginner.</summary>
+        public float TsuufuukaHeatPerSecond = 40f;
+
+        /// <summary>Gout of Fire: degrees Celsius a second added to metal at Master.</summary>
+        public float TsuufuukaHeatPerSecondAtMaster = 90f;
+
+        /// <summary>
+        /// Gout of Fire: hottest the flame makes metal, per mastery tier (Beginner, Novice, Apprentice, Adept, Expert, Master).
+        /// Metal can be worked at half its melting point: copper about 542 °C, tin bronze 475 °C, iron 741 °C, steel 751 °C.
+        /// </summary>
+        public float[] TsuufuukaMaxTempByTier = new float[6] { 550f, 575f, 600f, 650f, 800f, 1100f };
+
+        /// <summary>Gout of Fire: fire damage a second to a creature right in front of the flame (ND20: 1 a round).</summary>
+        public float TsuufuukaDamage = 1f;
+
+        /// <summary>Doton: Kaikon (Land Cultivation): chakra per cast.</summary>
+        public float KaikonChakraCost = 3f;
+
+        public float KaikonCooldown = 3f;
+
+        /// <summary>Land Cultivation: how far away the aimed ground may be, in blocks.</summary>
+        public float KaikonReach = 5f;
+
+        /// <summary>Land Cultivation: blocks from the aimed spot to the edge of the tilled square at Beginner (1 = 3 x 3).</summary>
+        public float KaikonRadius = 1f;
+
+        /// <summary>Land Cultivation: the same at Master (3 = 7 x 7).</summary>
+        public float KaikonRadiusAtMaster = 3f;
+
+        /// <summary>Land Cultivation at Master: nutrient points given back to each farmland block per cast, never above its natural level.</summary>
+        public float KaikonMasterNutrientRestore = 8f;
 
         /// <summary>Radius around a fire bolt's impact that can catch fire, in blocks.</summary>
         public float FireJutsuIgniteRadius = 1.5f;
@@ -225,7 +286,20 @@ namespace ShinobiArts
 
         public int KamaitachiMaxTreeBlocks = 2000;
 
-        public bool KamaitachiCutsCrops;
+        /// <summary>Kamaitachi cuts crops it reaches, at any stage (they drop what the crop drops at that stage).</summary>
+        public bool KamaitachiCutsCrops = true;
+
+        /// <summary>Kamaitachi cuts berry bushes it reaches, with their drops.</summary>
+        public bool KamaitachiCutsBushes = true;
+
+        /// <summary>Kazegama (Wind Scythe): fells the first grown tree its blade reaches.</summary>
+        public bool KazegamaFellsTrees = true;
+
+        /// <summary>Kazegama: biggest tree it fells at Beginner, in blocks (logs and leaves).</summary>
+        public int KazegamaTreeBlocks = 150;
+
+        /// <summary>Kazegama: biggest tree it fells at Master.</summary>
+        public int KazegamaTreeBlocksAtMaster = 1000;
 
         public bool KamaitachiScytheDrops = true;
 
@@ -234,6 +308,9 @@ namespace ShinobiArts
         public string[] KamaitachiExcludePlantPrefixes = new string[0];
 
         public float IchijinChakraCost = 3f;
+
+        /// <summary>Ichijin: air a gust blows into a lit forge in its path, like the game's bellows (one bellows stroke is 0.2; a forge takes up to 0.64).</summary>
+        public float IchijinBellowsAir = 0.65f;
 
         public float IchijinCooldown = 4f;
 
@@ -334,6 +411,15 @@ namespace ShinobiArts
         public float WaterWaveSpeed = 9f;
 
         public float WaterWaveDamage = 7f;
+
+        /// <summary>Water Colliding Wave uproots grass, crops, berry bushes and small trees in its path and sweeps their drops along.</summary>
+        public bool WaterWaveUproots = true;
+
+        /// <summary>Water Colliding Wave: biggest tree it uproots at Beginner, in blocks (logs and leaves).</summary>
+        public int WaterWaveTreeBlocks = 60;
+
+        /// <summary>Water Colliding Wave: biggest tree it uproots at Master.</summary>
+        public int WaterWaveTreeBlocksAtMaster = 400;
 
         public float WaterWaveCarrySpeed = 0.16f;
 
@@ -1057,7 +1143,7 @@ namespace ShinobiArts
         /// </summary>
         private static void Migrate(ShinobiConfig cfg)
         {
-            if (cfg.ConfigVersion >= 8)
+            if (cfg.ConfigVersion >= 9)
             {
                 return;
             }
@@ -1149,7 +1235,12 @@ namespace ShinobiArts
                 // Config version 8 (0.99.4): Underground Displacement passes stone from Adept (was Master).
                 cfg.BurrowStoneTier = 3;
             }
-            cfg.ConfigVersion = 8;
+            if (cfg.ConfigVersion < 9)
+            {
+                // Config version 9 (0.103.0): Kamaitachi cuts crops by default.
+                cfg.KamaitachiCutsCrops = true;
+            }
+            cfg.ConfigVersion = 9;
             static void Swap5(ref float v, float oldDefault, float newDefault)
             {
                 if (Math.Abs(v - oldDefault) < 0.0001f)
