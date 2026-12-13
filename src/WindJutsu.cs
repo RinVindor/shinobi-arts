@@ -220,6 +220,7 @@ namespace ShinobiArts
             foreach (var g in gusts.Values) g.boat?.WatchedAttributes?.RemoveAttribute(WindJutsu.BoatGustAttr);
             gusts.Clear();
             if (serverInstance == this) serverInstance = null;
+            PlantCutting.Reset();
             lock (patchLock)
             {
                 if (patchUsers > 0 && --patchUsers == 0)
@@ -269,48 +270,11 @@ namespace ShinobiArts
 
         // ================= Fūton: Kamaitachi =================
 
-        string[] cutPrefixes;
-        string[] cutExclude;
+        /// <summary>What Kamaitachi cuts besides grass and flowers: crops and berry bushes, by config.</summary>
+        CutRules KamaitachiRules => new CutRules(Config.KamaitachiCutsCrops, Config.KamaitachiCutsBushes);
 
-        /// <summary>Block code prefixes the wind cuts: the vanilla scythe's list plus the config extras.</summary>
-        string[] CutPrefixes()
-        {
-            if (cutPrefixes != null) return cutPrefixes;
-            var cfg = Config;
-            var list = new List<string>();
-            try
-            {
-                // Whatever the scythe cuts (mods that patch the scythe's list are included automatically).
-                var scythe = sapi.World.Items.FirstOrDefault(i => i?.Code != null && i.Code.Path.StartsWith("scythe") && i.Attributes?["codePrefixes"].Exists == true);
-                var fromScythe = scythe?.Attributes["codePrefixes"].AsArray<string>();
-                if (fromScythe != null) list.AddRange(fromScythe);
-            }
-            catch { /* no scythe: config list only */ }
-            if (list.Count == 0) list.AddRange(new[] { "tallgrass", "frostedtallgrass", "tallplant-coopersreed", "tallplant-papyrus", "tallplant-tule", "flower-horsetail" });
-            if (cfg.KamaitachiExtraPlantPrefixes != null) list.AddRange(cfg.KamaitachiExtraPlantPrefixes);
-            if (!cfg.KamaitachiCutsCrops) list.RemoveAll(p => p == "crop" || p.StartsWith("crop-"));
-            cutPrefixes = list.Where(p => !string.IsNullOrWhiteSpace(p)).Distinct().ToArray();
-            cutExclude = (cfg.KamaitachiExcludePlantPrefixes ?? Array.Empty<string>()).Where(p => !string.IsNullOrWhiteSpace(p)).ToArray();
-            return cutPrefixes;
-        }
-
-        bool IsCuttablePlant(Block b)
-        {
-            if (b == null || b.Id == 0 || b.Code == null) return false;
-            string path = b.Code.Path;
-            if (path.EndsWith("snow2") || path.EndsWith("snow3")) return false; // buried in thick snow, like the scythe
-            if (!Config.KamaitachiCutsCrops && path.StartsWith("crop")) return false;
-            bool match = false;
-            foreach (var p in CutPrefixes()) if (path.StartsWith(p)) { match = true; break; }
-            if (!match) return false;
-            foreach (var x in cutExclude) if (path.StartsWith(x)) return false;
-            return true;
-        }
-
-        static bool IsNaturalLog(Block b)
-            => b != null && b.BlockMaterial == EnumBlockMaterial.Wood
-               && b.Attributes?["treeFellingGroupCode"].AsString() != null
-               && (b.Attributes?["treeFellingGroupSpreadIndex"].AsInt(0) ?? 0) >= 2;
+        /// <summary>The tornado tears up grass, flowers and reeds only.</summary>
+        static readonly CutRules TornadoRules = new CutRules(false, false);
 
         public void CastKamaitachi(IServerPlayer player, ToggleAbilityPacket packet)
         {
@@ -351,14 +315,14 @@ namespace ShinobiArts
                     {
                         pos.Set(fx + dx, fy + dy, fz + dz);
                         var b = ba.GetBlock(pos);
-                        if (IsCuttablePlant(b))
+                        if (PlantCutting.IsCuttable(sapi.World, cfg, b, KamaitachiRules))
                         {
                             if (!CanBreak(player, pos)) { denied++; continue; }
                             int band = (int)(dist / 2);
                             if (!bands.TryGetValue(band, out var lst)) bands[band] = lst = new List<BlockPos>();
                             lst.Add(pos.Copy());
                         }
-                        else if (maxTrees > 0 && IsNaturalLog(b))
+                        else if (maxTrees > 0 && PlantCutting.IsNaturalLog(b))
                         {
                             logs.Add((pos.Copy(), dist));
                         }
@@ -377,8 +341,8 @@ namespace ShinobiArts
             foreach (var kv in bands)
             {
                 var list = kv.Value;
-                if (delay == 0) CutPlants(player, list);
-                else sapi.Event.RegisterCallback(_ => CutPlants(player, list), delay);
+                if (delay == 0) PlantCutting.Cut(sapi, cfg, player, list, KamaitachiRules);
+                else sapi.Event.RegisterCallback(_ => PlantCutting.Cut(sapi, Config, player, list, KamaitachiRules), delay);
                 delay += 50;
             }
 
@@ -392,7 +356,7 @@ namespace ShinobiArts
                 {
                     if (felled >= maxTrees) break;
                     if (done.Contains(logPos)) continue;
-                    var tree = FindTree(logPos);
+                    var tree = PlantCutting.FindTree(sapi, logPos);
                     if (tree == null || tree.Count == 0) continue;
                     foreach (var p in tree) done.Add(p);
                     if (tree.Count > Math.Max(10, cfg.KamaitachiMaxTreeBlocks)) continue;
@@ -400,7 +364,7 @@ namespace ShinobiArts
                     felled++;
                     var t = tree;
                     var at = logPos.Copy();
-                    sapi.Event.RegisterCallback(_ => FellTree(player, t, at), treeDelay);
+                    sapi.Event.RegisterCallback(_ => PlantCutting.Fell(sapi, player, t, at), treeDelay);
                     treeDelay += 300;
                 }
             }
@@ -444,112 +408,6 @@ namespace ShinobiArts
                 player.SendIngameError("shinobiarts-claimed", "The wind can't cut on land claimed by someone else.");
         }
 
-        void CutPlants(IServerPlayer player, List<BlockPos> list)
-        {
-            var ba = sapi.World.BlockAccessor;
-            bool scytheDrops = Config.KamaitachiScytheDrops;
-            foreach (var p in list)
-            {
-                var b = ba.GetBlock(p);
-                if (!IsCuttablePlant(b)) continue; // changed since the cast
-                // Drops that need a knife or scythe (dry grass from tall grass): the wind counts as a blade.
-                List<ItemStack> extra = null;
-                if (scytheDrops && b.Drops != null)
-                {
-                    var seen = new HashSet<string>();
-                    foreach (var drop in b.Drops)
-                    {
-                        if (drop?.Tool == null || (drop.Tool != EnumTool.Scythe && drop.Tool != EnumTool.Knife)) continue;
-                        string key = drop.Code?.ToString() ?? "";
-                        if (!seen.Add(key)) continue; // knife and scythe entries are the same drop
-                        var stack = drop.GetNextItemStack(1f);
-                        if (stack != null) (extra ??= new List<ItemStack>()).Add(stack);
-                    }
-                }
-                ba.BreakBlock(p, player);
-                ba.MarkBlockDirty(p);
-                if (extra != null)
-                    foreach (var s in extra) sapi.World.SpawnItemEntity(s, new Vec3d(p.X + 0.5, p.Y + 0.4, p.Z + 0.5));
-            }
-            if (list.Count > 0)
-            {
-                var mid = list[list.Count / 2];
-                sapi.World.SpawnParticles(new SimpleParticleProperties(6 + list.Count / 2, 10 + list.Count / 2, ColorUtil.ToRgba(200, 95, 150, 60),
-                    new Vec3d(mid.X - 1, mid.Y + 0.1, mid.Z - 1), new Vec3d(mid.X + 2, mid.Y + 0.9, mid.Z + 2),
-                    new Vec3f(-0.8f, 0.3f, -0.8f), new Vec3f(0.8f, 1.4f, 0.8f), 1.2f, 0.4f, 0.2f, 0.5f, EnumParticleModel.Quad));
-            }
-        }
-
-        // ---- Tree felling: the vanilla axe's own tree finder ----
-
-        static object axeItem;
-        static MethodInfo findTree;
-        static bool axeLooked;
-
-        Stack<BlockPos> FindTree(BlockPos log)
-        {
-            if (!axeLooked)
-            {
-                axeLooked = true;
-                try
-                {
-                    foreach (var item in sapi.World.Items)
-                    {
-                        if (item == null) continue;
-                        for (var t = item.GetType(); t != null && t != typeof(object); t = t.BaseType)
-                        {
-                            if (t.Name != "ItemAxe") continue;
-                            findTree = t.GetMethod("FindTree", BindingFlags.Public | BindingFlags.Instance, null,
-                                new[] { typeof(IWorldAccessor), typeof(BlockPos), typeof(int).MakeByRefType(), typeof(int).MakeByRefType() }, null);
-                            if (findTree != null) axeItem = item;
-                            break;
-                        }
-                        if (axeItem != null) break;
-                    }
-                }
-                catch (Exception ex) { sapi.Logger.Warning("[shinobiarts] Kamaitachi: could not find the axe's tree finder: {0}", ex.Message); }
-                if (axeItem == null) sapi.Logger.Warning("[shinobiarts] Kamaitachi: no axe with FindTree found; tree felling is off.");
-            }
-            if (axeItem == null) return null;
-            try
-            {
-                var args = new object[] { sapi.World, log, 0, 0 };
-                return findTree.Invoke(axeItem, args) as Stack<BlockPos>;
-            }
-            catch (Exception ex)
-            {
-                sapi.Logger.Warning("[shinobiarts] Kamaitachi: tree finder failed at {0}: {1}", log, ex.InnerException?.Message ?? ex.Message);
-                return null;
-            }
-        }
-
-        void FellTree(IServerPlayer player, Stack<BlockPos> tree, BlockPos at)
-        {
-            var world = sapi.World;
-            var ba = world.BlockAccessor;
-            // Same drop rules as the axe: leaves drop less the more of them there are.
-            float leavesMul = 1, branchyMul = 0.8f;
-            int broken = 0;
-            while (tree.Count > 0)
-            {
-                var p = tree.Pop();
-                var b = ba.GetBlock(p);
-                if (b == null || b.Id == 0) continue;
-                bool isLeaves = b.BlockMaterial == EnumBlockMaterial.Leaves;
-                bool isBranchy = b.Code?.Path.Contains("branchy") == true;
-                if (!isLeaves && b.BlockMaterial != EnumBlockMaterial.Wood) continue; // something else moved in since
-                ba.BreakBlock(p, player, isLeaves ? leavesMul : (isBranchy ? branchyMul : 1));
-                broken++;
-                if (isLeaves && leavesMul > 0.03f) leavesMul *= 0.85f;
-                if (isBranchy && branchyMul > 0.015f) branchyMul *= 0.7f;
-            }
-            if (broken > 0)
-            {
-                world.PlaySoundAt(new AssetLocation("game", broken > 35 ? "sounds/effect/treefell" : "sounds/block/chop2"), at.X + 0.5, at.Y + 0.5, at.Z + 0.5, null, false, 32,
-                    GameMath.Clamp(broken / 100f, 0.4f, 1f));
-            }
-        }
-
         // ================= Fūton: Ichijin no Jutsu =================
 
         public void CastIchijin(IServerPlayer player, ToggleAbilityPacket packet)
@@ -566,6 +424,9 @@ namespace ShinobiArts
             sapi.World.PlaySoundAt(new AssetLocation("game", "sounds/effect/swoosh"), eye.X, eye.Y, eye.Z, null, true, 32, 1.2f);
             var gustFrom = eye.AddCopy(aim.X * 0.6, -0.3, aim.Z * 0.6);
             JutsuFxSystem.SendCone(sapi, NatureSystem.Wind, WindJutsu.Ichijin, gustFrom, gustFrom + aim * range, (float)(halfAngle * 0.6 * GameMath.RAD2DEG));
+
+            // A lit forge in the gust's path burns hotter, as with the game's bellows.
+            if (cfg.IchijinBellowsAir > 0) ForgeBellows.BlowAlong(sapi.World, player, eye, aim, range, cfg.IchijinBellowsAir);
 
             // Boats: the one whose sails the aim passes closest to (a big ship's hull reaches wide).
             Entity best = null;
@@ -837,7 +698,7 @@ namespace ShinobiArts
                     for (int dy = -1; dy <= 2; dy++)
                     {
                         pos.Set((int)Math.Floor(basePos.X) + dx, (int)Math.Floor(basePos.Y) + dy, (int)Math.Floor(basePos.Z) + dz);
-                        if (!IsCuttablePlant(ba.GetBlock(pos)) || !CanBreak(player, pos)) continue;
+                        if (!PlantCutting.IsCuttable(sapi.World, Config, ba.GetBlock(pos), TornadoRules) || !CanBreak(player, pos)) continue;
                         ba.BreakBlock(pos, player);
                         ba.MarkBlockDirty(pos);
                         torn++;

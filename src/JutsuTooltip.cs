@@ -108,6 +108,22 @@ namespace ShinobiArts
                     Add("Lasts", N(EarthBurrow.HoldSeconds(cfg, e)) + " s on creatures, " + N(EarthBurrow.PlayerHoldSeconds(cfg, e)) + " s on players");
                     Add("Cooldown", N(EarthBurrow.Cooldown(cfg, e)) + " s");
                     break;
+                case WorldJutsu.Tsuufuuka:
+                    Add("Chakra", N(drain) + " per second while on");
+                    Add("Range", N(WorldJutsu.FlameReach(cfg, e)) + " blocks: the block you look at");
+                    Add("Effect", "Heats metal there by " + N(WorldJutsu.HeatPerSecond(cfg, e)) + " °C a second, up to " + N(WorldJutsu.MaxHeat(cfg, e)) + " °C; lights firepits, forges and torches; melts snow and ice");
+                    Add("Lasts", "Until switched off, out of chakra, or " + N(WorldJutsu.FlameSeconds(cfg, e)) + " s");
+                    break;
+                case WorldJutsu.Kaikon:
+                    {
+                        int size = WorldJutsu.TillRadius(cfg, e) * 2 + 1;
+                        Add("Chakra", N(WorldJutsu.TillCost(cfg, e)) + " per cast");
+                        Add("Target", "The ground you look at, within " + N(WorldJutsu.TillReach(cfg, e)) + " blocks");
+                        Add("Effect", "Soil in a " + size + " x " + size + " patch becomes farmland that keeps its fertility"
+                            + (WorldJutsu.NutrientRestore(cfg, e) > 0 ? "; farmland there gets " + N(WorldJutsu.NutrientRestore(cfg, e)) + " nutrient points back, up to its natural level" : ""));
+                        Add("Cooldown", N(WorldJutsu.TillCooldown(cfg, e)) + " s");
+                        break;
+                    }
                 case EarthJutsu.OreSense:
                     Add("Chakra", N(drain) + " per second while ore is in range");
                     Add("Range", N(EarthJutsu.SenseRange(cfg, e)) + " blocks around you");

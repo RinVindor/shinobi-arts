@@ -144,6 +144,7 @@ namespace ShinobiArts
             .Concat(DoutaJutsu.AbilityEntries())
             .Concat(HiddenMistJutsu.AbilityEntries())
             .Concat(WindJutsu.AbilityEntries())
+            .Concat(WorldJutsu.AbilityEntries())
             .Concat(TerrainJutsu.AbilityEntries())
             .Concat(ShadowPossession.AbilityEntries())
             .Concat(ClanJutsu.AbilityEntries())
@@ -573,6 +574,11 @@ namespace ShinobiArts
                 }
                 return;
             }
+            if (ability.Code == WorldJutsu.Kaikon)
+            {
+                sapi.ModLoader.GetModSystem<WorldJutsuSystem>().CastKaikon(player);
+                return;
+            }
             if (ability.Code == EarthBurrow.Headhunter)
             {
                 sapi.ModLoader.GetModSystem<EarthBurrowSystem>().CastHeadhunter(player);
@@ -755,6 +761,8 @@ namespace ShinobiArts
                     return Config.TreeClimbingChakraPerSecond * ProficiencySystem.CostMul(e, TreeClimbing) * PerkSystem.BranchCostMul(e, SkillSystem.ChakraControl);
                 case ChakraRunning:
                     return Config.ChakraRunningChakraPerSecond * ProficiencySystem.CostMul(e, ChakraRunning) * PerkSystem.BranchCostMul(e, SkillSystem.ChakraControl); // Control Efficiency covers running
+                case WorldJutsu.Tsuufuuka:
+                    return WorldJutsu.FlameDrain(Config, e);
                 default:
                     if (!TaijutsuTechniques.IsStance(a.Code))
                     {
@@ -808,6 +816,8 @@ namespace ShinobiArts
                     return Config.TreeClimbingXpPerSecond;
                 case ChakraRunning:
                     return Config.ChakraRunningXpPerSecond;
+                case WorldJutsu.Tsuufuuka:
+                    return Config.TsuufuukaXpPerSecond;
                 default:
                     if (!TaijutsuTechniques.IsStance(a.Code))
                     {
@@ -928,6 +938,8 @@ namespace ShinobiArts
                     return true;
                 case ChakraSenseSystem.SenseCode:
                     return true;
+                case WorldJutsu.Tsuufuuka:
+                    return true;
                 case EarthBurrow.Burrow:
                     return EarthBurrowSystem.InUse(e);
                 case ChakraRunning:
@@ -991,7 +1003,10 @@ namespace ShinobiArts
                 case SwimmingJutsu.Code:
                 case EarthJutsu.OreSense:
                 case ChakraSenseSystem.SenseCode:
+                case WorldJutsu.Tsuufuuka:
                     return DrainPerSecond(e, a) * 4f;
+                case WorldJutsu.Kaikon:
+                    return WorldJutsu.TillCost(Config, e);
                 case HiddenMistJutsu.Code:
                     return HiddenMistJutsu.Cost(Config, e);
                 case ClanJutsu.Shikyaku:

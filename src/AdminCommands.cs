@@ -147,7 +147,7 @@ namespace ShinobiArts
                 .HandleWith(OnUnstick)
                 .EndSubCommand()
                 .BeginSubCommand("firejutsu")
-                .WithDescription("firejutsu [on|off]: whether fire jutsu set grass, wood and other flammable blocks alight and light firepits and torches. No argument shows the setting. Saved to shinobiarts.json.")
+                .WithDescription("firejutsu [on|off]: whether fire jutsu start wildfires (grass, wood, planks and other flammable blocks). Lighting firepits, torches and forges is FireJutsuLightsFires in the config. No argument shows the setting. Saved to shinobiarts.json.")
                 .WithArgs(parsers.OptionalWord("on|off"))
                 .HandleWith(OnFireJutsu)
                 .EndSubCommand()

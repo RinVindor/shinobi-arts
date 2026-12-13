@@ -243,6 +243,8 @@ namespace ShinobiArts
             ["dochuuengyou"] = (T("earth"), None), // digging
             ["dochuu"] = (T("earth"), None), // burrowing
             ["shinjuuzanshu"] = (T("earth"), None), // Headhunter
+            [WorldJutsu.Tsuufuuka] = (T("fire"), T(Descriptors.Fire)),
+            [WorldJutsu.Kaikon] = (T("earth"), None), // farming
         };
 
         private static readonly HashSet<string> subtypes = new HashSet<string>

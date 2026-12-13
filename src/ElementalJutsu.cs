@@ -626,6 +626,11 @@ namespace ShinobiArts
             bolt.Tuning = stats;
             bolt.PvpAdvantageBonus = Config.PvpAdvantageBonus * (PerkSystem.GetRank(e, PerkSystem.ElementalHarmony) > 0 ? 2f : 1f);
             bolt.Velocity = dir * stats.Speed;
+            if (j.Code == "kazegama" && Config.KazegamaFellsTrees)
+            {
+                float t = ProficiencySystem.GetTier(e, j.Code) / (float)ProficiencySystem.MaxTier;
+                bolt.FellTreeBlocks = (int)GameMath.Lerp(Config.KazegamaTreeBlocks, Config.KazegamaTreeBlocksAtMaster, GameMath.Clamp(t, 0f, 1f));
+            }
             bolt.OnHitEntity = _ =>
             {
                 skills.AddSkillUse(e, SkillSystem.Ninjutsu, Config.BoltHitXp);
