@@ -59,6 +59,7 @@ namespace ShinobiArts
             hud ??= new SealHud(capi);
             hud.Show(this);
             Anims?.SealsBegin();
+            CastingApi.RaiseWeaveStarted(j);
         }
 
         NinjaAnimations Anims => capi.ModLoader.GetModSystem<NinjaAnimations>();
@@ -95,6 +96,17 @@ namespace ShinobiArts
             if (now - lastInputMs < 60) return; // ignore key repeat / double delivery
             lastInputMs = now;
 
+            Submit(seal);
+        }
+
+        /// <summary>
+        /// Forms one seal (index into <see cref="HandSeals.Names"/>), from a key or from another mod
+        /// through <see cref="CastingApi"/>. The right seal advances the weave; a wrong one fizzles it.
+        /// </summary>
+        public SealInput Submit(int seal)
+        {
+            if (!Active || seal < 0 || seal >= HandSeals.Names.Length) return SealInput.NotWeaving;
+
             if (HandSeals.Names[seal] == jutsu.Seals[step])
             {
                 step++;
@@ -105,14 +117,23 @@ namespace ShinobiArts
                     // Sequence complete: the seal sound plays once, as the jutsu goes off.
                     PlaySealSound(capi);
                     End(onSuccess, 220);
+                    return SealInput.Completed;
                 }
-                else hud.Refresh();
+                hud.Refresh();
+                return SealInput.Accepted;
             }
-            else
-            {
-                capi.TriggerIngameError(this, "shinobiarts-seals", $"Wrong seal ({HandSeals.Names[seal]}). The jutsu fizzled.");
-                End(onFail);
-            }
+            capi.TriggerIngameError(this, "shinobiarts-seals", $"Wrong seal ({HandSeals.Names[seal]}). The jutsu fizzled.");
+            End(onFail);
+            return SealInput.Wrong;
+        }
+
+        /// <summary>The seal the weave needs next (index into <see cref="HandSeals.Names"/>), or -1 when not weaving.</summary>
+        public int ExpectedSeal => Active ? HandSeals.IndexOf(jutsu.Seals[step]) : -1;
+
+        /// <summary>Gives the current weave extra seconds before it runs out (for slower input such as speech).</summary>
+        public void AddTime(float seconds)
+        {
+            if (Active && seconds > 0) timeLimit += seconds;
         }
 
         /// <summary>
@@ -138,12 +159,27 @@ namespace ShinobiArts
 
         void End(Action then, int animHoldMs = 0)
         {
-            if (then != onSuccess) ReportSeals(SealDisplay.Fizzled); // cancelled, wrong seal or too slow
+            bool success = then != null && then == onSuccess;
+            if (!success) ReportSeals(SealDisplay.Fizzled); // cancelled, wrong seal or too slow
             jutsu = null;
             Anims?.SealsEnd(animHoldMs);
             hud?.TryClose();
             then?.Invoke();
+            CastingApi.RaiseWeaveEnded(success);
         }
+    }
+
+    /// <summary>What happened to one formed seal.</summary>
+    public enum SealInput
+    {
+        /// <summary>No weave is running.</summary>
+        NotWeaving,
+        /// <summary>The right seal; more are needed.</summary>
+        Accepted,
+        /// <summary>The right seal and the last one: the jutsu goes off.</summary>
+        Completed,
+        /// <summary>A wrong seal: the jutsu fizzled.</summary>
+        Wrong,
     }
 
     /// <summary>The seal strip shown while weaving.</summary>

@@ -2,6 +2,10 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.102.0 (2026-12-13)
+
+- **Hooks for other mods to cast jutsu.** A new `CastingApi` lets a client-side add-on (such as voice casting) list the jutsu the player knows, start one exactly as its jutsu bar key would (hand seals, auto-seal tier and toggles included), form seals in a running weave, give a weave extra time, and use Kai to break a genjutsu. Every cast still goes through the server's normal checks. No change for players who don't use such an add-on.
+
 ## 0.101.0 (2026-12-13)
 
 - **Leaps no longer tip the body over.** The game's own falling pose leans the body forward, and that stacked on the ninja run lean, so mid-jump the whole body pitched far forward. Leap poses now set the hips and chest themselves (still leaning with the run).
