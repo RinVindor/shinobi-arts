@@ -403,24 +403,28 @@ namespace ShinobiArts
             string look = v.Bloodline == null && JutsuFxSystem.HasLook(v.Nature) ? v.Nature : null;
             if (look != null) JutsuFxSystem.SendCone(sapi, look, v.Code, start, farCentre, halfAngle);
             else ConeParticles(sapi.World, v, start, farCentre, halfAngle);
-            // Suiton: Mizurappa puts out fires along the cone, like rain.
+            IPlayer casterPlayer = (caster as EntityPlayer)?.Player;
+            // Suiton: Mizurappa puts out fires along the cone, like rain, and waters farmland and quenches metal it reaches.
             if (v.Bloodline == null && v.Nature == NatureSystem.Water)
             {
                 double tan = Math.Tan(halfAngle * GameMath.DEG2RAD);
                 for (int i = 1; i <= 4; i++)
                 {
                     double along = length * i / 4.0;
-                    WaterDouse.Around(sapi.World, eye + dir * along, (float)Math.Max(1.5, along * tan));
+                    WaterDouse.Around(sapi.World, eye + dir * along, (float)Math.Max(1.5, along * tan), casterPlayer);
                 }
             }
-            // Katon: Gōkakyū sets the cone alight when the config allows it.
-            if (v.Bloodline == null && v.Nature == NatureSystem.Fire && Config.FireJutsuIgnitesBlocks)
+            // Katon: Gōkakyū melts snow and ice along the cone and lights what the config allows.
+            if (v.Bloodline == null && v.Nature == NatureSystem.Fire)
             {
                 double tan = Math.Tan(halfAngle * GameMath.DEG2RAD);
                 for (int i = 1; i <= 4; i++)
                 {
                     double along = length * i / 4.0;
-                    FireIgnite.Around(sapi.World, Config, eye + dir * along, (float)Math.Max(1.5, along * tan), caster, Config.FireJutsuMaxFires);
+                    var at = eye + dir * along;
+                    float radius = (float)Math.Max(1.5, along * tan);
+                    if (FireIgnite.AnyOn(Config)) FireIgnite.Around(sapi.World, Config, at, radius, caster, Config.FireJutsuMaxFires);
+                    if (Config.FireJutsuMeltsSnow) SnowMelt.Around(sapi.World, at, radius, casterPlayer);
                 }
             }
             if (v.Sound != null)

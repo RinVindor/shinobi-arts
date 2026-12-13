@@ -41,7 +41,7 @@ namespace ShinobiArts
     /// <summary>
     /// An elemental bolt: an invisible entity drawn in its element's style, by the
     /// effects renderer (JutsuFxSystem) for fire, lightning and water and with particles for the rest. The server moves it, checks hits and clashes with other bolts.
-    /// It never sets blocks on fire or changes the world.
+    /// Fire can light blocks and water douses them (config); Kazegama's blade fells the tree it hits.
     /// </summary>
     public class EntityElementBolt : Entity
     {
@@ -52,6 +52,8 @@ namespace ShinobiArts
         public BoltStats Tuning;
         public float PvpAdvantageBonus = 0.25f;
         public Action<Entity> OnHitEntity;
+        /// <summary>Kazegama: when above 0, a grown tree the blade runs into falls if it has at most this many blocks.</summary>
+        public int FellTreeBlocks;
 
         float age;
         bool done;
@@ -139,6 +141,7 @@ namespace ShinobiArts
 
                 if (IsSolidAt(p))
                 {
+                    if (FellTreeBlocks > 0) TryFellAt(p);
                     Burst(p - step, false);
                     return;
                 }
@@ -161,6 +164,15 @@ namespace ShinobiArts
                 if (!theyWin) other.Burst(other.Pos.XYZ, true);
                 if (!iWin) { Burst(p, true); return; }
             }
+        }
+
+        /// <summary>Kazegama's blade cuts down the grown tree it runs into (claims respected, size capped by mastery).</summary>
+        void TryFellAt(Vec3d p)
+        {
+            if (World.Api is not ICoreServerAPI sapi) return;
+            var pos = new BlockPos((int)Math.Floor(p.X), (int)Math.Floor(p.Y), (int)Math.Floor(p.Z), Pos.Dimension);
+            if (!PlantCutting.IsNaturalLog(World.BlockAccessor.GetBlock(pos))) return;
+            PlantCutting.TryFell(sapi, (Caster as EntityPlayer)?.Player as IServerPlayer, pos, FellTreeBlocks);
         }
 
         bool IsSolidAt(Vec3d p)
@@ -289,11 +301,16 @@ namespace ShinobiArts
 
             if (World.Api is ICoreServerAPI sapi && JutsuFxSystem.HasLook(Element)) JutsuFxSystem.SendImpact(sapi, Element, at, hitSomething);
             else BurstParticles(World, Element, at);
-            if (IsWater(Element)) WaterDouse.Around(World, at, Element == WaterFx.SharkLook ? SharkDouseRadius : WaterDouseRadius);
+            IPlayer casterPlayer = (Caster as EntityPlayer)?.Player;
+            if (IsWater(Element)) WaterDouse.Around(World, at, Element == WaterFx.SharkLook ? SharkDouseRadius : WaterDouseRadius, casterPlayer);
             if (Element == NatureSystem.Fire && World.Api is ICoreServerAPI fireApi)
             {
                 var cfg = fireApi.ModLoader.GetModSystem<ChakraSystem>()?.Config;
-                if (cfg != null) FireIgnite.Around(World, cfg, at, cfg.FireJutsuIgniteRadius, Caster, cfg.FireJutsuMaxFires);
+                if (cfg != null)
+                {
+                    FireIgnite.Around(World, cfg, at, cfg.FireJutsuIgniteRadius, Caster, cfg.FireJutsuMaxFires);
+                    if (cfg.FireJutsuMeltsSnow) SnowMelt.Around(World, at, cfg.FireJutsuIgniteRadius + 0.5f, casterPlayer);
+                }
             }
 
             string sound = Element switch
