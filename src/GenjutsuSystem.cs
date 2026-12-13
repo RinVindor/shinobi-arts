@@ -567,6 +567,23 @@ namespace ShinobiArts
             ApplyEffect(v, effect, seconds, caster);
         }
 
+        /// <summary>
+        /// The genjutsu holding a creature right now, for creatures that run their own brain instead of
+        /// task AI (NPC shinobi). Returns false when the creature is free.
+        /// </summary>
+        public bool CreatureState(Entity v, out GenjutsuEffect effect, out Vec3d fleeFrom, out Entity lureTo)
+        {
+            effect = GenjutsuEffect.Darkness;
+            fleeFrom = null;
+            lureTo = null;
+            if (v == null || !caught.TryGetValue(v.EntityId, out var c) || c.Victim != v) return false;
+            if (sapi.World.ElapsedMilliseconds > c.UntilMs) return false;
+            effect = c.Effect;
+            fleeFrom = c.FleeFrom ?? c.Caster?.Pos.XYZ;
+            lureTo = c.LureTo;
+            return true;
+        }
+
         /// <summary>True for effects that only work on creatures (players are left alone).</summary>
         public static bool CreatureOnly(GenjutsuEffect effect)
         {

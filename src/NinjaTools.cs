@@ -274,7 +274,7 @@ namespace ShinobiArts
         /// Creatures can't make out anything inside a smoke cloud, and a creature inside one
         /// can only sense things right next to it.
         /// </summary>
-        static bool BlockedBySmoke(Entity seer, Entity target)
+        public static bool BlockedBySmoke(Entity seer, Entity target)
         {
             var list = Instance?.clouds;
             if (list == null || list.Count == 0 || target == null) return false;

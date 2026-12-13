@@ -69,6 +69,12 @@ namespace ShinobiArts
             p.JutsuCode = null;
             // Dōta no Jutsu: most viewers see fake or blurred seals instead.
             var shown = sapi.ModLoader.GetModSystem<DoutaSystem>()?.Disguise(from, jutsuCode, p) ?? p;
+            Relay(e, from, p, shown);
+        }
+
+        /// <summary>Sends the seals to every other player within the display range; Douta see-through viewers get the real ones.</summary>
+        void Relay(Entity e, IServerPlayer from, SealShowPacket real, SealShowPacket shown)
+        {
             double range = config?.SealDisplayRange ?? 24;
             double rangeSq = range * range;
             foreach (var pl in sapi.World.AllOnlinePlayers)
@@ -76,8 +82,22 @@ namespace ShinobiArts
                 if (pl is not IServerPlayer sp || sp == from || sp.ConnectionState != EnumClientState.Playing) continue;
                 if (sp.Entity == null || sp.Entity.Pos.Dimension != e.Pos.Dimension) continue;
                 if (sp.Entity.Pos.SquareDistanceTo(e.Pos) > rangeSq) continue;
-                serverChannel.SendPacket(shown != p && DoutaSystem.SeesThrough(sp) ? p : shown, sp);
+                serverChannel.SendPacket(shown != real && DoutaSystem.SeesThrough(sp) ? real : shown, sp);
             }
+        }
+
+        /// <summary>Server: shows a non-player caster's seals (NPC shinobi) to nearby players, as a player's own are shown.</summary>
+        public void ShowFor(Entity caster, IEnumerable<string> seals, int total, int state)
+        {
+            if (sapi == null || caster == null) return;
+            var p = new SealShowPacket
+            {
+                Seals = seals.Select(HandSeals.IndexOf).Where(i => i >= 0).ToArray(),
+                Total = total,
+                State = state,
+                EntityId = caster.EntityId
+            };
+            Relay(caster, null, p, p);
         }
 
         // ---------------- Client ----------------

@@ -150,12 +150,21 @@ namespace ShinobiArts
 
         void Substitute(EntityPlayer e, DamageSource src)
         {
-            Vec3d from = e.Pos.XYZ;
             int tier = ProficiencySystem.GetTier(e, AbilitySystem.Kawarimi);
             double dist = Config.KawarimiDistance + Config.KawarimiDistancePerTier * tier;
+            SubstituteAway(e, src.CauseEntity ?? src.SourceEntity, dist);
 
-            // Away from whoever hit you, or a random direction.
-            Entity attacker = src.CauseEntity ?? src.SourceEntity;
+            prof.Add(e, AbilitySystem.Kawarimi, Config.ProficiencyPerBoltHit * 2);
+            sapi.ModLoader.GetModSystem<SkillSystem>().AddSkillUse(e, SkillSystem.Ninjutsu, Config.BoltHitXp);
+        }
+
+        /// <summary>
+        /// Kawarimi's swap, for players and NPC shinobi: smoke and a log where <paramref name="e"/> stood, and
+        /// <paramref name="e"/> reappears up to <paramref name="dist"/> blocks away from the attacker (or in a random direction).
+        /// </summary>
+        public void SubstituteAway(Entity e, Entity attacker, double dist)
+        {
+            Vec3d from = e.Pos.XYZ;
             double ang = attacker != null
                 ? Math.Atan2(from.Z - attacker.Pos.Z, from.X - attacker.Pos.X)
                 : rand.NextDouble() * Math.PI * 2;
@@ -171,9 +180,6 @@ namespace ShinobiArts
                 e.TeleportToDouble(to.X, to.Y, to.Z);
                 Smoke(to);
             }
-
-            prof.Add(e, AbilitySystem.Kawarimi, Config.ProficiencyPerBoltHit * 2);
-            sapi.ModLoader.GetModSystem<SkillSystem>().AddSkillUse(e, SkillSystem.Ninjutsu, Config.BoltHitXp);
         }
 
         /// <summary>Looks around the wanted direction for 2 free blocks with solid ground under them.</summary>
