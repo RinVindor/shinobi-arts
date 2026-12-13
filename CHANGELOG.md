@@ -4,7 +4,7 @@ Player-facing changes per version, newest first. Versions before 0.84.0 were bui
 
 ## 0.102.0 (2026-12-13)
 
-- **Hooks for other mods to cast jutsu.** A new `CastingApi` lets a client-side add-on (such as voice casting) list the jutsu the player knows, start one exactly as its jutsu bar key would (hand seals, auto-seal tier and toggles included), form seals in a running weave, give a weave extra time, and use Kai to break a genjutsu. Every cast still goes through the server's normal checks. No change for players who don't use such an add-on.
+- **Hooks for other mods to cast jutsu.** A new `CastingApi` lets a client-side add-on (such as voice casting) list the jutsu the player knows, start one exactly as its jutsu bar key would (hand seals, auto-seal tier and toggles included), see which seals a running weave still needs and form them, give a weave extra time, and use Kai to break a genjutsu. Every cast still goes through the server's normal checks. No change for players who don't use such an add-on.
 
 ## 0.101.0 (2026-12-13)
 

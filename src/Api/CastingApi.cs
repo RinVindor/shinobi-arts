@@ -92,6 +92,14 @@ namespace ShinobiArts
         /// <summary>The seal the running weave needs next, as an index into <see cref="HandSeals.Names"/>; -1 when not weaving.</summary>
         public static int ExpectedSeal(ICoreClientAPI capi) => Abilities(capi)?.Weaving?.ExpectedSeal ?? -1;
 
+        /// <summary>The seals the running weave still needs, in order, as indexes into <see cref="HandSeals.Names"/>; empty when not weaving.</summary>
+        public static IReadOnlyList<int> RemainingSeals(ICoreClientAPI capi)
+        {
+            SealWeaving weaving = Abilities(capi)?.Weaving;
+            if (weaving?.Active != true || weaving.Jutsu == null) return Array.Empty<int>();
+            return weaving.Jutsu.Seals.Skip(weaving.Step).Select(HandSeals.IndexOf).ToList();
+        }
+
         /// <summary>Forms one seal in the running weave (index into <see cref="HandSeals.Names"/>). A wrong seal fizzles the jutsu, as with the keys.</summary>
         public static SealInput SubmitSeal(ICoreClientAPI capi, int sealIndex) => Abilities(capi)?.Weaving?.Submit(sealIndex) ?? SealInput.NotWeaving;
 

@@ -13,7 +13,7 @@ Shinobi Arts carries optional support for some other mods. Each fix is a JSON pa
 
 ## For add-on authors
 
-`src/Api/CastingApi.cs` is the supported way for a client-side add-on to cast jutsu (`CastingApi.Version` is 1): list the player's usable jutsu, start one as its jutsu bar key would, form seals in a running weave, extend a weave's timer, and break a genjutsu (Kai). `WeaveStarted` / `WeaveEnded` events report the weave. The server validates every cast as usual.
+`src/Api/CastingApi.cs` is the supported way for a client-side add-on to cast jutsu (`CastingApi.Version` is 1): list the player's usable jutsu, start one as its jutsu bar key would, read and form the seals a running weave still needs, extend a weave's timer, and break a genjutsu (Kai). `WeaveStarted` / `WeaveEnded` events report the weave. The server validates every cast as usual.
 
 ## Building
 
