@@ -613,7 +613,30 @@ namespace ShinobiArts
             return d;
         }
 
-        void SpawnBolt(EntityPlayer e, ElementalJutsuDef j, BoltStats stats, Vec3d dir, bool playSound = true)
+        /// <summary>
+        /// Server: an NPC shinobi casts a projectile jutsu toward <paramref name="dir"/>. Uses the configured tuning at
+        /// Beginner with damage times <paramref name="power"/>; the NPC pays chakra and keeps its own cooldown.
+        /// Returns false when the jutsu isn't a projectile or has no tuning.
+        /// </summary>
+        public bool NpcBolt(Entity caster, string code, Vec3d dir, float power)
+        {
+            var j = ElementalJutsu.Get(code);
+            BoltStats baseStats = BaseStats(code);
+            if (j == null || baseStats == null || j.Kind != ElementalKind.Projectile) return false;
+            BoltStats stats = baseStats.Clone();
+            stats.Damage *= power;
+            stats.ChainDamage *= power;
+            ApplyRangeBand(caster, j, baseStats, stats);
+            dir = dir.Clone();
+            dir.Normalize();
+            SpawnBolt(caster, j, stats, dir);
+            return true;
+        }
+
+        /// <summary>Configured chakra cost of one cast at Beginner, for NPC shinobi (0 when the jutsu has no tuning).</summary>
+        public float NpcCost(string code) => BaseStats(code)?.ChakraCost ?? 0f;
+
+        void SpawnBolt(Entity e, ElementalJutsuDef j, BoltStats stats, Vec3d dir, bool playSound = true)
         {
             var type = sapi.World.GetEntityType(new AssetLocation("shinobiarts", "elementbolt"));
             if (type == null) { sapi.Logger.Error("[shinobiarts] elementbolt entity type missing"); return; }
@@ -631,11 +654,14 @@ namespace ShinobiArts
                 float t = ProficiencySystem.GetTier(e, j.Code) / (float)ProficiencySystem.MaxTier;
                 bolt.FellTreeBlocks = (int)GameMath.Lerp(Config.KazegamaTreeBlocks, Config.KazegamaTreeBlocksAtMaster, GameMath.Clamp(t, 0f, 1f));
             }
-            bolt.OnHitEntity = _ =>
+            if (e is EntityPlayer)
             {
-                skills.AddSkillUse(e, SkillSystem.Ninjutsu, Config.BoltHitXp);
-                prof.Add(e, j.Code, Config.ProficiencyPerBoltHit);
-            };
+                bolt.OnHitEntity = _ =>
+                {
+                    skills.AddSkillUse(e, SkillSystem.Ninjutsu, Config.BoltHitXp);
+                    prof.Add(e, j.Code, Config.ProficiencyPerBoltHit);
+                };
+            }
             bolt.Pos.SetPos(start);
             bolt.Pos.Motion.Set(bolt.Velocity.X / 60, bolt.Velocity.Y / 60, bolt.Velocity.Z / 60);
             sapi.World.SpawnEntity(bolt);

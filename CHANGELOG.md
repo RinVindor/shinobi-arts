@@ -2,6 +2,17 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.105.1 (2026-12-13)
+
+- **Wind jutsu keep reed roots.** Futon: Kamaitachi, the Great Tornado and the Colliding Wave now cut cattails, tule, cooper's reed and papyrus the way a knife or scythe does: you get the harvest and the roots stay in the ground to regrow. Before, they dug the whole plant out. Reeds already cut down to their roots are left alone.
+
+## 0.105.0 (2026-12-13)
+
+- **Rogue ninja camps.** Small camps of missing-nin now appear in newly generated land (not on claimed land, water, steep ground or inside other structures, and not close to spawn): a cold firepit, two lean-tos, log seats and a loot chest. Each camp has a Rogue Chunin leader and two or three Rogue Genin wearing slashed headbands.
+- **Rogues fight like shinobi.** Each has one chakra nature and attacks players who come close (sneaking halves the range, smoke hides you). They throw kunai and shuriken, weave visible hand seals for an elemental bolt (Katon: Kaen Shuriken, Suiton: Mizudama, Futon: Kazegama or Raiton: Raishuriken), and fight with kunai up close. Hitting one mid-weave breaks the jutsu. Leaders can cast a short Hell Viewing genjutsu. Badly hurt rogues throw a smoke bomb and back off, and once per fight a rogue may swap with a log (Kawarimi). Your genjutsu work on them.
+- **Loot and return.** Fallen rogues drop some of their kunai and shuriken, sometimes a smoke bomb or their headband; leaders may carry a sealed scroll. Like village traders, they come back to their camp after one to three in-game days while no player is nearby.
+- New config file `shinobiarts-npc.json` (camp frequency and spacing, health, damage, chakra, ranges, revive time, loot chances; `CampsInWorldgen` turns new camps off). Admin tests: `/sa npc spawn [genin|chunin] [nature]`, `/sa npc clear [radius]`, `/sa npc camp place | list | revive | remove`. New handbook page "Rogue ninja and camps".
+
 ## 0.104.1 (2026-12-13)
 
 - **English text loads again.** Combining the world-interaction and voice-casting updates left the English language file broken, which could stop the mod's English text and handbook pages from loading. It is repaired, and the commands page lists both the `/sa world` tests and the voice key.

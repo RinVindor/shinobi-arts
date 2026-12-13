@@ -698,9 +698,9 @@ namespace ShinobiArts
                     for (int dy = -1; dy <= 2; dy++)
                     {
                         pos.Set((int)Math.Floor(basePos.X) + dx, (int)Math.Floor(basePos.Y) + dy, (int)Math.Floor(basePos.Z) + dz);
-                        if (!PlantCutting.IsCuttable(sapi.World, Config, ba.GetBlock(pos), TornadoRules) || !CanBreak(player, pos)) continue;
-                        ba.BreakBlock(pos, player);
-                        ba.MarkBlockDirty(pos);
+                        var plant = ba.GetBlock(pos);
+                        if (!PlantCutting.IsCuttable(sapi.World, Config, plant, TornadoRules) || !CanBreak(player, pos)) continue;
+                        PlantCutting.BreakPlant(sapi.World, pos, plant, player);
                         torn++;
                     }
                 }
