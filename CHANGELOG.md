@@ -2,6 +2,10 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.104.1 (2026-12-13)
+
+- **English text loads again.** Combining the world-interaction and voice-casting updates left the English language file broken, which could stop the mod's English text and handbook pages from loading. It is repaired, and the commands page lists both the `/sa world` tests and the voice key.
+
 ## 0.104.0 (2026-12-13)
 
 - **Voice casting (optional).** Hold **V**, say a jutsu's name or its hand seals, let go. Works for any jutsu you can use, by its Japanese or English name (short forms too: "Gokakyu", "Grand Fireball", "Fire Style Grand Fireball"). Saying a name does what the jutsu bar key does: starts the seals, casts at once from the auto-seal tier, or switches a toggle.
