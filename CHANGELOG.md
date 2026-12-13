@@ -2,6 +2,15 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.104.0 (2026-12-13)
+
+- **Voice casting (optional).** Hold **V**, say a jutsu's name or its hand seals, let go. Works for any jutsu you can use, by its Japanese or English name (short forms too: "Gokakyu", "Grand Fireball", "Fire Style Grand Fireball"). Saying a name does what the jutsu bar key does: starts the seals, casts at once from the auto-seal tier, or switches a toggle.
+- Seals can be said in English, Japanese or both, mixed with the seal keys. Keep holding V and pause briefly between seals: each phrase is read as you go and each seal icon lights up in turn. You can say the name, pause, and go straight into its seals in one hold. An unclear seal is ignored instead of fizzling; only a clearly spoken wrong seal fizzles. Each weave gets back the time spent talking (about half a second per seal at most).
+- Say **Kai** to break a genjutsu.
+- Off until you set it up: the first press of V opens a short calibration (microphone and level, background noise, seal language, each seal twice, a few of your jutsu). Words the recognizer finds hard are saved as extra ways to say them.
+- `.voice` command: on, off, status, calibrate, test, lang, mics, guide (your jutsu with a say-it-like-this spelling, e.g. Henge = hen-geh), alias, unalias. New handbook page "Voice casting" with a pronunciation guide.
+- Speech is recognised offline on your computer (bundled sherpa-onnx and a small English speech model, see CREDITS.md); nothing is sent anywhere and audio is never saved. The speech engine is only unpacked and loaded once you turn voice casting on. 64-bit Windows only for now. Settings from the earlier separate voice add-on carry over.
+
 ## 0.103.1 (2026-12-13)
 
 - **Wind and water jutsu clear a felled tree's leaves too.** Kamaitachi, Kazegama and the water wave used the axe's tree finder, which leaves much of the canopy hanging in the air. The natural leaves joined to a felled tree (up to 6 blocks out) now come down with it. Leaves touching another tree's trunk, placed leaves and claimed land are left alone.

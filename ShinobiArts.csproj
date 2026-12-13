@@ -10,7 +10,15 @@
     <!-- Game install folder. Set by the VINTAGE_STORY environment variable from the game installer. -->
     <VintageStoryDir Condition="'$(VintageStoryDir)' == ''">$(VINTAGE_STORY)</VintageStoryDir>
     <ModsDir>$(APPDATA)\VintagestoryData\Mods</ModsDir>
+    <!-- Copy the speech library (NuGet) next to ShinobiArts.dll so it is packaged with the mod. -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Voice casting: offline speech recognition (Apache-2.0, see third_party/ and CREDITS.md). -->
+    <PackageReference Include="org.k2fsa.sherpa.onnx" Version="2.0.3" />
+    <PackageReference Include="org.k2fsa.sherpa.onnx.runtime.win-x64" Version="2.0.3" ExcludeAssets="all" GeneratePathProperty="true" />
+  </ItemGroup>
 
   <ItemGroup>
     <Reference Include="VintagestoryAPI">
@@ -35,6 +43,14 @@
     </Reference>
     <Reference Include="Newtonsoft.Json">
       <HintPath>$(VintageStoryDir)\Lib\Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OpenTK.Audio.OpenAL">
+      <HintPath>$(VintageStoryDir)\Lib\OpenTK.Audio.OpenAL.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OpenTK.Core">
+      <HintPath>$(VintageStoryDir)\Lib\OpenTK.Core.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="protobuf-net">
@@ -63,8 +79,19 @@
     <ItemGroup>
       <ModAssets Include="$(OutDir)assets\**\*" />
     </ItemGroup>
-    <Copy SourceFiles="$(OutDir)ShinobiArts.dll;$(OutDir)modinfo.json;$(OutDir)modicon.png" DestinationFolder="$(PackDir)" />
+    <!-- Voice casting: the speech runtime goes in native/win-x64 and the speech model in asr/, so the game does not try
+         to load them as mod code; the mod unpacks them to the game's cache folder when a player turns voice casting on. -->
+    <ItemGroup>
+      <VoiceNative Include="$(Pkgorg_k2fsa_sherpa_onnx_runtime_win-x64)\runtimes\win-x64\native\onnxruntime.dll;$(Pkgorg_k2fsa_sherpa_onnx_runtime_win-x64)\runtimes\win-x64\native\sherpa-onnx-c-api.dll" />
+      <VoiceModel Include="$(ProjectDir)third_party\zipformer-small-en-2023-06-26\*.onnx;$(ProjectDir)third_party\zipformer-small-en-2023-06-26\tokens.txt" />
+      <VoiceLicences Include="$(ProjectDir)third_party\**\LICENSE" />
+    </ItemGroup>
+    <Copy SourceFiles="$(OutDir)ShinobiArts.dll;$(OutDir)sherpa-onnx.dll;$(OutDir)modinfo.json;$(OutDir)modicon.png" DestinationFolder="$(PackDir)" />
     <Copy SourceFiles="@(ModAssets)" DestinationFiles="@(ModAssets->'$(PackDir)assets\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(VoiceNative)" DestinationFolder="$(PackDir)native\win-x64" />
+    <Copy SourceFiles="@(VoiceModel)" DestinationFolder="$(PackDir)asr" />
+    <Copy SourceFiles="@(VoiceLicences)" DestinationFiles="@(VoiceLicences->'$(PackDir)licences\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="$(ProjectDir)CREDITS.md" DestinationFolder="$(PackDir)licences" />
     <MakeDir Directories="$(ModsDir)" />
     <Delete Files="@(OldModZips)" />
     <ZipDirectory SourceDirectory="$(PackDir)" DestinationFile="$(ZipPath)" />
