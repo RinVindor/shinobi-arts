@@ -11,6 +11,10 @@ Shinobi Arts carries optional support for some other mods. Each fix is a JSON pa
 
 - **Japanese Architecture** (`japanesearchitecture`, 0.9.7): room sealing for the tall thin walls, Toro recipe yield, tatami-from-rush-mat recipe, the unfinished offset Shoji double door recipe switched off, lacquer names in containers.
 
+## For add-on authors
+
+`src/Api/CastingApi.cs` is the supported way for a client-side add-on to cast jutsu (`CastingApi.Version` is 1): list the player's usable jutsu, start one as its jutsu bar key would, read and form the seals a running weave still needs, extend a weave's timer, and break a genjutsu (Kai). `WeaveStarted` / `WeaveEnded` events report the weave. The server validates every cast as usual.
+
 ## Building
 
 Requires the .NET 10 SDK and a Vintage Story install.

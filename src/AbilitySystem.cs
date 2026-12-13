@@ -1074,9 +1074,10 @@ namespace ShinobiArts
                 api.Input.SetHotKeyHandler(hotkeyCode, (KeyCombination _) => OnSlotKey(slot));
             }
             weaving = new SealWeaving(api, Config);
+            CastingApi.ResetEvents(); // drop listeners left over from a previous world
         }
 
-        /// <summary>Client: a jutsu bar key. Starts the hand-seal weave when seals are needed, otherwise sends the toggle.</summary>
+        /// <summary>Client: a jutsu bar key.</summary>
         private bool OnSlotKey(int slot)
         {
             NinjaAbility ability = JutsuLoadout.InSlot(slot);
@@ -1085,9 +1086,34 @@ namespace ShinobiArts
                 capi.TriggerIngameError(this, "shinobiarts-empty", "No ninja ability on " + SlotKeyLabel(slot) + " yet.");
                 return true;
             }
+            ClientTryStart(ability);
+            return true;
+        }
+
+        /// <summary>The client's hand-seal weave (null on the server).</summary>
+        internal SealWeaving Weaving => weaving;
+
+        /// <summary>
+        /// Client: Kai. While caught in a genjutsu, any jutsu request is taken by the server as an
+        /// attempt to break it, so one is sent with a basic ability's code.
+        /// </summary>
+        internal bool ClientBreakGenjutsu()
+        {
+            if (capi?.World.Player?.Entity == null || !Genjutsu.IsCaught(capi.World.Player.Entity)) return false;
+            chakra.ClientSendToggle(Kawarimi);
+            return true;
+        }
+
+        /// <summary>
+        /// Client: what a jutsu bar key does for an ability. Starts the hand-seal weave when seals are
+        /// needed (or forms them at once from the auto-seal tier), otherwise sends the toggle. Returns
+        /// false only when a weave is already running.
+        /// </summary>
+        internal bool ClientTryStart(NinjaAbility ability)
+        {
             if (weaving.Active)
             {
-                return true;
+                return false;
             }
             if (Genjutsu.IsCaught(capi.World.Player.Entity))
             {

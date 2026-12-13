@@ -19,6 +19,9 @@ Jutsu now work on the world around you. Every effect respects land claims, and e
 - **Futon: Kazegama fells the first grown tree its blade hits**: up to 150 blocks at Beginner, 1000 at Master (`KazegamaFellsTrees`).
 - **Futon: Ichijin fans a forge** like a few strokes of a bellows when aimed into it (`IchijinBellowsAir`).
 - Admin test command `/sa world info | heat | water | melt | till | restore | bellows | fell | switches` works on the block you look at.
+## 0.102.0 (2026-12-13)
+
+- **Hooks for other mods to cast jutsu.** A new `CastingApi` lets a client-side add-on (such as voice casting) list the jutsu the player knows, start one exactly as its jutsu bar key would (hand seals, auto-seal tier and toggles included), see which seals a running weave still needs and form them, give a weave extra time, and use Kai to break a genjutsu. Every cast still goes through the server's normal checks. No change for players who don't use such an add-on.
 
 ## 0.101.0 (2026-12-13)
 
