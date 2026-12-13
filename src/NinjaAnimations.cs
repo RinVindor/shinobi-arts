@@ -34,6 +34,12 @@ namespace ShinobiArts
 
         private static readonly string[] LegElements = { "UpperFootR", "LowerFootR", "UpperFootL", "LowerFootL" };
 
+        /// <summary>
+        /// The leap and step poses also set the hips and chest, so the game's falling pose (a forward lean of its own)
+        /// and the sprint lean do not stack on them and tip the body over.
+        /// </summary>
+        private static readonly string[] TorsoElements = { "LowerTorso", "UpperTorso" };
+
         /// <summary>Seconds a player must be off the ground before the leap pose starts (small steps and ledges stay as they are).</summary>
         private const float LeapPoseAirDelay = 0.15f;
 
@@ -190,8 +196,8 @@ namespace ShinobiArts
         }
 
         /// <summary>
-        /// An animation that takes over the legs from walking and sprinting (weight 100) and blends the rest of the body
-        /// lightly, so held-item and arm poses still win.
+        /// An animation that takes over the legs and torso from walking, sprinting and falling (weight 100) and leaves
+        /// the arms and head alone, so held-item, seal and run arm poses still win.
         /// </summary>
         private static AnimationMetaData LegsMeta(string code, float speed, bool mulWithWalkSpeed, float easeIn, float easeOut)
         {
@@ -210,6 +216,11 @@ namespace ShinobiArts
                 ClientSide = true
             };
             foreach (string element in LegElements)
+            {
+                meta.ElementWeight[element] = 100f;
+                meta.ElementBlendMode[element] = EnumAnimationBlendMode.Average;
+            }
+            foreach (string element in TorsoElements)
             {
                 meta.ElementWeight[element] = 100f;
                 meta.ElementBlendMode[element] = EnumAnimationBlendMode.Average;
