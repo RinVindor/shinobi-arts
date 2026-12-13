@@ -11,6 +11,10 @@ Shinobi Arts carries optional support for some other mods. Each fix is a JSON pa
 
 - **Japanese Architecture** (`japanesearchitecture`, 0.9.7): room sealing for the tall thin walls, Toro recipe yield, tatami-from-rush-mat recipe, the unfinished offset Shoji double door recipe switched off, lacquer names in containers.
 
+## Voice casting
+
+`src/Voice/` holds optional voice casting (client only, 64-bit Windows): OpenAL microphone capture, offline speech recognition (sherpa-onnx, model in `third_party/`), sound-alike matching against the player's jutsu and seals, the required calibration dialog and the `.voice` command. It casts through `CastingApi` like any add-on would.
+
 ## For add-on authors
 
 `src/Api/CastingApi.cs` is the supported way for a client-side add-on to cast jutsu (`CastingApi.Version` is 1): list the player's usable jutsu, start one as its jutsu bar key would, read and form the seals a running weave still needs, extend a weave's timer, and break a genjutsu (Kai). `WeaveStarted` / `WeaveEnded` events report the weave. The server validates every cast as usual.
