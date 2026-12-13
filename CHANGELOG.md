@@ -2,6 +2,10 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.105.1 (2026-12-13)
+
+- **Wind jutsu keep reed roots.** Futon: Kamaitachi, the Great Tornado and the Colliding Wave now cut cattails, tule, cooper's reed and papyrus the way a knife or scythe does: you get the harvest and the roots stay in the ground to regrow. Before, they dug the whole plant out. Reeds already cut down to their roots are left alone.
+
 ## 0.105.0 (2026-12-13)
 
 - **Rogue ninja camps.** Small camps of missing-nin now appear in newly generated land (not on claimed land, water, steep ground or inside other structures, and not close to spawn): a cold firepit, two lean-tos, log seats and a loot chest. Each camp has a Rogue Chunin leader and two or three Rogue Genin wearing slashed headbands.

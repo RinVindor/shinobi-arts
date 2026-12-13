@@ -89,6 +89,7 @@ namespace ShinobiArts
             if (b == null || b.Id == 0 || b.Code == null) return false;
             string path = b.Code.Path;
             if (path.EndsWith("snow2") || path.EndsWith("snow3")) return false;
+            if (IsReedRoots(b)) return false; // only roots left: nothing to cut, and cutting must never dig them up
             foreach (var x in ExcludeList(world, cfg)) if (path.StartsWith(x)) return false;
             if (IsCrop(b)) return rules.Crops;
             if (IsBush(b)) return rules.Bushes;
@@ -122,9 +123,9 @@ namespace ShinobiArts
             {
                 var b = ba.GetBlock(p);
                 if (!IsCuttable(world, cfg, b, rules)) continue;
-                List<ItemStack> extra = cfg.KamaitachiScytheDrops ? BladeDrops(b) : null;
-                ba.BreakBlock(p, player);
-                ba.MarkBlockDirty(p);
+                bool reeds = IsReeds(b);
+                List<ItemStack> extra = cfg.KamaitachiScytheDrops && !reeds ? BladeDrops(b) : null;
+                BreakPlant(world, p, b, player);
                 if (extra != null)
                     foreach (var s in extra) world.SpawnItemEntity(s, new Vec3d(p.X + 0.5, p.Y + 0.4, p.Z + 0.5));
                 cutAt.Add(p);
@@ -137,6 +138,45 @@ namespace ShinobiArts
                     new Vec3f(-0.8f, 0.3f, -0.8f), new Vec3f(0.8f, 1.4f, 0.8f), 1.2f, 0.4f, 0.2f, 0.5f, EnumParticleModel.Quad));
             }
             return cutAt.Count;
+        }
+
+        /// <summary>Cattails, tule, cooper's reed and papyrus: harvesting them with a blade leaves the roots to regrow.</summary>
+        static bool IsReeds(Block b) => b is BlockReeds;
+
+        /// <summary>Reeds already cut down to their roots (vanilla "harvested" state).</summary>
+        static bool IsReedRoots(Block b) => b is BlockReeds && b.Variant?["state"] == "harvested";
+
+        /// <summary>
+        /// Breaks one plant the way a blade does. Reeds drop their harvest and leave their roots behind, exactly as the
+        /// vanilla knife, sickle and scythe do (the vanilla reed only keeps its roots when the breaking player holds one
+        /// of those, which a jutsu caster usually doesn't). Everything else breaks normally.
+        /// </summary>
+        public static void BreakPlant(IWorldAccessor world, BlockPos pos, Block b, IServerPlayer player)
+        {
+            var ba = world.BlockAccessor;
+            if (IsReeds(b) && b.Variant?["state"] == "normal")
+            {
+                var roots = world.GetBlock(b.CodeWithVariants(new[] { "habitat", "state" }, new[] { "land", "harvested" }));
+                if (roots != null && roots.Id != 0)
+                {
+                    bool creative = player?.WorldData.CurrentGameMode == EnumGameMode.Creative;
+                    if (!creative && b.Drops != null)
+                    {
+                        foreach (var drop in b.Drops)
+                        {
+                            var stack = drop?.GetNextItemStack(1f);
+                            if (stack != null) world.SpawnItemEntity(stack, new Vec3d(pos.X + 0.5, pos.Y + 0.4, pos.Z + 0.5));
+                        }
+                    }
+                    if (b.Sounds != null) world.PlaySoundAt(b.Sounds.GetBreakSound(player), pos, -0.5, null, 1f);
+                    b.SpawnBlockBrokenParticles(pos);
+                    ba.SetBlock(roots.Id, pos);
+                    ba.MarkBlockDirty(pos);
+                    return;
+                }
+            }
+            ba.BreakBlock(pos, player);
+            ba.MarkBlockDirty(pos);
         }
 
         static List<ItemStack> BladeDrops(Block b)
