@@ -2,6 +2,12 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.101.0 (2026-12-13)
+
+- **Leaps no longer tip the body over.** The game's own falling pose leans the body forward, and that stacked on the ninja run lean, so mid-jump the whole body pitched far forward. Leap poses now set the hips and chest themselves (still leaning with the run).
+- **Bolder leap poses.** Knees come up higher on the way up, and the legs spread a little sideways as well as front to back, so the pose reads from behind too.
+- **Livelier backstep and sidestep.** Bigger knee lift and a slight lean back when backpedalling, a wider side reach and a closing step when moving sideways, and a small body bob on both.
+
 ## 0.100.0 (2026-12-12)
 
 - **Fire jutsu look like the anime's fire.** New hand-drawn style flames: hard-edged orange and yellow fireballs with swirl curls, curling scraps of flame, thick dark smoke and scorch marks.

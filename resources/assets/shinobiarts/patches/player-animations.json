@@ -283,24 +283,37 @@
           "frame": 0,
           "elements": {
             "UpperFootR": {
-              "rotationX": -3,
+              "rotationX": 8,
               "rotationY": 0,
-              "rotationZ": -60
+              "rotationZ": -72
             },
             "LowerFootR": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 75
+              "rotationZ": 95
             },
             "UpperFootL": {
-              "rotationX": 3,
+              "rotationX": -8,
               "rotationY": 0,
-              "rotationZ": 30
+              "rotationZ": 35
             },
             "LowerFootL": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 65
+              "rotationZ": 80
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 4,
+              "offsetX": 0,
+              "offsetY": -0.5,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 4
             }
           }
         },
@@ -308,24 +321,37 @@
           "frame": 15,
           "elements": {
             "UpperFootR": {
-              "rotationX": -3,
+              "rotationX": 8,
               "rotationY": 0,
-              "rotationZ": -63
+              "rotationZ": -75
             },
             "LowerFootR": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 80
+              "rotationZ": 101
             },
             "UpperFootL": {
-              "rotationX": 3,
+              "rotationX": -8,
               "rotationY": 0,
-              "rotationZ": 32
+              "rotationZ": 37
             },
             "LowerFootL": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 70
+              "rotationZ": 86
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 4,
+              "offsetX": 0,
+              "offsetY": -0.5,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 4
             }
           }
         }
@@ -347,34 +373,9 @@
           "frame": 0,
           "elements": {
             "UpperFootR": {
-              "rotationX": -3,
+              "rotationX": 8,
               "rotationY": 0,
-              "rotationZ": -40
-            },
-            "LowerFootR": {
-              "rotationX": 0,
-              "rotationY": 0,
-              "rotationZ": 25
-            },
-            "UpperFootL": {
-              "rotationX": 3,
-              "rotationY": 0,
-              "rotationZ": 18
-            },
-            "LowerFootL": {
-              "rotationX": 0,
-              "rotationY": 0,
-              "rotationZ": 35
-            }
-          }
-        },
-        {
-          "frame": 15,
-          "elements": {
-            "UpperFootR": {
-              "rotationX": -3,
-              "rotationY": 0,
-              "rotationZ": -43
+              "rotationZ": -48
             },
             "LowerFootR": {
               "rotationX": 0,
@@ -382,14 +383,65 @@
               "rotationZ": 30
             },
             "UpperFootL": {
-              "rotationX": 3,
+              "rotationX": -8,
               "rotationY": 0,
-              "rotationZ": 20
+              "rotationZ": 24
             },
             "LowerFootL": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 40
+              "rotationZ": 50
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2,
+              "offsetX": 0,
+              "offsetY": -0.5,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2
+            }
+          }
+        },
+        {
+          "frame": 15,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": 8,
+              "rotationY": 0,
+              "rotationZ": -51
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 36
+            },
+            "UpperFootL": {
+              "rotationX": -8,
+              "rotationY": 0,
+              "rotationZ": 26
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 56
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2,
+              "offsetX": 0,
+              "offsetY": -0.5,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2
             }
           }
         }
@@ -411,24 +463,37 @@
           "frame": 0,
           "elements": {
             "UpperFootR": {
-              "rotationX": -3,
+              "rotationX": 8,
               "rotationY": 0,
-              "rotationZ": 35
+              "rotationZ": 40
             },
             "LowerFootR": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 70
+              "rotationZ": 85
             },
             "UpperFootL": {
-              "rotationX": 3,
+              "rotationX": -8,
               "rotationY": 0,
-              "rotationZ": -25
+              "rotationZ": -38
             },
             "LowerFootL": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 45
+              "rotationZ": 60
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -6,
+              "offsetX": 0,
+              "offsetY": -0.5,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -2
             }
           }
         },
@@ -436,24 +501,37 @@
           "frame": 15,
           "elements": {
             "UpperFootR": {
-              "rotationX": -3,
+              "rotationX": 8,
               "rotationY": 0,
-              "rotationZ": 32
+              "rotationZ": 37
             },
             "LowerFootR": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 75
+              "rotationZ": 91
             },
             "UpperFootL": {
-              "rotationX": 3,
+              "rotationX": -8,
               "rotationY": 0,
-              "rotationZ": -23
+              "rotationZ": -36
             },
             "LowerFootL": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 50
+              "rotationZ": 66
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -6,
+              "offsetX": 0,
+              "offsetY": -0.5,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -2
             }
           }
         }
@@ -475,34 +553,9 @@
           "frame": 0,
           "elements": {
             "UpperFootR": {
-              "rotationX": -3,
+              "rotationX": 8,
               "rotationY": 0,
-              "rotationZ": 20
-            },
-            "LowerFootR": {
-              "rotationX": 0,
-              "rotationY": 0,
-              "rotationZ": 30
-            },
-            "UpperFootL": {
-              "rotationX": 3,
-              "rotationY": 0,
-              "rotationZ": -15
-            },
-            "LowerFootL": {
-              "rotationX": 0,
-              "rotationY": 0,
-              "rotationZ": 20
-            }
-          }
-        },
-        {
-          "frame": 15,
-          "elements": {
-            "UpperFootR": {
-              "rotationX": -3,
-              "rotationY": 0,
-              "rotationZ": 17
+              "rotationZ": 24
             },
             "LowerFootR": {
               "rotationX": 0,
@@ -510,14 +563,65 @@
               "rotationZ": 35
             },
             "UpperFootL": {
-              "rotationX": 3,
+              "rotationX": -8,
               "rotationY": 0,
-              "rotationZ": -13
+              "rotationZ": -22
             },
             "LowerFootL": {
               "rotationX": 0,
               "rotationY": 0,
               "rotationZ": 25
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -4,
+              "offsetX": 0,
+              "offsetY": -0.5,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -2
+            }
+          }
+        },
+        {
+          "frame": 15,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": 8,
+              "rotationY": 0,
+              "rotationZ": 21
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 41
+            },
+            "UpperFootL": {
+              "rotationX": -8,
+              "rotationY": 0,
+              "rotationZ": -20
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 31
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -4,
+              "offsetX": 0,
+              "offsetY": -0.5,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -2
             }
           }
         }
@@ -539,24 +643,37 @@
           "frame": 0,
           "elements": {
             "UpperFootR": {
-              "rotationX": 8,
+              "rotationX": 12,
               "rotationY": 0,
-              "rotationZ": -15
+              "rotationZ": -12
             },
             "LowerFootR": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 55
+              "rotationZ": 70
             },
             "UpperFootL": {
-              "rotationX": -28,
+              "rotationX": -32,
               "rotationY": 0,
-              "rotationZ": -10
+              "rotationZ": -22
             },
             "LowerFootL": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 30
+              "rotationZ": 50
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2,
+              "offsetX": 0,
+              "offsetY": -0.5,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2
             }
           }
         },
@@ -564,24 +681,37 @@
           "frame": 15,
           "elements": {
             "UpperFootR": {
-              "rotationX": 8,
+              "rotationX": 12,
               "rotationY": 0,
-              "rotationZ": -18
+              "rotationZ": -15
             },
             "LowerFootR": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 60
+              "rotationZ": 76
             },
             "UpperFootL": {
-              "rotationX": -28,
+              "rotationX": -32,
               "rotationY": 0,
-              "rotationZ": -8
+              "rotationZ": -20
             },
             "LowerFootL": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 35
+              "rotationZ": 56
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2,
+              "offsetX": 0,
+              "offsetY": -0.5,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2
             }
           }
         }
@@ -603,24 +733,37 @@
           "frame": 0,
           "elements": {
             "UpperFootR": {
-              "rotationX": 5,
+              "rotationX": 10,
               "rotationY": 0,
-              "rotationZ": -8
+              "rotationZ": -6
             },
             "LowerFootR": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 25
+              "rotationZ": 35
             },
             "UpperFootL": {
-              "rotationX": -18,
+              "rotationX": -22,
               "rotationY": 0,
-              "rotationZ": -5
+              "rotationZ": -10
             },
             "LowerFootL": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 12
+              "rotationZ": 20
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2,
+              "offsetX": 0,
+              "offsetY": -0.5,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2
             }
           }
         },
@@ -628,24 +771,37 @@
           "frame": 15,
           "elements": {
             "UpperFootR": {
-              "rotationX": 5,
+              "rotationX": 10,
               "rotationY": 0,
-              "rotationZ": -11
+              "rotationZ": -9
             },
             "LowerFootR": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 30
+              "rotationZ": 41
             },
             "UpperFootL": {
-              "rotationX": -18,
+              "rotationX": -22,
               "rotationY": 0,
-              "rotationZ": -3
+              "rotationZ": -8
             },
             "LowerFootL": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 17
+              "rotationZ": 26
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2,
+              "offsetX": 0,
+              "offsetY": -0.5,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2
             }
           }
         }
@@ -667,24 +823,37 @@
           "frame": 0,
           "elements": {
             "UpperFootR": {
-              "rotationX": 28,
+              "rotationX": 32,
               "rotationY": 0,
-              "rotationZ": -10
+              "rotationZ": -22
             },
             "LowerFootR": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 30
+              "rotationZ": 50
             },
             "UpperFootL": {
-              "rotationX": -8,
+              "rotationX": -12,
               "rotationY": 0,
-              "rotationZ": -15
+              "rotationZ": -12
             },
             "LowerFootL": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 55
+              "rotationZ": 70
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2,
+              "offsetX": 0,
+              "offsetY": -0.5,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2
             }
           }
         },
@@ -692,24 +861,37 @@
           "frame": 15,
           "elements": {
             "UpperFootR": {
-              "rotationX": 28,
+              "rotationX": 32,
               "rotationY": 0,
-              "rotationZ": -13
+              "rotationZ": -25
             },
             "LowerFootR": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 35
+              "rotationZ": 56
             },
             "UpperFootL": {
-              "rotationX": -8,
+              "rotationX": -12,
               "rotationY": 0,
-              "rotationZ": -13
+              "rotationZ": -10
             },
             "LowerFootL": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 60
+              "rotationZ": 76
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2,
+              "offsetX": 0,
+              "offsetY": -0.5,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2
             }
           }
         }
@@ -731,24 +913,37 @@
           "frame": 0,
           "elements": {
             "UpperFootR": {
-              "rotationX": 18,
+              "rotationX": 22,
               "rotationY": 0,
-              "rotationZ": -5
+              "rotationZ": -10
             },
             "LowerFootR": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 12
+              "rotationZ": 20
             },
             "UpperFootL": {
-              "rotationX": -5,
+              "rotationX": -10,
               "rotationY": 0,
-              "rotationZ": -8
+              "rotationZ": -6
             },
             "LowerFootL": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 25
+              "rotationZ": 35
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2,
+              "offsetX": 0,
+              "offsetY": -0.5,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2
             }
           }
         },
@@ -756,24 +951,37 @@
           "frame": 15,
           "elements": {
             "UpperFootR": {
-              "rotationX": 18,
+              "rotationX": 22,
               "rotationY": 0,
-              "rotationZ": -8
+              "rotationZ": -13
             },
             "LowerFootR": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 17
+              "rotationZ": 26
             },
             "UpperFootL": {
-              "rotationX": -5,
+              "rotationX": -10,
               "rotationY": 0,
-              "rotationZ": -6
+              "rotationZ": -4
             },
             "LowerFootL": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 30
+              "rotationZ": 41
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2,
+              "offsetX": 0,
+              "offsetY": -0.5,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2
             }
           }
         }
@@ -797,22 +1005,35 @@
             "UpperFootR": {
               "rotationX": -3,
               "rotationY": 0,
-              "rotationZ": 25
+              "rotationZ": 30
             },
             "LowerFootR": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 5
+              "rotationZ": 6
             },
             "UpperFootL": {
               "rotationX": 3,
               "rotationY": 0,
-              "rotationZ": -25
+              "rotationZ": -30
             },
             "LowerFootL": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 10
+              "rotationZ": 12
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -5,
+              "offsetX": 0,
+              "offsetY": -1.0,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -3
             }
           }
         },
@@ -822,32 +1043,7 @@
             "UpperFootR": {
               "rotationX": -3,
               "rotationY": 0,
-              "rotationZ": 0
-            },
-            "LowerFootR": {
-              "rotationX": 0,
-              "rotationY": 0,
-              "rotationZ": 8
-            },
-            "UpperFootL": {
-              "rotationX": 3,
-              "rotationY": 0,
-              "rotationZ": 0
-            },
-            "LowerFootL": {
-              "rotationX": 0,
-              "rotationY": 0,
-              "rotationZ": 70
-            }
-          }
-        },
-        {
-          "frame": 12,
-          "elements": {
-            "UpperFootR": {
-              "rotationX": -3,
-              "rotationY": 0,
-              "rotationZ": -25
+              "rotationZ": 2
             },
             "LowerFootR": {
               "rotationX": 0,
@@ -857,12 +1053,63 @@
             "UpperFootL": {
               "rotationX": 3,
               "rotationY": 0,
-              "rotationZ": 25
+              "rotationZ": 8
             },
             "LowerFootL": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 5
+              "rotationZ": 95
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -5,
+              "offsetX": 0,
+              "offsetY": -0.3,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -3
+            }
+          }
+        },
+        {
+          "frame": 12,
+          "elements": {
+            "UpperFootR": {
+              "rotationX": -3,
+              "rotationY": 0,
+              "rotationZ": -30
+            },
+            "LowerFootR": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 12
+            },
+            "UpperFootL": {
+              "rotationX": 3,
+              "rotationY": 0,
+              "rotationZ": 30
+            },
+            "LowerFootL": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 6
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -5,
+              "offsetX": 0,
+              "offsetY": -1.0,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -3
             }
           }
         },
@@ -872,22 +1119,35 @@
             "UpperFootR": {
               "rotationX": -3,
               "rotationY": 0,
-              "rotationZ": 0
+              "rotationZ": 8
             },
             "LowerFootR": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 70
+              "rotationZ": 95
             },
             "UpperFootL": {
               "rotationX": 3,
               "rotationY": 0,
-              "rotationZ": 0
+              "rotationZ": 2
             },
             "LowerFootL": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 8
+              "rotationZ": 10
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -5,
+              "offsetX": 0,
+              "offsetY": -0.3,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": -3
             }
           }
         }
@@ -909,24 +1169,37 @@
           "frame": 0,
           "elements": {
             "UpperFootR": {
-              "rotationX": 0,
+              "rotationX": -4,
               "rotationY": 0,
-              "rotationZ": -5
+              "rotationZ": -6
             },
             "LowerFootR": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 8
+              "rotationZ": 10
             },
             "UpperFootL": {
-              "rotationX": 0,
+              "rotationX": -4,
               "rotationY": 0,
-              "rotationZ": -5
+              "rotationZ": -6
             },
             "LowerFootL": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 8
+              "rotationZ": 10
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 4,
+              "offsetX": 0,
+              "offsetY": -1.0,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2
             }
           }
         },
@@ -934,24 +1207,37 @@
           "frame": 6,
           "elements": {
             "UpperFootR": {
-              "rotationX": 5.0,
+              "rotationX": 5.6000000000000005,
               "rotationY": 0,
-              "rotationZ": -5
+              "rotationZ": -6
             },
             "LowerFootR": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 10
+              "rotationZ": 12
             },
             "UpperFootL": {
-              "rotationX": -22,
+              "rotationX": -32,
               "rotationY": 0,
-              "rotationZ": -15
+              "rotationZ": -18
             },
             "LowerFootL": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 40
+              "rotationZ": 55
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 4,
+              "offsetX": 0,
+              "offsetY": -0.3,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2
             }
           }
         },
@@ -959,9 +1245,9 @@
           "frame": 12,
           "elements": {
             "UpperFootR": {
-              "rotationX": 10,
+              "rotationX": 14,
               "rotationY": 0,
-              "rotationZ": -5
+              "rotationZ": -6
             },
             "LowerFootR": {
               "rotationX": 0,
@@ -969,14 +1255,27 @@
               "rotationZ": 8
             },
             "UpperFootL": {
-              "rotationX": -15.399999999999999,
+              "rotationX": -24.0,
               "rotationY": 0,
-              "rotationZ": -5
+              "rotationZ": -6
             },
             "LowerFootL": {
               "rotationX": 0,
               "rotationY": 0,
               "rotationZ": 8
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 4,
+              "offsetX": 0,
+              "offsetY": -1.2,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2
             }
           }
         },
@@ -984,24 +1283,37 @@
           "frame": 18,
           "elements": {
             "UpperFootR": {
-              "rotationX": -6,
+              "rotationX": -10,
               "rotationY": 0,
-              "rotationZ": -15
+              "rotationZ": -20
             },
             "LowerFootR": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 45
+              "rotationZ": 60
             },
             "UpperFootL": {
-              "rotationX": -6,
+              "rotationX": -10,
               "rotationY": 0,
-              "rotationZ": -5
+              "rotationZ": -6
             },
             "LowerFootL": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 10
+              "rotationZ": 12
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 4,
+              "offsetX": 0,
+              "offsetY": -0.3,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2
             }
           }
         }
@@ -1023,24 +1335,37 @@
           "frame": 0,
           "elements": {
             "UpperFootR": {
-              "rotationX": 0,
+              "rotationX": 4,
               "rotationY": 0,
-              "rotationZ": -5
+              "rotationZ": -6
             },
             "LowerFootR": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 8
+              "rotationZ": 10
             },
             "UpperFootL": {
-              "rotationX": 0,
+              "rotationX": 4,
               "rotationY": 0,
-              "rotationZ": -5
+              "rotationZ": -6
             },
             "LowerFootL": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 8
+              "rotationZ": 10
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 4,
+              "offsetX": 0,
+              "offsetY": -1.0,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2
             }
           }
         },
@@ -1048,24 +1373,37 @@
           "frame": 6,
           "elements": {
             "UpperFootR": {
-              "rotationX": 22,
+              "rotationX": 32,
               "rotationY": 0,
-              "rotationZ": -15
+              "rotationZ": -18
             },
             "LowerFootR": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 40
+              "rotationZ": 55
             },
             "UpperFootL": {
-              "rotationX": -5.0,
+              "rotationX": -5.6000000000000005,
               "rotationY": 0,
-              "rotationZ": -5
+              "rotationZ": -6
             },
             "LowerFootL": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 10
+              "rotationZ": 12
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 4,
+              "offsetX": 0,
+              "offsetY": -0.3,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2
             }
           }
         },
@@ -1073,9 +1411,9 @@
           "frame": 12,
           "elements": {
             "UpperFootR": {
-              "rotationX": 15.399999999999999,
+              "rotationX": 24.0,
               "rotationY": 0,
-              "rotationZ": -5
+              "rotationZ": -6
             },
             "LowerFootR": {
               "rotationX": 0,
@@ -1083,14 +1421,27 @@
               "rotationZ": 8
             },
             "UpperFootL": {
-              "rotationX": -10,
+              "rotationX": -14,
               "rotationY": 0,
-              "rotationZ": -5
+              "rotationZ": -6
             },
             "LowerFootL": {
               "rotationX": 0,
               "rotationY": 0,
               "rotationZ": 8
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 4,
+              "offsetX": 0,
+              "offsetY": -1.2,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2
             }
           }
         },
@@ -1098,24 +1449,37 @@
           "frame": 18,
           "elements": {
             "UpperFootR": {
-              "rotationX": 6,
+              "rotationX": 10,
               "rotationY": 0,
-              "rotationZ": -5
+              "rotationZ": -6
             },
             "LowerFootR": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 10
+              "rotationZ": 12
             },
             "UpperFootL": {
-              "rotationX": 6,
+              "rotationX": 10,
               "rotationY": 0,
-              "rotationZ": -15
+              "rotationZ": -20
             },
             "LowerFootL": {
               "rotationX": 0,
               "rotationY": 0,
-              "rotationZ": 45
+              "rotationZ": 60
+            },
+            "LowerTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 4,
+              "offsetX": 0,
+              "offsetY": -0.3,
+              "offsetZ": 0
+            },
+            "UpperTorso": {
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 2
             }
           }
         }
