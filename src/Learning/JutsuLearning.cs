@@ -769,8 +769,9 @@ namespace ShinobiArts
                 Save();
                 string skillName = SkillSystem.Skills.FirstOrDefault(s => s.Code == ab.Skill)?.Name ?? ab.Skill;
                 sp.SendMessage(GlobalConstants.GeneralChatGroup,
-                    $"You begin developing {NameOf(p.Accept)}. Earn {need:0} {skillName} XP to learn it"
-                    + (secret ? $" within {Config.ReservationDays:0.#} days." : " (all your jutsu in progress in that skill gain from the same XP)."),
+                    $"You begin developing {NameOf(p.Accept)}. It needs {need:0} development points"
+                    + (secret ? $" within {Config.ReservationDays:0.#} days" : "")
+                    + $": every point of chakra you spend on {skillName} jutsu gives 1 point to each {skillName} jutsu you are developing, and chakra regained while meditating counts for all of them.",
                     EnumChatType.Notification);
                 return;
             }

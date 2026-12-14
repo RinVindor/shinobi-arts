@@ -77,7 +77,7 @@ namespace ShinobiArts
                     y += 84;
                 }
 
-                compo.AddStaticText("Developing takes skill XP in that line. Not sure yet? Decide later: the offer stays in the Overview tab.",
+                compo.AddStaticText("Developing takes points: chakra spent on jutsu of that line, or regained while meditating. Not sure yet? Decide later: the offer stays in the Overview tab.",
                     CairoFont.WhiteDetailText().WithFontSize(12).WithColor(Grey), ElementBounds.Fixed(0, y, width, 36));
                 y += 42;
                 compo.AddSmallButton("Decide later", () => { TryClose(); return true; },
