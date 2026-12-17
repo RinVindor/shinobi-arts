@@ -2,6 +2,11 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.105.3 (2026-12-17)
+
+- **Chakra nature is asked only once.** After confirming your nature at the start, the choice window could pop up a second or third time before the game caught up. It now waits for your choice to be saved before it would ever ask again.
+- **The world stays paused while you choose.** In singleplayer the game now stays paused from the class screen through the chakra nature window, instead of running while you pick your nature. The nature window also appears sooner after the class screen closes.
+
 ## 0.105.2 (2026-12-14)
 
 - **Development texts match the point system.** Accepting a level-up offer no longer says "Earn 600 Ninjutsu XP": the chat line now gives the development points needed and how to earn them (chakra spent on jutsu of that line, plus chakra regained while meditating), and the offer window says the same. Nothing about how development works has changed.

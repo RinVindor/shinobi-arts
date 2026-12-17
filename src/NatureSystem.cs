@@ -138,6 +138,19 @@ namespace ShinobiArts
         ICoreClientAPI capi;
         GuiDialogChooseNature chooseDlg;
 
+        /// <summary>
+        /// When the client last sent its nature choice (client ms), or 0. The server's
+        /// answer arrives as a watched-attribute sync a moment later; until then the
+        /// window must not reopen, or the player is asked again.
+        /// </summary>
+        long choiceSentAtMs;
+
+        /// <summary>How long to wait for the server to confirm a choice before asking again.</summary>
+        const long ChoiceConfirmTimeoutMs = 10000;
+
+        /// <summary>How often the client checks whether the choice window is needed.</summary>
+        const int ChoiceCheckIntervalMs = 250;
+
         public override double ExecuteOrder() => 0.09;
 
         public override void Start(ICoreAPI api)
@@ -256,12 +269,12 @@ namespace ShinobiArts
         public override void StartClientSide(ICoreClientAPI api)
         {
             capi = api;
-            api.Event.RegisterGameTickListener(CheckNeedsChoice, 1000);
+            api.Event.RegisterGameTickListener(CheckNeedsChoice, ChoiceCheckIntervalMs);
         }
 
         /// <summary>
-        /// Open the choice window once the player exists, has no nature yet, and no
-        /// other window (like character creation) is open.
+        /// Open the choice window once the player exists, has no nature yet, has not
+        /// just sent a choice, and no other window (like character creation) is open.
         /// </summary>
         void CheckNeedsChoice(float dt)
         {
@@ -269,10 +282,15 @@ namespace ShinobiArts
             if (e == null || chooseDlg?.IsOpened() == true) return;
             if (ChakraSystem.GetMax(e) <= 0) return;          // player data not synced yet
             if (GetFirst(e) != null) return;                   // already chosen
+            if (choiceSentAtMs > 0 && capi.ElapsedMilliseconds - choiceSentAtMs < ChoiceConfirmTimeoutMs) return; // waiting for the server
             if (capi.OpenedGuis.Any(g => g is GuiDialog d && d.DialogType == EnumDialogType.Dialog)) return;
 
-            chooseDlg ??= new GuiDialogChooseNature(capi, code =>
-                capi.Network.GetChannel(ChakraSystem.ChannelName).SendPacket(new ChooseNaturePacket { Nature = code }));
+            choiceSentAtMs = 0;
+            chooseDlg = new GuiDialogChooseNature(capi, code =>
+            {
+                choiceSentAtMs = capi.ElapsedMilliseconds;
+                capi.Network.GetChannel(ChakraSystem.ChannelName).SendPacket(new ChooseNaturePacket { Nature = code });
+            });
             chooseDlg.TryOpen();
         }
     }
