@@ -21,10 +21,30 @@ namespace ShinobiArts
         public override bool PrefersUngrabbedMouse => true;
         public override bool DisableMouseGrab => true;
 
+        /// <summary>True while this window holds the singleplayer game paused.</summary>
+        bool pausedGame;
+
         public override void OnGuiOpened()
         {
             Compose();
             base.OnGuiOpened();
+
+            // Keep the world paused like the class screen before it does (singleplayer only).
+            if (capi.IsSinglePlayer && !capi.IsGamePaused)
+            {
+                capi.PauseGame(true);
+                pausedGame = true;
+            }
+        }
+
+        public override void OnGuiClosed()
+        {
+            base.OnGuiClosed();
+            if (pausedGame)
+            {
+                capi.PauseGame(false);
+                pausedGame = false;
+            }
         }
 
         void Compose()

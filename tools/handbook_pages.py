@@ -45,7 +45,7 @@ PAGES = [
      "This is a short guide for new players. Each page covers one feature, so jump to what you need.<br><br>"
      "<strong>Your first ten minutes</strong><br>"
      "1. At character creation pick the <strong>Shinobi</strong> class (see " + link("class", "Shinobi class") + ").<br>"
-     "2. When the game asks, choose your <strong>chakra nature</strong> (Fire, Water, Earth, Wind or Lightning). It is permanent.<br>"
+     "2. When the game asks, choose your <strong>chakra nature</strong> (Fire, Water, Earth, Wind or Lightning). It is permanent. In singleplayer the world stays paused while you choose, as it does on the class screen.<br>"
      "3. Press <strong>K</strong> to open the Ninja Arts window and look at the Overview tab. See " + link("window", "Jutsu bar and Ninja Arts window") + ".<br>"
      "4. Use your starting jutsu with <strong>Shift + 1, 2, 3...</strong>. Most jutsu need hand seals: press the seal keys shown on screen. See " + link("seals", "Hand seals and casting") + ".<br>"
      "5. Your blue chakra bar drains when you cast. Sit still to meditate and refill it. See " + link("chakra", "Chakra") + ".<br>"
