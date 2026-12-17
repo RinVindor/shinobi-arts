@@ -99,8 +99,8 @@ namespace ShinobiArts
         bool OnConfirmClicked()
         {
             if (selected == null) return true;
+            TryClose(); // unpauses first, so the choice reaches a running server
             onConfirm(selected);
-            TryClose();
             return true;
         }
 
