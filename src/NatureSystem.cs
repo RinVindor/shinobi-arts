@@ -139,14 +139,17 @@ namespace ShinobiArts
         GuiDialogChooseNature chooseDlg;
 
         /// <summary>
-        /// When the client last sent its nature choice (client ms), or 0. The server's
-        /// answer arrives as a watched-attribute sync a moment later; until then the
-        /// window must not reopen, or the player is asked again.
+        /// The nature this client confirmed in the choice window, or null. Once set, the
+        /// window never opens again this session; the choice is re-sent until the
+        /// server's watched-attribute sync shows it saved.
         /// </summary>
+        string confirmedNature;
+
+        /// <summary>When the confirmed choice was last sent (client ms), or 0 if not sent yet.</summary>
         long choiceSentAtMs;
 
-        /// <summary>How long to wait for the server to confirm a choice before asking again.</summary>
-        const long ChoiceConfirmTimeoutMs = 10000;
+        /// <summary>How long to wait for the server to save a choice before sending it again.</summary>
+        const long ChoiceResendMs = 2000;
 
         /// <summary>How often the client checks whether the choice window is needed.</summary>
         const int ChoiceCheckIntervalMs = 250;
@@ -172,13 +175,19 @@ namespace ShinobiArts
             var e = player.Entity;
             var nature = Get(packet?.Nature);
             if (e == null || nature == null) return;
-            if (GetFirst(e) != null) return; // permanent: already chosen
+            if (GetFirst(e) != null)
+            {
+                // Permanent: already chosen. Re-sync in case the client missed it.
+                e.WatchedAttributes.MarkPathDirty(AttrKey);
+                return;
+            }
 
             var tree = e.WatchedAttributes.GetTreeAttribute(AttrKey) ?? new TreeAttribute();
             tree.SetString("first", nature.Code);
             tree.SetString("known", nature.Code);
             e.WatchedAttributes[AttrKey] = tree;
             e.WatchedAttributes.MarkPathDirty(AttrKey);
+            sapi.Logger.Notification("[shinobiarts] {0} chose chakra nature {1}.", player.PlayerName, nature.Code);
 
             player.SendMessage(GlobalConstantsChat, $"Your chakra nature is {nature.Name}. At Ninjutsu {ElementalBeatdown.UnlockLevel} you can use {ElementalBeatdown.ForNature(nature.Code)?.Romaji ?? nature.BoltName}.", EnumChatType.Notification);
         }
@@ -274,23 +283,32 @@ namespace ShinobiArts
 
         /// <summary>
         /// Open the choice window once the player exists, has no nature yet, has not
-        /// just sent a choice, and no other window (like character creation) is open.
+        /// already confirmed one, and no other window (like character creation) is open.
+        /// After a confirm, send the choice (game ticks run only while unpaused, so the
+        /// singleplayer server is awake) and repeat it until the server has saved it.
         /// </summary>
         void CheckNeedsChoice(float dt)
         {
             var e = capi.World?.Player?.Entity;
             if (e == null || chooseDlg?.IsOpened() == true) return;
             if (ChakraSystem.GetMax(e) <= 0) return;          // player data not synced yet
-            if (GetFirst(e) != null) return;                   // already chosen
-            if (choiceSentAtMs > 0 && capi.ElapsedMilliseconds - choiceSentAtMs < ChoiceConfirmTimeoutMs) return; // waiting for the server
+            if (GetFirst(e) != null) return;                   // already chosen and saved
+
+            if (confirmedNature != null)
+            {
+                if (choiceSentAtMs > 0 && capi.ElapsedMilliseconds - choiceSentAtMs < ChoiceResendMs) return;
+                if (choiceSentAtMs > 0)
+                {
+                    capi.Logger.Notification("[shinobiarts] Chakra nature choice not saved yet, sending it again.");
+                }
+                choiceSentAtMs = capi.ElapsedMilliseconds;
+                capi.Network.GetChannel(ChakraSystem.ChannelName).SendPacket(new ChooseNaturePacket { Nature = confirmedNature });
+                return;
+            }
+
             if (capi.OpenedGuis.Any(g => g is GuiDialog d && d.DialogType == EnumDialogType.Dialog)) return;
 
-            choiceSentAtMs = 0;
-            chooseDlg = new GuiDialogChooseNature(capi, code =>
-            {
-                choiceSentAtMs = capi.ElapsedMilliseconds;
-                capi.Network.GetChannel(ChakraSystem.ChannelName).SendPacket(new ChooseNaturePacket { Nature = code });
-            });
+            chooseDlg = new GuiDialogChooseNature(capi, code => confirmedNature = code);
             chooseDlg.TryOpen();
         }
     }

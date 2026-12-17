@@ -2,6 +2,10 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.105.4 (2026-12-17)
+
+- **Chakra nature window closes for good.** In 0.105.3 the window could keep coming back after you confirmed a nature. Once you confirm, it now never opens again; your choice is sent after the game unpauses and is sent again every two seconds until it has been saved.
+
 ## 0.105.3 (2026-12-17)
 
 - **Chakra nature is asked only once.** After confirming your nature at the start, the choice window could pop up a second or third time before the game caught up. It now waits for your choice to be saved before it would ever ask again.
