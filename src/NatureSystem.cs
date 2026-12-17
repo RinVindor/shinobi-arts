@@ -284,8 +284,7 @@ namespace ShinobiArts
         /// <summary>
         /// Open the choice window once the player exists, has no nature yet, has not
         /// already confirmed one, and no other window (like character creation) is open.
-        /// After a confirm, send the choice (game ticks run only while unpaused, so the
-        /// singleplayer server is awake) and repeat it until the server has saved it.
+        /// After a confirm, send the choice and repeat it until the server has saved it.
         /// </summary>
         void CheckNeedsChoice(float dt)
         {

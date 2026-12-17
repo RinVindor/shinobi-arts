@@ -21,31 +21,15 @@ namespace ShinobiArts
         public override bool PrefersUngrabbedMouse => true;
         public override bool DisableMouseGrab => true;
 
-        /// <summary>True while this window holds the singleplayer game paused.</summary>
-        bool pausedGame;
-
         public override void OnGuiOpened()
         {
             Compose();
             base.OnGuiOpened();
-
-            // Keep the world paused like the class screen before it does (singleplayer only).
-            if (capi.IsSinglePlayer && !capi.IsGamePaused)
-            {
-                capi.PauseGame(true);
-                pausedGame = true;
-            }
         }
 
-        public override void OnGuiClosed()
-        {
-            base.OnGuiClosed();
-            if (pausedGame)
-            {
-                capi.PauseGame(false);
-                pausedGame = false;
-            }
-        }
+        // Do not pause the game here. In singleplayer a pause suspends the built-in
+        // server, and on a freshly generated world the suspend can stall the server
+        // for many seconds, so the nature choice is not received ("host not responding").
 
         void Compose()
         {
@@ -99,7 +83,7 @@ namespace ShinobiArts
         bool OnConfirmClicked()
         {
             if (selected == null) return true;
-            TryClose(); // unpauses first, so the choice reaches a running server
+            TryClose();
             onConfirm(selected);
             return true;
         }
