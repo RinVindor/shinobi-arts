@@ -19,6 +19,7 @@ namespace ShinobiArts
         public const string TreeKey = "shinobiarts:npc";
 
         public NpcBrain Brain;
+        bool campChecked;
         static readonly Random rand = new Random();
 
         ITreeAttribute Tree
@@ -126,7 +127,17 @@ namespace ShinobiArts
         public override void OnGameTick(float dt)
         {
             base.OnGameTick(dt);
-            if (World.Side == EnumAppSide.Server && Alive) Brain?.Tick(dt);
+            if (World.Side != EnumAppSide.Server || !Alive) return;
+            if (!campChecked)
+            {
+                campChecked = true;
+                if (NpcSystem.Instance?.Camps?.IsRetired(CampId) == true)
+                {
+                    Die(EnumDespawnReason.Removed);
+                    return;
+                }
+            }
+            Brain?.Tick(dt);
         }
 
         public override bool ReceiveDamage(DamageSource damageSource, float damage)

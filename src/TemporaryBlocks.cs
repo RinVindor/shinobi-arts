@@ -36,6 +36,7 @@ namespace ShinobiArts
         public bool DropItemsWhenBroken = false;
 
         /// <summary>Blocks the system never replaces (wildcards allowed, e.g. "game:meteorite-*").</summary>
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
         public List<string> ProtectedBlocks = new List<string> { "game:mantle" };
 
         /// <summary>Blocks needing at least this mining tier are never replaced (5 = above steel).</summary>
@@ -55,7 +56,8 @@ namespace ShinobiArts
             MaxActiveBlocks = Math.Max(MaxBlocksPerJob, MaxActiveBlocks);
             DefaultDurationSeconds = Math.Max(1f, DefaultDurationSeconds);
             RetryUnloadedSeconds = Math.Max(0.5f, RetryUnloadedSeconds);
-            ProtectedBlocks ??= new List<string>();
+            // Files saved before 0.105.6 repeat these entries once per game start.
+            ProtectedBlocks = (ProtectedBlocks ?? new List<string>()).Distinct().ToList();
         }
     }
 

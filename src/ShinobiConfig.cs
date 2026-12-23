@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using Newtonsoft.Json;
 using Vintagestory.API.Common;
 
 namespace ShinobiArts
@@ -864,6 +866,7 @@ namespace ShinobiArts
         /// <summary>Proficiency tier from which stone and ore can be passed (3 = Adept).</summary>
         public int BurrowStoneTier = 3;
         /// <summary>Block materials anyone burrowing can pass (game EnumBlockMaterial names).</summary>
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
         public List<string> BurrowMaterials = new List<string> { "Soil", "Sand", "Gravel", "Snow" };
         /// <summary>How deep (blocks) you sink when the jutsu starts.</summary>
         public float BurrowSinkDepth = 2f;
@@ -1294,6 +1297,8 @@ namespace ShinobiArts
             cfg.KnockbackDistanceScale = Math.Max(0f, cfg.KnockbackDistanceScale);
             KnockbackCompat.Scale = cfg.KnockbackDistanceScale;
             Migrate(cfg);
+            // Files saved before 0.105.6 repeat these entries once per game start.
+            cfg.BurrowMaterials = (cfg.BurrowMaterials ?? new List<string>()).Distinct().ToList();
             cfg.TemporaryBlocks ??= new TemporaryBlocksConfig();
             cfg.TemporaryBlocks.Clamp();
             cfg.SkillXpBase = Math.Max(0.01f, cfg.SkillXpBase);

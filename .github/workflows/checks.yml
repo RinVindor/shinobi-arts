@@ -1,0 +1,62 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  standards:
+    name: Code standards
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: standards.md rules
+        run: python3 tools/check_standards.py
+      - name: Handbook pages match tools/handbook_pages.py
+        run: |
+          python3 tools/handbook_pages.py
+          git diff --exit-code
+
+  build:
+    name: Build and test (game ${{ matrix.game }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        game: ["1.22.7", "1.23.0-pre.4"]
+    env:
+      VINTAGE_STORY: /tmp/game
+      MODS_DIR: /tmp/mods
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Game files
+        uses: actions/cache@v4
+        id: game
+        with:
+          path: /tmp/game
+          key: game-${{ matrix.game }}-${{ hashFiles('tools/get_game_files.py') }}
+      - name: Download game files
+        if: steps.game.outputs.cache-hit != 'true'
+        run: python3 tools/get_game_files.py "${{ matrix.game }}" "$VINTAGE_STORY"
+      - name: Build, no warnings allowed
+        run: dotnet build ShinobiArts.csproj -c Release -warnaserror -p:ModsDir="$MODS_DIR"
+      - name: Formatting
+        if: matrix.game == '1.22.7'
+        run: dotnet format ShinobiArts.csproj --no-restore --verify-no-changes
+      - name: Tests
+        run: dotnet test tests/ShinobiArts.Tests
+      - name: Start a server with the mod
+        run: python3 tools/server_check.py "$VINTAGE_STORY" "$MODS_DIR"/shinobiarts_*.zip

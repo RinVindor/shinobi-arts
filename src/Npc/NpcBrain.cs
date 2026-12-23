@@ -30,6 +30,8 @@ namespace ShinobiArts
         /// <summary>Kawarimi carries the NPC this many blocks away from the attacker.</summary>
         const double KawarimiDistance = 6;
         const double MeleeReach = 1.7;
+        /// <summary>Hell Viewing starts within the first range and still takes hold within the second when the seals are done.</summary>
+        const float HellViewingRange = 12f, HellViewingHoldRange = 16f;
         const float BoltRange = 14f, ThrowMinRange = 4f, ThrowMaxRange = 16f;
 
         readonly EntityShinobiNpc npc;
@@ -152,7 +154,7 @@ namespace ShinobiArts
             }
 
             bool sees = CanSee(target);
-            if (npc.IsChunin && target is EntityPlayer && sees && Now >= nextGenjutsuMs && dist <= 12 && npc.Chakra >= HellViewingCost)
+            if (npc.IsChunin && target is EntityPlayer && sees && Now >= nextGenjutsuMs && dist <= HellViewingRange && npc.Chakra >= HellViewingCost)
             {
                 StartWeave(HellViewing);
                 return;
@@ -404,6 +406,13 @@ namespace ShinobiArts
 
         void Cast()
         {
+            // Breaking the line of sight, or getting far enough away, before the last seal escapes the genjutsu.
+            if (weaveJutsu == HellViewing && (npc.Pos.DistanceTo(target.Pos.XYZ) > HellViewingHoldRange || !CanSee(target)))
+            {
+                nextGenjutsuMs = Now + 5000;
+                Fizzle();
+                return;
+            }
             ShowSeals(SealDisplay.Done);
             EndWeaveAnims();
             string jutsu = weaveJutsu;

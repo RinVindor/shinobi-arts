@@ -615,7 +615,7 @@ namespace ShinobiArts
 
         /// <summary>
         /// The seizable entity within <paramref name="range"/> that lies closest to the aim direction, inside a cone of
-        /// <paramref name="aimDegrees"/>, or null when there is none.
+        /// <paramref name="aimDegrees"/> and with nothing solid in between, or null when there is none.
         /// </summary>
         private Entity LookedAt(EntityPlayer e, Vec3d dir, float range, float aimDegrees)
         {
@@ -634,7 +634,7 @@ namespace ShinobiArts
                     double cos = (toCandidate.X * dir.X + toCandidate.Y * dir.Y + toCandidate.Z * dir.Z) / distance;
                     // Close targets get a wider cone, as if they were at least one block wide.
                     double neededCos = Math.Min(minCos, Math.Cos(Math.Atan2(1.0, distance)));
-                    if (!(cos < neededCos) && !(cos <= bestCos))
+                    if (!(cos < neededCos) && !(cos <= bestCos) && !JutsuAim.Blocked(sapi.World, eye, JutsuAim.BodyCentre(candidate), e.Pos.Dimension))
                     {
                         result = candidate;
                         bestCos = cos;

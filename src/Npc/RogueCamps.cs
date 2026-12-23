@@ -53,6 +53,8 @@ namespace ShinobiArts
         {
             public int NextId = 1;
             public List<RogueCamp> Camps = new();
+            /// <summary>Camps that were removed: members still stored in unloaded land leave when it loads.</summary>
+            public HashSet<int> RetiredIds = new();
         }
 
         readonly ICoreServerAPI sapi;
@@ -89,6 +91,12 @@ namespace ShinobiArts
             {
                 sapi.Logger.Error("[shinobiarts] Could not read rogue camps from the savegame ({0}); starting with none.", ex.Message);
                 data = new SaveData();
+            }
+            lock (campsLock)
+            {
+                // Sites picked under a smaller spacing setting and not built yet.
+                int dropped = data.Camps.RemoveAll(Crowded(data.Camps, Cfg.CampMinSpacing).Where(c => !c.Built).ToHashSet().Contains);
+                if (dropped > 0) sapi.Logger.Notification("[shinobiarts] Dropped {0} planned rogue camp(s) closer than {1} blocks to another.", dropped, Cfg.CampMinSpacing);
             }
         }
 
@@ -148,17 +156,34 @@ namespace ShinobiArts
             {
                 if (mustBeSpaced)
                 {
-                    long spacingSq = (long)Cfg.CampMinSpacing * Cfg.CampMinSpacing;
-                    foreach (var other in data.Camps)
-                    {
-                        long ddx = other.X - x, ddz = other.Z - z;
-                        if (other.Dimension == dimension && ddx * ddx + ddz * ddz < spacingSq) return null;
-                    }
+                    var spot = new RogueCamp { X = x, Y = y, Z = z, Dimension = dimension };
+                    if (data.Camps.Any(other => TooClose(spot, other, Cfg.CampMinSpacing))) return null;
                 }
                 var camp = new RogueCamp { Id = data.NextId++, X = x, Y = y, Z = z, Dimension = dimension };
                 data.Camps.Add(camp);
                 return camp;
             }
+        }
+
+        /// <summary>
+        /// Camps closer than <paramref name="spacing"/> to one that stays. Built camps are kept before planned ones, and
+        /// older ones before newer.
+        /// </summary>
+        public static List<RogueCamp> Crowded(IEnumerable<RogueCamp> camps, int spacing)
+        {
+            var kept = new List<RogueCamp>();
+            var crowded = new List<RogueCamp>();
+            foreach (var camp in camps.OrderByDescending(c => c.Built).ThenBy(c => c.Id))
+            {
+                (kept.Any(other => TooClose(camp, other, spacing)) ? crowded : kept).Add(camp);
+            }
+            return crowded;
+        }
+
+        static bool TooClose(RogueCamp a, RogueCamp b, int spacing)
+        {
+            long dx = a.X - b.X, dz = a.Z - b.Z;
+            return a.Dimension == b.Dimension && dx * dx + dz * dz < (long)spacing * spacing;
         }
 
         // ---------------- Upkeep ----------------
@@ -288,8 +313,26 @@ namespace ShinobiArts
                 entity.Die(EnumDespawnReason.Removed);
                 count++;
             }
-            lock (campsLock) data.Camps.Remove(camp);
+            lock (campsLock)
+            {
+                data.Camps.Remove(camp);
+                data.RetiredIds.Add(camp.Id);
+            }
             return count;
+        }
+
+        /// <summary>Admin: removes every camp closer than CampMinSpacing to an older one. Returns how many went.</summary>
+        public int Thin()
+        {
+            var crowded = Crowded(Snapshot(), Cfg.CampMinSpacing);
+            foreach (var camp in crowded) Remove(camp);
+            return crowded.Count;
+        }
+
+        /// <summary>True when this camp was removed, so a member that turns up later has no camp to live in.</summary>
+        public bool IsRetired(int campId)
+        {
+            lock (campsLock) return data.RetiredIds.Contains(campId);
         }
 
         /// <summary>How many members are alive in the world right now.</summary>

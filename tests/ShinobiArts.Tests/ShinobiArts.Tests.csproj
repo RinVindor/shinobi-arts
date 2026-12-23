@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>ShinobiArts.Tests</RootNamespace>
+    <VintageStoryDir Condition="'$(VintageStoryDir)' == ''">$(VINTAGE_STORY)</VintageStoryDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ShinobiArts.csproj" />
+  </ItemGroup>
+
+  <!-- The mod leaves the game's libraries to the game; the tests run without it, so they need their own copies. -->
+  <ItemGroup>
+    <Reference Include="$(VintageStoryDir)\VintagestoryAPI.dll" />
+    <Reference Include="$(VintageStoryDir)\Mods\VSEssentials.dll" />
+    <Reference Include="$(VintageStoryDir)\Mods\VSSurvivalMod.dll" />
+    <Reference Include="$(VintageStoryDir)\Lib\0Harmony.dll" />
+    <Reference Include="$(VintageStoryDir)\Lib\cairo-sharp.dll" />
+    <Reference Include="$(VintageStoryDir)\Lib\Newtonsoft.Json.dll" />
+    <Reference Include="$(VintageStoryDir)\Lib\protobuf-net.dll" />
+  </ItemGroup>
+
+</Project>

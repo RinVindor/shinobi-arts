@@ -59,6 +59,11 @@
     </Reference>
   </ItemGroup>
 
+  <!-- The tests are their own project (tests/ShinobiArts.Tests). -->
+  <ItemGroup>
+    <Compile Remove="tests\**" />
+  </ItemGroup>
+
   <ItemGroup>
     <None Include="resources\**" CopyToOutputDirectory="PreserveNewest" Link="%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>

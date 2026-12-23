@@ -32,6 +32,15 @@ dotnet build -c Release -p:VintageStoryDir=<game folder>
 
 A Release build writes `shinobiarts_<version>.zip` to the game's Mods folder (`ModsDir`, defaults to `%APPDATA%\VintagestoryData\Mods`). Always build against the oldest supported game version (1.22.7).
 
+Every pull request is built, tested and started on a real server for both supported game versions (`.github/workflows/checks.yml`). The same checks run locally:
+
+```
+dotnet test tests/ShinobiArts.Tests -p:VintageStoryDir=<game folder>
+python3 tools/server_check.py <dedicated server folder> <built mod zip>
+```
+
+`python3 tools/get_game_files.py 1.22.7 <folder>` downloads a dedicated server that works as the game folder for both.
+
 ## Contributing
 
 Read [standards.md](standards.md) first. Every change must pass `python3 tools/check_standards.py`, build with zero warnings against 1.22.7 and 1.23.x, and update the matching handbook page (`tools/handbook_pages.py`) when it changes a player-facing feature.

@@ -2,6 +2,13 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.105.6 (2026-12-23)
+
+- **The settings file no longer grows.** Every game start added another copy of the default entries to two lists in `shinobiarts.json` (`BurrowMaterials` and `TemporaryBlocks.ProtectedBlocks`). Files that already grew are cleaned up on the next start, and a default entry you remove from either list now stays removed.
+- **Rogue camps are rare.** Camps in newly generated land are now at least 1,500 blocks apart instead of 400, and far fewer spots are picked. Settings you changed yourself in `shinobiarts-npc.json` are kept. Camps already standing stay; admins can thin them with the new `/sa npc camp thin`, which removes the ninja of every camp too close to an older one (buildings and chests stay).
+- **Walls protect you from more jutsu.** Ice Tiger Missile, Wolf Fang Avalanche and the snow avalanche stop at walls they can't climb: they still go over single-block steps, and part of the front can come through a doorway. Gout of Fire, Sickling Wind, Gust of Wind, the Great Tornado, the spinning kick, the ground strike and Human Bullet Tank no longer hit anyone behind a wall, the water wave no longer catches anyone behind the wall it broke on, and Mind Body Disturbance needs a clear line to its target.
+- **You can hide from Hell Viewing.** A camp leader's genjutsu now fails if you are out of sight or more than 16 blocks away when the last hand seal is done.
+
 ## 0.105.5 (2026-12-17)
 
 - **No more "host not responding" after choosing a nature.** The pause added in 0.105.3 could stall the game's built-in server on a newly generated world, so your nature choice was never received. The nature window no longer pauses the game; it still opens only once and your choice is sent until it is saved.

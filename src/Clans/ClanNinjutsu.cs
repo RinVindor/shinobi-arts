@@ -313,6 +313,8 @@ namespace ShinobiArts
         {
             public Vec3d Start; public Vec3d Dir; public float Length; public float Width; public long UntilMs; public int Dim;
             public Entity Caster; public ClanNinjutsuStats Stats;
+            /// <summary>Where the avalanche got to; behind a wall there is no snow.</summary>
+            public JutsuLanes Lanes;
         }
 
         ShinobiConfig Config => chakra.Config;
@@ -437,7 +439,7 @@ namespace ShinobiArts
                 Vec3d to = Mid(t) - eye; double dist = to.Length();
                 if (dist > range + 0.5 || dist < 0.01) continue;
                 double dot = (to.X * dir.X + to.Y * dir.Y + to.Z * dir.Z) / dist;
-                if (dot < Math.Min(cos, Math.Cos(Math.Atan2(1.0, dist))) || dot <= bestDot || Blocked(eye, Mid(t))) continue;
+                if (dot < Math.Min(cos, Math.Cos(Math.Atan2(1.0, dist))) || dot <= bestDot || Blocked(e, eye, Mid(t))) continue;
                 best = t; bestDot = dot;
             }
             return best;
@@ -452,28 +454,11 @@ namespace ShinobiArts
                 Vec3d to = Mid(t) - eye; double dist = to.Length();
                 double dot = dist < 0.01 ? -1 : (to.X * dir.X + to.Y * dir.Y + to.Z * dir.Z) / dist;
                 return (t, dist, dot);
-            }).Where(x => x.dist <= range + 0.5 && x.dot >= cos && !Blocked(eye, Mid(x.t)))
+            }).Where(x => x.dist <= range + 0.5 && x.dot >= cos && !Blocked(e, eye, Mid(x.t)))
               .OrderByDescending(x => x.dot).Select(x => x.t).ToList();
         }
 
-        bool Blocked(Vec3d from, Vec3d to)
-        {
-            Vec3d d = to - from; double len = d.Length();
-            if (len < 0.5) return false;
-            d.Normalize();
-            var ba = sapi.World.BlockAccessor;
-            var pos = new BlockPos(0, 0, 0, 0);
-            for (double s = 0.5; s < len - 0.3; s += 0.25)
-            {
-                Vec3d p = from + d * s;
-                pos.Set((int)Math.Floor(p.X), (int)Math.Floor(p.Y), (int)Math.Floor(p.Z));
-                var boxes = ba.GetBlock(pos)?.GetCollisionBoxes(ba, pos);
-                if (boxes == null) continue;
-                double lx = p.X - pos.X, ly = p.Y - pos.Y, lz = p.Z - pos.Z;
-                foreach (var b in boxes) if (b != null && b.Contains(lx, ly, lz)) return true;
-            }
-            return false;
-        }
+        bool Blocked(EntityPlayer e, Vec3d from, Vec3d to) => JutsuAim.Blocked(sapi.World, from, to, e.Pos.Dimension);
 
         void Particles(Vec3d min, Vec3d max, Vec3f vmin, Vec3f vmax, int count, int color, float life, float grav, float size, bool cubes, float sizeEvolve = 0f)
         {
@@ -570,7 +555,7 @@ namespace ShinobiArts
             }
         }
 
-        /// <summary>Hyōkodan / Rōga Nadare: a charging beast of ice down a straight lane.</summary>
+        /// <summary>Hyōkodan / Rōga Nadare: a charging beast of ice down a straight lane, stopped by walls.</summary>
         void LineStrike(EntityPlayer e, ClanNinjutsuDef d, Vec3d eye, Vec3d dir)
         {
             var s = ClanNinjutsu.Stats(Config, d.Code);
@@ -583,6 +568,8 @@ namespace ShinobiArts
             float dmg = ClanNinjutsu.Damage(Config, e, d);
             bool wolves = d.Code == ClanNinjutsu.RougaNadare;
             var hit = new HashSet<long>();
+            Vec3d origin = e.Pos.XYZ;
+            var lanes = new JutsuLanes(sapi.World, e.Pos.Dimension, origin, flat, half);
             int steps = Math.Max(2, (int)Math.Ceiling(length));
             sapi.World.PlaySoundAt(new AssetLocation("game", wolves ? "sounds/creature/wolf/howl" : "sounds/block/ice"), start.X, start.Y, start.Z, null, true, 32f, 1f);
             for (int i = 1; i <= steps; i++)
@@ -591,6 +578,9 @@ namespace ShinobiArts
                 sapi.Event.RegisterCallback(_ =>
                 {
                     if (!e.Alive && step > 1) return;
+                    if (!lanes.AnyOpen) return;
+                    // The step that runs into the wall still shows the impact and hits whoever stands in front of it.
+                    lanes.Advance(step);
                     Vec3d at = start + flat * step;
                     // A head of ice and snow with spray to the sides.
                     Particles(at.AddCopy(-half * 0.6, -0.2, -half * 0.6), at.AddCopy(half * 0.6, wolves ? 1.2 : 1.6, half * 0.6),
@@ -599,10 +589,11 @@ namespace ShinobiArts
                     foreach (var t in Targets(e, at, half + 1))
                     {
                         if (hit.Contains(t.EntityId)) continue;
-                        Vec3d rel = t.Pos.XYZ - e.Pos.XYZ;
+                        Vec3d rel = t.Pos.XYZ - origin;
                         double along = rel.X * flat.X + rel.Z * flat.Z;
-                        double side = Math.Abs(rel.X * -flat.Z + rel.Z * flat.X);
-                        if (along < 0 || along > step + 0.5 || side > half + 0.3 || Math.Abs(t.Pos.Y - at.Y) > 2.5) continue;
+                        double side = rel.X * -flat.Z + rel.Z * flat.X;
+                        if (along < 0 || along > step + 0.5 || Math.Abs(side) > half + 0.3 || Math.Abs(t.Pos.Y - at.Y) > 2.5) continue;
+                        if (!lanes.ReachedAt(side, along)) continue;
                         hit.Add(t.EntityId);
                         // ND20 splits these between cold and slashing; one Frost hit here (a second hit in the same tick can be lost).
                         Hit(e, d, t, dmg, EnumDamageType.Frost, s.Knockback);
@@ -629,12 +620,15 @@ namespace ShinobiArts
             sapi.World.PlaySoundAt(new AssetLocation("game", "sounds/effect/rockslide"), origin.X, origin.Y, origin.Z, null, true, 40f, 0.6f);
 
             var hit = new HashSet<long>();
+            var lanes = new JutsuLanes(sapi.World, e.Pos.Dimension, origin, flat, half);
             int steps = Math.Max(2, (int)Math.Ceiling(length));
             for (int i = 1; i <= steps; i++)
             {
                 int step = i;
                 sapi.Event.RegisterCallback(_ =>
                 {
+                    if (!lanes.AnyOpen) return;
+                    lanes.Advance(step);
                     Vec3d at = origin + flat * step;
                     Particles(at - side * half + new Vec3d(0, 0, 0), at + side * half + new Vec3d(0, 2.5, 0),
                         new Vec3f((float)flat.X * 4 - 0.5f, 0.5f, (float)flat.Z * 4 - 0.5f), new Vec3f((float)flat.X * 6 + 0.5f, 2.5f, (float)flat.Z * 6 + 0.5f),
@@ -644,8 +638,9 @@ namespace ShinobiArts
                         if (hit.Contains(t.EntityId)) continue;
                         Vec3d rel = t.Pos.XYZ - origin;
                         double along = rel.X * flat.X + rel.Z * flat.Z;
-                        double lat = Math.Abs(rel.X * side.X + rel.Z * side.Z);
-                        if (along < 0.5 || along > step + 0.5 || lat > half + 0.3 || Math.Abs(t.Pos.Y - at.Y) > 3) continue;
+                        double lat = rel.X * side.X + rel.Z * side.Z;
+                        if (along < 0.5 || along > step + 0.5 || Math.Abs(lat) > half + 0.3 || Math.Abs(t.Pos.Y - at.Y) > 3) continue;
+                        if (!lanes.ReachedAt(lat, along)) continue;
                         hit.Add(t.EntityId);
                         // Pushed back along the avalanche and knocked down.
                         t.Pos.Motion.Add(flat.X * 0.12 * s.Knockback, 0.1, flat.Z * 0.12 * s.Knockback);
@@ -666,10 +661,10 @@ namespace ShinobiArts
             }
 
             // Bury the lane once the wave has passed.
-            sapi.Event.RegisterCallback(_ => BuryLane(player, d, s, origin, flat, side, length, half), steps * 50 + 300);
+            sapi.Event.RegisterCallback(_ => BuryLane(player, d, s, origin, flat, side, length, half, lanes), steps * 50 + 300);
         }
 
-        void BuryLane(IServerPlayer player, ClanNinjutsuDef d, ClanNinjutsuStats s, Vec3d origin, Vec3d flat, Vec3d side, float length, float half)
+        void BuryLane(IServerPlayer player, ClanNinjutsuDef d, ClanNinjutsuStats s, Vec3d origin, Vec3d flat, Vec3d side, float length, float half, JutsuLanes lanes)
         {
             var e = player.Entity;
             var ba = sapi.World.BlockAccessor;
@@ -683,6 +678,7 @@ namespace ShinobiArts
                 for (double a = 1; a <= length; a += 0.5)
                     for (double w = -half; w <= half; w += 0.5)
                     {
+                        if (!lanes.ReachedAt(w, a)) continue;
                         Vec3d p = origin + flat * a + side * w;
                         int x = (int)Math.Floor(p.X), z = (int)Math.Floor(p.Z);
                         if (!seen.Add((x, z))) continue;
@@ -697,6 +693,7 @@ namespace ShinobiArts
             {
                 Start = origin,
                 Dir = flat,
+                Lanes = lanes,
                 Length = length,
                 Width = half * 2,
                 Dim = e.Pos.Dimension,
@@ -746,8 +743,9 @@ namespace ShinobiArts
                     if (t.Pos.Dimension != f.Dim) continue;
                     Vec3d rel = t.Pos.XYZ - f.Start;
                     double along = rel.X * f.Dir.X + rel.Z * f.Dir.Z;
-                    double lat = Math.Abs(rel.X * -f.Dir.Z + rel.Z * f.Dir.X);
-                    if (along < 0.5 || along > f.Length + 0.5 || lat > f.Width / 2 + 0.3 || Math.Abs(rel.Y) > 4) continue;
+                    double lat = rel.X * -f.Dir.Z + rel.Z * f.Dir.X;
+                    if (along < 0.5 || along > f.Length + 0.5 || Math.Abs(lat) > f.Width / 2 + 0.3 || Math.Abs(rel.Y) > 4) continue;
+                    if (!f.Lanes.ReachedAt(lat, along)) continue;
                     if (!inSnow.Add(t.EntityId)) continue;
                     t.Stats?.Set("walkspeed", "shinobiarts-buried", -Math.Clamp(f.Stats.SlowAmount, 0f, 1f));
                     float dmg = f.Stats.BuriedDamagePerMinute / 60f * dt;
