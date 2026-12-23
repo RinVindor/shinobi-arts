@@ -7,7 +7,7 @@ Standards · version 2026-12-10.1 · applies to Shinobi Arts and Immersive TPS C
 A change has to build and work in game; these rules decide whether it is **acceptable**. Every change must pass both.
 
 - **refuse** = not accepted, even when it builds and works. Fix it before the change lands.
-- **flag** = accepted, but counted as debt in `STANDARDS-DEBT.md` until cleared.
+- **flag** = accepted, but counted as debt (`tools/check_standards.py` prints the current list) until cleared.
 
 These rules are adapted from a decompilation project's rules (Q1 to Q14). That project matches the original game's bytes; these mods are new code, so each rule is translated to its closest C# / Vintage Story meaning. Rules with no equivalent are marked **adapted** or **not applicable**, and keep their number so the two lists line up.
 
@@ -30,7 +30,7 @@ No `[MethodImpl(MethodImplOptions.NoInlining | AggressiveInlining | ...)]`, no `
 
 - Not this: `#pragma warning disable CS0618` around a call to an obsolete game method.
 - This: call the current API, or go through a feature check (see Q13).
-- Fix: write the code the way a careful author would. If the game API leaves no clean way, write it plainly and record the problem in `STANDARDS-DEBT.md`.
+- Fix: write the code the way a careful author would. If the game API leaves no clean way, write it plainly and record the problem in a comment on the spot.
 
 Checked by: local check, pull request check.
 
@@ -59,7 +59,7 @@ No decompiler output shapes in new or edited code:
 
 Ordinary names that only look similar are fine: `i`, `j`, `count`, `numSeals`, `flagged`, `textInput`, `itemStack`.
 
-**Recovered files.** 28 Shinobi Arts files were rebuilt from the 0.55.0 DLL (see `STANDARDS-DEBT.md`) and the Immersive TPS Camera 1.0.7 source is decompiler output. They are **counted as debt and listed for rework**; they are not refused as they stand. Any change that edits a method in one of them must leave that whole method clean (real names, comments, constants). Whether the remaining debt blocks the first public release is the owner's decision, recorded here once made: **all recovered files are cleaned before the first public release** (owner, 2026-12-10).
+**Recovered files.** 28 Shinobi Arts files were rebuilt from the 0.55.0 DLL and the Immersive TPS Camera 1.0.7 source is decompiler output. They are **counted as debt and listed for rework**; they are not refused as they stand. Any change that edits a method in one of them must leave that whole method clean (real names, comments, constants). Whether the remaining debt blocks the first public release is the owner's decision, recorded here once made: **all recovered files are cleaned before the first public release** (owner, 2026-12-10).
 
 - Not this: `float num2 = (float)Math.PI * 2f; Vec3d vec3d2 = new Vec3d(p.X + x, p.Y + y, p.Z + z);`
 - This: `float fullTurn = GameMath.TWOPI; Vec3d candidate = new Vec3d(pos.X + dx, pos.Y + dy, pos.Z + dz);`
@@ -79,7 +79,7 @@ Reflection by string name (`AccessTools.Field(type, "dlg")`, `GetMethod("genFull
 
 - Not this: `AccessTools.Field(t, "skillItems").GetValue(dlg)` inline in a render call with no check.
 - This: `selItemsField ??= AccessTools.Field(selType, "skillItems"); // GuiDialogBlockEntityRecipeSelector.skillItems (private), 1.22.7 + 1.23.0-pre3`
-- Fix: use the public member; if there is none, follow the three steps and add the line to `STANDARDS-DEBT.md`.
+- Fix: use the public member; if there is none, follow the three steps; the local check lists the lookup as debt.
 
 Checked by: local check (lists every string-named lookup).
 
@@ -213,7 +213,7 @@ Checked by: local check (counts `// Q14:` markers).
 ## Rules from the original list that do not carry over
 
 - Byte matching, unit maps, address registries, header waves (original Q4 offsets, Q7 in-file byte check, Q8 unit map, Q13 second executable): **not applicable**; their intent is kept as Q4, Q7, Q8 and Q13 above.
-- Public quality board, per-account credit and `stats.json`: **not applicable**. Debt is listed in `STANDARDS-DEBT.md` instead.
+- Public quality board, per-account credit and `stats.json`: **not applicable**. Debt is listed by `tools/check_standards.py` instead.
 
 ## Other standing rules (from the project)
 
