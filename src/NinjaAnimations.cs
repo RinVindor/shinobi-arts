@@ -472,7 +472,7 @@ namespace ShinobiArts
                 state.AirSeconds += dt;
                 state.GroundSeconds = 0f;
             }
-            bool moving = controls.TriesToMove;
+            bool moving = controls.TriesToMove || BranchLeapSystem.IsLeaping(e);
             if (!state.Leaping)
             {
                 state.Leaping = config.LeapPoseAnimation && onFoot && moving && !grounded

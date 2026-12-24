@@ -43,7 +43,7 @@ namespace ShinobiArts
             {
                 return null;
             }
-            return $"higher and further leaps; +{cfg?.ChakraLeapingBlocksPerTier ?? 5f:0.#} blocks of safe fall per rank ({cfg?.ChakraLeapingSafeBlocks ?? 15f:0.#} at Beginner); cheaper chakra per landing and per leap";
+            return $"higher and further leaps; longer and higher branch leaps; +{cfg?.ChakraLeapingBlocksPerTier ?? 5f:0.#} blocks of safe fall per rank ({cfg?.ChakraLeapingSafeBlocks ?? 15f:0.#} at Beginner); cheaper chakra per landing and per leap";
         }
 
         public static float SafeBlocks(ShinobiConfig c, Entity e)
@@ -197,6 +197,12 @@ namespace ShinobiArts
                 {
                     if (report && drop >= 1.0) Tell(player, $"Chakra Leaping: {drop:0.#} block fall was harmless anyway, nothing cushioned.");
                     return true;
+                }
+                if (BranchLeapServer.IsLandingFree(player, drop))
+                {
+                    // The leap was paid for at takeoff.
+                    if (report) Tell(player, $"Branch leap: {drop:0.#} block drop, soft landing.");
+                    return false;
                 }
                 float safe = SafeBlocks(cfg, player);
                 if (safe <= 0f)
