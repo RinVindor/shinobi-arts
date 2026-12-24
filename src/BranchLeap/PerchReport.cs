@@ -17,9 +17,9 @@ namespace ShinobiArts
             var withLog = scan.Perches.Where(p => p.Kind == PerchFinder.PerchKind.Log).Select(p => p.Tree).ToHashSet();
 
             var report = new StringBuilder();
-            report.Append($"{scan.Trees.Count} trees of {PerchFinder.MinTreeHeight}+ blocks within {radius} blocks; {withLog.Count} have a log to stand on.");
+            report.Append($"{scan.Trees.Count} trees of {PerchFinder.MinTreeHeight}+ blocks within {radius} blocks; {withLog.Count} have a log or branch to stand on.");
             if (scan.Trees.Count > 0) report.Append($" Tallest: {scan.Trees.Max(t => t.Height)} blocks.");
-            report.Append($"\nLanding spots: {logs} on logs (green), {branchy} on branchy leaves (yellow), {trunks} on trunk sides (blue).");
+            report.Append($"\nLanding spots: {logs} on logs and branches (green), {branchy} on branchy leaves (yellow), {trunks} on trunk sides (blue).");
 
             // A tree near the edge may have neighbours outside the scan, so only trees a full leap inside it are judged.
             double inner = radius - master.Sideways;

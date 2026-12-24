@@ -29,6 +29,8 @@ namespace ShinobiArts
         const int TapMs = 250;
         /// <summary>Feet stay on a limb at least this long between two leaps.</summary>
         const int PlantMs = 100;
+        /// <summary>The marked limb is chosen again this often; taking off always chooses afresh.</summary>
+        const int AimMs = 48;
         const double ScanBudgetMs = 2.5;
         const int ScanMaxAgeMs = 1000;
         const double ScanMoveBlocks = 3;
@@ -61,6 +63,7 @@ namespace ShinobiArts
         double flownSeconds;
         Vec3d expected;
         long landedMs;
+        long nextAimMs;
         long askedUntilMs;
         bool leavingLeaves;
         /// <summary>The key has not been let go since it was used, so the game repeating the press means nothing new.</summary>
@@ -149,13 +152,8 @@ namespace ShinobiArts
             => BranchLeapRules.CanUse(cfg, ep) && !ep.Swimming && !ep.FeetInLiquid && ep.MountedOn == null && !ep.Controls.Gliding
                 && capi.World.Player.WorldData?.FreeMove != true;
 
-        /// <summary>Standing on a natural log or branchy leaves.</summary>
-        bool IsOnLimb(EntityPlayer ep)
-        {
-            if (!ep.OnGround) return false;
-            Block under = capi.World.BlockAccessor.GetBlock(new BlockPos((int)Math.Floor(ep.Pos.X), (int)Math.Floor(ep.Pos.Y - 0.05), (int)Math.Floor(ep.Pos.Z), ep.Pos.Dimension));
-            return PlantCutting.IsNaturalLog(under) || PlantCutting.IsNaturalLeaves(under);
-        }
+        /// <summary>Standing on a natural log, branch or branchy leaves.</summary>
+        bool IsOnLimb(EntityPlayer ep) => ep.OnGround && LimbShape.IsUnderFeet(capi.World.BlockAccessor, ep.Pos.XYZ, ep.Pos.Dimension);
 
         // ---------------- Every tick: look for limbs, start leaps ----------------
 
@@ -192,7 +190,11 @@ namespace ShinobiArts
             Look(state == LeapState.Flying ? arc.To : ep.Pos.XYZ, ep.Pos.Dimension);
             if (state == LeapState.Flying) return;
 
-            Aim(ep);
+            if (capi.World.ElapsedMilliseconds >= nextAimMs)
+            {
+                nextAimMs = capi.World.ElapsedMilliseconds + AimMs;
+                Aim(ep);
+            }
             if (state != LeapState.Waiting) return;
             bool reachedGround = ep.OnGround && !onLimb;
             if (!WantsLeap || ep.Controls.Sneak || reachedGround) state = LeapState.Idle;
@@ -204,6 +206,7 @@ namespace ShinobiArts
         {
             finder = null;
             scan = null;
+            nextAimMs = 0;
             targeter.Clear();
             targeter.Forget();
             marker.Hide();
@@ -274,7 +277,7 @@ namespace ShinobiArts
             }
 
             Vec3d feet = ep.Pos.XYZ;
-            arc = new LeapArc(feet, target.Feet.AddCopy(0, LandingGap, 0));
+            arc = LeapTargeter.ClearArc(finder, feet, target.Feet.AddCopy(0, LandingGap, 0)) ?? new LeapArc(feet, target.Feet.AddCopy(0, LandingGap, 0));
             arcBlock = target.Block;
             flownSeconds = 0;
             expected = feet;
@@ -356,7 +359,8 @@ namespace ShinobiArts
                     {
                         at.Set(x, y, z);
                         Block block = capi.World.BlockAccessor.GetBlock(at);
-                        if (PlantCutting.IsNaturalLeaves(block) && block.CollisionBoxes?.Length > 0) return true;
+                        if (PlantCutting.IsNaturalLeaves(block)
+                            && LimbShape.Touches(block.GetCollisionBoxes(capi.World.BlockAccessor, at), x, y, z, ep.Pos.XYZ, box.X2, 0, box.Y2)) return true;
                     }
                 }
             }

@@ -120,7 +120,7 @@ namespace ShinobiArts
             var block = new BlockPos(packet.X, packet.Y, packet.Z, packet.Dimension);
             if (packet.Dimension != e.Pos.Dimension || !IsInReach(e, block)) return;
             Block limb = sapi.World.BlockAccessor.GetBlock(block);
-            if (!PlantCutting.IsNaturalLog(limb) && !PlantCutting.IsNaturalLeaves(limb)) return;
+            if (!LimbShape.IsNatural(limb)) return;
             bool fighting = BranchLeapRules.IsFighting(e);
             if (!BranchLeapRules.CanAfford(cfg, e, fighting)) return;
 
@@ -152,7 +152,7 @@ namespace ShinobiArts
         public static bool IsLandingFree(Entity e, double drop)
         {
             if (instance == null || !instance.leapers.TryGetValue(e.EntityId, out Leaper leaper)) return false;
-            return instance.sapi.World.ElapsedMilliseconds < leaper.FreeLandingUntilMs && drop <= instance.cfg.BranchLeapDown + LeapArc.MaxClearance + 1;
+            return instance.sapi.World.ElapsedMilliseconds < leaper.FreeLandingUntilMs && drop <= instance.cfg.BranchLeapDown + LeapArc.MaxRise + 1;
         }
 
         public override void Dispose()

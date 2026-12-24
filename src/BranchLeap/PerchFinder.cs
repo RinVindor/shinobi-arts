@@ -8,14 +8,14 @@ namespace ShinobiArts
     /// <summary>
     /// Finds the places in natural trees a shinobi can land on: the top of a log, the top of branchy leaves next to a
     /// log, and the side of a trunk. It looks at blocks, not at a tree list, so it works for trees of any mod that
-    /// marks its logs the way the game does. The work is split into columns, so a caller can spread one scan over
+    /// marks its logs the way the game does, slim and sloping branches included. The work is split into columns, so a caller can spread one scan over
     /// several ticks with <see cref="Step"/>.
     /// </summary>
     public class PerchFinder
     {
         public enum PerchKind
         {
-            /// <summary>Standing on a log: a limb, or the top of a trunk.</summary>
+            /// <summary>Standing on a log or a slim branch: a limb, or the top of a trunk.</summary>
             Log,
             /// <summary>Standing on branchy leaves that grow within <see cref="BranchyLogReach"/> blocks of a log.</summary>
             Branchy,
@@ -50,12 +50,23 @@ namespace ShinobiArts
         public const int MinTreeHeight = 8;
         /// <summary>How far from a log branchy leaves may be and still count as its branch.</summary>
         public const int BranchyLogReach = 2;
+        /// <summary>Twigs thinner than this are not offered as a place to land.</summary>
+        const double MinLimbWidth = 0.35;
         /// <summary>Trunk sides are offered once per this many blocks of height, so a trunk is not one solid stripe.</summary>
         const int TrunkSpacing = 3;
         /// <summary>Most logs followed for one tree.</summary>
         const int MaxTreeLogs = 6000;
 
-        enum BlockSort : byte { Unknown, Passable, NaturalLog, Branchy, Solid }
+        enum BlockSort : byte
+        {
+            Unknown,
+            Passable,
+            NaturalLog,
+            /// <summary>A branch that fills only part of its block.</summary>
+            Limb,
+            Branchy,
+            Solid
+        }
 
         readonly IBlockAccessor blocks;
         readonly BlockPos centre;
@@ -64,6 +75,7 @@ namespace ShinobiArts
         readonly bool quick;
         readonly BlockPos probe;
         readonly Dictionary<int, BlockSort> sortById = new Dictionary<int, BlockSort>();
+        readonly Dictionary<(int x, int y, int z), Cuboidf[]> shapes = new Dictionary<(int x, int y, int z), Cuboidf[]>();
         readonly Dictionary<BlockPos, Tree> treeByLog = new Dictionary<BlockPos, Tree>();
         readonly HashSet<Tree> trees = new HashSet<Tree>();
         int column;
@@ -116,11 +128,15 @@ namespace ShinobiArts
                     continue;
                 }
 
-                Tree tree = sort == BlockSort.NaturalLog ? TreeAt(new BlockPos(x, y, z, centre.dimension)) : null;
+                Tree tree = IsWood(sort) ? TreeAt(new BlockPos(x, y, z, centre.dimension)) : null;
                 if (tree != null && tree.Height >= MinTreeHeight) trees.Add(tree);
 
                 if (y + 1 - groundTop < MinAboveGround) continue;
-                if (HasRoom(x, y + 1, z))
+                if (sort == BlockSort.Limb)
+                {
+                    if (tree.Height >= MinTreeHeight && StandOnLimb(x, y, z) is Vec3d feet) Add(x, y, z, feet, PerchKind.Log, tree);
+                }
+                else if (HasRoom(new Vec3d(x + 0.5, y + 1, z + 0.5)))
                 {
                     if (sort == BlockSort.Branchy) tree = NearestTree(x, y, z);
                     if (tree != null && tree.Height >= MinTreeHeight)
@@ -143,32 +159,78 @@ namespace ShinobiArts
             {
                 int sideX = x + side.Normali.X;
                 int sideZ = z + side.Normali.Z;
-                if (HasRoom(sideX, y, sideZ)) Add(x, y, z, new Vec3d(sideX + 0.5, y, sideZ + 0.5), PerchKind.Trunk, tree);
+                var feet = new Vec3d(sideX + 0.5, y, sideZ + 0.5);
+                if (HasRoom(feet)) Add(x, y, z, feet, PerchKind.Trunk, tree);
             }
         }
 
         void Add(int x, int y, int z, Vec3d feet, PerchKind kind, Tree tree)
             => Perches.Add(new Perch { Block = new BlockPos(x, y, z, centre.dimension), Feet = feet, Kind = kind, Tree = tree });
 
+        /// <summary>Where a player stands on a slim or sloping branch, or null when it is too thin or something is in the way.</summary>
+        Vec3d StandOnLimb(int x, int y, int z)
+        {
+            double height = LimbShape.StandingHeight(ShapeAt(x, y, z), MinLimbWidth);
+            if (height < 0) return null;
+            var feet = new Vec3d(x + 0.5, y + height, z + 0.5);
+            return HasRoom(feet) ? feet : null;
+        }
+
         /// <summary>
-        /// Room for a standing player with the feet at this block. Plain leaves have no collision and do not count;
-        /// branchy leaves do, a player landing inside them would be stuck.
+        /// Room for a standing player with the feet at this point in the middle of a block. Plain leaves have no
+        /// collision and do not count; branchy leaves do, a player landing inside them would be stuck.
         /// </summary>
-        bool HasRoom(int x, int y, int z)
-            => SortAt(x, y, z) == BlockSort.Passable && SortAt(x, y + 1, z) == BlockSort.Passable;
+        bool HasRoom(Vec3d feet) => !IsBlocked(feet, LimbShape.BodyHalfWidth, 0, LimbShape.BodyHeight, false);
 
-        /// <summary>True for blocks that stop a leaping body: logs and everything solid except leaves.</summary>
-        public bool IsHard(int x, int y, int z) => SortAt(x, y, z) is BlockSort.NaturalLog or BlockSort.Solid;
+        /// <summary>
+        /// True when something stops a leaping body with its feet at this point: trunks, branches and everything solid
+        /// except leaves and twigs.
+        /// </summary>
+        public bool StopsLeap(Vec3d feet, double halfWidth, double bottom, double top) => IsBlocked(feet, halfWidth, bottom, top, true);
 
-        /// <summary>True when a block is branchy leaves, which a leap passes through.</summary>
-        public bool IsBranchy(int x, int y, int z) => SortAt(x, y, z) == BlockSort.Branchy;
+        bool IsBlocked(Vec3d feet, double halfWidth, double bottom, double top, bool throughLeaves)
+        {
+            const double edge = 0.001;
+            int maxX = (int)Math.Floor(feet.X + halfWidth - edge);
+            int maxY = (int)Math.Floor(feet.Y + top - edge);
+            int maxZ = (int)Math.Floor(feet.Z + halfWidth - edge);
+            for (int x = (int)Math.Floor(feet.X - halfWidth + edge); x <= maxX; x++)
+            {
+                for (int y = (int)Math.Floor(feet.Y + bottom + edge); y <= maxY; y++)
+                {
+                    for (int z = (int)Math.Floor(feet.Z - halfWidth + edge); z <= maxZ; z++)
+                    {
+                        BlockSort sort = SortAt(x, y, z);
+                        if (sort == BlockSort.Passable || throughLeaves && sort == BlockSort.Branchy) continue;
+                        if (sort != BlockSort.Limb) return true;
+                        if (throughLeaves && PlantCutting.IsNaturalLeaves(blocks.GetBlock(probe))) continue;
+                        if (LimbShape.Touches(ShapeAt(x, y, z), x, y, z, feet, halfWidth, bottom, top)) return true;
+                    }
+                }
+            }
+            return false;
+        }
 
         /// <summary>True when a found spot can still be landed on (the tree may have been cut since).</summary>
         public bool IsStillThere(Perch perch)
         {
             BlockPos block = perch.Block;
-            BlockSort wanted = perch.Kind == PerchKind.Branchy ? BlockSort.Branchy : BlockSort.NaturalLog;
-            return SortAt(block.X, block.Y, block.Z) == wanted && HasRoom((int)Math.Floor(perch.Feet.X), (int)perch.Feet.Y, (int)Math.Floor(perch.Feet.Z));
+            BlockSort sort = SortAt(block.X, block.Y, block.Z);
+            if (sort == BlockSort.Limb) return StandOnLimb(block.X, block.Y, block.Z) is Vec3d feet && feet.Equals(perch.Feet);
+            return sort == (perch.Kind == PerchKind.Branchy ? BlockSort.Branchy : BlockSort.NaturalLog) && HasRoom(perch.Feet);
+        }
+
+        static bool IsWood(BlockSort sort) => sort is BlockSort.NaturalLog or BlockSort.Limb;
+
+        /// <summary>
+        /// The solid parts of a branch where it stands. They depend on the branches around it, which makes them slow to
+        /// ask for, so they are remembered for as long as this finder is used.
+        /// </summary>
+        Cuboidf[] ShapeAt(int x, int y, int z)
+        {
+            if (shapes.TryGetValue((x, y, z), out Cuboidf[] known)) return known;
+            probe.Set(x, y, z);
+            return shapes[(x, y, z)] = blocks.GetBlock(probe).GetCollisionBoxes(blocks, probe);
         }
 
         BlockSort SortAt(int x, int y, int z)
@@ -177,14 +239,21 @@ namespace ShinobiArts
             Block block = blocks.GetBlock(probe);
             if (block == null || block.Id == 0) return BlockSort.Passable;
             if (sortById.TryGetValue(block.Id, out BlockSort sort)) return sort;
-
-            if (PlantCutting.IsNaturalLog(block)) sort = BlockSort.NaturalLog;
-            else if (block.Code?.Path.StartsWith("snowlayer") == true) sort = BlockSort.Passable; // a dusting on a limb does not stop a landing
-            else if (block.CollisionBoxes == null || block.CollisionBoxes.Length == 0) sort = BlockSort.Passable;
-            else if (PlantCutting.IsNaturalLeaves(block)) sort = BlockSort.Branchy;
-            else sort = BlockSort.Solid;
+            sort = SortOf(block, block.GetCollisionBoxes(blocks, probe));
             sortById[block.Id] = sort;
             return sort;
+        }
+
+        static BlockSort SortOf(Block block, Cuboidf[] boxes)
+        {
+            bool isLog = PlantCutting.IsNaturalLog(block);
+            if (block.Code?.Path.StartsWith("snowlayer") == true) return BlockSort.Passable; // a dusting on a limb does not stop a landing
+            if (!isLog && (boxes == null || boxes.Length == 0)) return BlockSort.Passable;
+            bool isLeaves = PlantCutting.IsNaturalLeaves(block);
+            // The thin ends of a mod's branches can count as leaves; what makes them part of the tree is the felling group.
+            if ((isLog || isLeaves && FellingGroup(block) != null) && LimbShape.IsPartial(boxes)) return BlockSort.Limb;
+            if (isLog) return BlockSort.NaturalLog;
+            return isLeaves ? BlockSort.Branchy : BlockSort.Solid;
         }
 
         /// <summary>The tree of the closest log around branchy leaves, or null when no log is near.</summary>
@@ -200,7 +269,7 @@ namespace ShinobiArts
                     {
                         int distSq = dx * dx + dy * dy + dz * dz;
                         if (distSq >= nearestSq || distSq > BranchyLogReach * BranchyLogReach) continue;
-                        if (SortAt(x + dx, y + dy, z + dz) != BlockSort.NaturalLog) continue;
+                        if (!IsWood(SortAt(x + dx, y + dy, z + dz))) continue;
                         nearest = new BlockPos(x + dx, y + dy, z + dz, centre.dimension);
                         nearestSq = distSq;
                     }
@@ -237,7 +306,7 @@ namespace ShinobiArts
                     {
                         for (int dz = -1; dz <= 1; dz++)
                         {
-                            if (SortAt(at.X + dx, at.Y + dy, at.Z + dz) != BlockSort.NaturalLog) continue;
+                            if (!IsWood(SortAt(at.X + dx, at.Y + dy, at.Z + dz))) continue;
                             var next = new BlockPos(at.X + dx, at.Y + dy, at.Z + dz, centre.dimension);
                             if (treeByLog.TryGetValue(next, out Tree other))
                             {
@@ -260,6 +329,8 @@ namespace ShinobiArts
             return tree;
         }
 
-        string WoodOf(BlockPos log) => blocks.GetBlock(log).Attributes?["treeFellingGroupCode"].AsString();
+        string WoodOf(BlockPos log) => FellingGroup(blocks.GetBlock(log));
+
+        static string FellingGroup(Block block) => block.Attributes?["treeFellingGroupCode"].AsString();
     }
 }

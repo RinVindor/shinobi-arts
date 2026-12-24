@@ -16,6 +16,8 @@ namespace ShinobiArts
         const double MinDistance = 2.5;
         /// <summary>The best spots by view are looked at more closely, this many at most.</summary>
         const int Shortlist = 12;
+        /// <summary>When everything on the shortlist is blocked, this many more spots are tried, best first.</summary>
+        const int FallbackCount = 60;
         const double DistanceWeight = 0.4;
         /// <summary>The distance that feels best, as a part of the full reach.</summary>
         const double ComfortableReach = 0.65;
@@ -27,10 +29,14 @@ namespace ShinobiArts
         /// <summary>Aim at the middle of a standing body, not at its feet.</summary>
         const double AimHeight = 0.8;
         const double OnwardMinDistance = 4;
-        const double ArcSampleBlocks = 0.35;
-        const double BodyHalfWidth = 0.28;
-        const double BodyBottom = 0.1;
-        const double BodyTop = 1.8;
+        /// <summary>When no limb in view can be reached, limbs up to this many times further from the middle of the view are used, if they lead the way the player looks.</summary>
+        const double WideAim = 2;
+        /// <summary>Such a limb must have another one this much further along the view.</summary>
+        const double WideAimProgress = 4;
+        const double ArcSampleBlocks = 0.25;
+        const double BodyHalfWidth = 0.31;
+        const double BodyBottom = 0.04;
+        const double BodyTop = 1.87;
 
         readonly Queue<BlockPos> recent = new Queue<BlockPos>();
 
@@ -52,25 +58,32 @@ namespace ShinobiArts
         {
             BlockPos kept = Target?.Block;
             double aim = aimDegrees * GameMath.DEG2RAD;
-            var inView = new List<(PerchFinder.Perch perch, double score)>();
+            var inView = new List<(PerchFinder.Perch perch, double angle, double score)>();
             foreach (PerchFinder.Perch perch in finder.Perches)
             {
                 if (perch.Kind == PerchFinder.PerchKind.Trunk || !InReach(feet, perch.Feet, reach, MinDistance)) continue;
                 double angle = AngleTo(eyes, look, perch.Feet);
-                if (angle > aim) continue;
+                if (angle > aim * WideAim) continue;
                 double fromComfort = Math.Abs(perch.Feet.DistanceTo(feet) - reach.Sideways * ComfortableReach) / reach.Sideways;
                 double score = angle / aim + DistanceWeight * fromComfort;
                 if (perch.Block.Equals(kept)) score -= KeepBonus;
                 if (recent.Contains(perch.Block)) score += RecentPenalty;
-                inView.Add((perch, score));
+                inView.Add((perch, angle, score));
             }
 
-            Target = inView.OrderBy(c => c.score).Take(Shortlist)
+            var ranked = inView.Where(c => c.angle <= aim).OrderBy(c => c.score).Take(Shortlist + FallbackCount).ToList();
+            Target = ranked.Take(Shortlist)
                 .Select(c => (c.perch, score: c.score + (LeadsOn(finder, feet, c.perch, reach) ? 0 : DeadEndPenalty)))
                 .OrderBy(c => c.score)
+                .Concat(ranked.Skip(Shortlist).Select(c => (c.perch, c.score)))
                 .Select(c => c.perch)
-                .FirstOrDefault(p => finder.IsStillThere(p) && IsClear(finder, new LeapArc(feet, p.Feet)));
+                .FirstOrDefault(CanReach);
+            Target ??= inView.Where(c => c.angle > aim).OrderBy(c => c.score).Take(FallbackCount)
+                .Select(c => c.perch)
+                .FirstOrDefault(p => LeadsAlong(finder, feet, p, look, reach) && CanReach(p));
             return Target;
+
+            bool CanReach(PerchFinder.Perch p) => finder.IsStillThere(p) && ClearArc(finder, feet, p.Feet) != null;
         }
 
         static bool InReach(Vec3d from, Vec3d to, BranchLeapRules.Reach reach, double minDistance)
@@ -98,27 +111,34 @@ namespace ShinobiArts
                 && InReach(perch.Feet, next.Feet, reach, OnwardMinDistance));
         }
 
-        /// <summary>True when a body can follow the arc without meeting a log or any solid block. Leaves do not count.</summary>
-        public static bool IsClear(PerchFinder finder, LeapArc arc)
+        /// <summary>True when a limb leads to another one that is further along the player's view than where they are now.</summary>
+        static bool LeadsAlong(PerchFinder finder, Vec3d from, PerchFinder.Perch perch, Vec3d look, BranchLeapRules.Reach reach)
+        {
+            double flat = Math.Sqrt(look.X * look.X + look.Z * look.Z);
+            if (flat < 0.0001) return false;
+            return finder.Perches.Exists(next => next.Kind != PerchFinder.PerchKind.Trunk
+                && ((next.Feet.X - from.X) * look.X + (next.Feet.Z - from.Z) * look.Z) / flat >= WideAimProgress
+                && InReach(perch.Feet, next.Feet, reach, OnwardMinDistance));
+        }
+
+        /// <summary>The first path to a landing spot that nothing blocks: the normal arc, or a higher one over a branch. Null when both are blocked.</summary>
+        public static LeapArc ClearArc(PerchFinder finder, Vec3d from, Vec3d to)
+        {
+            var arc = new LeapArc(from, to);
+            if (IsClear(finder, arc)) return arc;
+            arc = new LeapArc(from, to, LeapArc.HighArc);
+            return IsClear(finder, arc) ? arc : null;
+        }
+
+        /// <summary>True when a body can follow the arc without meeting a trunk, a branch or any solid block. Leaves and twigs do not count.</summary>
+        static bool IsClear(PerchFinder finder, LeapArc arc)
         {
             double length = arc.From.DistanceTo(arc.To);
             int samples = Math.Max(4, (int)Math.Ceiling(1.5 * length / ArcSampleBlocks));
             for (int i = 1; i <= samples; i++)
             {
                 Vec3d at = arc.At(arc.Seconds * i / samples);
-                int maxX = (int)Math.Floor(at.X + BodyHalfWidth);
-                int maxY = (int)Math.Floor(at.Y + BodyTop);
-                int maxZ = (int)Math.Floor(at.Z + BodyHalfWidth);
-                for (int x = (int)Math.Floor(at.X - BodyHalfWidth); x <= maxX; x++)
-                {
-                    for (int y = (int)Math.Floor(at.Y + BodyBottom); y <= maxY; y++)
-                    {
-                        for (int z = (int)Math.Floor(at.Z - BodyHalfWidth); z <= maxZ; z++)
-                        {
-                            if (finder.IsHard(x, y, z)) return false;
-                        }
-                    }
-                }
+                if (finder.StopsLeap(at, BodyHalfWidth, BodyBottom, BodyTop)) return false;
             }
             return true;
         }

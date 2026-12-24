@@ -49,7 +49,7 @@ namespace ShinobiArts
         {
             capi = api;
             api.ChatCommands.Create(CommandName)
-                .WithDescription($"Shinobi Arts test: .{CommandName} [radius {MinRadius}-{MaxRadius}] colours the places in nearby trees you could land on (green logs, yellow branchy leaves, blue trunk sides) and counts how many trees connect; .{CommandName} watch keeps the colours around you as you move; .{CommandName} off clears them; .{CommandName} status shows your reach, chakra per leap, the marked limb and how the last leap ended.")
+                .WithDescription($"Shinobi Arts test: .{CommandName} [radius {MinRadius}-{MaxRadius}] colours the places in nearby trees you could land on (green logs and slim branches, yellow branchy leaves, blue trunk sides) and counts how many trees connect; .{CommandName} watch keeps the colours around you as you move; .{CommandName} off clears them; .{CommandName} status shows your reach, chakra per leap, the marked limb and how the last leap ended.")
                 .WithArgs(api.ChatCommands.Parsers.OptionalWord("mode"))
                 .HandleWith(OnCommand);
         }
