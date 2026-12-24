@@ -25,6 +25,7 @@
     <Reference Include="$(VintageStoryDir)\Mods\VSEssentials.dll" />
     <Reference Include="$(VintageStoryDir)\Mods\VSSurvivalMod.dll" />
     <Reference Include="$(VintageStoryDir)\Lib\0Harmony.dll" />
+    <Reference Include="$(VintageStoryDir)\Lib\Mono*.dll" />
     <Reference Include="$(VintageStoryDir)\Lib\cairo-sharp.dll" />
     <Reference Include="$(VintageStoryDir)\Lib\Newtonsoft.Json.dll" />
     <Reference Include="$(VintageStoryDir)\Lib\protobuf-net.dll" />

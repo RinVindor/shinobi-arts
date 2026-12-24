@@ -71,6 +71,15 @@ namespace ShinobiArts
 
         public int AbilityPointsPerLevel = 2;
 
+        /// <summary>Max health every Taijutsu level adds for good (0.3 = +15 at level 50).</summary>
+        public float MaxHealthPerTaijutsuLevel = 0.3f;
+
+        /// <summary>Max health every level of the other four skills adds for good (0.1 = +5 at level 50, each).</summary>
+        public float MaxHealthPerOtherSkillLevel = 0.1f;
+
+        /// <summary>Toughness perk: max health per rank.</summary>
+        public float ToughnessHealthPerRank = 2f;
+
         public float ChakraControlShareOfOtherSkills = 0.1f;
 
         /// <summary>Skill XP per full charged leap, paid to Chakra Control. The name is kept so existing config files still apply.</summary>
@@ -1352,6 +1361,9 @@ namespace ShinobiArts
             cfg.TemporaryBlocks ??= new TemporaryBlocksConfig();
             cfg.TemporaryBlocks.Clamp();
             cfg.SkillXpBase = Math.Max(0.01f, cfg.SkillXpBase);
+            cfg.MaxHealthPerTaijutsuLevel = Math.Max(0f, cfg.MaxHealthPerTaijutsuLevel);
+            cfg.MaxHealthPerOtherSkillLevel = Math.Max(0f, cfg.MaxHealthPerOtherSkillLevel);
+            cfg.ToughnessHealthPerRank = Math.Max(0f, cfg.ToughnessHealthPerRank);
             if (cfg.XpRequiredMultiplier == null)
             {
                 cfg.XpRequiredMultiplier = DefaultXpRequiredMultiplier();

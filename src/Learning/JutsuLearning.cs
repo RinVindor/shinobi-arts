@@ -116,7 +116,6 @@ namespace ShinobiArts
         public const string ChannelName = "shinobiarts-learning";
         const string SaveKey = "shinobiarts-jutsuregistry";
         const string ConfigFile = "shinobiarts-learning.json";
-        const string HealthModKey = "shinobiarts:declines";
 
         public LearningConfig Config { get; private set; }
 
@@ -145,6 +144,9 @@ namespace ShinobiArts
 
         /// <summary>Max chakra gained from declining offers; it also raises the player's chakra cap.</summary>
         public static float DeclinedChakra(Entity e) => Tree(e)?.GetFloat("declchakra") ?? 0f;
+
+        /// <summary>Max health gained from declining offers (see <see cref="MaxHealthSystem"/>).</summary>
+        public static float DeclinedHealth(Entity e) => Tree(e)?.GetFloat("declhealth") ?? 0f;
 
         // Knows() runs whenever a key, tooltip or hotbar slot checks a lock, so the parsed set is cached per entity.
         static readonly System.Collections.Concurrent.ConcurrentDictionary<long, (string Raw, HashSet<string> Set)> knownCache = new();
@@ -469,7 +471,6 @@ namespace ShinobiArts
                     + ". Perks you bought stay. Jutsu you already knew stay known.", EnumChatType.Notification);
             }
             ExpireStudy(sp);
-            ApplyHealthBonus(e);
 
             // A Secret jutsu's reservation that ran out while they were away (Open jutsu are not reserved since 0.83.0).
             foreach (var (dev, _) in GetDevelopments(e))
@@ -794,7 +795,7 @@ namespace ShinobiArts
                 case "health":
                     float add = Config.DeclineHealthCap <= 0 ? Config.DeclineHealth : Math.Min(Config.DeclineHealth, Config.DeclineHealthCap - tree.GetFloat("declhealth"));
                     tree.SetFloat("declhealth", tree.GetFloat("declhealth") + add);
-                    ApplyHealthBonus(e);
+                    MaxHealthSystem.Refresh(e);
                     msg = $"You set the idea aside and harden your body: +{add:0.#} max health.";
                     break;
                 default:
@@ -806,15 +807,6 @@ namespace ShinobiArts
             e.WatchedAttributes.MarkPathDirty(AttrKey);
             Save();
             sp.SendMessage(GlobalConstants.GeneralChatGroup, msg, EnumChatType.Notification);
-        }
-
-        /// <summary>Server: apply the max health earned from declining (stored on the player, re-applied on join).</summary>
-        static void ApplyHealthBonus(Entity e)
-        {
-            float bonus = Tree(e)?.GetFloat("declhealth") ?? 0f;
-            var health = e.GetBehavior<EntityBehaviorHealth>();
-            if (health == null) return;
-            health.SetMaxHealthModifiers(HealthModKey, bonus);
         }
 
         // ================= Server: housekeeping =================

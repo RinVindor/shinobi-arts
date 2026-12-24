@@ -65,6 +65,7 @@ namespace ShinobiArts
         public const string FollowThrough = "followthrough";
         public const string UnbrokenRhythm = "unbrokenrhythm";
         public const string IronSkin = "ironskin";
+        public const string Toughness = "toughness";
         public const string SecondWind = "secondwind";
         public const string SteadyStance = "steadystance";
         public const string Rooted = "rooted";
@@ -377,6 +378,16 @@ namespace ShinobiArts
                 Col = 4,
                 Row = 0,
                 Description = "You take 5% less damage from melee hits and thrown weapons per rank."
+            };
+            yield return new NinjaPerk
+            {
+                Code = Toughness,
+                Skill = TJ,
+                Name = "Toughness",
+                MaxRank = 3,
+                Col = 3,
+                Row = 0,
+                Description = "+2 max health per rank, on top of the health your skill levels give."
             };
             yield return new NinjaPerk
             {

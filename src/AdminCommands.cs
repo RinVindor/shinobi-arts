@@ -1112,6 +1112,7 @@ namespace ShinobiArts
             {
                 sb.Append(", regen PAUSED");
             }
+            sb.Append($"\nMax health from training, perks and declined offers: +{Fmt(MaxHealthSystem.Shown(e))}");
             List<string> known = KekkeiGenkai.GetKnown(e);
             sb.Append($"\nBloodlines: {((known.Count == 0) ? "none" : string.Join(", ", known.Select(KekkeiGenkai.NameOf)))}");
             string first = NatureSystem.GetFirst(e);
