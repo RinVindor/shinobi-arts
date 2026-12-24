@@ -61,6 +61,7 @@ namespace ShinobiArts
         readonly BlockPos centre;
         readonly int radius;
         readonly int minY, maxY;
+        readonly bool quick;
         readonly BlockPos probe;
         readonly Dictionary<int, BlockSort> sortById = new Dictionary<int, BlockSort>();
         readonly Dictionary<BlockPos, Tree> treeByLog = new Dictionary<BlockPos, Tree>();
@@ -77,8 +78,11 @@ namespace ShinobiArts
         int Width => 2 * radius + 1;
 
         /// <summary>Scans a round column of the given radius, from <paramref name="below"/> blocks under the centre to <paramref name="above"/> over it.</summary>
-        public PerchFinder(IBlockAccessor blocks, BlockPos centre, int radius, int below, int above)
+        /// <param name="quick">Follow a tree only until it is known to be tall enough. Much cheaper for giant trees, but
+        /// tree sizes are then lower limits and one tree can show up as several.</param>
+        public PerchFinder(IBlockAccessor blocks, BlockPos centre, int radius, int below, int above, bool quick = false)
         {
+            this.quick = quick;
             this.blocks = blocks;
             this.centre = centre.Copy();
             this.radius = radius;
@@ -153,6 +157,20 @@ namespace ShinobiArts
         bool HasRoom(int x, int y, int z)
             => SortAt(x, y, z) == BlockSort.Passable && SortAt(x, y + 1, z) == BlockSort.Passable;
 
+        /// <summary>True for blocks that stop a leaping body: logs and everything solid except leaves.</summary>
+        public bool IsHard(int x, int y, int z) => SortAt(x, y, z) is BlockSort.NaturalLog or BlockSort.Solid;
+
+        /// <summary>True when a block is branchy leaves, which a leap passes through.</summary>
+        public bool IsBranchy(int x, int y, int z) => SortAt(x, y, z) == BlockSort.Branchy;
+
+        /// <summary>True when a found spot can still be landed on (the tree may have been cut since).</summary>
+        public bool IsStillThere(Perch perch)
+        {
+            BlockPos block = perch.Block;
+            BlockSort wanted = perch.Kind == PerchKind.Branchy ? BlockSort.Branchy : BlockSort.NaturalLog;
+            return SortAt(block.X, block.Y, block.Z) == wanted && HasRoom((int)Math.Floor(perch.Feet.X), (int)perch.Feet.Y, (int)Math.Floor(perch.Feet.Z));
+        }
+
         BlockSort SortAt(int x, int y, int z)
         {
             probe.Set(x, y, z);
@@ -200,6 +218,7 @@ namespace ShinobiArts
             var queue = new Queue<BlockPos>();
             queue.Enqueue(log);
             treeByLog[log] = tree;
+            var found = new List<BlockPos> { log };
             while (queue.Count > 0)
             {
                 BlockPos at = queue.Dequeue();
@@ -210,6 +229,7 @@ namespace ShinobiArts
                     tree.Foot = at;
                 }
                 tree.MaxY = Math.Max(tree.MaxY, at.Y);
+                if (quick && tree.Height >= MinTreeHeight) return tree;
                 if (tree.Logs + queue.Count >= MaxTreeLogs) continue;
                 for (int dx = -1; dx <= 1; dx++)
                 {
@@ -219,8 +239,19 @@ namespace ShinobiArts
                         {
                             if (SortAt(at.X + dx, at.Y + dy, at.Z + dz) != BlockSort.NaturalLog) continue;
                             var next = new BlockPos(at.X + dx, at.Y + dy, at.Z + dz, centre.dimension);
-                            if (treeByLog.ContainsKey(next) || WoodOf(next) != wood) continue;
+                            if (treeByLog.TryGetValue(next, out Tree other))
+                            {
+                                if (quick && other != tree && other.Height >= MinTreeHeight && WoodOf(next) == wood)
+                                {
+                                    // Part of a tree already known to be tall enough.
+                                    foreach (BlockPos own in found) treeByLog[own] = other;
+                                    return other;
+                                }
+                                continue;
+                            }
+                            if (WoodOf(next) != wood) continue;
                             treeByLog[next] = tree;
+                            found.Add(next);
                             queue.Enqueue(next);
                         }
                     }

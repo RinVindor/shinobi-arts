@@ -49,7 +49,7 @@ namespace ShinobiArts
         {
             capi = api;
             api.ChatCommands.Create(CommandName)
-                .WithDescription($"Shinobi Arts test: .{CommandName} [radius {MinRadius}-{MaxRadius}] colours the places in nearby trees you could land on (green logs, yellow branchy leaves, blue trunk sides) and counts how many trees connect; .{CommandName} watch keeps the colours around you as you move; .{CommandName} off clears them.")
+                .WithDescription($"Shinobi Arts test: .{CommandName} [radius {MinRadius}-{MaxRadius}] colours the places in nearby trees you could land on (green logs, yellow branchy leaves, blue trunk sides) and counts how many trees connect; .{CommandName} watch keeps the colours around you as you move; .{CommandName} off clears them; .{CommandName} status shows your reach, chakra per leap, the marked limb and how the last leap ended.")
                 .WithArgs(api.ChatCommands.Parsers.OptionalWord("mode"))
                 .HandleWith(OnCommand);
         }
@@ -68,10 +68,11 @@ namespace ShinobiArts
                 Start(WatchRadius, true);
                 return TextCommandResult.Success($"Showing landing spots within {WatchRadius} blocks as you move. .{CommandName} off stops it.");
             }
+            if (mode == "status") return TextCommandResult.Success(capi.ModLoader.GetModSystem<BranchLeapSystem>().DescribeStatus());
             int radius = DefaultRadius;
             if (!string.IsNullOrEmpty(mode) && (!int.TryParse(mode, out radius) || radius < MinRadius || radius > MaxRadius))
             {
-                return TextCommandResult.Error($"Use .{CommandName} [radius {MinRadius}-{MaxRadius}], .{CommandName} watch or .{CommandName} off.");
+                return TextCommandResult.Error($"Use .{CommandName} [radius {MinRadius}-{MaxRadius}], .{CommandName} watch, .{CommandName} status or .{CommandName} off.");
             }
             Start(radius, false);
             return TextCommandResult.Success($"Looking for landing spots within {radius} blocks...");
@@ -121,7 +122,8 @@ namespace ShinobiArts
                 return;
             }
             Stop();
-            capi.ShowChatMessage(PerchReport.Describe(finished, scanCentre, scanRadius));
+            ShinobiConfig cfg = capi.ModLoader.GetModSystem<ChakraSystem>().Config;
+            capi.ShowChatMessage(PerchReport.Describe(finished, scanCentre, scanRadius, BranchLeapRules.ReachAt(cfg, 0), BranchLeapRules.ReachAt(cfg, ProficiencySystem.MaxTier)));
         }
 
         void Highlight(List<PerchFinder.Perch> perches)

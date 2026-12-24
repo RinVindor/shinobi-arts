@@ -303,8 +303,10 @@ namespace ShinobiArts
                 return dmg;
             }
             MarkCombat(e);
+            BranchLeapServer.MarkFight(e);
             if (attacker is EntityPlayer attackerPlayer && attackerPlayer.EntityId != e.EntityId)
             {
+                BranchLeapServer.MarkFight(attackerPlayer);
                 MarkCombat(attackerPlayer);
             }
             ITreeAttribute tree = e.WatchedAttributes.GetTreeAttribute(AttrKey);
@@ -587,7 +589,12 @@ namespace ShinobiArts
         public void ClientSpend(string ability, float strength, float predictedCost)
         {
             clientChannel?.SendPacket(new SpendChakraPacket { Ability = ability, Strength = strength });
+            ClientPredictSpend(predictedCost);
+        }
 
+        /// <summary>Client: shows a cost on the bar right away, before the server's update arrives.</summary>
+        public void ClientPredictSpend(float predictedCost)
+        {
             var e = capi?.World.Player?.Entity;
             var tree = e?.WatchedAttributes.GetTreeAttribute(AttrKey);
             if (tree != null && !TestMode.On(e))

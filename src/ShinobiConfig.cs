@@ -482,6 +482,46 @@ namespace ShinobiArts
 
         public float ChakraLeapingProficiencyPerBlock = 1f;
 
+        /// <summary>Branch leaping (part of Chakra Leaping): leaping from tree limb to tree limb.</summary>
+        public bool BranchLeapEnabled = true;
+
+        /// <summary>Furthest branch leap at Beginner, in blocks sideways, and what each mastery rank adds.</summary>
+        public float BranchLeapSideways = 8f;
+
+        public float BranchLeapSidewaysPerTier = 2f;
+
+        /// <summary>Highest limb a branch leap reaches at Beginner, in blocks over the feet, and what each mastery rank adds.</summary>
+        public float BranchLeapUp = 4f;
+
+        public float BranchLeapUpPerTier = 1f;
+
+        /// <summary>Lowest limb a branch leap goes to, in blocks under the feet.</summary>
+        public float BranchLeapDown = 10f;
+
+        /// <summary>How far from the middle of the view a limb may be to be chosen, in degrees.</summary>
+        public float BranchLeapAimDegrees = 35f;
+
+        public float BranchLeapChakraCost = 0.8f;
+
+        public float BranchLeapMinCost = 0.1f;
+
+        /// <summary>While trading blows a branch leap costs this many times as much, and at least BranchLeapFightMinCost.</summary>
+        public float BranchLeapFightCostMultiplier = 2f;
+
+        public float BranchLeapFightMinCost = 1f;
+
+        /// <summary>A player counts as fighting for this long after hitting or being hit.</summary>
+        public float BranchLeapFightSeconds = 10f;
+
+        /// <summary>A hit of at least this much damage knocks a player out of a branch leap.</summary>
+        public float BranchLeapBreakDamage = 3f;
+
+        public float BranchLeapChakraGrowth = 0.003f;
+
+        public float BranchLeapXp = 0.25f;
+
+        public float BranchLeapProficiency = 0.25f;
+
         public float FallDamageReduction = 0.8f;
 
         public int SecondNatureNinjutsuLevel = 5;
@@ -1286,6 +1326,16 @@ namespace ShinobiArts
             cfg.LeapDoubleTapSeconds = Math.Max(0.1f, cfg.LeapDoubleTapSeconds);
             cfg.LeapMaxHeightMultiplier = Math.Max(1f, cfg.LeapMaxHeightMultiplier);
             cfg.LeapFullChakraCost = Math.Max(0f, cfg.LeapFullChakraCost);
+            cfg.BranchLeapSideways = Math.Clamp(cfg.BranchLeapSideways, 3f, 24f);
+            cfg.BranchLeapSidewaysPerTier = Math.Clamp(cfg.BranchLeapSidewaysPerTier, 0f, 4f);
+            cfg.BranchLeapUp = Math.Clamp(cfg.BranchLeapUp, 1f, 16f);
+            cfg.BranchLeapUpPerTier = Math.Clamp(cfg.BranchLeapUpPerTier, 0f, 4f);
+            cfg.BranchLeapDown = Math.Clamp(cfg.BranchLeapDown, 1f, 24f);
+            cfg.BranchLeapAimDegrees = Math.Clamp(cfg.BranchLeapAimDegrees, 5f, 90f);
+            cfg.BranchLeapChakraCost = Math.Max(0f, cfg.BranchLeapChakraCost);
+            cfg.BranchLeapMinCost = Math.Max(0f, cfg.BranchLeapMinCost);
+            cfg.BranchLeapFightCostMultiplier = Math.Max(1f, cfg.BranchLeapFightCostMultiplier);
+            cfg.BranchLeapFightMinCost = Math.Max(0f, cfg.BranchLeapFightMinCost);
             cfg.ChakraStartingMax = Math.Max(1f, cfg.ChakraStartingMax);
             cfg.ChakraMaxCap = Math.Max(cfg.ChakraStartingMax, cfg.ChakraMaxCap);
             cfg.LeapChakraGrowth = Math.Max(0f, cfg.LeapChakraGrowth);

@@ -2,6 +2,17 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.106.0 (2026-12-24)
+
+- **Leap from branch to branch.** Chakra Leaping now carries you through the treetops. While you are in the air or standing on a limb, a ring marks the limb nearest to where you look, even through leaves. Press jump, double-tap for the charged leap, then press jump a third time to leap to the marked limb. Keep holding jump and you go on to the next limb after each landing, looking where you want to go. Let go to stop, or press Sneak in mid-leap to drop.
+  - From a limb the second press is enough, as long as a limb is marked.
+  - Works in natural trees of 8 blocks or taller, on logs and on the branchy leaves around them. You pass through leaves on the way, but not through trunks or rock.
+  - Reach is 8 blocks across and 4 up at Beginner, 18 across and 9 up at Master, and always up to 10 down.
+  - A leap costs 0.8 chakra at Beginner and less with mastery. For 10 seconds after hitting someone or being hit it costs double, and never less than 1. The landing never hurts.
+  - A hit of 3 damage or more knocks you out of a leap, and you cannot leap while a jutsu holds you in place.
+  - Every number can be changed in the config (`BranchLeap...`), and `BranchLeapEnabled` switches it off.
+- **Test command.** `.branchleap status` shows your reach, the chakra a leap costs now, the marked limb and how your last leap ended.
+
 ## 0.105.7 (2026-12-24)
 
 - **See where branch leaping could land (test command).** `.branchleap` colours the places in nearby trees a shinobi could land on: green for logs, yellow for branchy leaves next to a log, blue for the sides of trunks. It also counts how many trees have another tree in leaping distance. `.branchleap watch` keeps the colours around you as you move, `.branchleap off` clears them. Leaping itself is not in yet.

@@ -9,13 +9,7 @@ namespace ShinobiArts
     /// <summary>Sums up a finished scan: how many landing spots of each kind, and how many trees a player could leave for another tree.</summary>
     public static class PerchReport
     {
-        /// <summary>Furthest a branch leap may go, in blocks.</summary>
-        public readonly record struct Reach(int Sideways, int Up, int Down);
-
-        public static readonly Reach Beginner = new Reach(8, 4, 10);
-        public static readonly Reach Master = new Reach(18, 9, 10);
-
-        public static string Describe(PerchFinder scan, BlockPos centre, int radius)
+        public static string Describe(PerchFinder scan, BlockPos centre, int radius, BranchLeapRules.Reach beginner, BranchLeapRules.Reach master)
         {
             int logs = scan.Perches.Count(p => p.Kind == PerchFinder.PerchKind.Log);
             int branchy = scan.Perches.Count(p => p.Kind == PerchFinder.PerchKind.Branchy);
@@ -28,7 +22,7 @@ namespace ShinobiArts
             report.Append($"\nLanding spots: {logs} on logs (green), {branchy} on branchy leaves (yellow), {trunks} on trunk sides (blue).");
 
             // A tree near the edge may have neighbours outside the scan, so only trees a full leap inside it are judged.
-            double inner = radius - Master.Sideways;
+            double inner = radius - master.Sideways;
             var judged = scan.Trees.Where(t => t.Foot.DistanceTo(centre.X, t.Foot.Y, centre.Z) <= inner).ToList();
             if (judged.Count == 0)
             {
@@ -36,22 +30,20 @@ namespace ShinobiArts
                 return report.ToString();
             }
             report.Append($"\nOf the {judged.Count} trees nearest you, this many have another tree in reach (Beginner / Master):");
-            AppendReach(report, "logs only", scan, judged, k => k == PerchFinder.PerchKind.Log);
-            AppendReach(report, "logs + branchy leaves", scan, judged, k => k != PerchFinder.PerchKind.Trunk);
-            AppendReach(report, "all three", scan, judged, k => true);
+            AppendReach(report, "logs only", scan, judged, beginner, master, k => k == PerchFinder.PerchKind.Log);
+            AppendReach(report, "logs + branchy leaves", scan, judged, beginner, master, k => k != PerchFinder.PerchKind.Trunk);
+            AppendReach(report, "all three", scan, judged, beginner, master, k => true);
             return report.ToString();
         }
 
-        static void AppendReach(StringBuilder report, string label, PerchFinder scan, List<PerchFinder.Tree> judged, System.Func<PerchFinder.PerchKind, bool> use)
+        static void AppendReach(StringBuilder report, string label, PerchFinder scan, List<PerchFinder.Tree> judged, BranchLeapRules.Reach beginner, BranchLeapRules.Reach master, System.Func<PerchFinder.PerchKind, bool> use)
         {
             var usable = scan.Perches.Where(p => use(p.Kind)).ToList();
-            int beginner = CountConnected(usable, judged, Beginner);
-            int master = CountConnected(usable, judged, Master);
-            report.Append($"\n- {label}: {beginner} / {master}");
+            report.Append($"\n- {label}: {CountConnected(usable, judged, beginner)} / {CountConnected(usable, judged, master)}");
         }
 
         /// <summary>How many of the trees have a landing spot from which a spot in a different tree is within reach.</summary>
-        public static int CountConnected(List<PerchFinder.Perch> perches, List<PerchFinder.Tree> judged, Reach reach)
+        public static int CountConnected(List<PerchFinder.Perch> perches, List<PerchFinder.Tree> judged, BranchLeapRules.Reach reach)
         {
             // Spots sorted into squares as wide as the reach, so each one is only compared with its surroundings.
             var squares = perches.GroupBy(p => Square(p.Feet, reach, 0, 0)).ToDictionary(g => g.Key, g => g.ToList());
@@ -65,7 +57,7 @@ namespace ShinobiArts
             return connected.Count;
         }
 
-        static bool HasNeighbour(PerchFinder.Perch from, Dictionary<(int, int), List<PerchFinder.Perch>> squares, Reach reach)
+        static bool HasNeighbour(PerchFinder.Perch from, Dictionary<(int, int), List<PerchFinder.Perch>> squares, BranchLeapRules.Reach reach)
         {
             for (int dx = -1; dx <= 1; dx++)
             {
@@ -77,10 +69,10 @@ namespace ShinobiArts
             return false;
         }
 
-        static (int, int) Square(Vec3d feet, Reach reach, int dx, int dz)
+        static (int, int) Square(Vec3d feet, BranchLeapRules.Reach reach, int dx, int dz)
             => ((int)Math.Floor(feet.X / reach.Sideways) + dx, (int)Math.Floor(feet.Z / reach.Sideways) + dz);
 
-        static bool InReach(PerchFinder.Perch from, PerchFinder.Perch to, Reach reach)
+        static bool InReach(PerchFinder.Perch from, PerchFinder.Perch to, BranchLeapRules.Reach reach)
         {
             if (to.Tree == from.Tree) return false;
             double dx = to.Feet.X - from.Feet.X;

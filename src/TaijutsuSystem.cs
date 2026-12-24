@@ -2008,6 +2008,7 @@ namespace ShinobiArts
         private void AfterHit(HitState st, Entity target)
         {
             EntityPlayer attacker = st.Attacker;
+            BranchLeapServer.MarkFight(attacker);
             if (st.Melee)
             {
                 skills.AddSkillUse(attacker, SkillSystem.Taijutsu, Config.TaijutsuMeleeHitXp * (st.Bare ? Config.BareHandXpMultiplier : 1f));
