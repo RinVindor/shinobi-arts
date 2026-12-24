@@ -290,7 +290,7 @@ namespace ShinobiArts
         }
 
         /// <summary>Leaves that grew on a tree (not placed by a player).</summary>
-        static bool IsNaturalLeaves(Block b)
+        public static bool IsNaturalLeaves(Block b)
             => b != null && b.Id != 0 && b.BlockMaterial == EnumBlockMaterial.Leaves && b.Code != null && !b.Code.Path.Contains("placed");
 
         static bool TouchesOtherTrunk(IBlockAccessor ba, BlockPos leaf, HashSet<BlockPos> wood)
