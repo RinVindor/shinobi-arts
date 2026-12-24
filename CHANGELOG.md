@@ -2,6 +2,11 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.107.0 (2026-12-24)
+
+- **See through the leaves around you.** While you are in a tree, leaves within 10 blocks turn see-through, so you can see where to leap next. Trunks, branches and the twigs inside branchy leaves stay solid, and so does most of what you stand on. It fades in when you step onto a branch, climb a trunk or leap, and fades out when you walk away on the ground. Only you see it; it needs no jutsu and costs no chakra.
+- **Your own setting.** `.leafview range <3-32>` sets how far it reaches, `.leafview opacity <0-100>` how solid nearby leaves stay (30 by default), `.leafview off` and `.leafview on` switch it. `.leafview` shows the current settings.
+
 ## 0.106.2 (2026-12-24)
 
 - **The ring prefers branches you can stand along.** Thin branch tips that point straight up are marked only when there is little else to leap to in that direction.
