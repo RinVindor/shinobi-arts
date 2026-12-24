@@ -30,6 +30,8 @@ namespace ShinobiArts
             /// <summary>Where the player's feet go.</summary>
             public Vec3d Feet;
             public PerchKind Kind;
+            /// <summary>The tip of a branch that points straight up or down: possible to stand on, but a poor place to land.</summary>
+            public bool IsUprightTip;
             public Tree Tree;
         }
 
@@ -134,7 +136,11 @@ namespace ShinobiArts
                 if (y + 1 - groundTop < MinAboveGround) continue;
                 if (sort == BlockSort.Limb)
                 {
-                    if (tree.Height >= MinTreeHeight && StandOnLimb(x, y, z) is Vec3d feet) Add(x, y, z, feet, PerchKind.Log, tree);
+                    if (tree.Height >= MinTreeHeight && StandOnLimb(x, y, z) is Vec3d feet)
+                    {
+                        Add(x, y, z, feet, PerchKind.Log, tree);
+                        Perches[^1].IsUprightTip = LimbShape.IsUpright(ShapeAt(x, y, z));
+                    }
                 }
                 else if (HasRoom(new Vec3d(x + 0.5, y + 1, z + 0.5)))
                 {

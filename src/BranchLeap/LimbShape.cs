@@ -47,6 +47,19 @@ namespace ShinobiArts
             return wideEnough ? top : -1;
         }
 
+        /// <summary>
+        /// True when the wood stays in the middle of its block, away from all four sides: a branch that only goes up or
+        /// down, with nothing to walk along.
+        /// </summary>
+        public static bool IsUpright(Cuboidf[] boxes)
+        {
+            foreach (Cuboidf box in boxes)
+            {
+                if (box.X1 <= Slack || box.Z1 <= Slack || box.X2 >= 1 - Slack || box.Z2 >= 1 - Slack) return false;
+            }
+            return true;
+        }
+
         /// <summary>True when a body with its feet here would be partly inside these boxes of the block at x, y, z.</summary>
         public static bool Touches(Cuboidf[] boxes, int x, int y, int z, Vec3d feet, double halfWidth, double bottom, double top)
         {

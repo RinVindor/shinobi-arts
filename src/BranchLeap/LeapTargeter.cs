@@ -24,6 +24,8 @@ namespace ShinobiArts
         const double KeepBonus = 0.15;
         const double RecentPenalty = 0.6;
         const double DeadEndPenalty = 0.25;
+        /// <summary>As much as a limb at the edge of the view loses to one in the middle.</summary>
+        const double UprightTipPenalty = 1;
         /// <summary>Spots left this recently are avoided unless the player looks straight at them.</summary>
         const int RecentCount = 2;
         /// <summary>Aim at the middle of a standing body, not at its feet.</summary>
@@ -68,6 +70,7 @@ namespace ShinobiArts
                 double score = angle / aim + DistanceWeight * fromComfort;
                 if (perch.Block.Equals(kept)) score -= KeepBonus;
                 if (recent.Contains(perch.Block)) score += RecentPenalty;
+                if (perch.IsUprightTip) score += UprightTipPenalty;
                 inView.Add((perch, angle, score));
             }
 

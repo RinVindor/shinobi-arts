@@ -2,6 +2,11 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.106.2 (2026-12-24)
+
+- **The ring prefers branches you can stand along.** Thin branch tips that point straight up are marked only when there is little else to leap to in that direction.
+- **A leap can never hang.** One that has not landed a second after it should have ends by itself, and you fall as usual.
+
 ## 0.106.1 (2026-12-24)
 
 - **Branch leaping works on real branches.** Tree mods can replace the game's square leaf blocks with slim, sloping branches; Realistic Tree Heights 0.9.0 does this for the English oak. You now land on top of the wood itself instead of beside or above it, the ring sits where your feet will be, and standing half beside a thin branch still counts as standing on it. The thinnest twigs are not offered as a landing, and you pass through them on the way.

@@ -39,6 +39,8 @@ namespace ShinobiArts
         const double MaxOffPath = 0.75;
         /// <summary>Lands this far above the block, so rounding never puts the feet inside it.</summary>
         const double LandingGap = 0.01;
+        /// <summary>A leap still running this long after it should have landed ends, so a player can never hang in one.</summary>
+        const int OverdueMs = 1000;
         const double SneakKeepsSpeed = 0.4;
 
         static readonly Dictionary<long, long> othersLeapUntilMs = new Dictionary<long, long>();
@@ -61,6 +63,7 @@ namespace ShinobiArts
         LeapArc arc;
         BlockPos arcBlock;
         double flownSeconds;
+        long tookOffMs;
         Vec3d expected;
         long landedMs;
         long nextAimMs;
@@ -181,6 +184,12 @@ namespace ShinobiArts
                 return;
             }
 
+            if (state == LeapState.Flying && capi.World.ElapsedMilliseconds - tookOffMs > arc.Seconds * 1000 + OverdueMs)
+            {
+                Stop("took too long");
+                return;
+            }
+
             bool onLimb = IsOnLimb(ep);
             if (state == LeapState.Idle && ep.OnGround && !onLimb)
             {
@@ -280,6 +289,7 @@ namespace ShinobiArts
             arc = LeapTargeter.ClearArc(finder, feet, target.Feet.AddCopy(0, LandingGap, 0)) ?? new LeapArc(feet, target.Feet.AddCopy(0, LandingGap, 0));
             arcBlock = target.Block;
             flownSeconds = 0;
+            tookOffMs = capi.World.ElapsedMilliseconds;
             expected = feet;
             askedUntilMs = 0;
             leavingLeaves = false;
