@@ -2,12 +2,17 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
-## 0.107.0 (2026-12-24)
+## 0.108.0 (2026-12-24)
 
 - **Training raises your max health for good.** Every Taijutsu level adds 0.3 max health and every level of the other four skills adds 0.1. Level 10 in all five gives +7 and level 50 in all five gives +35, on top of the usual 15. Levels you already have count at once. Jutsu damage has not changed.
 - **New perk: Toughness** (Taijutsu, General tab). +2 max health per rank, 3 ranks.
 - The Skills tab shows how much max health you have earned, declined offers included. Servers can change every amount (`MaxHealthPerTaijutsuLevel`, `MaxHealthPerOtherSkillLevel`, `ToughnessHealthPerRank`).
 - **Leaving and rejoining no longer heals you.** A wounded player with bonus health from declined offers could come back with full health.
+
+## 0.107.0 (2026-12-24)
+
+- **See through the leaves around you.** While you are in a tree, leaves within 10 blocks turn see-through, so you can see where to leap next. Trunks, branches and the twigs inside branchy leaves stay solid, and so does most of what you stand on. It fades in when you step onto a branch, climb a trunk or leap, and fades out when you walk away on the ground. Only you see it; it needs no jutsu and costs no chakra.
+- **Your own setting.** `.leafview range <3-32>` sets how far it reaches, `.leafview opacity <0-100>` how solid nearby leaves stay (30 by default), `.leafview off` and `.leafview on` switch it. `.leafview` shows the current settings.
 
 ## 0.106.2 (2026-12-24)
 
