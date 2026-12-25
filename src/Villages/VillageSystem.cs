@@ -429,7 +429,7 @@ namespace ShinobiArts
 
         void Tell(IServerPlayer player, string msg)
         {
-            player?.SendMessage(GlobalConstants.GeneralChatGroup, msg, EnumChatType.Notification);
+            player?.SendMessage(GlobalConstants.CurrentChatGroup, msg, EnumChatType.Notification);
         }
 
         void Broadcast(Village v, string msg)

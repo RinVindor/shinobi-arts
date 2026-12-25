@@ -179,7 +179,7 @@ namespace ShinobiArts
             api.Event.SaveGameLoaded += () => RegisterCommands(api);
         }
 
-        static void Tell(IServerPlayer p, string msg) => p?.SendMessage(GlobalConstants.GeneralChatGroup, msg, EnumChatType.Notification);
+        static void Tell(IServerPlayer p, string msg) => p?.SendMessage(GlobalConstants.CurrentChatGroup, msg, EnumChatType.Notification);
         static void Error(IServerPlayer p, string msg) => p?.SendIngameError("gearpaint", msg);
 
         void OnDye(IServerPlayer p, GearDyePacket pk)
