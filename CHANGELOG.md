@@ -2,6 +2,15 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.109.0 (2026-12-25)
+
+- **Branch leaping and the chat tab fix in one version.** Everything from 0.106.0 to 0.106.2 below now comes with 0.108.1's notices that stay in your open chat tab. Leaping itself has not changed since 0.106.2.
+- **Handbook.** The Other mods page now says that Realistic Tree Heights 0.10.0 gives every tree with limbs real branches to land on.
+
+## 0.108.1 (2026-12-25)
+
+- **Notices no longer switch your chat tab.** Level ups, lessons, jutsu offers and every other Shinobi Arts notice now show in whichever chat tab you have open. Before, each one moved you to the General tab, so on game 1.23.0-pre5, where Nearby is the default, your next message could go to the whole server by mistake.
+
 ## 0.106.2 (2026-12-24)
 
 - **The ring prefers branches you can stand along.** Thin branch tips that point straight up are marked only when there is little else to leap to in that direction.

@@ -206,7 +206,7 @@ PAGES = [
      "Every jutsu has a rank from the Naruto d20 rules, and it can be learned once your level in its line reaches that rank (a rank 5 Ninjutsu needs Ninjutsu 5). Some also need a level in another line (Mystical Palm also needs Chakra Control 6). Rank 1 jutsu, such as the academy three, the first jutsu of each nature, Tree Climbing, Water Walking and the first Genjutsu, are known by everyone from level 0. Your own nature's Elemental Beatdown opens at Ninjutsu 3.<br><br>"
      "<strong>Level-up offers</strong><br>"
      "Every time a line levels up you may be offered one jutsu from a small pool of common jutsu (1 to 4 per rank). Accept to start developing it: it is learned once it has rank x 300 development points. Every point of chakra you spend on jutsu of the same line gives 1 point (a Ninjutsu that costs 4 chakra gives 4 points to every Ninjutsu you are developing), switched-on jutsu included. Chakra you regain while meditating counts for every jutsu you are developing, whatever its line, and is added when you stand up. You can develop several at once. Hover a bar under <strong>Developing</strong> in the Overview tab to see its exact points. If you decline you get a reward instead (chakra, health or a perk point).<br>"
-     "An offer never pops up while you play. Chat tells you about it, and it waits under <strong>New technique</strong> at the bottom of the Overview tab of the Ninja Arts window (K). Click <strong>Decide</strong> there when you have time. <strong>Decide later</strong> or closing the window keeps it waiting. <strong>/jutsu offer</strong> opens it too; <strong>/jutsu status</strong> shows progress.<br><br>"
+     "An offer never pops up while you play. A message in whichever chat tab you have open tells you about it, and it waits under <strong>New technique</strong> at the bottom of the Overview tab of the Ninja Arts window (K). Click <strong>Decide</strong> there when you have time. <strong>Decide later</strong> or closing the window keeps it waiting. <strong>/jutsu offer</strong> opens it too; <strong>/jutsu status</strong> shows progress.<br><br>"
      "<strong>Teachers and scrolls</strong><br>"
      "Most jutsu are never offered on level-up. You learn them from a teacher or from a scroll, and you can learn only <strong>one at a time</strong> that way: a teacher's jutsu and a scroll's jutsu share one study slot. <strong>/jutsu abandon</strong> gives up the jutsu in the slot (its progress is lost).<br><br>"
      "<strong>Jutsu types</strong><br>"
@@ -470,8 +470,8 @@ PAGES = [
      "<strong>Insulated Japanese Architecture</strong> (1.0.16)<br>"
      "A fork of Japanese Architecture with more wood types. Its walls already seal a room, and it already fixes the offset Shoji double door and the lacquer names. With Shinobi Arts installed:<br>"
      "\u2022 <strong>Half tatami from a rush mat</strong> (rush mat over a plank) can be crafted. Its Toro recipe is left as the mod makes it (8 lanterns).<br><br>"
-     "<strong>Realistic Tree Heights</strong> (0.9.0)<br>"
-     "Taller trees, and English oaks with real branches in place of solid leaf blocks. Leaping from branch to branch lands on those branches (see " + link("skills", "Skills") + "). In its other trees you land on logs and branchy leaves, as in the game's own trees.<br><br>"
+     "<strong>Realistic Tree Heights</strong> (0.9.0 and later)<br>"
+     "Taller trees with real branches in place of solid leaf blocks: the English oak in 0.9.0, every tree with limbs from 0.10.0. Leaping from branch to branch lands on those branches (see " + link("skills", "Skills") + "). In trees without them you land on logs and branchy leaves, as in the game's own trees.<br><br>"
      "<i>Admins: /shinobi compat lists which of these fixes are active.</i>"),
 
     ("21", "world", "Shinobi Arts: Jutsu and the world",
