@@ -15,10 +15,12 @@ Every agent and every contributor follows this file. If a rule blocks something 
 
 ### Checked by
 
-- **local check**: `tools/check_standards.py` (scans `src/`; planned, the audit scripts in this repository's first commit are its start).
+- **local check**: `tools/check_standards.py` (scans `src/`, assets and tools).
 - **build**: `dotnet build -c Release` against the oldest and newest supported game.
 - **JIT check**: `jitcheck` against every supported game version (must report `failed 0`).
-- **pull request check**: a GitHub Actions run of the local check and `dotnet format --verify-no-changes` (planned).
+- **tests**: `dotnet test tests/ShinobiArts.Tests` (config files, XP curve, camp spacing, walls, every JSON asset).
+- **server check**: `tools/server_check.py` starts a real dedicated server with the built mod, twice, and refuses errors or warnings that name the mod.
+- **pull request check**: `.github/workflows/checks.yml` runs the local check, `dotnet format --verify-no-changes`, and the build, tests and server check on both supported game versions.
 
 ---
 

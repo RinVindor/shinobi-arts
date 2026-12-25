@@ -1238,6 +1238,7 @@ namespace ShinobiArts
                 y += 38.0;
             }
             compo.AddStaticText("Click a skill to see its perks.  • = points to spend", hintFont, ElementBounds.Fixed(0.0, y + 4.0, Width, 18.0));
+            compo.AddStaticText($"You have earned +{MaxHealthSystem.Shown(e):0.#} max health. Taijutsu levels give the most.", hintFont, ElementBounds.Fixed(0.0, y + 24.0, Width, 18.0));
         }
 
         /// <summary>Fraction of the way from the current skill level to the next (1 at the maximum level).</summary>

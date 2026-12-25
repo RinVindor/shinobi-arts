@@ -1282,7 +1282,7 @@ namespace ShinobiArts
             keiketsu[v.EntityId] = (s.RegenBonus, sapi.World.ElapsedMilliseconds + (long)(s.Seconds * 1000f));
             ChakraBlueBurst(v.Pos.XYZ.AddCopy(0.0, 1.2, 0.0), 12);
             sapi.World.PlaySoundAt(new AssetLocation("game", "sounds/effect/swoosh"), v, null, randomizePitch: true, 8f, 0.5f);
-            (v.Player as IServerPlayer)?.SendMessage(GlobalConstants.GeneralChatGroup, $"{e.Player?.PlayerName ?? "A Hyūga"} released a pressure point: your chakra comes back {Math.Round(s.RegenBonus * 100f)}% faster while you meditate, for {Math.Round(s.Seconds / 60f, 1)} min.", EnumChatType.Notification);
+            (v.Player as IServerPlayer)?.SendMessage(GlobalConstants.CurrentChatGroup, $"{e.Player?.PlayerName ?? "A Hyūga"} released a pressure point: your chakra comes back {Math.Round(s.RegenBonus * 100f)}% faster while you meditate, for {Math.Round(s.Seconds / 60f, 1)} min.", EnumChatType.Notification);
             TechniqueHit(e, t, s.ChakraCost);
         }
 
@@ -2008,6 +2008,7 @@ namespace ShinobiArts
         private void AfterHit(HitState st, Entity target)
         {
             EntityPlayer attacker = st.Attacker;
+            BranchLeapServer.MarkFight(attacker);
             if (st.Melee)
             {
                 skills.AddSkillUse(attacker, SkillSystem.Taijutsu, Config.TaijutsuMeleeHitXp * (st.Bare ? Config.BareHandXpMultiplier : 1f));
@@ -2060,10 +2061,14 @@ namespace ShinobiArts
 
         // ---------------- Instants ----------------
 
-        /// <summary>Creatures within the horizontal radius and height around a point, never the user or the mod's own entities.</summary>
+        /// <summary>
+        /// Creatures within the horizontal radius and height around a point on the ground, never the user, the mod's own
+        /// entities or anyone behind a wall.
+        /// </summary>
         IEnumerable<Entity> Victims(EntityPlayer e, Vec3d at, float radius, float height)
             => sapi.World.GetEntitiesAround(at, radius + 0.5f, height, x => x != e && x.Alive && x.IsInteractable && x is EntityAgent && !IsOurs(x))
-                .Where(x => x.Pos.XYZ.HorizontalSquareDistanceTo(at) <= (radius + 0.5) * (radius + 0.5));
+                .Where(x => x.Pos.XYZ.HorizontalSquareDistanceTo(at) <= (radius + 0.5) * (radius + 0.5)
+                    && JutsuAim.Reaches(sapi.World, at.AddCopy(0, 1, 0), x));
 
         /// <summary>Deals technique damage as the player; flagged so the damage hook does not treat it as a new strike.</summary>
         void Hit(EntityPlayer e, Entity v, float dmg, float knockback)

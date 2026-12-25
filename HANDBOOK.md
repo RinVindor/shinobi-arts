@@ -14,7 +14,7 @@ Rule: any change to a player-facing feature must update the matching page in the
 | chakra | ChakraSystem, meditation, natures (NatureSystem), pills, Elemental Beatdown, how fire and lightning look (src/JutsuFx/*, EntityElementBolt) |
 | seals | SealWeaving, HandSeals, ProficiencySystem tiers, toggles, Water Walking footsteps (WaterRipples.cs), Clone look and mirroring (AcademyJutsuSystem.cs EntityShadowClone) |
 | window | JutsuHotbar, NinjaArtsMenu (tabs, hotkeys) |
-| skills | SkillSystem, PerkSystem, FuinjutsuPerks |
+| skills | Chakra Leaping and branch leaping (ChakraLeaping.cs, LeapSystem.cs, src/BranchLeap/*), SkillSystem, PerkSystem, FuinjutsuPerks |
 | genjutsu | StarterGenjutsu, GenjutsuSystem (daze, sleep, Kai), StrainSystem |
 | fuinjutsu | src/Fuinjutsu/* (seals, locks, storage, /seal) |
 | sensing | src/Chakra/* (Sense Chakra, traces, Suppress Chakra) |
@@ -32,5 +32,5 @@ Rule: any change to a player-facing feature must update the matching page in the
 | compat | src/Compat/* and patches/compat/* (support for other mods: Japanese Architecture and its fork Insulated Japanese Architecture) |
 | voice | src/Voice/* (voice casting: microphone, speech recognition, matching, calibration, .voice), src/Api/CastingApi.cs |
 | npcs | src/Npc/* (rogue ninja NPCs, rogue camps, /sa npc), entities/npc/roguenin.json |
-| commands | all chat commands and default keys (including the .jutsufx effects test) |
+| commands | all chat commands and default keys (including the .jutsufx effects test and the .branchleap landing spots test, src/BranchLeap/Perch*) |
 - Nature/release emblems (0.66.2): textures/natures/*.png, inline via ni(code) -> <natureicon>code</natureicon>. Decorative pictures via img(key, height) -> <saimage> from textures/handbook/ (chakra page: moulding diagrams; clans page: chakra network). Both tags in src/NatureIcons.cs. Art sources in tools/nature-icons-svg/ and tools/handbook-art/.

@@ -238,7 +238,7 @@ namespace ShinobiArts
         void Announce(string by, IServerPlayer target, string display, string summary)
         {
             sapi.Logger.Audit("[shinobiarts] {0} changed {1}: {2}", by, display, summary);
-            target.SendMessage(GlobalConstants.GeneralChatGroup, $"[Shinobi Arts] An admin changed your stats: {summary}.", EnumChatType.Notification);
+            target.SendMessage(GlobalConstants.CurrentChatGroup, $"[Shinobi Arts] An admin changed your stats: {summary}.", EnumChatType.Notification);
         }
 
         // ================= Offline queue =================
@@ -1112,6 +1112,7 @@ namespace ShinobiArts
             {
                 sb.Append(", regen PAUSED");
             }
+            sb.Append($"\nMax health from training, perks and declined offers: +{Fmt(MaxHealthSystem.Shown(e))}");
             List<string> known = KekkeiGenkai.GetKnown(e);
             sb.Append($"\nBloodlines: {((known.Count == 0) ? "none" : string.Join(", ", known.Select(KekkeiGenkai.NameOf)))}");
             string first = NatureSystem.GetFirst(e);

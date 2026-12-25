@@ -114,7 +114,7 @@ namespace ShinobiArts
                 {
                     var to = v.Pos.XYZ.Add(0, (v.CollisionBox?.Y2 ?? 1) / 2, 0) - mouth;
                     double d = to.Length();
-                    if (d > reach + 0.5 || d < 0.01 || to.Dot(dir) / d < cosHalf) continue;
+                    if (d > reach + 0.5 || d < 0.01 || to.Dot(dir) / d < cosHalf || !JutsuAim.Reaches(sapi.World, mouth, v)) continue;
                     v.ReceiveDamage(new DamageSource
                     {
                         Source = EnumDamageSource.Player,

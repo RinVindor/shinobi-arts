@@ -2,6 +2,71 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.111.0 (2026-12-25)
+
+- Brings max health, rare rogue camps and the wall fixes of 0.105.6 to 0.108.2 together with 0.110.0. No other changes.
+
+## 0.110.0 (2026-12-25)
+
+- Brings the see-through leaves of 0.107.0 together with 0.109.0. No other changes.
+
+## 0.109.0 (2026-12-25)
+
+- **Branch leaping and the chat tab fix in one version.** Everything from 0.106.0 to 0.106.2 below now comes with 0.108.1's notices that stay in your open chat tab. Leaping itself has not changed since 0.106.2.
+- **Handbook.** The Other mods page now says that Realistic Tree Heights 0.10.0 gives every tree with limbs real branches to land on.
+
+## 0.108.2 (2026-12-25)
+
+- Brings 0.108.1 together with everything from 0.105.6 to 0.108.0. No other changes.
+
+## 0.108.1 (2026-12-25)
+
+- **Notices no longer switch your chat tab.** Level ups, lessons, jutsu offers and every other Shinobi Arts notice now show in whichever chat tab you have open. Before, each one moved you to the General tab, so on game 1.23.0-pre5, where Nearby is the default, your next message could go to the whole server by mistake.
+
+## 0.108.0 (2026-12-24)
+
+- **Training raises your max health for good.** Every Taijutsu level adds 0.3 max health and every level of the other four skills adds 0.1. Level 10 in all five gives +7 and level 50 in all five gives +35, on top of the usual 15. Levels you already have count at once. Jutsu damage has not changed.
+- **New perk: Toughness** (Taijutsu, General tab). +2 max health per rank, 3 ranks.
+- The Skills tab shows how much max health you have earned, declined offers included. Servers can change every amount (`MaxHealthPerTaijutsuLevel`, `MaxHealthPerOtherSkillLevel`, `ToughnessHealthPerRank`).
+- **Leaving and rejoining no longer heals you.** A wounded player with bonus health from declined offers could come back with full health.
+
+## 0.107.0 (2026-12-24)
+
+- **See through the leaves around you.** While you are in a tree, leaves within 10 blocks turn see-through, so you can see where to leap next. Trunks, branches and the twigs inside branchy leaves stay solid, and so does most of what you stand on. It fades in when you step onto a branch, climb a trunk or leap, and fades out when you walk away on the ground. Only you see it; it needs no jutsu and costs no chakra.
+- **Your own setting.** `.leafview range <3-32>` sets how far it reaches, `.leafview opacity <0-100>` how solid nearby leaves stay (30 by default), `.leafview off` and `.leafview on` switch it. `.leafview` shows the current settings.
+
+## 0.106.2 (2026-12-24)
+
+- **The ring prefers branches you can stand along.** Thin branch tips that point straight up are marked only when there is little else to leap to in that direction.
+- **A leap can never hang.** One that has not landed a second after it should have ends by itself, and you fall as usual.
+
+## 0.106.1 (2026-12-24)
+
+- **Branch leaping works on real branches.** Tree mods can replace the game's square leaf blocks with slim, sloping branches; Realistic Tree Heights 0.9.0 does this for the English oak. You now land on top of the wood itself instead of beside or above it, the ring sits where your feet will be, and standing half beside a thin branch still counts as standing on it. The thinnest twigs are not offered as a landing, and you pass through them on the way.
+- **Fewer dead ends in dense treetops.** When a branch blocks the way, the leap tries a higher arc over it. When nothing you look at can be reached, a limb up to twice as far from the middle of your view is marked instead, if it leads on in the direction you look.
+
+## 0.106.0 (2026-12-24)
+
+- **Leap from branch to branch.** Chakra Leaping now carries you through the treetops. While you are in the air or standing on a limb, a ring marks the limb nearest to where you look, even through leaves. Press jump, double-tap for the charged leap, then press jump a third time to leap to the marked limb. Keep holding jump and you go on to the next limb after each landing, looking where you want to go. Let go to stop, or press Sneak in mid-leap to drop.
+  - From a limb the second press is enough, as long as a limb is marked.
+  - Works in natural trees of 8 blocks or taller, on logs and on the branchy leaves around them. You pass through leaves on the way, but not through trunks or rock.
+  - Reach is 8 blocks across and 4 up at Beginner, 18 across and 9 up at Master, and always up to 10 down.
+  - A leap costs 0.8 chakra at Beginner and less with mastery. For 10 seconds after hitting someone or being hit it costs double, and never less than 1. The landing never hurts.
+  - A hit of 3 damage or more knocks you out of a leap, and you cannot leap while a jutsu holds you in place.
+  - Every number can be changed in the config (`BranchLeap...`), and `BranchLeapEnabled` switches it off.
+- **Test command.** `.branchleap status` shows your reach, the chakra a leap costs now, the marked limb and how your last leap ended.
+
+## 0.105.7 (2026-12-24)
+
+- **See where branch leaping could land (test command).** `.branchleap` colours the places in nearby trees a shinobi could land on: green for logs, yellow for branchy leaves next to a log, blue for the sides of trunks. It also counts how many trees have another tree in leaping distance. `.branchleap watch` keeps the colours around you as you move, `.branchleap off` clears them. Leaping itself is not in yet.
+
+## 0.105.6 (2026-12-23)
+
+- **The settings file no longer grows.** Every game start added another copy of the default entries to two lists in `shinobiarts.json` (`BurrowMaterials` and `TemporaryBlocks.ProtectedBlocks`). Files that already grew are cleaned up on the next start, and a default entry you remove from either list now stays removed.
+- **Rogue camps are rare.** Camps in newly generated land are now at least 1,500 blocks apart instead of 400, and far fewer spots are picked. Settings you changed yourself in `shinobiarts-npc.json` are kept. Camps already standing stay; admins can thin them with the new `/sa npc camp thin`, which removes the ninja of every camp too close to an older one (buildings and chests stay).
+- **Walls protect you from more jutsu.** Ice Tiger Missile, Wolf Fang Avalanche and the snow avalanche stop at walls they can't climb: they still go over single-block steps, and part of the front can come through a doorway. Gout of Fire, Sickling Wind, Gust of Wind, the Great Tornado, the spinning kick, the ground strike and Human Bullet Tank no longer hit anyone behind a wall, the water wave no longer catches anyone behind the wall it broke on, and Mind Body Disturbance needs a clear line to its target.
+- **You can hide from Hell Viewing.** A camp leader's genjutsu now fails if you are out of sight or more than 16 blocks away when the last hand seal is done.
+
 ## 0.105.5 (2026-12-17)
 
 - **No more "host not responding" after choosing a nature.** The pause added in 0.105.3 could stall the game's built-in server on a newly generated world, so your nature choice was never received. The nature window no longer pauses the game; it still opens only once and your choice is sent until it is saved.
@@ -60,6 +125,7 @@ Jutsu now work on the world around you. Every effect respects land claims, and e
 - **Futon: Kazegama fells the first grown tree its blade hits**: up to 150 blocks at Beginner, 1000 at Master (`KazegamaFellsTrees`).
 - **Futon: Ichijin fans a forge** like a few strokes of a bellows when aimed into it (`IchijinBellowsAir`).
 - Admin test command `/sa world info | heat | water | melt | till | restore | bellows | fell | switches` works on the block you look at.
+
 ## 0.102.0 (2026-12-13)
 
 - **Hooks for other mods to cast jutsu.** A new `CastingApi` lets a client-side add-on (such as voice casting) list the jutsu the player knows, start one exactly as its jutsu bar key would (hand seals, auto-seal tier and toggles included), see which seals a running weave still needs and form them, give a weave extra time, and use Kai to break a genjutsu. Every cast still goes through the server's normal checks. No change for players who don't use such an add-on.
@@ -95,6 +161,7 @@ Jutsu now work on the world around you. Every effect respects land claims, and e
 
 - **Leap poses fixed and per direction.** The leap pose now ends the moment your feet touch a block (it could stay on after landing, sliding along with one leg down) and only starts once you are clearly off the ground. Jumping back or sideways gets its own pose instead of the forward one, and each pose has a rising and a falling half: knees up on the way up, legs reaching for the ground on the way down.
 - **New backstep and sidestep cycles.** Moving back or sideways now plays new leg cycles made for the mod (a backpedal and a side shuffle) in place of the game's stiff unused ones.
+
 ## 0.99.0 (2026-12-12)
 
 - **Jutsu develop from chakra, not experience.** A jutsu accepted from a level-up offer now needs **rank x 300 development points** (was rank x 1,250 skill experience). Every point of chakra you spend on a jutsu gives 1 point to each jutsu you are developing in the same skill line, including the upkeep of switched-on jutsu. Chakra you regain while meditating is added up and given to **every** jutsu you are developing, in any line, when you stand up (or are interrupted). Progress already made is kept as the same share of the new total. Config: `DevelopPointsPerRank` in `shinobiarts-learning.json` (replaces `DevelopXpPerRank`); changing it later also keeps progress as a share.
@@ -268,6 +335,7 @@ Perks now work on kinds of jutsu (skill, subtype, descriptor, nature, clan) inst
 - When a jutsu fits several kinds, only its best Technique Focus counts, and perks never bring a chakra cost below half.
 - Perk tabs wrap onto a second row when there are many.
 - Handbook: Skills and perks page describes the new tabs, level gates and Drill.
+
 ## 0.86.6 (2026-12-12)
 
 - Clones (Bunshin no Jutsu and Mist Servant) can no longer appear as a human trader. Their backup look, used only if copying your model fails, is now the plain player body instead of a trader.

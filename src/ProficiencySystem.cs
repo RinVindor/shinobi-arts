@@ -338,7 +338,7 @@ namespace ShinobiArts
             if (newTier > oldTier && e is EntityPlayer ep && ep.Player is IServerPlayer sp)
             {
                 string name = AllJutsu().FirstOrDefault(j => j.Code == code)?.Name ?? code;
-                sp.SendMessage(GlobalConstants.GeneralChatGroup,
+                sp.SendMessage(GlobalConstants.CurrentChatGroup,
                     $"Your {name} has reached {TierNames[newTier]} proficiency!", EnumChatType.Notification);
             }
         }

@@ -115,7 +115,7 @@ namespace ShinobiArts
             if (on) list.Add(uid); else list.Remove(uid);
             if (list.Count == 0) registry.Instructors.Remove(v.Id.ToString());
             Save();
-            (sapi.World.PlayerByUid(uid) as IServerPlayer)?.SendMessage(GlobalConstants.GeneralChatGroup,
+            (sapi.World.PlayerByUid(uid) as IServerPlayer)?.SendMessage(GlobalConstants.CurrentChatGroup,
                 on ? $"You are now an Academy instructor of {v.Name}. You can teach up to {Config.InstructorMaxStudents} students at once, faster inside the village."
                    : $"You are no longer an Academy instructor of {v.Name}.", EnumChatType.Notification);
             return null;
@@ -406,7 +406,7 @@ namespace ShinobiArts
             var info = JutsuCatalog.Get(code);
             string skill = SkillSystem.Skills.FirstOrDefault(s => s.Code == info?.Skill)?.Name ?? info?.Skill;
             string need = RequirementBlock(sp.Entity, code);
-            sp.SendMessage(GlobalConstants.GeneralChatGroup,
+            sp.SendMessage(GlobalConstants.CurrentChatGroup,
                 $"The seal crumbles. The scroll holds {NameOf(code)} ({info?.RankLabel} {skill})."
                 + (need == null ? " Meditate with it in hand to study it." : $" You can't study it yet: {need} Keep it, trade it, or give it to your library."),
                 EnumChatType.Notification);

@@ -121,9 +121,9 @@ namespace ShinobiArts
                     lastTarget[e.EntityId] = target.EntityId;
                     if (target != e && target is EntityPlayer tp)
                     {
-                        (p as IServerPlayer)?.SendMessage(GlobalConstants.GeneralChatGroup,
+                        (p as IServerPlayer)?.SendMessage(GlobalConstants.CurrentChatGroup,
                             $"Mystical Palm: healing {tp.Player?.PlayerName ?? "them"}.", EnumChatType.Notification);
-                        (tp.Player as IServerPlayer)?.SendMessage(GlobalConstants.GeneralChatGroup,
+                        (tp.Player as IServerPlayer)?.SendMessage(GlobalConstants.CurrentChatGroup,
                             $"{p.PlayerName} is healing you with Mystical Palm.", EnumChatType.Notification);
                     }
                 }

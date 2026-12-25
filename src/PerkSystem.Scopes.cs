@@ -744,7 +744,7 @@ namespace ShinobiArts
             if (ranks > 0) SkillSystem.AddPoints(e, SkillSystem.Taijutsu, ranks);
             e.WatchedAttributes.MarkPathDirty(SkillSystem.AttrKey);
             if (ranks > 0)
-                player.SendMessage(GlobalConstants.GeneralChatGroup,
+                player.SendMessage(GlobalConstants.CurrentChatGroup,
                     $"The leap and run perks moved to the Chakra Control tree (Mobility tab). Your {ranks} Taijutsu point(s) were refunded.", EnumChatType.Notification);
         }
 

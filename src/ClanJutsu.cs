@@ -615,7 +615,7 @@ namespace ShinobiArts
 
         /// <summary>
         /// The seizable entity within <paramref name="range"/> that lies closest to the aim direction, inside a cone of
-        /// <paramref name="aimDegrees"/>, or null when there is none.
+        /// <paramref name="aimDegrees"/> and with nothing solid in between, or null when there is none.
         /// </summary>
         private Entity LookedAt(EntityPlayer e, Vec3d dir, float range, float aimDegrees)
         {
@@ -634,7 +634,7 @@ namespace ShinobiArts
                     double cos = (toCandidate.X * dir.X + toCandidate.Y * dir.Y + toCandidate.Z * dir.Z) / distance;
                     // Close targets get a wider cone, as if they were at least one block wide.
                     double neededCos = Math.Min(minCos, Math.Cos(Math.Atan2(1.0, distance)));
-                    if (!(cos < neededCos) && !(cos <= bestCos))
+                    if (!(cos < neededCos) && !(cos <= bestCos) && !JutsuAim.Blocked(sapi.World, eye, JutsuAim.BodyCentre(candidate), e.Pos.Dimension))
                     {
                         result = candidate;
                         bestCos = cos;
@@ -803,7 +803,7 @@ namespace ShinobiArts
                 {
                     return TextCommandResult.Error("Say something.");
                 }
-                sender.SendMessage(GlobalConstants.GeneralChatGroup, $"<font color=\"#c9a0ff\">[Mind] {caller.PlayerName}: {cleaned}</font>", EnumChatType.Notification);
+                sender.SendMessage(GlobalConstants.CurrentChatGroup, $"<font color=\"#c9a0ff\">[Mind] {caller.PlayerName}: {cleaned}</font>", EnumChatType.Notification);
                 return TextCommandResult.Success($"<font color=\"#c9a0ff\">[Mind] to {sender.PlayerName}: {cleaned}</font>");
             }
             string error = SendMind(caller, targetName, message);
@@ -883,8 +883,8 @@ namespace ShinobiArts
                 return Fail("Not enough chakra.");
             }
             StartCooldown(player, ClanJutsu.SaikoDenshin, ClanJutsu.MindCooldown(Config, caster));
-            receiver.SendMessage(GlobalConstants.GeneralChatGroup, $"<font color=\"#c9a0ff\">[Mind] {player.PlayerName}: {cleaned}</font>  <font color=\"#9a88b8\">(answer with /mind reply &lt;message&gt;)</font>", EnumChatType.Notification);
-            player.SendMessage(GlobalConstants.GeneralChatGroup, $"<font color=\"#c9a0ff\">[Mind] to {receiver.PlayerName}: {cleaned}</font>", EnumChatType.Notification);
+            receiver.SendMessage(GlobalConstants.CurrentChatGroup, $"<font color=\"#c9a0ff\">[Mind] {player.PlayerName}: {cleaned}</font>  <font color=\"#9a88b8\">(answer with /mind reply &lt;message&gt;)</font>", EnumChatType.Notification);
+            player.SendMessage(GlobalConstants.CurrentChatGroup, $"<font color=\"#c9a0ff\">[Mind] to {receiver.PlayerName}: {cleaned}</font>", EnumChatType.Notification);
             // The receiver may answer with /mind reply for a while.
             replyTo[receiver.PlayerUID] = (player.PlayerUID, sapi.World.ElapsedMilliseconds + (long)(Config.SaikoDenshinReplySeconds * 1000f));
             skills.AddSkillUse(caster, SkillSystem.Ninjutsu, Config.BoltCastXp);

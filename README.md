@@ -11,6 +11,7 @@ Shinobi Arts carries optional support for some other mods. Each fix is a JSON pa
 
 - **Japanese Architecture** (`japanesearchitecture`, 0.9.7): room sealing for the tall thin walls, Toro recipe yield, tatami-from-rush-mat recipe, the unfinished offset Shoji double door recipe switched off, lacquer names in containers.
 - **Insulated Japanese Architecture** (`insuljapanesearchi`, 1.0.16), a fork of the above with its own mod id: only the tatami-from-rush-mat recipe fix applies. The fork already seals rooms and fixes the Shoji door and lacquer names itself, and its Toro recipe is left as the fork makes it.
+- **Realistic Tree Heights** (`realistictreeheights`, 0.9.0 and later): branch leaping lands on its slim branches, using their real shape. Works for any tree mod whose branches carry the game's tree felling attributes.
 
 `/shinobi compat` lists the fixes that are active.
 
@@ -32,9 +33,18 @@ dotnet build -c Release -p:VintageStoryDir=<game folder>
 
 A Release build writes `shinobiarts_<version>.zip` to the game's Mods folder (`ModsDir`, defaults to `%APPDATA%\VintagestoryData\Mods`). Always build against the oldest supported game version (1.22.7).
 
+Every pull request is built, tested and started on a real server for both supported game versions (`.github/workflows/checks.yml`). The same checks run locally:
+
+```
+dotnet test tests/ShinobiArts.Tests -p:VintageStoryDir=<game folder>
+python3 tools/server_check.py <dedicated server folder> <built mod zip>
+```
+
+`python3 tools/get_game_files.py 1.22.7 <folder>` downloads a dedicated server that works as the game folder for both.
+
 ## Contributing
 
-Read [standards.md](standards.md) first. Every change must pass `python3 tools/check_standards.py`, build with zero warnings against 1.22.7 and 1.23.x, and update the matching handbook page (`tools/handbook_pages.py`) when it changes a player-facing feature.
+Read [AGENTS.md](AGENTS.md) and [standards.md](standards.md) first. Every change must pass `python3 tools/check_standards.py`, build with zero warnings against 1.22.7 and 1.23.x, and update the matching handbook page (`tools/handbook_pages.py`) when it changes a player-facing feature.
 
 ## Licence
 
