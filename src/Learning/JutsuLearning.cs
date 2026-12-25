@@ -347,7 +347,7 @@ namespace ShinobiArts
                     if (announce && Config.AnnounceDiscoveries)
                     {
                         string where = VillageName(sp.PlayerUID);
-                        sapi.SendMessageToGroup(GlobalConstants.GeneralChatGroup,
+                        sapi.SendMessageToGroup(GlobalConstants.CurrentChatGroup,
                             where == null ? "A new secret technique has been developed." : $"A new secret technique has been developed in {where}.",
                             EnumChatType.Notification);
                     }
@@ -466,7 +466,7 @@ namespace ShinobiArts
             if (curve != null)
             {
                 skills.Resync(e, announce: false);
-                sp.SendMessage(GlobalConstants.GeneralChatGroup,
+                sp.SendMessage(GlobalConstants.CurrentChatGroup,
                     "Ninja skills now go to level 50 and train more slowly (0.83.0). Your XP is kept: " + curve
                     + ". Perks you bought stay. Jutsu you already knew stay known.", EnumChatType.Notification);
             }
@@ -477,14 +477,14 @@ namespace ShinobiArts
             {
                 if (!JutsuCategories.IsSecret(dev) || registry.Reservations.TryGetValue(dev, out var r) && r.Uid == sp.PlayerUID) continue;
                 RemoveDev(e, dev);
-                sp.SendMessage(GlobalConstants.GeneralChatGroup, $"Your work on {NameOf(dev)} faded while you were away; the idea returned to the pool.", EnumChatType.Notification);
+                sp.SendMessage(GlobalConstants.CurrentChatGroup, $"Your work on {NameOf(dev)} faded while you were away; the idea returned to the pool.", EnumChatType.Notification);
             }
             var offer = GetOffer(e);
             if (offer.Count > 0)
             {
                 if (offer.All(c => !JutsuCategories.IsSecret(c) || registry.Reservations.TryGetValue(c, out var rr) && rr.Uid == sp.PlayerUID))
                 {
-                    sp.SendMessage(GlobalConstants.GeneralChatGroup, OfferWaitingText(e), EnumChatType.Notification);
+                    sp.SendMessage(GlobalConstants.CurrentChatGroup, OfferWaitingText(e), EnumChatType.Notification);
                 }
                 else ClearOffer(e);
             }
@@ -513,7 +513,7 @@ namespace ShinobiArts
             EnsureTree(e).SetBool("migrated", true);
             e.WatchedAttributes.MarkPathDirty(AttrKey);
             if (added > 0)
-                sp.SendMessage(GlobalConstants.GeneralChatGroup,
+                sp.SendMessage(GlobalConstants.CurrentChatGroup,
                     $"Jutsu are now learned instead of unlocking by level. You keep the {added} jutsu you had already unlocked.", EnumChatType.Notification);
         }
 
@@ -557,7 +557,7 @@ namespace ShinobiArts
             t.SetBool("migrated083", true);
             e.WatchedAttributes.MarkPathDirty(AttrKey);
             if (added > 0)
-                sp.SendMessage(GlobalConstants.GeneralChatGroup,
+                sp.SendMessage(GlobalConstants.CurrentChatGroup,
                     $"Jutsu learning changed (0.83.0): you keep the {added} jutsu you could already use that now have to be learned.", EnumChatType.Notification);
         }
 
@@ -611,7 +611,7 @@ namespace ShinobiArts
             {
                 RemoveDev(e, dev);
                 Learn(sp, dev, announce: true, source: "discovery");
-                sp.SendMessage(GlobalConstants.GeneralChatGroup,
+                sp.SendMessage(GlobalConstants.CurrentChatGroup,
                     $"You have developed {NameOf(dev)}! It is in the Ninja Arts window (Jutsu and Hotbar tabs).", EnumChatType.Notification);
             }
         }
@@ -702,7 +702,7 @@ namespace ShinobiArts
             EnsureTree(e).SetString("offerskill", skill ?? picks[0].Skill);
             e.WatchedAttributes.MarkPathDirty(AttrKey);
             Save();
-            sp.SendMessage(GlobalConstants.GeneralChatGroup, OfferWaitingText(e), EnumChatType.Notification);
+            sp.SendMessage(GlobalConstants.CurrentChatGroup, OfferWaitingText(e), EnumChatType.Notification);
             return true;
         }
 
@@ -769,7 +769,7 @@ namespace ShinobiArts
                 if (secret) registry.Reservations[p.Accept] = new JutsuReservation { Uid = sp.PlayerUID, UntilUtc = DateTime.UtcNow.AddDays(Config.ReservationDays) };
                 Save();
                 string skillName = SkillSystem.Skills.FirstOrDefault(s => s.Code == ab.Skill)?.Name ?? ab.Skill;
-                sp.SendMessage(GlobalConstants.GeneralChatGroup,
+                sp.SendMessage(GlobalConstants.CurrentChatGroup,
                     $"You begin developing {NameOf(p.Accept)}. It needs {need:0} development points"
                     + (secret ? $" within {Config.ReservationDays:0.#} days" : "")
                     + $": every point of chakra you spend on {skillName} jutsu gives 1 point to each {skillName} jutsu you are developing, and chakra regained while meditating counts for all of them.",
@@ -806,7 +806,7 @@ namespace ShinobiArts
             }
             e.WatchedAttributes.MarkPathDirty(AttrKey);
             Save();
-            sp.SendMessage(GlobalConstants.GeneralChatGroup, msg, EnumChatType.Notification);
+            sp.SendMessage(GlobalConstants.CurrentChatGroup, msg, EnumChatType.Notification);
         }
 
         // ================= Server: housekeeping =================
@@ -829,7 +829,7 @@ namespace ShinobiArts
                     if (IsDeveloping(e, kv.Key))
                     {
                         RemoveDev(e, kv.Key);
-                        sp.SendMessage(GlobalConstants.GeneralChatGroup, $"You ran out of time to develop {NameOf(kv.Key)}; the idea returned to the pool.", EnumChatType.Notification);
+                        sp.SendMessage(GlobalConstants.CurrentChatGroup, $"You ran out of time to develop {NameOf(kv.Key)}; the idea returned to the pool.", EnumChatType.Notification);
                     }
                     if (GetOffer(e).Contains(kv.Key)) ClearOffer(e);
                 }

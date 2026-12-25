@@ -33,7 +33,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        game: ["1.22.7", "1.23.0-pre.4"]
+        game: ["1.22.7", "1.23.0-pre.4", "1.23.0-pre.5"]
     env:
       VINTAGE_STORY: /tmp/game
       MODS_DIR: /tmp/mods

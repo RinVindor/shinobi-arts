@@ -104,14 +104,14 @@ namespace ShinobiArts
             if (after >= 1f)
             {
                 Learn(sp, code, announce: false, source: source);
-                sp.SendMessage(GlobalConstants.GeneralChatGroup,
+                sp.SendMessage(GlobalConstants.CurrentChatGroup,
                     $"You have learned {NameOf(code)} ({how})! It is in the Ninja Arts window (Jutsu and Hotbar tabs).", EnumChatType.Notification);
                 return true;
             }
             SetStudy(e, code, after);
             int stepBefore = (int)(before * 4), stepAfter = (int)(after * 4);
             if (stepAfter > stepBefore)
-                sp.SendMessage(GlobalConstants.GeneralChatGroup, $"{NameOf(code)}: {after * 100:0}% learned ({how}).", EnumChatType.Notification);
+                sp.SendMessage(GlobalConstants.CurrentChatGroup, $"{NameOf(code)}: {after * 100:0}% learned ({how}).", EnumChatType.Notification);
             return false;
         }
 
@@ -130,7 +130,7 @@ namespace ShinobiArts
                 if ((now - DateTime.FromOADate(d.value)).TotalDays <= Config.StudyResetDays) continue;
                 if (CanSelfStudy(e, kv.Key)) { EnsureSub(e, "study").SetFloat(kv.Key, 0f); at.RemoveAttribute(kv.Key); continue; }
                 ClearStudy(e, kv.Key);
-                sp.SendMessage(GlobalConstants.GeneralChatGroup, $"It has been too long since you studied {NameOf(kv.Key)}; you will have to start over.", EnumChatType.Notification);
+                sp.SendMessage(GlobalConstants.CurrentChatGroup, $"It has been too long since you studied {NameOf(kv.Key)}; you will have to start over.", EnumChatType.Notification);
             }
             e.WatchedAttributes.MarkPathDirty(AttrKey);
         }
@@ -310,7 +310,7 @@ namespace ShinobiArts
 
             requests[student.PlayerUID] = new TeachRequest { TeacherUid = teacher.PlayerUID, Code = code, UntilMs = sapi.World.ElapsedMilliseconds + 60000 };
             float mins = LessonMinutes(teacher.Entity, code, StudyProgress(student.Entity, code));
-            student.SendMessage(GlobalConstants.GeneralChatGroup,
+            student.SendMessage(GlobalConstants.CurrentChatGroup,
                 $"{teacher.PlayerName} offers to teach you {NameOf(code)} (about {mins:0.#} minutes of lessons, both of you spend chakra). Type /jutsu accept or /jutsu decline.",
                 EnumChatType.Notification);
             return null;
@@ -347,8 +347,8 @@ namespace ShinobiArts
             RefreshTeacherAttrs(teacher.PlayerUID);
 
             string msg = $"Lesson started: {teacher.PlayerName} teaches {student.PlayerName} {NameOf(r.Code)}. Stay within {Config.TeachRange:0} blocks; /jutsu stop ends it.";
-            teacher.SendMessage(GlobalConstants.GeneralChatGroup, msg, EnumChatType.Notification);
-            student.SendMessage(GlobalConstants.GeneralChatGroup, msg, EnumChatType.Notification);
+            teacher.SendMessage(GlobalConstants.CurrentChatGroup, msg, EnumChatType.Notification);
+            student.SendMessage(GlobalConstants.CurrentChatGroup, msg, EnumChatType.Notification);
 
             // ND20: a master teacher gives a free success.
             if (ProficiencySystem.GetTier(teacher.Entity, r.Code) >= (ProficiencySystem.TierNames.Length - 1) && Config.MasterHeadStart > 0
@@ -363,7 +363,7 @@ namespace ShinobiArts
         public string DeclineLesson(IServerPlayer student)
         {
             if (!requests.Remove(student.PlayerUID, out var r)) return "You have no teaching offer.";
-            Online(r.TeacherUid)?.SendMessage(GlobalConstants.GeneralChatGroup, $"{student.PlayerName} declined your lesson.", EnumChatType.Notification);
+            Online(r.TeacherUid)?.SendMessage(GlobalConstants.CurrentChatGroup, $"{student.PlayerName} declined your lesson.", EnumChatType.Notification);
             return "Declined.";
         }
 
@@ -388,7 +388,7 @@ namespace ShinobiArts
             RefreshTeacherAttrs(l.TeacherUid);
             if (why != null)
                 foreach (var uid in new[] { l.StudentUid, l.TeacherUid })
-                    Online(uid)?.SendMessage(GlobalConstants.GeneralChatGroup, why, EnumChatType.Notification);
+                    Online(uid)?.SendMessage(GlobalConstants.CurrentChatGroup, why, EnumChatType.Notification);
         }
 
         void LessonTick(float dt)
@@ -409,7 +409,7 @@ namespace ShinobiArts
                 {
                     if (l.AwaySeconds == 0)
                         foreach (var p in new[] { t, s })
-                            p.SendMessage(GlobalConstants.GeneralChatGroup, $"Too far apart for the lesson; get within {Config.TeachRange:0} blocks.", EnumChatType.Notification);
+                            p.SendMessage(GlobalConstants.CurrentChatGroup, $"Too far apart for the lesson; get within {Config.TeachRange:0} blocks.", EnumChatType.Notification);
                     l.AwaySeconds += dt;
                     if (l.AwaySeconds > Config.LessonOutOfRangeSeconds)
                         EndLesson(l.StudentUid, $"The lesson on {NameOf(l.Code)} ended: you stayed apart too long. Progress is kept.");
@@ -424,7 +424,7 @@ namespace ShinobiArts
                 {
                     if (!l.Paused)
                         foreach (var p in new[] { t, s })
-                            p.SendMessage(GlobalConstants.GeneralChatGroup, "The lesson pauses: one of you is out of chakra. Rest or meditate, then carry on.", EnumChatType.Notification);
+                            p.SendMessage(GlobalConstants.CurrentChatGroup, "The lesson pauses: one of you is out of chakra. Rest or meditate, then carry on.", EnumChatType.Notification);
                     l.Paused = true;
                     continue;
                 }
@@ -438,7 +438,7 @@ namespace ShinobiArts
                 if (AddStudy(s, l.Code, gain, "teaching", $"taught by {t.PlayerName}"))
                 {
                     EndLesson(l.StudentUid, null);
-                    t.SendMessage(GlobalConstants.GeneralChatGroup, $"{s.PlayerName} has learned {NameOf(l.Code)} from you.", EnumChatType.Notification);
+                    t.SendMessage(GlobalConstants.CurrentChatGroup, $"{s.PlayerName} has learned {NameOf(l.Code)} from you.", EnumChatType.Notification);
                 }
             }
             foreach (var k in requests.Where(kv => kv.Value.UntilMs < sapi.World.ElapsedMilliseconds).Select(kv => kv.Key).ToList()) requests.Remove(k);
@@ -516,7 +516,7 @@ namespace ShinobiArts
             string k = sp.PlayerUID + "/" + key;
             if (lastScrollNoteMs.TryGetValue(k, out long last) && now - last < everyMs) return;
             lastScrollNoteMs[k] = now;
-            sp.SendMessage(GlobalConstants.GeneralChatGroup, msg, EnumChatType.Notification);
+            sp.SendMessage(GlobalConstants.CurrentChatGroup, msg, EnumChatType.Notification);
         }
 
         /// <summary>Why this player can't study from a scroll of this jutsu right now, or null.</summary>
@@ -557,7 +557,7 @@ namespace ShinobiArts
                         SetSlot(e, read, "scroll");
                         if (StudyProgress(e, read) <= 0f) SetStudy(e, read, 0.0001f);
                         float mins = Config.ScrollMinutesFor(read) / Config.StudySpeedMultiplier;
-                        sp.SendMessage(GlobalConstants.GeneralChatGroup,
+                        sp.SendMessage(GlobalConstants.CurrentChatGroup,
                             $"You read the scroll of {NameOf(read)}, and it crumbles to dust. Meditate for about {mins:0.#} minutes to absorb what it taught you.",
                             EnumChatType.Notification);
                     }
@@ -613,7 +613,7 @@ namespace ShinobiArts
             if (seen < Config.WitnessSightings)
             {
                 if (seen == 1 || seen == Config.WitnessSightings - 1)
-                    obs.SendMessage(GlobalConstants.GeneralChatGroup,
+                    obs.SendMessage(GlobalConstants.CurrentChatGroup,
                         $"You watch {NameOf(code)} closely ({seen}/{Config.WitnessSightings} sightings to work it out yourself).", EnumChatType.Notification);
                 return;
             }
@@ -634,7 +634,7 @@ namespace ShinobiArts
             EnsureSub(oe, "selfneed").SetFloat(code, need);
             if (StudyProgress(oe, code) <= 0f) SetStudy(oe, code, 0.0001f);
             string skillName = SkillSystem.Skills.FirstOrDefault(s => s.Code == ab.Skill)?.Name ?? ab.Skill;
-            obs.SendMessage(GlobalConstants.GeneralChatGroup,
+            obs.SendMessage(GlobalConstants.CurrentChatGroup,
                 $"You have seen {NameOf(code)} enough to work it out on your own. Earn about {need:0} {skillName} XP to learn it (lessons and scrolls still help).",
                 EnumChatType.Notification);
         }

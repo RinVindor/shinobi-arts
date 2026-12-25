@@ -329,7 +329,7 @@ namespace ShinobiArts
 
         private static void Tell(EntityPlayer e, string msg)
         {
-            (e.Player as IServerPlayer)?.SendMessage(GlobalConstants.GeneralChatGroup, msg, EnumChatType.Notification);
+            (e.Player as IServerPlayer)?.SendMessage(GlobalConstants.CurrentChatGroup, msg, EnumChatType.Notification);
         }
 
         /// <summary>

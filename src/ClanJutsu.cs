@@ -803,7 +803,7 @@ namespace ShinobiArts
                 {
                     return TextCommandResult.Error("Say something.");
                 }
-                sender.SendMessage(GlobalConstants.GeneralChatGroup, $"<font color=\"#c9a0ff\">[Mind] {caller.PlayerName}: {cleaned}</font>", EnumChatType.Notification);
+                sender.SendMessage(GlobalConstants.CurrentChatGroup, $"<font color=\"#c9a0ff\">[Mind] {caller.PlayerName}: {cleaned}</font>", EnumChatType.Notification);
                 return TextCommandResult.Success($"<font color=\"#c9a0ff\">[Mind] to {sender.PlayerName}: {cleaned}</font>");
             }
             string error = SendMind(caller, targetName, message);
@@ -883,8 +883,8 @@ namespace ShinobiArts
                 return Fail("Not enough chakra.");
             }
             StartCooldown(player, ClanJutsu.SaikoDenshin, ClanJutsu.MindCooldown(Config, caster));
-            receiver.SendMessage(GlobalConstants.GeneralChatGroup, $"<font color=\"#c9a0ff\">[Mind] {player.PlayerName}: {cleaned}</font>  <font color=\"#9a88b8\">(answer with /mind reply &lt;message&gt;)</font>", EnumChatType.Notification);
-            player.SendMessage(GlobalConstants.GeneralChatGroup, $"<font color=\"#c9a0ff\">[Mind] to {receiver.PlayerName}: {cleaned}</font>", EnumChatType.Notification);
+            receiver.SendMessage(GlobalConstants.CurrentChatGroup, $"<font color=\"#c9a0ff\">[Mind] {player.PlayerName}: {cleaned}</font>  <font color=\"#9a88b8\">(answer with /mind reply &lt;message&gt;)</font>", EnumChatType.Notification);
+            player.SendMessage(GlobalConstants.CurrentChatGroup, $"<font color=\"#c9a0ff\">[Mind] to {receiver.PlayerName}: {cleaned}</font>", EnumChatType.Notification);
             // The receiver may answer with /mind reply for a while.
             replyTo[receiver.PlayerUID] = (player.PlayerUID, sapi.World.ElapsedMilliseconds + (long)(Config.SaikoDenshinReplySeconds * 1000f));
             skills.AddSkillUse(caster, SkillSystem.Ninjutsu, Config.BoltCastXp);

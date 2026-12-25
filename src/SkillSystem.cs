@@ -135,7 +135,7 @@ namespace ShinobiArts
             e.WatchedAttributes.MarkPathDirty(AttrKey);
             if (total > 0 && announce && e is EntityPlayer { Player: IServerPlayer player })
             {
-                player.SendMessage(GlobalConstants.GeneralChatGroup, "Ninja skills now train faster, so your XP is worth more levels: " + string.Join(", ", report) + ". Spend the new ability points in the Ninja Arts window (K).", EnumChatType.Notification);
+                player.SendMessage(GlobalConstants.CurrentChatGroup, "Ninja skills now train faster, so your XP is worth more levels: " + string.Join(", ", report) + ". Spend the new ability points in the Ninja Arts window (K).", EnumChatType.Notification);
             }
             return total;
         }
@@ -322,7 +322,7 @@ namespace ShinobiArts
                 if (e is EntityPlayer { Player: IServerPlayer player })
                 {
                     string skillName = Array.Find(Skills, (NinjaSkill s) => s.Code == skill)?.Name ?? skill;
-                    player.SendMessage(GlobalConstants.GeneralChatGroup, $"{skillName} reached level {level}! You earned {gained * config.AbilityPointsPerLevel} {skillName} ability point(s).", EnumChatType.Notification);
+                    player.SendMessage(GlobalConstants.CurrentChatGroup, $"{skillName} reached level {level}! You earned {gained * config.AbilityPointsPerLevel} {skillName} ability point(s).", EnumChatType.Notification);
                 }
             }
             e.WatchedAttributes.MarkPathDirty(AttrKey);

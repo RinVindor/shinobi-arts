@@ -287,7 +287,7 @@ namespace ShinobiArts
             foreach (var v in fresh)
             {
                 sapi.SendIngameDiscovery(sp, "shinobiarts-beatdown-" + v.Code, "New jutsu: " + v.Romaji);
-                sp.SendMessage(GlobalConstants.GeneralChatGroup,
+                sp.SendMessage(GlobalConstants.CurrentChatGroup,
                     $"You can now use {v.Romaji} ({v.English}), the {ElementalBeatdown.NaturesText(v)} Elemental Beatdown. It is on your jutsu bar if a slot was free, and in the Ninja Arts window (K).",
                     EnumChatType.Notification);
             }

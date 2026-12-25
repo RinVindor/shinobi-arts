@@ -1282,7 +1282,7 @@ namespace ShinobiArts
             keiketsu[v.EntityId] = (s.RegenBonus, sapi.World.ElapsedMilliseconds + (long)(s.Seconds * 1000f));
             ChakraBlueBurst(v.Pos.XYZ.AddCopy(0.0, 1.2, 0.0), 12);
             sapi.World.PlaySoundAt(new AssetLocation("game", "sounds/effect/swoosh"), v, null, randomizePitch: true, 8f, 0.5f);
-            (v.Player as IServerPlayer)?.SendMessage(GlobalConstants.GeneralChatGroup, $"{e.Player?.PlayerName ?? "A Hyūga"} released a pressure point: your chakra comes back {Math.Round(s.RegenBonus * 100f)}% faster while you meditate, for {Math.Round(s.Seconds / 60f, 1)} min.", EnumChatType.Notification);
+            (v.Player as IServerPlayer)?.SendMessage(GlobalConstants.CurrentChatGroup, $"{e.Player?.PlayerName ?? "A Hyūga"} released a pressure point: your chakra comes back {Math.Round(s.RegenBonus * 100f)}% faster while you meditate, for {Math.Round(s.Seconds / 60f, 1)} min.", EnumChatType.Notification);
             TechniqueHit(e, t, s.ChakraCost);
         }
 

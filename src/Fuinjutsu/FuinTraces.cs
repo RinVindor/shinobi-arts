@@ -97,7 +97,7 @@ namespace ShinobiArts
             sense.RemoveTraces(new[] { t });
             SealFxSystem.Send(sapi, e, new Vec3d(t.X, Math.Floor(t.Y - 0.4) + 0.02, t.Z), BlockFacing.UP, code, true, 0.8f);
             Trained(player, code);
-            player.SendMessage(GlobalConstants.GeneralChatGroup, Lang.Get("shinobiarts:fuin-yoso-done", JutsuName(t.Jutsu), ChakraSenseSystem.CatName(t.Element)), EnumChatType.Notification);
+            player.SendMessage(GlobalConstants.CurrentChatGroup, Lang.Get("shinobiarts:fuin-yoso-done", JutsuName(t.Jutsu), ChakraSenseSystem.CatName(t.Element)), EnumChatType.Notification);
         }
 
         /// <summary>Sneak-cast Yōso Fūin: read the traces sealed on a Kaikken page you carry (ND20 p.124: another technique like Yōso Fūin can read and identify them).</summary>
@@ -127,7 +127,7 @@ namespace ShinobiArts
                         lines.Add(Lang.Get("shinobiarts:fuin-yoso-read-line", JutsuName(t.Jutsu) + elem, ChakraSenseSystem.BandNames[band], who));
                     }
                     if (list.Count > 20) lines.Add(Lang.Get("shinobiarts:fuin-yoso-read-more", list.Count - 20));
-                    player.SendMessage(GlobalConstants.GeneralChatGroup, string.Join("\n", lines), EnumChatType.Notification);
+                    player.SendMessage(GlobalConstants.CurrentChatGroup, string.Join("\n", lines), EnumChatType.Notification);
                     Trained(player, code);
                     return;
                 }
@@ -170,7 +170,7 @@ namespace ShinobiArts
             long now = sapi.World.ElapsedMilliseconds;
             if (studyNoteMs.TryGetValue(sp.PlayerUID, out long last) && now - last < 30000) return;
             studyNoteMs[sp.PlayerUID] = now;
-            sp.SendMessage(GlobalConstants.GeneralChatGroup, msg, EnumChatType.Notification);
+            sp.SendMessage(GlobalConstants.CurrentChatGroup, msg, EnumChatType.Notification);
         }
 
         // ---------------- Kaikken no In ----------------
@@ -194,7 +194,7 @@ namespace ShinobiArts
             SetInfo(slot, page, "kaikken", found.Count.ToString(), rec);
             SealFxSystem.Send(sapi, e, e.Pos.XYZ.AddCopy(0, 0.02, 0), BlockFacing.UP, code, true, 1.6f);
             Trained(player, code);
-            player.SendMessage(GlobalConstants.GeneralChatGroup, Lang.Get("shinobiarts:fuin-kaikken-done", found.Count), EnumChatType.Notification);
+            player.SendMessage(GlobalConstants.CurrentChatGroup, Lang.Get("shinobiarts:fuin-kaikken-done", found.Count), EnumChatType.Notification);
         }
 
         // ---------------- Misshi ----------------
@@ -242,7 +242,7 @@ namespace ShinobiArts
                     SetInfo(slot, page, "misshi", names[idx], rec);
                     Burst(pl.Entity, null, code, false, 0.5f);
                     Trained(pl, code);
-                    pl.SendMessage(GlobalConstants.GeneralChatGroup, Lang.Get("shinobiarts:fuin-misshi-done", names[idx]), EnumChatType.Notification);
+                    pl.SendMessage(GlobalConstants.CurrentChatGroup, Lang.Get("shinobiarts:fuin-misshi-done", names[idx]), EnumChatType.Notification);
                 });
         }
 
@@ -296,7 +296,7 @@ namespace ShinobiArts
         {
             if (sapi.World.PlayerByUid(uid) is IServerPlayer w && w.ConnectionState == EnumClientState.Playing)
             {
-                w.SendMessage(GlobalConstants.GeneralChatGroup, msg, EnumChatType.Notification);
+                w.SendMessage(GlobalConstants.CurrentChatGroup, msg, EnumChatType.Notification);
                 return;
             }
             if (!alerts.TryGetValue(uid, out var l)) alerts[uid] = l = new List<string>();
@@ -307,7 +307,7 @@ namespace ShinobiArts
         {
             if (!alerts.TryGetValue(p.PlayerUID, out var l)) return;
             alerts.Remove(p.PlayerUID);
-            foreach (var msg in l) p.SendMessage(GlobalConstants.GeneralChatGroup, msg, EnumChatType.Notification);
+            foreach (var msg in l) p.SendMessage(GlobalConstants.CurrentChatGroup, msg, EnumChatType.Notification);
         }
 
         void TickTraces()

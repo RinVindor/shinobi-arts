@@ -2,6 +2,14 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.108.2 (2026-12-25)
+
+- Brings 0.108.1 together with everything from 0.105.6 to 0.108.0. No other changes.
+
+## 0.108.1 (2026-12-25)
+
+- **Notices no longer switch your chat tab.** Level ups, lessons, jutsu offers and every other Shinobi Arts notice now show in whichever chat tab you have open. Before, each one moved you to the General tab, so on game 1.23.0-pre5, where Nearby is the default, your next message could go to the whole server by mistake.
+
 ## 0.108.0 (2026-12-24)
 
 - **Training raises your max health for good.** Every Taijutsu level adds 0.3 max health and every level of the other four skills adds 0.1. Level 10 in all five gives +7 and level 50 in all five gives +35, on top of the usual 15. Levels you already have count at once. Jutsu damage has not changed.
