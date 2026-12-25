@@ -475,8 +475,8 @@ PAGES = [
      "<strong>Insulated Japanese Architecture</strong> (1.0.16)<br>"
      "A fork of Japanese Architecture with more wood types. Its walls already seal a room, and it already fixes the offset Shoji double door and the lacquer names. With Shinobi Arts installed:<br>"
      "\u2022 <strong>Half tatami from a rush mat</strong> (rush mat over a plank) can be crafted. Its Toro recipe is left as the mod makes it (8 lanterns).<br><br>"
-     "<strong>Realistic Tree Heights</strong> (0.9.0)<br>"
-     "Taller trees, and English oaks with real branches in place of solid leaf blocks. Leaping from branch to branch lands on those branches (see " + link("skills", "Skills") + "). In its other trees you land on logs and branchy leaves, as in the game's own trees.<br><br>"
+     "<strong>Realistic Tree Heights</strong> (0.9.0 and later)<br>"
+     "Taller trees with real branches in place of solid leaf blocks: the English oak in 0.9.0, every tree with limbs from 0.10.0. Leaping from branch to branch lands on those branches (see " + link("skills", "Skills") + "). In trees without them you land on logs and branchy leaves, as in the game's own trees.<br><br>"
      "<i>Admins: /shinobi compat lists which of these fixes are active.</i>"),
 
     ("21", "world", "Shinobi Arts: Jutsu and the world",
