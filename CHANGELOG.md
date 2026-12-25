@@ -2,6 +2,10 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.110.0 (2026-12-25)
+
+- Brings the see-through leaves of 0.107.0 together with 0.109.0. No other changes.
+
 ## 0.109.0 (2026-12-25)
 
 - **Branch leaping and the chat tab fix in one version.** Everything from 0.106.0 to 0.106.2 below now comes with 0.108.1's notices that stay in your open chat tab. Leaping itself has not changed since 0.106.2.
@@ -10,6 +14,11 @@ Player-facing changes per version, newest first. Versions before 0.84.0 were bui
 ## 0.108.1 (2026-12-25)
 
 - **Notices no longer switch your chat tab.** Level ups, lessons, jutsu offers and every other Shinobi Arts notice now show in whichever chat tab you have open. Before, each one moved you to the General tab, so on game 1.23.0-pre5, where Nearby is the default, your next message could go to the whole server by mistake.
+
+## 0.107.0 (2026-12-24)
+
+- **See through the leaves around you.** While you are in a tree, leaves within 10 blocks turn see-through, so you can see where to leap next. Trunks, branches and the twigs inside branchy leaves stay solid, and so does most of what you stand on. It fades in when you step onto a branch, climb a trunk or leap, and fades out when you walk away on the ground. Only you see it; it needs no jutsu and costs no chakra.
+- **Your own setting.** `.leafview range <3-32>` sets how far it reaches, `.leafview opacity <0-100>` how solid nearby leaves stay (30 by default), `.leafview off` and `.leafview on` switch it. `.leafview` shows the current settings.
 
 ## 0.106.2 (2026-12-24)
 
@@ -94,6 +103,7 @@ Jutsu now work on the world around you. Every effect respects land claims, and e
 - **Futon: Kazegama fells the first grown tree its blade hits**: up to 150 blocks at Beginner, 1000 at Master (`KazegamaFellsTrees`).
 - **Futon: Ichijin fans a forge** like a few strokes of a bellows when aimed into it (`IchijinBellowsAir`).
 - Admin test command `/sa world info | heat | water | melt | till | restore | bellows | fell | switches` works on the block you look at.
+
 ## 0.102.0 (2026-12-13)
 
 - **Hooks for other mods to cast jutsu.** A new `CastingApi` lets a client-side add-on (such as voice casting) list the jutsu the player knows, start one exactly as its jutsu bar key would (hand seals, auto-seal tier and toggles included), see which seals a running weave still needs and form them, give a weave extra time, and use Kai to break a genjutsu. Every cast still goes through the server's normal checks. No change for players who don't use such an add-on.
@@ -129,6 +139,7 @@ Jutsu now work on the world around you. Every effect respects land claims, and e
 
 - **Leap poses fixed and per direction.** The leap pose now ends the moment your feet touch a block (it could stay on after landing, sliding along with one leg down) and only starts once you are clearly off the ground. Jumping back or sideways gets its own pose instead of the forward one, and each pose has a rising and a falling half: knees up on the way up, legs reaching for the ground on the way down.
 - **New backstep and sidestep cycles.** Moving back or sideways now plays new leg cycles made for the mod (a backpedal and a side shuffle) in place of the game's stiff unused ones.
+
 ## 0.99.0 (2026-12-12)
 
 - **Jutsu develop from chakra, not experience.** A jutsu accepted from a level-up offer now needs **rank x 300 development points** (was rank x 1,250 skill experience). Every point of chakra you spend on a jutsu gives 1 point to each jutsu you are developing in the same skill line, including the upkeep of switched-on jutsu. Chakra you regain while meditating is added up and given to **every** jutsu you are developing, in any line, when you stand up (or are interrupted). Progress already made is kept as the same share of the new total. Config: `DevelopPointsPerRank` in `shinobiarts-learning.json` (replaces `DevelopXpPerRank`); changing it later also keeps progress as a share.
@@ -302,6 +313,7 @@ Perks now work on kinds of jutsu (skill, subtype, descriptor, nature, clan) inst
 - When a jutsu fits several kinds, only its best Technique Focus counts, and perks never bring a chakra cost below half.
 - Perk tabs wrap onto a second row when there are many.
 - Handbook: Skills and perks page describes the new tabs, level gates and Drill.
+
 ## 0.86.6 (2026-12-12)
 
 - Clones (Bunshin no Jutsu and Mist Servant) can no longer appear as a human trader. Their backup look, used only if copying your model fails, is now the plain player body instead of a trader.
