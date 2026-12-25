@@ -15,6 +15,8 @@ namespace ShinobiArts
     /// to a maximum. Let go sooner for a shorter leap. If the player is sprinting,
     /// the leap also carries them forward.
     ///
+    /// Any other press in mid-air belongs to branch leaping (<see cref="BranchLeapSystem"/>).
+    ///
     /// The local player's movement runs on their own client, so the push happens
     /// here; the chakra payment and XP go through the server.
     /// </summary>
@@ -22,6 +24,7 @@ namespace ShinobiArts
     {
         ICoreClientAPI capi;
         ChakraSystem chakra;
+        BranchLeapSystem branchLeaps;
         ShinobiConfig Config => chakra.Config;
 
         // Normal jump speed in game motion units (blocks per 1/60 s), and gravity in blocks/s².
@@ -45,6 +48,7 @@ namespace ShinobiArts
         {
             capi = api;
             chakra = api.ModLoader.GetModSystem<ChakraSystem>();
+            branchLeaps = api.ModLoader.GetModSystem<BranchLeapSystem>();
 
             api.Input.InWorldAction += OnInWorldAction;
             api.Event.RegisterGameTickListener(OnClientTick, 16);
@@ -76,6 +80,12 @@ namespace ShinobiArts
             if (boosting || !CanLeap(ep)) return;
 
             bool doubleTap = now - lastGroundJumpMs <= Config.LeapDoubleTapSeconds * 1000;
+
+            if (branchLeaps.OnJumpPressed(ep, doubleTap))
+            {
+                lastGroundJumpMs = -100000;
+                return;
+            }
 
             if (doubleTap)
             {

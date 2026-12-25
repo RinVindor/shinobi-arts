@@ -374,9 +374,16 @@ namespace ShinobiArts
             if (jutsuCode == ChakraLeaping.Code)
             {
                 float safe = ChakraLeaping.SafeBlocks(cfg, e);
-                return $"Safe fall: {N(safe)} blocks. Falls up to {N(safe)} blocks never hurt; longer falls hurt as if they were {N(safe)} blocks shorter.\n" + $"Each mastery rank adds {N(cfg.ChakraLeapingBlocksPerTier)} blocks (Beginner: {N(cfg.ChakraLeapingSafeBlocks)}).\n" + "Chakra: " + N(ChakraLeaping.ChakraPerBlock(cfg, e)) + " per block cushioned (only the part of a fall that would hurt)\nTarget: Self (always on)\n" + $"Leap: double-tap jump and hold. Full leap {N(ChakraSystem.LeapCostFor(cfg, e, 1f))} chakra; height grows with mastery\n" + "Lasts: Passive";
+                return $"Safe fall: {N(safe)} blocks. Falls up to {N(safe)} blocks never hurt; longer falls hurt as if they were {N(safe)} blocks shorter.\n" + $"Each mastery rank adds {N(cfg.ChakraLeapingBlocksPerTier)} blocks (Beginner: {N(cfg.ChakraLeapingSafeBlocks)}).\n" + "Chakra: " + N(ChakraLeaping.ChakraPerBlock(cfg, e)) + " per block cushioned (only the part of a fall that would hurt)\nTarget: Self (always on)\n" + $"Leap: double-tap jump and hold. Full leap {N(ChakraSystem.LeapCostFor(cfg, e, 1f))} chakra; height grows with mastery\n" + DescribeBranchLeap(cfg, e) + "Lasts: Passive";
             }
             return Describe(cfg, e, AbilitySystem.Get(jutsuCode));
+        }
+
+        private static string DescribeBranchLeap(ShinobiConfig cfg, Entity e)
+        {
+            if (!cfg.BranchLeapEnabled) return "";
+            BranchLeapRules.Reach reach = BranchLeapRules.ReachOf(cfg, e);
+            return $"Branch leap: press jump in mid-air while looking at a marked tree limb, hold to keep going, Sneak to drop. Reach {N(reach.Sideways)} blocks, {N(reach.Up)} up, {N(reach.Down)} down. {N(BranchLeapRules.Cost(cfg, e, false))} chakra, {N(BranchLeapRules.Cost(cfg, e, true))} while fighting\n";
         }
 
         private static void DescribeBeatdown(List<string> lines, ShinobiConfig cfg, Entity e, BeatdownVariant v)
