@@ -44,7 +44,7 @@ python3 tools/server_check.py <dedicated server folder> <built mod zip>
 
 ## Contributing
 
-Read [standards.md](standards.md) first. Every change must pass `python3 tools/check_standards.py`, build with zero warnings against 1.22.7 and 1.23.x, and update the matching handbook page (`tools/handbook_pages.py`) when it changes a player-facing feature.
+Read [AGENTS.md](AGENTS.md) and [standards.md](standards.md) first. Every change must pass `python3 tools/check_standards.py`, build with zero warnings against 1.22.7 and 1.23.x, and update the matching handbook page (`tools/handbook_pages.py`) when it changes a player-facing feature.
 
 ## Licence
 
