@@ -78,7 +78,7 @@ namespace ShinobiArts
             api.Event.SaveGameLoaded += () => RegisterCommands(api);
         }
 
-        static void Tell(IServerPlayer p, string msg) => p?.SendMessage(GlobalConstants.GeneralChatGroup, msg, EnumChatType.Notification);
+        static void Tell(IServerPlayer p, string msg) => p?.SendMessage(GlobalConstants.CurrentChatGroup, msg, EnumChatType.Notification);
         static void Error(IServerPlayer p, string msg) => p?.SendIngameError("claymask", msg);
 
         void OnPaintSubmit(IServerPlayer p, ClayMaskPaintPacket pk)

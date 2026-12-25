@@ -121,7 +121,7 @@ namespace ShinobiArts
             entity.WatchedAttributes[DoutaJutsu.AttrKey] = tree;
             entity.WatchedAttributes.MarkPathDirty(DoutaJutsu.AttrKey);
             decoys.Remove(player.PlayerUID);
-            player.SendMessage(GlobalConstants.GeneralChatGroup, ((mode == DoutaJutsu.Blur) ? "Your hands blur: the next seals you form can't be read." : "Your hands lie: the next seals you form will look like another jutsu.") + ((DoutaJutsu.Covers(entity) > 1) ? $" (covers your next {DoutaJutsu.Covers(entity)} jutsu)" : ""), EnumChatType.Notification);
+            player.SendMessage(GlobalConstants.CurrentChatGroup, ((mode == DoutaJutsu.Blur) ? "Your hands blur: the next seals you form can't be read." : "Your hands lie: the next seals you form will look like another jutsu.") + ((DoutaJutsu.Covers(entity) > 1) ? $" (covers your next {DoutaJutsu.Covers(entity)} jutsu)" : ""), EnumChatType.Notification);
             sapi.ModLoader.GetModSystem<ProficiencySystem>().Add(entity, DoutaJutsu.Code, config.ProficiencyPerBoltCast);
             sapi.ModLoader.GetModSystem<SkillSystem>().AddSkillUse(entity, SkillSystem.Genjutsu, config.BoltCastXp);
         }

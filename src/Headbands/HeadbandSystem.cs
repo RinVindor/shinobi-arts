@@ -269,7 +269,7 @@ namespace ShinobiArts
 
         // ---------- strikes on the engraver's block ----------
 
-        static void Tell(IServerPlayer p, string msg) => p?.SendMessage(GlobalConstants.GeneralChatGroup, msg, EnumChatType.Notification);
+        static void Tell(IServerPlayer p, string msg) => p?.SendMessage(GlobalConstants.CurrentChatGroup, msg, EnumChatType.Notification);
 
         static void Error(IServerPlayer p, string msg) => p?.SendIngameError("shinobiarts-headband", msg);
 
