@@ -84,7 +84,7 @@ namespace ShinobiArts
             m.Value = health.Health * 0.5f;
             if (done && caster is EntityPlayer cp && cp.Player is IServerPlayer sp)
             {
-                sp.SendMessage(GlobalConstants.GeneralChatGroup, (isPlayer ? (victim as EntityPlayer)?.Player?.PlayerName : victim.GetName()) + " is knocked out by the strain.", EnumChatType.Notification);
+                sp.SendMessage(GlobalConstants.CurrentChatGroup, (isPlayer ? (victim as EntityPlayer)?.Player?.PlayerName : victim.GetName()) + " is knocked out by the strain.", EnumChatType.Notification);
             }
             return done;
         }

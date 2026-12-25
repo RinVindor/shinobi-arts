@@ -127,7 +127,7 @@ namespace ShinobiArts
             {
                 sapi.ChatCommands.ExecuteUnparsed(cmd, new TextCommandCallingArgs
                 {
-                    Caller = CallerCompat.ForPlayer(real, GlobalConstants.GeneralChatGroup)
+                    Caller = CallerCompat.ForPlayer(real, GlobalConstants.CurrentChatGroup)
                 }, r => result = r);
             }
             finally

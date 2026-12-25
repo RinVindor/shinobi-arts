@@ -316,7 +316,7 @@ namespace ShinobiArts
             string uid = target?.PlayerUID ?? api.PlayerData.GetPlayerDataByLastKnownName(a[0] as string)?.PlayerUID;
             if (uid == null) return TextCommandResult.Error($"No player named {a[0]}.");
             sys.SetApproved(uid, code, on);
-            target?.SendMessage(GlobalConstants.GeneralChatGroup, on ? $"{sp.PlayerName} approved you to learn {Name(code)}." : $"{sp.PlayerName} withdrew your approval for {Name(code)}.", EnumChatType.Notification);
+            target?.SendMessage(GlobalConstants.CurrentChatGroup, on ? $"{sp.PlayerName} approved you to learn {Name(code)}." : $"{sp.PlayerName} withdrew your approval for {Name(code)}.", EnumChatType.Notification);
             return TextCommandResult.Success(on ? $"{a[0]} may now learn {Name(code)}." : $"{a[0]} may no longer learn {Name(code)}.");
         }
 

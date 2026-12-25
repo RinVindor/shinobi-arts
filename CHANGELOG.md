@@ -2,6 +2,10 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.108.1 (2026-12-25)
+
+- **Notices no longer switch your chat tab.** Level ups, lessons, jutsu offers and every other Shinobi Arts notice now show in whichever chat tab you have open. Before, each one moved you to the General tab, so on game 1.23.0-pre5, where Nearby is the default, your next message could go to the whole server by mistake.
+
 ## 0.105.5 (2026-12-17)
 
 - **No more "host not responding" after choosing a nature.** The pause added in 0.105.3 could stall the game's built-in server on a newly generated world, so your nature choice was never received. The nature window no longer pauses the game; it still opens only once and your choice is sent until it is saved.

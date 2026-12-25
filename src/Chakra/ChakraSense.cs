@@ -373,7 +373,7 @@ namespace ShinobiArts
             {
                 SetDrop(e, 0);
                 holdingSince.Remove(uid);
-                (e.Player as IServerPlayer)?.SendMessage(GlobalConstants.GeneralChatGroup,
+                (e.Player as IServerPlayer)?.SendMessage(GlobalConstants.CurrentChatGroup,
                     Lang.Get("shinobiarts:suppress-broken", BandNames[Band(e)]), EnumChatType.Notification);
             }
 
@@ -488,7 +488,7 @@ namespace ShinobiArts
                 if (drop > old)
                 {
                     SetDrop(e, drop);
-                    (e.Player as IServerPlayer)?.SendMessage(GlobalConstants.GeneralChatGroup,
+                    (e.Player as IServerPlayer)?.SendMessage(GlobalConstants.CurrentChatGroup,
                         Lang.Get("shinobiarts:suppress-step", BandNames[Math.Max(0, natural - drop)]), EnumChatType.Notification);
                     skills.AddSkillUse(e, "chakracontrol", Config.SuppressXpPerStep);
                 }

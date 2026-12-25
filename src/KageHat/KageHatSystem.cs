@@ -158,7 +158,7 @@ namespace ShinobiArts
 
         Item HatItem => sapi.World.GetItem(new AssetLocation("shinobiarts", "kagehat"));
 
-        static void Tell(IServerPlayer p, string msg) => p?.SendMessage(GlobalConstants.GeneralChatGroup, msg, EnumChatType.Notification);
+        static void Tell(IServerPlayer p, string msg) => p?.SendMessage(GlobalConstants.CurrentChatGroup, msg, EnumChatType.Notification);
         static void Error(IServerPlayer p, string msg) => p?.SendIngameError("kagehat", msg);
 
         Village HatVillage(ItemStack s) => villages?.GetVillageById(s.Attributes.GetInt(ItemKageHat.AttrVillage));
