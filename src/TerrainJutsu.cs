@@ -507,6 +507,9 @@ namespace ShinobiArts
                 double along = (v.Pos.X - w.Origin.X) * w.DirX + (v.Pos.Z - w.Origin.Z) * w.DirZ;
                 double lat = (v.Pos.X - w.Origin.X) * w.SideX + (v.Pos.Z - w.Origin.Z) * w.SideZ;
                 if (along < w.Dist - 1.5 || along > w.Dist + 1 || Math.Abs(lat) > half + 0.8) continue;
+                // Whoever stands behind the wall that broke this part of the wave stays dry.
+                int standsIn = ((int)Math.Floor(v.Pos.X) - ox) * w.SideX + ((int)Math.Floor(v.Pos.Z) - oz) * w.SideZ + half;
+                if (w.LaneY[GameMath.Clamp(standsIn, 0, w.Width - 1)] < 0) continue;
                 w.Caught[v.EntityId] = v;
                 if (w.Hit.Add(v.EntityId)) HitTarget(w, v);
             }

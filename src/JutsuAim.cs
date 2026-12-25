@@ -41,7 +41,7 @@ namespace ShinobiArts
                 double dist = to.Length();
                 if (dist < 0.01 || dist > range + (x.CollisionBox?.Width ?? 0.6f) * 0.5) continue;
                 double cos = (to.X * dir.X + to.Y * dir.Y + to.Z * dir.Z) / dist;
-                if (cos < cosHalf || Blocked(world, eye, mid)) continue;
+                if (cos < cosHalf || Blocked(world, eye, mid, caster.Pos.Dimension)) continue;
                 found.Add((x, cos));
             }
             found.Sort((a, b) => b.Item2.CompareTo(a.Item2));
@@ -57,15 +57,26 @@ namespace ShinobiArts
             return targets.Count == 0 ? dir : (BodyCentre(targets[0]) - eye).Normalize();
         }
 
+        /// <summary>
+        /// True when an area attack from <paramref name="from"/> can reach the target: nothing solid in the way of its
+        /// body or its head. Someone looking over a low wall is still hit, someone fully behind it is not.
+        /// </summary>
+        public static bool Reaches(IWorldAccessor world, Vec3d from, Entity target)
+        {
+            int dimension = target.Pos.Dimension;
+            return !Blocked(world, from, BodyCentre(target), dimension)
+                || !Blocked(world, from, target.Pos.XYZ.Add(0, (target.CollisionBox?.Y2 ?? 1f) * 0.9, 0), dimension);
+        }
+
         /// <summary>True when a solid block sits between the two points (no line of effect).</summary>
-        public static bool Blocked(IWorldAccessor world, Vec3d from, Vec3d to)
+        public static bool Blocked(IWorldAccessor world, Vec3d from, Vec3d to, int dimension = 0)
         {
             Vec3d d = to - from;
             double len = d.Length();
             if (len < 0.5) return false;
             d.Normalize();
             var ba = world.BlockAccessor;
-            var pos = new BlockPos(0, 0, 0, 0);
+            var pos = new BlockPos(dimension);
             for (double s = 0.5; s < len - 0.3; s += 0.25)
             {
                 Vec3d p = from + d * s;

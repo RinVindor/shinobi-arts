@@ -15,6 +15,7 @@ namespace ShinobiArts
     ///   camp list                                         known camps, nearest first
     ///   camp revive                                       brings the nearest camp's fallen members back now
     ///   camp remove                                       forgets the nearest camp and removes its members (buildings stay)
+    ///   camp thin                                         does the same to every camp closer than CampMinSpacing to an older one
     /// </summary>
     public static class NpcCommands
     {
@@ -28,7 +29,7 @@ namespace ShinobiArts
             }
             var p = api.ChatCommands.Parsers;
             root.BeginSubCommand("npc")
-                .WithDescription("NPC shinobi tests: npc spawn [genin|chunin] [nature] | clear [radius] | camp place|list|revive|remove")
+                .WithDescription("NPC shinobi tests: npc spawn [genin|chunin] [nature] | clear [radius] | camp place|list|revive|remove|thin")
                 .WithArgs(p.Word("spawn|clear|camp"), p.OptionalWord("arg1"), p.OptionalWord("arg2"))
                 .HandleWith(a => Handle(api, system, a))
             .EndSubCommand();
@@ -99,6 +100,11 @@ namespace ShinobiArts
                         }
                         return TextCommandResult.Success(sb.ToString().TrimEnd());
                     }
+                case "thin":
+                    {
+                        int gone = camps.Thin();
+                        return TextCommandResult.Success($"{gone} camp(s) closer than {NpcSystem.Config.CampMinSpacing} blocks to an older one forgotten; {camps.Snapshot().Count} left. Their buildings and chests stay.");
+                    }
                 case "revive":
                 case "remove":
                     {
@@ -112,7 +118,7 @@ namespace ShinobiArts
                         return TextCommandResult.Success($"Camp {camp.Id} forgotten; {camps.Remove(camp)} member(s) removed. Its buildings stay.");
                     }
                 default:
-                    return TextCommandResult.Error("Use npc camp place | list | revive | remove.");
+                    return TextCommandResult.Error("Use npc camp place | list | revive | remove | thin.");
             }
         }
 

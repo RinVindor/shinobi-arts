@@ -383,6 +383,7 @@ namespace ShinobiArts
                     if (d > range + 0.5 || d < 0.01) continue;
                     if ((to.X * flat.X + to.Z * flat.Z) / d < cosHalf) continue;
                     if (v.Pos.Y < feet.Y - down - 1 || v.Pos.Y > feet.Y + up + 1) continue;
+                    if (!JutsuAim.Reaches(sapi.World, eye, v)) continue;
                     float hit = dmg;
                     if (v is EntityPlayer && NatureSystem.Beats(NatureSystem.Wind, NatureSystem.GetPrimary(v))) hit *= 1f + cfg.PvpAdvantageBonus;
                     v.ReceiveDamage(new DamageSource
@@ -478,7 +479,7 @@ namespace ShinobiArts
                 {
                     var to = v.Pos.XYZ.Add(0, v.CollisionBox?.Y2 / 2 ?? 0.5, 0) - eye;
                     double d = to.Length();
-                    if (d < 0.01 || d > range || to.Dot(aim) / d < cosHalf) continue;
+                    if (d < 0.01 || d > range || to.Dot(aim) / d < cosHalf || !JutsuAim.Reaches(sapi.World, eye, v)) continue;
                     double size = Math.Max(0.3, (v.CollisionBox?.XSize ?? 0.6) * (v.CollisionBox?.YSize ?? 1));
                     double k = push * (1 - d / range * 0.5) / Math.Sqrt(size);
                     v.Pos.Motion.Add(aim.X * k, 0.1 + 0.05 * k, aim.Z * k);
@@ -600,6 +601,8 @@ namespace ShinobiArts
                     double dist = Math.Sqrt(dx * dx + dz * dz);
                     double above = v.Pos.Y - basePos.Y;
                     if (dist > pull || above < -1.5 || above > t.Height + 1) continue;
+                    // Walls shelter from the wind. Measured from the funnel at the creature's own height, since it reaches up.
+                    if (!JutsuAim.Reaches(sapi.World, new Vec3d(basePos.X, Math.Max(basePos.Y, v.Pos.Y) + 1, basePos.Z), v)) continue;
                     bool inside = dist <= radius;
                     if (inside && hurt)
                     {

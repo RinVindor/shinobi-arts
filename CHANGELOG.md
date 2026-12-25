@@ -2,6 +2,10 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.111.0 (2026-12-25)
+
+- Brings max health, rare rogue camps and the wall fixes of 0.105.6 to 0.108.2 together with 0.110.0. No other changes.
+
 ## 0.110.0 (2026-12-25)
 
 - Brings the see-through leaves of 0.107.0 together with 0.109.0. No other changes.
@@ -11,9 +15,20 @@ Player-facing changes per version, newest first. Versions before 0.84.0 were bui
 - **Branch leaping and the chat tab fix in one version.** Everything from 0.106.0 to 0.106.2 below now comes with 0.108.1's notices that stay in your open chat tab. Leaping itself has not changed since 0.106.2.
 - **Handbook.** The Other mods page now says that Realistic Tree Heights 0.10.0 gives every tree with limbs real branches to land on.
 
+## 0.108.2 (2026-12-25)
+
+- Brings 0.108.1 together with everything from 0.105.6 to 0.108.0. No other changes.
+
 ## 0.108.1 (2026-12-25)
 
 - **Notices no longer switch your chat tab.** Level ups, lessons, jutsu offers and every other Shinobi Arts notice now show in whichever chat tab you have open. Before, each one moved you to the General tab, so on game 1.23.0-pre5, where Nearby is the default, your next message could go to the whole server by mistake.
+
+## 0.108.0 (2026-12-24)
+
+- **Training raises your max health for good.** Every Taijutsu level adds 0.3 max health and every level of the other four skills adds 0.1. Level 10 in all five gives +7 and level 50 in all five gives +35, on top of the usual 15. Levels you already have count at once. Jutsu damage has not changed.
+- **New perk: Toughness** (Taijutsu, General tab). +2 max health per rank, 3 ranks.
+- The Skills tab shows how much max health you have earned, declined offers included. Servers can change every amount (`MaxHealthPerTaijutsuLevel`, `MaxHealthPerOtherSkillLevel`, `ToughnessHealthPerRank`).
+- **Leaving and rejoining no longer heals you.** A wounded player with bonus health from declined offers could come back with full health.
 
 ## 0.107.0 (2026-12-24)
 
@@ -44,6 +59,13 @@ Player-facing changes per version, newest first. Versions before 0.84.0 were bui
 ## 0.105.7 (2026-12-24)
 
 - **See where branch leaping could land (test command).** `.branchleap` colours the places in nearby trees a shinobi could land on: green for logs, yellow for branchy leaves next to a log, blue for the sides of trunks. It also counts how many trees have another tree in leaping distance. `.branchleap watch` keeps the colours around you as you move, `.branchleap off` clears them. Leaping itself is not in yet.
+
+## 0.105.6 (2026-12-23)
+
+- **The settings file no longer grows.** Every game start added another copy of the default entries to two lists in `shinobiarts.json` (`BurrowMaterials` and `TemporaryBlocks.ProtectedBlocks`). Files that already grew are cleaned up on the next start, and a default entry you remove from either list now stays removed.
+- **Rogue camps are rare.** Camps in newly generated land are now at least 1,500 blocks apart instead of 400, and far fewer spots are picked. Settings you changed yourself in `shinobiarts-npc.json` are kept. Camps already standing stay; admins can thin them with the new `/sa npc camp thin`, which removes the ninja of every camp too close to an older one (buildings and chests stay).
+- **Walls protect you from more jutsu.** Ice Tiger Missile, Wolf Fang Avalanche and the snow avalanche stop at walls they can't climb: they still go over single-block steps, and part of the front can come through a doorway. Gout of Fire, Sickling Wind, Gust of Wind, the Great Tornado, the spinning kick, the ground strike and Human Bullet Tank no longer hit anyone behind a wall, the water wave no longer catches anyone behind the wall it broke on, and Mind Body Disturbance needs a clear line to its target.
+- **You can hide from Hell Viewing.** A camp leader's genjutsu now fails if you are out of sight or more than 16 blocks away when the last hand seal is done.
 
 ## 0.105.5 (2026-12-17)
 

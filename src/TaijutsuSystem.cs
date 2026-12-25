@@ -2061,10 +2061,14 @@ namespace ShinobiArts
 
         // ---------------- Instants ----------------
 
-        /// <summary>Creatures within the horizontal radius and height around a point, never the user or the mod's own entities.</summary>
+        /// <summary>
+        /// Creatures within the horizontal radius and height around a point on the ground, never the user, the mod's own
+        /// entities or anyone behind a wall.
+        /// </summary>
         IEnumerable<Entity> Victims(EntityPlayer e, Vec3d at, float radius, float height)
             => sapi.World.GetEntitiesAround(at, radius + 0.5f, height, x => x != e && x.Alive && x.IsInteractable && x is EntityAgent && !IsOurs(x))
-                .Where(x => x.Pos.XYZ.HorizontalSquareDistanceTo(at) <= (radius + 0.5) * (radius + 0.5));
+                .Where(x => x.Pos.XYZ.HorizontalSquareDistanceTo(at) <= (radius + 0.5) * (radius + 0.5)
+                    && JutsuAim.Reaches(sapi.World, at.AddCopy(0, 1, 0), x));
 
         /// <summary>Deals technique damage as the player; flagged so the damage hook does not treat it as a new strike.</summary>
         void Hit(EntityPlayer e, Entity v, float dmg, float knockback)

@@ -13,15 +13,15 @@ namespace ShinobiArts
 
         /// <summary>Settings version, used to apply balance changes to older config files once.</summary>
         public int ConfigVersion = 0;
-        public const int CurrentConfigVersion = 1;
+        public const int CurrentConfigVersion = 2;
 
         // ---- Camps in the world ----
         /// <summary>Rogue camps appear in newly generated land. Off = only admins place them (/sa npc camp place).</summary>
         public bool CampsInWorldgen = true;
         /// <summary>Chance for each newly generated 32 x 32 chunk column to hold a camp (before the spacing rules).</summary>
-        public float CampChancePerChunk = 0.004f;
+        public float CampChancePerChunk = 0.0004f;
         /// <summary>No two camps closer than this many blocks.</summary>
-        public int CampMinSpacing = 400;
+        public int CampMinSpacing = 1500;
         /// <summary>No camp closer than this to the world spawn point.</summary>
         public int CampMinDistanceFromSpawn = 250;
         /// <summary>Largest height difference (blocks) allowed across a camp's ground.</summary>
@@ -83,6 +83,13 @@ namespace ShinobiArts
             if (ReviveMaxHours < ReviveMinHours) ReviveMaxHours = ReviveMinHours;
             if (CampGeninMax < CampGeninMin) CampGeninMax = CampGeninMin;
             CampChancePerChunk = Math.Clamp(CampChancePerChunk, 0f, 1f);
+            if (ConfigVersion == 1)
+            {
+                // Config version 2: camps are rare. Only untouched old defaults change.
+                if (Math.Abs(CampChancePerChunk - 0.004f) < 0.00001f) CampChancePerChunk = 0.0004f;
+                if (CampMinSpacing == 400) CampMinSpacing = 1500;
+            }
+            CampMinSpacing = Math.Max(0, CampMinSpacing);
             ConfigVersion = CurrentConfigVersion;
         }
 
