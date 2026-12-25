@@ -49,7 +49,7 @@ PAGES = [
      "3. Press <strong>K</strong> to open the Ninja Arts window and look at the Overview tab. See " + link("window", "Jutsu bar and Ninja Arts window") + ".<br>"
      "4. Use your starting jutsu with <strong>Shift + 1, 2, 3...</strong>. Most jutsu need hand seals: press the seal keys shown on screen. See " + link("seals", "Hand seals and casting") + ".<br>"
      "5. Your blue chakra bar drains when you cast. Sit still to meditate and refill it. See " + link("chakra", "Chakra") + ".<br>"
-     "6. Training raises your skills, and every level gives a point for perks. See " + link("skills", "Skills and perks") + ".<br><br>"
+     "6. Training raises your skills, and every level gives two points for perks. See " + link("skills", "Skills and perks") + ".<br><br>"
      "<strong>All pages</strong><br>"
      + link("class", "Shinobi class") + "<br>"
      + link("chakra", "Chakra") + "<br>"
@@ -70,6 +70,7 @@ PAGES = [
      + link("clans", "Clans and land parcels") + "<br>"
      + link("headband", "Headbands and emblems") + "<br>"
      + link("kagehat", "The Kage hat") + "<br>"
+     + link("world", "Jutsu and the world") + "<br>"
      + link("compat", "Other mods") + "<br>"
      + link("npcs", "Rogue ninja and camps") + "<br>"
      + link("commands", "Command cheat sheet")),
