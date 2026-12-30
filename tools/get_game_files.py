@@ -17,6 +17,7 @@ import zipfile
 # Version: (release channel on the download site, accepted SHA-256 sums of the Linux server archive).
 SERVERS = {
     "1.22.7": ("stable", ("a7d4a520604590a96de812ee6c6baf4404d43d86cf1ec4fbac1b3a580b52c847",)),
+    "1.23.0-rc.1": ("unstable", ("00082394e9b6d899becfe4636e4a8911f628cf63548c256787e1bab375d8c361",)),
     "1.23.0-pre.5": ("pre", ("f1ac9946d2458f98e1c6456d6b68228f448decebee096e8ffd070b11d9578a9a",)),
     # Uploaded twice on 14 December 2026 under the same name; the download site serves either one.
     "1.23.0-pre.4": ("pre", ("d5f05cffaf28e0d8ea50ece527117b9d1dc374a1408b265db5b023f7f7131665",
