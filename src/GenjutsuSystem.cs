@@ -461,7 +461,7 @@ namespace ShinobiArts
             prof.Add(entity, g.Code, Config.ProficiencyPerBoltCast);
         }
 
-        /// <summary>Whether a genjutsu can take hold of v: living creatures with AI, and players in survival play.</summary>
+        /// <summary>Whether a genjutsu can take hold of v: living creatures with AI, and players in survival play who are not the caster's friends.</summary>
         public bool CanCatch(Entity caster, Entity v)
         {
             if (v == null || v == caster || !v.Alive || v is not EntityAgent)
@@ -476,11 +476,7 @@ namespace ShinobiArts
             if (v is EntityPlayer { Player: var player })
             {
                 EnumGameMode? mode = player?.WorldData?.CurrentGameMode;
-                if (mode != EnumGameMode.Creative)
-                {
-                    return mode != EnumGameMode.Spectator;
-                }
-                return false;
+                return mode != EnumGameMode.Creative && mode != EnumGameMode.Spectator && !TeamSystem.IsFriend(caster, v);
             }
             return v.GetBehavior<EntityBehaviorTaskAI>() != null;
         }

@@ -322,9 +322,13 @@ namespace ShinobiArts
 
         static long Now => DateTime.UtcNow.Ticks;
 
-        bool IsOnline(string uid) => fakeOnline.Contains(uid) || sapi.World.AllOnlinePlayers.Any(p => p.PlayerUID == uid);
+        internal bool IsOnline(string uid) => fakeOnline.Contains(uid) || sapi.World.AllOnlinePlayers.Any(p => p.PlayerUID == uid);
 
-        IServerPlayer OnlinePlayer(string uid) => sapi.World.AllOnlinePlayers.FirstOrDefault(p => p.PlayerUID == uid) as IServerPlayer;
+        /// <summary>Names of everyone online except this player, test players included.</summary>
+        internal List<string> OnlineNames(string exceptUid) => sapi.World.AllOnlinePlayers.Where(p => p.PlayerUID != exceptUid).Select(p => p.PlayerName)
+            .Concat(fakeOnline.Where(data.FakePlayers.ContainsKey).Select(uid => data.FakePlayers[uid])).OrderBy(n => n).ToList();
+
+        internal IServerPlayer OnlinePlayer(string uid) => sapi.World.AllOnlinePlayers.FirstOrDefault(p => p.PlayerUID == uid) as IServerPlayer;
 
         void OnPlayerJoin(IServerPlayer player)
         {
@@ -427,7 +431,7 @@ namespace ShinobiArts
             }
         }
 
-        void Tell(IServerPlayer player, string msg)
+        internal static void Tell(IServerPlayer player, string msg)
         {
             player?.SendMessage(GlobalConstants.CurrentChatGroup, msg, EnumChatType.Notification);
         }
@@ -444,14 +448,14 @@ namespace ShinobiArts
                 if (p.HasPrivilege(AdminPrivilege)) Tell(p, msg);
         }
 
-        string LastSeenText(string uid)
+        internal string LastSeenText(string uid)
         {
             if (IsOnline(uid)) return "online";
             if (!data.LastSeen.TryGetValue(uid, out long ticks)) return "offline";
             return "last seen " + AgoText(Now - ticks);
         }
 
-        static string AgoText(long ticks)
+        internal static string AgoText(long ticks)
         {
             var span = TimeSpan.FromTicks(Math.Max(0, ticks));
             if (span.TotalMinutes < 2) return "just now";

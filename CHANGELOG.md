@@ -2,6 +2,14 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.112.0 (2026-12-30)
+
+- **Teams.** The Village Hall window (L) has a new Team tab. Type a player's name, or pick it from who is online, and ask them to join. They see a number on their own Team tab and accept or decline there; nothing pops up. A team holds up to 6 players, lasts after you log out, and can mix villages and clans. If you leave, you are free to join another team at once, and teammates who are offline are told when they log in.
+- **Allies.** The new Ally tab does the same for friends who are not on your team.
+- **Your genjutsu passes over friends.** Teammates, allies and everyone in your own clan and village are no longer caught by your illusions, aimed or area. Fire and every other kind of damage still hurts them.
+- **Chat commands.** `/team` and `/ally` do everything the tabs do.
+- **Server settings.** Team size, how long requests stay open and who counts as a friend are in `shinobiarts-teams.json`. Admins can test alone with `/hvadmin fake as <name> /team ...` and check two players with `/hvadmin friends <player> <player>`.
+
 ## 0.111.1 (2026-12-28)
 
 - **No more shoulders on screen when you click while running.** In first person, the ninja run arms sometimes faded out over the start of a punch instead of dropping at once, so your shoulders swung through the bottom corners of the view.
