@@ -11,7 +11,7 @@ namespace ShinobiArts
     /// <summary>
     /// Admin test players for the Village Hall: /hvadmin fake ...
     /// Fake players are only names and uids in the village save data. They can be put in villages and clans,
-    /// shown as online, and made to run /hv, /clan and /parcel commands (to vote, accept, ask to join...).
+    /// shown as online, and made to run /hv, /clan, /parcel, /team and /ally commands (to vote, accept, ask to join...).
     /// </summary>
     public partial class VillageSystem
     {
@@ -29,7 +29,7 @@ namespace ShinobiArts
                     .BeginSubCommand("add").WithDescription("Make a test player and add them to a village: fake add <name> <village>").WithArgs(p.Word("name"), p.All("village")).HandleWith(OnFakeAdd).EndSubCommand()
                     .BeginSubCommand("remove").WithDescription("Remove a test player from everything: fake remove <name>").WithArgs(p.Word("name")).HandleWith(OnFakeRemove).EndSubCommand()
                     .BeginSubCommand("online").WithDescription("Show a test player as online or offline: fake online <name> <on|off>").WithArgs(p.Word("name"), p.Word("on|off")).HandleWith(OnFakeOnline).EndSubCommand()
-                    .BeginSubCommand("as").WithDescription("Run a /hv, /clan or /parcel command as a test player: fake as <name> <command>").WithArgs(p.Word("name"), p.All("command")).HandleWith(OnFakeAs).EndSubCommand()
+                    .BeginSubCommand("as").WithDescription("Run a /hv, /clan, /parcel, /team or /ally command as a test player: fake as <name> <command>").WithArgs(p.Word("name"), p.All("command")).HandleWith(OnFakeAs).EndSubCommand()
                     .BeginSubCommand("list").WithDescription("List test players.").HandleWith(OnFakeList).EndSubCommand()
                     .BeginSubCommand("clear").WithDescription("Remove every test player.").HandleWith(_ => { int n = data.FakePlayers.Count; foreach (var uid in data.FakePlayers.Keys.ToList()) RemoveFake(uid); return Ok($"Removed {n} test players."); }).EndSubCommand()
                 .EndSubCommand();
@@ -75,6 +75,7 @@ namespace ShinobiArts
                 p.Guests.Remove(uid);
                 p.GuestRanks?.Remove(uid);
             }
+            teams.Forget(uid);
             fakeOnline.Remove(uid);
             data.FakePlayers.Remove(uid);
             data.LastSeen.Remove(uid);
@@ -117,8 +118,8 @@ namespace ShinobiArts
             string cmd = (args[1] as string)?.Trim() ?? "";
             if (!cmd.StartsWith("/")) cmd = "/" + cmd;
             string word = cmd.Substring(1).Split(' ')[0].ToLowerInvariant();
-            if (word != "hv" && word != "hiddenvillage" && word != "clan" && word != "hvclan" && word != "parcel" && word != "hvparcel")
-                return Fail("Only /hv, /clan and /parcel commands can be run as a test player.");
+            if (word != "hv" && word != "hiddenvillage" && word != "clan" && word != "hvclan" && word != "parcel" && word != "hvparcel" && !teams.Owns(word))
+                return Fail("Only /hv, /clan, /parcel, /team and /ally commands can be run as a test player.");
             if (actAs != null) return Fail("Already acting as a test player.");
 
             TextCommandResult result = null;

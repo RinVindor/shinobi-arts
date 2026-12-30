@@ -206,6 +206,22 @@ namespace ShinobiArts
         public List<string> OnlineVillagersNoClan = new();
         public bool HasSelection;
         public string SelectionText;
+
+        // Team and Ally tabs
+        public string TeamCmd;
+        public string AllyCmd;
+        public int MaxTeamSize;
+        public bool LeadsTeam;
+        /// <summary>The viewer's team, themselves included; empty when they are on none.</summary>
+        public List<HallMember> Team = new();
+        /// <summary>Personal allies who are not on the viewer's team.</summary>
+        public List<HallMember> Allies = new();
+        /// <summary>Open requests: "request" waits for the viewer's answer, "invite" was sent by the viewer.</summary>
+        public List<HallPending> TeamRequests = new();
+        public List<HallPending> AllyRequests = new();
+        /// <summary>Everyone else online (name search).</summary>
+        public List<string> OnlineOthers = new();
+
         public int MinVillageSize, MaxVillageSize, DefaultVillageSize;
     }
 }

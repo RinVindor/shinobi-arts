@@ -10,11 +10,11 @@ using Vintagestory.API.MathTools;
 namespace ShinobiArts
 {
     /// <summary>
-    /// Village Hall, client side: a window (hotkey L) with Village, Clan and Home tabs. It shows what the
+    /// Village Hall, client side: a window (hotkey L) with Village, Clan, Home, Team and Ally tabs. It shows what the
     /// server sends while it is open and turns every button into the chat command a player could type.
     /// Also owns the "Show land" outlines, which draw village, clan and home borders in the world while switched on.
     /// </summary>
-    public class VillageHallClient : ModSystem
+    public partial class VillageHallClient : ModSystem
     {
         public const string HotkeyCode = "shinobiarts-villagehall";
         internal const double W = 620, H = 560;
@@ -32,7 +32,7 @@ namespace ShinobiArts
         bool statusOk = true;
         int tab;
         readonly int[] sub = new int[3];
-        static readonly string[] Tabs = { "Village", "Clan", "Home" };
+        static readonly string[] Tabs = { "Village", "Clan", "Home", "Team", "Ally" };
         static readonly string[][] Subs =
         {
             new[] { "Overview", "Members", "Clans", "Votes", "Rules" },
@@ -168,13 +168,13 @@ namespace ShinobiArts
             // Everything is laid out from (0,0) inside 'content', which sits below the title bar.
             var content = ElementBounds.Fixed(0, TopPad, W, H);
             bg.WithChildren(content);
-            var tabs = Tabs.Select((n, i) => new GuiTab { Name = n, DataInt = i }).ToArray();
+            var tabs = Tabs.Select((n, i) => new GuiTab { Name = n + WaitingMark(i), DataInt = i }).ToArray();
             var font = CairoFont.WhiteSmallText().WithWeight(FontWeight.Bold);
             var sfont = CairoFont.WhiteSmallText().WithWeight(FontWeight.Bold).WithColor(GuiStyle.ActiveButtonTextColor);
             var c = capi.Gui.CreateCompo("shinobiarts-villagehall", dialogBounds)
                 .AddShadedDialogBG(bg)
                 .AddDialogTitleBar("Village Hall", () => dlg.TryClose())
-                .AddHorizontalTabs(tabs, ElementBounds.Fixed(0, -24, 400, 25), t => { tab = t; ResetTransient(); Recompose(); }, font, sfont, "tabs")
+                .AddHorizontalTabs(tabs, ElementBounds.Fixed(0, -24, W, 25), t => { tab = t; ResetTransient(); Recompose(); }, font, sfont, "tabs")
                 .BeginChildElements(bg)
                 .BeginChildElements(content);
 
@@ -188,7 +188,9 @@ namespace ShinobiArts
                 {
                     case 0: ComposeVillage(c); break;
                     case 1: ComposeClan(c); break;
-                    default: ComposeHome(c); break;
+                    case 2: ComposeHome(c); break;
+                    case TeamTab: ComposeTeam(c); break;
+                    default: ComposeAllies(c); break;
                 }
             }
             c.AddDynamicText(status ?? "", CairoFont.WhiteDetailText().WithColor(statusOk ? Grey : Red), ElementBounds.Fixed(0, H - 18, W, 18), "status");
@@ -210,12 +212,15 @@ namespace ShinobiArts
                     c.FocusElement(ti.TabIndex);
                 }
             }
+            RestoreNameSearch(c);
         }
 
         void ResetTransient()
         {
             confirmKey = null;
             panel = null;
+            nameSearch = "";
+            nameSearchFocused = false;
             ClosePrompt();
             selParcel = 0;
             freeX = freeZ = null;
@@ -1247,6 +1252,7 @@ namespace ShinobiArts
 
         public void Compose()
         {
+            sys.BeforeCompose(SingleComposer);
             SingleComposer?.Dispose();
             SingleComposer = sys.Build().Compose();
             sys.AfterCompose(SingleComposer);

@@ -11,7 +11,7 @@ namespace ShinobiArts
     /// <summary>
     /// Village Hall, server side: join requests, motions (no confidence, exile, rule change), clan head
     /// succession votes, household ranks for homes, an activity log, and the snapshot/action channel for the window.
-    /// Buttons in the window run the same chat commands a player could type (only /hv, /clan and /parcel), so every
+    /// Buttons in the window run the same chat commands a player could type (only /hv, /clan, /parcel, /team and /ally), so every
     /// permission check lives in one place.
     /// </summary>
     public partial class VillageSystem
@@ -19,6 +19,7 @@ namespace ShinobiArts
         public const string HallChannel = "shinobiarts-villagehall";
 
         IServerNetworkChannel hallChannel;
+        TeamSystem teams;
         /// <summary>Players with the Village Hall open.</summary>
         readonly HashSet<string> hallWatchers = new();
         bool hallDirty;
@@ -27,8 +28,12 @@ namespace ShinobiArts
         /// <summary>Set while /parcel at &lt;id&gt; runs a parcel command, so "the parcel you stand in" means that parcel.</summary>
         Parcel parcelOverride;
 
+        /// <summary>Sends everyone who has the window open a fresh snapshot within a second.</summary>
+        internal void RefreshHall() => hallDirty = true;
+
         void StartHall(ICoreServerAPI api)
         {
+            teams = api.ModLoader.GetModSystem<TeamSystem>();
             hallChannel = api.Network.RegisterChannel(HallChannel)
                 .RegisterMessageType<HallOpenPacket>()
                 .RegisterMessageType<HallActionPacket>()
@@ -661,7 +666,7 @@ namespace ShinobiArts
         {
             if (string.IsNullOrWhiteSpace(cmd) || !cmd.StartsWith("/")) return false;
             string name = cmd.Substring(1).Split(' ')[0].ToLowerInvariant();
-            return name == "hv" || name == "hiddenvillage" || name == clanCmd || name == parcelCmd;
+            return name == "hv" || name == "hiddenvillage" || name == clanCmd || name == parcelCmd || teams.Owns(name);
         }
 
         void OnHallAction(IServerPlayer player, HallActionPacket packet)
@@ -929,6 +934,7 @@ namespace ShinobiArts
                 }
                 snap.Homes.Add(hh);
             }
+            teams.FillSnapshot(me, snap);
             return snap;
         }
     }

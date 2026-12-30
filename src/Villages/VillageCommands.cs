@@ -173,10 +173,11 @@ namespace ShinobiArts
         static TextCommandResult Ok(string msg) => TextCommandResult.Success(msg);
         static TextCommandResult Fail(string msg) => TextCommandResult.Error(msg);
 
-        IServerPlayer Caller(TextCommandCallingArgs args) => actAs ?? args.Caller.Player as IServerPlayer;
+        /// <summary>Who runs this command: the test player an admin acts as, or the player who typed it.</summary>
+        internal IServerPlayer Caller(TextCommandCallingArgs args) => actAs ?? args.Caller.Player as IServerPlayer;
 
         /// <summary>Finds a player, online or offline, by name. Returns uid and current name.</summary>
-        (string uid, string name) FindPlayer(string name)
+        internal (string uid, string name) FindPlayer(string name)
         {
             if (string.IsNullOrWhiteSpace(name)) return (null, null);
             var fake = data.FakePlayers.FirstOrDefault(kv => kv.Value.Equals(name, StringComparison.OrdinalIgnoreCase));
