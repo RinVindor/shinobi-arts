@@ -48,7 +48,11 @@ namespace ShinobiArts
             bool self = picked?.Uid == capi.World.Player?.PlayerUID;
             double x = Button(c, "tremove", picked == null || self ? "Remove from team" : $"Remove {picked.Name}", 0, ActionY, Snap.LeadsTeam && picked != null && !self,
                 !Snap.LeadsTeam ? "Only the team leader removes members." : "Click another member first.", () => Run($"{command} remove {picked.Name}"), 1, true);
-            Button(c, "tleave", "Leave team", x, ActionY, true, null, () => Run($"{command} leave"), 1, true);
+            x = Button(c, "tleave", "Leave team", x, ActionY, true, null, () => Run($"{command} leave"), 1, true);
+
+            var display = capi.ModLoader.GetModSystem<TeamHudSystem>();
+            x = Button(c, "tdisplay", display.Enabled ? "Hide team display" : "Show team display", x, ActionY, true, null, () => { display.ToggleEnabled(); Recompose(); });
+            Button(c, "tnumbers", display.ShowsNumbers ? "Show words" : "Show numbers", x, ActionY, display.Enabled, "The team display is hidden.", () => { display.ToggleNumbers(); Recompose(); });
         }
 
         void ComposeAllies(GuiComposer c)

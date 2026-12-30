@@ -35,6 +35,9 @@ namespace ShinobiArts
                 .EndSubCommand();
         }
 
+        /// <summary>Whether this is one of the admin's test players rather than a real one.</summary>
+        internal bool IsTestPlayer(string uid) => data.FakePlayers.ContainsKey(uid);
+
         string FakeUid(string name) => data.FakePlayers.FirstOrDefault(kv => kv.Value.Equals(name, StringComparison.OrdinalIgnoreCase)).Key;
 
         TextCommandResult OnFakeAdd(TextCommandCallingArgs args)

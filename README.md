@@ -23,6 +23,23 @@ Shinobi Arts carries optional support for some other mods. Each fix is a JSON pa
 
 `src/Api/CastingApi.cs` is the supported way for a client-side add-on to cast jutsu (`CastingApi.Version` is 1): list the player's usable jutsu, start one as its jutsu bar key would, read and form the seals a running weave still needs, extend a weave's timer, and break a genjutsu (Kai). `WeaveStarted` / `WeaveEnded` events report the weave. The server validates every cast as usual.
 
+`src/Api/TeamStatsApi.cs` lets another mod add its own stat to the team display (`TeamStatsApi.Version` is 1). Register it on the server; Shinobi Arts sends it to the player's teammates, draws it and switches it between words and numbers:
+
+```csharp
+public override void StartServerSide(ICoreServerAPI api)
+{
+    TeamStatsApi.Register(new TeamStat
+    {
+        Code = "mymod:stamina",
+        Name = "Stamina",
+        // Current and maximum value, or null to leave it out for this player.
+        Read = player => (MyMod.Stamina(player), MyMod.MaxStamina(player)),
+        // Optional: the lowest share of the maximum for each word.
+        Words = new[] { (0.75f, "Fresh"), (0.4f, "Winded"), (0f, "Exhausted") }
+    });
+}
+```
+
 ## Building
 
 Requires the .NET 10 SDK and a Vintage Story install.
