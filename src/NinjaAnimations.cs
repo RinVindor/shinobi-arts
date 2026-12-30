@@ -327,8 +327,8 @@ namespace ShinobiArts
                 UpdateLegs(playerEntity, tpAnim, controls, isSelf, dt);
                 PlayerAnimationManager fpAnim = isSelf ? playerEntity.SelfFpAnimManager : null;
                 bool wantsRun = config.NinjaRunAnimation && WantsNinjaRun(playerEntity, tpAnim, controls, isSelf);
-                bool wantsFpArms = (wantsRun & isSelf & firstPerson) && config.NinjaRunFirstPersonArms
-                    && !FpHandsBusy(playerEntity, fpAnim);
+                bool fpHandsBusy = fpAnim != null && FpHandsBusy(playerEntity, fpAnim);
+                bool wantsFpArms = (wantsRun & isSelf & firstPerson) && config.NinjaRunFirstPersonArms && !fpHandsBusy;
                 bool tpRunning = tpAnim.IsAnimationActive(NinjaRun);
                 if (wantsRun && !tpRunning)
                 {
@@ -344,6 +344,10 @@ namespace ShinobiArts
                     if (wantsFpArms && !fpRunning)
                     {
                         fpAnim.StartAnimationBase(metaRunFp);
+                    }
+                    else if (fpHandsBusy)
+                    {
+                        DropFpRun(fpAnim);
                     }
                     else if (!wantsFpArms & fpRunning)
                     {
@@ -362,9 +366,16 @@ namespace ShinobiArts
         {
             EntityPlayer self = Self;
             PlayerAnimationManager fpAnim = self?.SelfFpAnimManager;
-            if (fpAnim == null || !fpAnim.ActiveAnimationsByAnimCode.ContainsKey(NinjaRun)) return;
-            if (!FpHandsBusy(self, fpAnim)) return;
-            fpAnim.StopSelfAnimation(NinjaRun);
+            if (fpAnim != null && FpHandsBusy(self, fpAnim)) DropFpRun(fpAnim);
+        }
+
+        /// <summary>
+        /// Ends the first-person run arms with no easing out. Also covers a run that was already stopped and is still
+        /// easing out, such as a click just after a sprint ends.
+        /// </summary>
+        private static void DropFpRun(PlayerAnimationManager fpAnim)
+        {
+            if (fpAnim.ActiveAnimationsByAnimCode.ContainsKey(NinjaRun)) fpAnim.StopSelfAnimation(NinjaRun);
             RunningAnimation state = fpAnim.Animator?.GetAnimationState(NinjaRun);
             if (state != null) state.EasingFactor = 0f;
         }

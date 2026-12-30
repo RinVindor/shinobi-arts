@@ -2,6 +2,11 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.111.1 (2026-12-28)
+
+- **No more shoulders on screen when you click while running.** In first person, the ninja run arms sometimes faded out over the start of a punch instead of dropping at once, so your shoulders swung through the bottom corners of the view.
+- **Yawns and stretches stop when you do something.** The game's random idle animations (yawn, stretch, look around, head scratch, cough) now end as soon as you move, jump, click, weave hand seals or leap, instead of playing on over your run or your jutsu. They still play while you stand still. Set `FirstPersonIdleAnimations` to false in `shinobiarts.json` to hide your own in first person.
+
 ## 0.111.0 (2026-12-25)
 
 - Brings max health, rare rogue camps and the wall fixes of 0.105.6 to 0.108.2 together with 0.110.0. No other changes.

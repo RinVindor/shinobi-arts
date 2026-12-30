@@ -446,6 +446,9 @@ namespace ShinobiArts
 
         public bool NinjaRunFirstPersonArms = true;
 
+        /// <summary>Your own yawns, stretches and other idle animations show in first person. Third person always shows them.</summary>
+        public bool FirstPersonIdleAnimations = true;
+
         /// <summary>While airborne and moving, the legs hold a leap pose for the direction of travel instead of cycling the walk or sprint.</summary>
         public bool LeapPoseAnimation = true;
 

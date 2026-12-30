@@ -14,7 +14,7 @@ Rule: any change to a player-facing feature must update the matching page in the
 | chakra | ChakraSystem, meditation, natures (NatureSystem), pills, Elemental Beatdown, how fire and lightning look (src/JutsuFx/*, EntityElementBolt) |
 | seals | SealWeaving, HandSeals, ProficiencySystem tiers, toggles, Water Walking footsteps (WaterRipples.cs), Clone look and mirroring (AcademyJutsuSystem.cs EntityShadowClone) |
 | window | JutsuHotbar, NinjaArtsMenu (tabs, hotkeys) |
-| skills | Chakra Leaping and branch leaping (ChakraLeaping.cs, LeapSystem.cs, src/BranchLeap/*), SkillSystem, PerkSystem, FuinjutsuPerks |
+| skills | Ninja run and idle animations (NinjaAnimations.cs, IdleAnimations.cs), Chakra Leaping and branch leaping (ChakraLeaping.cs, LeapSystem.cs, src/BranchLeap/*), SkillSystem, PerkSystem, FuinjutsuPerks |
 | genjutsu | StarterGenjutsu, GenjutsuSystem (daze, sleep, Kai), StrainSystem |
 | fuinjutsu | src/Fuinjutsu/* (seals, locks, storage, /seal) |
 | sensing | src/Chakra/* (Sense Chakra, traces, Suppress Chakra) |
