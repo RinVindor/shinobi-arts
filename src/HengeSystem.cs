@@ -142,7 +142,7 @@ namespace ShinobiArts
                 var type = sapi.World.GetEntityType(new AssetLocation("shinobiarts", "blockdisguise"));
                 if (type == null) return;
                 d = (EntityDisguise)sapi.World.ClassRegistry.CreateEntity(type);
-                d.WatchedAttributes.SetString("blockCode", block.Code.ToShortString());
+                d.WatchedAttributes.SetString(BlockDisguiseRenderer.BlockCodeAttr, block.Code.ToShortString());
             }
 
             if (!sapi.ModLoader.GetModSystem<ChakraSystem>().TrySpendExact(e, Config.HengeChakraCost, Config.BoltChakraGrowth))
@@ -364,6 +364,9 @@ namespace ShinobiArts
     /// <summary>Draws a block at the disguise entity's position.</summary>
     public class BlockDisguiseRenderer : EntityRenderer
     {
+        /// <summary>The block a disguise looks like, set on the disguise by the server.</summary>
+        internal const string BlockCodeAttr = "blockCode";
+
         MultiTextureMeshRef meshRef;
         readonly Matrixf modelMat = new Matrixf();
 
@@ -373,7 +376,7 @@ namespace ShinobiArts
         bool EnsureMesh()
         {
             if (meshRef != null) return true;
-            string code = entity.WatchedAttributes.GetString("blockCode");
+            string code = entity.WatchedAttributes.GetString(BlockCodeAttr);
             if (code == null) return false; // not synced yet; try again next frame
             var block = capi.World.GetBlock(new AssetLocation(code));
             if (block == null || block.Id == 0) { failed = true; capi.Logger.Warning("[shinobiarts] Disguise block {0} not found", code); return false; }

@@ -81,7 +81,7 @@ namespace ShinobiArts
 
                     if (!forms.TryGetValue(pe.EntityId, out var form) || form.Puppet == null || !form.Puppet.Alive)
                     {
-                        var puppet = FindPuppet(pe.EntityId);
+                        var puppet = FindPuppet(capi, pe.EntityId);
                         if (puppet == null) continue; // not arrived from the server yet
                         form = new Form { Puppet = puppet };
                         forms[pe.EntityId] = form;
@@ -106,7 +106,8 @@ namespace ShinobiArts
             }
         }
 
-        Entity FindPuppet(long playerId)
+        /// <summary>The disguise worn by a player (by entity id), or null while it has not arrived from the server.</summary>
+        internal static Entity FindPuppet(ICoreClientAPI capi, long playerId)
         {
             foreach (var e in capi.World.LoadedEntities.Values)
             {

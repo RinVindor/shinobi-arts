@@ -13,6 +13,9 @@ namespace ShinobiArts
         /// <summary>Show stats as numbers (12 / 15) instead of words (Injured).</summary>
         public bool Numbers = false;
 
+        /// <summary>Show a picture of how each teammate looked when you last saw them.</summary>
+        public bool Faces = true;
+
         /// <summary>Moves the display from the middle of the right edge: right is positive.</summary>
         public int OffsetX = 0;
 

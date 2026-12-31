@@ -2,6 +2,12 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.114.0 (2026-12-31)
+
+- **Faces in the team display.** Each teammate now has a small picture of how they looked when you last saw them, with masks, hats and headbands. If they were disguised with Henge no Jutsu, you see the disguise, next to their real name.
+- **Only what you have seen.** A picture changes only while the teammate is within 8 blocks, on your screen and not behind a wall. It is kept when you log out. Teammates you have not seen yet are a plain silhouette.
+- **Your choice.** `.teamhud faces off` hides the pictures. `.teamhud testface` takes a test picture of the creature or player you look at, or of yourself, and shows it for 20 seconds.
+
 ## 0.113.0 (2026-12-30)
 
 - **See how your team is doing.** The right side of the screen lists your teammates by their real names, with Health, Chakra Pool and Satiety, at any distance. Dead and offline teammates are greyed out.
