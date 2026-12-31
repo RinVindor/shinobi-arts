@@ -638,8 +638,10 @@ namespace ShinobiArts
         Village AdminVillage(TextCommandCallingArgs args, int index, out TextCommandResult error)
         {
             string name = args[index] as string;
-            var v = GetVillageByName(name);
-            error = v == null ? Fail($"No village named {name}.") : null;
+            // Help texts write <village>, so names also arrive with those brackets, or in quotes.
+            var v = GetVillageByName(name) ?? GetVillageByName(name?.Trim(' ', '<', '>', '"'));
+            string known = data.Villages.Count == 0 ? "There are no villages yet." : "Villages: " + string.Join(", ", data.Villages.Select(x => x.Name)) + ".";
+            error = v == null ? Fail($"No village named {name}. {known}") : null;
             return v;
         }
 

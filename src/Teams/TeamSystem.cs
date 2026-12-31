@@ -104,6 +104,20 @@ namespace ShinobiArts
             villages.RefreshHall();
         }
 
+        /// <summary>Puts a test player on this player's team, as if they had been asked and said yes.</summary>
+        internal BondResult AddTestPlayer(IPlayer player, string uid, string name)
+        {
+            if (book.SameTeam(player.PlayerUID, uid)) return new BondResult(true, $"{name} is on your team.");
+            bool asked = book.RequestsFrom(player.PlayerUID, BondKind.Team).Any(r => r.ToUid == uid);
+            if (!asked)
+            {
+                BondResult request = book.Ask(BondKind.Team, player.PlayerUID, player.PlayerName, uid, name, Now);
+                if (!request.Ok) return request;
+            }
+            BondResult joined = book.Accept(BondKind.Team, uid, name, player.PlayerUID, player.PlayerName, true, Now);
+            return joined.Ok ? new BondResult(true, $"{name} is on your team.") : joined;
+        }
+
         /// <summary>Removes a test player from teams, allies and requests.</summary>
         internal void Forget(string uid) => book.Forget(uid);
 

@@ -25,7 +25,8 @@ namespace ShinobiArts
             var p = api.ChatCommands.Parsers;
             api.ChatCommands.Get("hvadmin")
                 .BeginSubCommand("fake")
-                    .WithDescription("Test players for the Village Hall: fake add|remove|online|as|list|clear")
+                    .WithDescription("Test players for the Village Hall: fake team|add|remove|online|as|list|clear")
+                    .BeginSubCommand("team").WithDescription("Put a test player on your own team, shown online; no village needed: fake team <name>").WithArgs(p.Word("name")).RequiresPlayer().HandleWith(OnFakeTeam).EndSubCommand()
                     .BeginSubCommand("add").WithDescription("Make a test player and add them to a village: fake add <name> <village>").WithArgs(p.Word("name"), p.All("village")).HandleWith(OnFakeAdd).EndSubCommand()
                     .BeginSubCommand("remove").WithDescription("Remove a test player from everything: fake remove <name>").WithArgs(p.Word("name")).HandleWith(OnFakeRemove).EndSubCommand()
                     .BeginSubCommand("online").WithDescription("Show a test player as online or offline: fake online <name> <on|off>").WithArgs(p.Word("name"), p.Word("on|off")).HandleWith(OnFakeOnline).EndSubCommand()
@@ -45,18 +46,42 @@ namespace ShinobiArts
             string name = args[0] as string;
             var v = AdminVillage(args, 1, out var err);
             if (v == null) return err;
-            string uid = FakeUid(name);
-            if (uid == null)
-            {
-                if (sapi.PlayerData.GetPlayerDataByLastKnownName(name) != null) return Fail($"{name} is a real player. Pick another name.");
-                uid = "fake-" + name.ToLowerInvariant();
-                data.FakePlayers[uid] = name;
-            }
+            string uid = FindOrMakeFake(name);
+            if (uid == null) return Fail($"{name} is a real player. Pick another name.");
             if (GetVillageOf(uid) is Village other) return Fail($"{name} is already in {other.Name}.");
             v.Members[uid] = new VillageMember { Name = name, Rank = VillageRank.Member, JoinedUtcTicks = Now };
             data.LastSeen[uid] = Now;
             MarkDirty(v);
             return Ok($"Test player {name} joined {v.Name}. Put them in a clan with /hvadmin clanadd {name} <clan>, show them online with /hvadmin fake online {name} on, and act as them with /hvadmin fake as {name} <command>.");
+        }
+
+        /// <summary>The uid of the test player with this name, made when there is none yet; null when a real player has the name.</summary>
+        string FindOrMakeFake(string name)
+        {
+            string uid = FakeUid(name);
+            if (uid != null) return uid;
+            if (sapi.PlayerData.GetPlayerDataByLastKnownName(name) != null) return null;
+            uid = "fake-" + name.ToLowerInvariant();
+            data.FakePlayers[uid] = name;
+            return uid;
+        }
+
+        TextCommandResult OnFakeTeam(TextCommandCallingArgs args)
+        {
+            string name = args[0] as string;
+            bool isNew = FakeUid(name) == null;
+            string uid = FindOrMakeFake(name);
+            if (uid == null) return Fail($"{name} is a real player. Pick another name.");
+            BondResult joined = teams.AddTestPlayer(args.Caller.Player, uid, data.FakePlayers[uid]);
+            if (!joined.Ok)
+            {
+                if (isNew) data.FakePlayers.Remove(uid);
+                return Fail(joined.Message);
+            }
+            fakeOnline.Add(uid);
+            data.LastSeen[uid] = Now;
+            hallDirty = true;
+            return Ok($"{joined.Message} They are only a name on your Team tab and in the team display, not a body in the world. Take them away with /hvadmin fake remove {name}.");
         }
 
         void RemoveFake(string uid)

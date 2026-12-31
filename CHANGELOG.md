@@ -2,6 +2,11 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.114.1 (2026-12-31)
+
+- **Try the team display alone.** Admins can type `/hvadmin fake team Bob` to put a test player on their own team at once, without a village. `/hvadmin fake remove Bob` takes them away again.
+- **Village names in admin commands.** `/hvadmin` commands also understand a village name typed in quotes or between `<` and `>`, and list the villages there are when the name is wrong.
+
 ## 0.114.0 (2026-12-31)
 
 - **Faces in the team display.** Each teammate now has a small picture of how they looked when you last saw them, with masks, hats and headbands. If they were disguised with Henge no Jutsu, you see the disguise, next to their real name.
