@@ -21,7 +21,9 @@ Shinobi Arts is a Vintage Story code mod (mod id `shinobiarts`, C#, .NET 10). On
 | `resources/modinfo.json` | Mod id and **version** (exactly one `"version"` field). |
 | `resources/assets/shinobiarts/` | Assets: itemtypes, blocktypes, entities, shapes, textures, sounds, lang, recipes, patches, `config/` (handbook pages, clans, classes, traits). |
 | `resources/assets/shinobiarts/patches/compat/<modid>/` | Optional fixes for other mods, guarded by `dependsOn`. |
-| `tools/` | Generator scripts (`gen_*.py`, `handbook_pages.py`) and `check_standards.py`. |
+| `tools/` | Generator scripts (`gen_*.py`, `handbook_pages.py`), `check_standards.py`, `get_game_files.py` (downloads the game DLLs for a build) and `server_check.py` (loads a built zip in a dedicated server). |
+| `tests/ShinobiArts.Tests/` | Unit tests (`dotnet test`), run without a game client. |
+| `.github/workflows/checks.yml` | Checks run on every pull request (see Building and checking). |
 | `third_party/` | Bundled third-party files, unmodified, each with its licence (speech model and runtime for voice casting). |
 
 ## How the code fits together
@@ -65,9 +67,10 @@ python3 tools/check_standards.py          # must report 0 refusals
 dotnet build -c Release -p:VintageStoryDir=<1.22.7 folder> -p:ModsDir=<output folder>
 dotnet build -c Release -p:VintageStoryDir=<1.23.x folder> -p:ModsDir=<output folder>
 dotnet format --verify-no-changes
+dotnet test tests/ShinobiArts.Tests
 ```
 
-Both builds must finish with **zero warnings**. The Release build restores the speech-recognition NuGet packages and writes `shinobiarts_<version>.zip` (about 33 MB) to `ModsDir`, deleting older Shinobi Arts zips there.
+Both builds must finish with **zero warnings**. Every pull request runs the same checks: the standards check and a no-diff run of `tools/handbook_pages.py`, then build (warnings as errors), format check and tests against Vintage Story 1.22.7, 1.23.0-pre.5 and 1.23.0-rc.1. `python3 tools/get_game_files.py <version> <folder>` fetches the DLLs for any of those versions. The Release build restores the speech-recognition NuGet packages and writes `shinobiarts_<version>.zip` (about 33 MB) to `ModsDir`, deleting older Shinobi Arts zips there.
 
 ## Engine notes that save time
 
