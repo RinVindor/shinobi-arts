@@ -13,7 +13,7 @@ namespace ShinobiArts
     /// <summary>
     /// The team display. The server reads every stat in <see cref="TeamStatsApi"/> about once a second and sends each
     /// player the condition of their teammates when it changed, because a client knows nothing about players far away.
-    /// Test: /hvadmin teamstats (server), .teamhud (client).
+    /// Test: /hvadmin teamstats (server), .teamhud and .teamhud testface (client).
     /// </summary>
     public class TeamHudSystem : ModSystem
     {
@@ -176,6 +176,7 @@ namespace ShinobiArts
             capi = api;
             config = TeamHudConfig.Load(api);
             hud = new TeamHud(api, config);
+            api.Event.LeaveWorld += hud.SavePictures;
             api.Network.GetChannel(ChannelName).SetMessageHandler<TeamHudPacket>(packet => hud.Show(packet.Members));
 
             api.ChatCommands.Create(CommandName)
@@ -185,6 +186,10 @@ namespace ShinobiArts
                 .BeginSubCommand("off").WithDescription("Hide the team display.").HandleWith(_ => Change(() => config.Enabled = false)).EndSubCommand()
                 .BeginSubCommand("words").WithDescription("Show conditions as words, such as Injured.").HandleWith(_ => Change(() => config.Numbers = false)).EndSubCommand()
                 .BeginSubCommand("numbers").WithDescription("Show conditions as numbers, such as 6 / 15.").HandleWith(_ => Change(() => config.Numbers = true)).EndSubCommand()
+                .BeginSubCommand("faces").WithDescription("Show or hide the face pictures: faces <on|off>").WithArgs(api.ChatCommands.Parsers.WordRange("on|off", "on", "off"))
+                    .HandleWith(args => Change(() => config.Faces = (string)args[0] == "on")).EndSubCommand()
+                .BeginSubCommand("testface").WithDescription("Test: take a picture of the creature or player you look at, or of yourself, and show it for a while.")
+                    .HandleWith(_ => TextCommandResult.Success(hud.TestFace())).EndSubCommand()
                 .BeginSubCommand("move").WithDescription("Move the display from its usual place: move <right> <down>, negative for left and up. 0 0 puts it back.")
                     .WithArgs(api.ChatCommands.Parsers.Int("right"), api.ChatCommands.Parsers.Int("down"))
                     .HandleWith(args => Change(() => { config.OffsetX = (int)args[0]; config.OffsetY = (int)args[1]; })).EndSubCommand();
@@ -212,7 +217,7 @@ namespace ShinobiArts
         }
 
         string Describe() => config.Enabled
-            ? $"The team display is on and shows {(config.Numbers ? "numbers" : "words")}. Change it with .{CommandName} off, words, numbers or move <right> <down>."
+            ? $"The team display is on and shows {(config.Numbers ? "numbers" : "words")}, {(config.Faces ? "with" : "without")} face pictures.{hud.PictureProblem} Change it with .{CommandName} off, words, numbers, faces <on|off> or move <right> <down>."
             : $"The team display is off. .{CommandName} on shows it.";
 
         public override void Dispose()
