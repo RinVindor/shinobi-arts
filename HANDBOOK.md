@@ -23,7 +23,7 @@ Rule: any change to a player-facing feature must update the matching page in the
 | molds | clay molds (blocktypes/clay, recipes/clayforming) |
 | gear | NinjaGear, clothing recipes |
 | villages | src/Villages/VillageSystem, VillageCommands |
-| villagehall | Village Hall window: VillageHall*.cs, VillageChatGroups, VillageFakes (/hvadmin fake), motions, households; Team and Ally tabs, friends and genjutsu: src/Teams/* |
+| villagehall | Village Hall window: VillageHall*.cs, VillageChatGroups, VillageFakes (/hvadmin fake), motions, households; Team and Ally tabs, friends and genjutsu, team display: src/Teams/*, src/Api/TeamStatsApi.cs |
 | clans | VillageClans, VillageClanCommands, PermitPass; heritage clans: Clans/ClanRegistry (config/shinobiarts-clans.json), Clans/ClanNinjutsu (Yuki, Hoshigaki), TaijutsuSystem (Hyūga), Clans/JutsuPrereqs, Clans/ClanWaveCommands |
 | headband | src/Headbands/* |
 | kagehat | src/KageHat/* |

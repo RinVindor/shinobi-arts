@@ -72,6 +72,9 @@ namespace ShinobiArts
             return null;
         }
 
+        /// <summary>The team this player is on, or null.</summary>
+        internal Team TeamOf(string uid) => book.TeamOf(uid);
+
         // ================= Save / load =================
 
         TeamBook NewBook(TeamSaveData data) => new TeamBook(data, config, villages.IsOnline, (uid, message) => VillageSystem.Tell(villages.OnlinePlayer(uid), message));

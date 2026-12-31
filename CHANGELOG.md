@@ -2,6 +2,14 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.113.0 (2026-12-30)
+
+- **See how your team is doing.** The right side of the screen lists your teammates by their real names, with Health, Chakra Pool and Satiety, at any distance. Dead and offline teammates are greyed out.
+- **Words or numbers.** The display starts with words, such as Good, Severely Injured, Full or Empty. The Team tab has buttons to switch to exact numbers or hide the display, and `.teamhud` does the same and can move it.
+- **Sense Chakra makes room.** While the team display is up, the Sense Chakra read-out sits below it.
+- **For other mods.** `TeamStatsApi.Register` adds a mod's own stat, such as stamina, to every teammate's lines. The README has an example.
+- **Testing alone.** Online test players on your team show made-up values that change every 10 seconds, and `/hvadmin teamstats <player>` lists what the display shows for a player.
+
 ## 0.112.0 (2026-12-30)
 
 - **Teams.** The Village Hall window (L) has a new Team tab. Type a player's name, or pick it from who is online, and ask them to join. They see a number on their own Team tab and accept or decline there; nothing pops up. A team holds up to 6 players, lasts after you log out, and can mix villages and clans. If you leave, you are free to join another team at once, and teammates who are offline are told when they log in.

@@ -17,6 +17,7 @@ Shinobi Arts is a Vintage Story code mod (mod id `shinobiarts`, C#, .NET 10). On
 |---|---|
 | `src/` | All C#, namespace `ShinobiArts` (block-scoped). One system per file or one folder per feature (`Villages/`, `Teams/`, `Learning/`, `ClayMasks/`, `JutsuFx/`, `Voice/`, `Npc/`, `World/`, `Compat/` ...). |
 | `src/Api/CastingApi.cs` | The supported hook for client-side add-ons that cast jutsu. |
+| `src/Api/TeamStatsApi.cs` | The supported hook for mods that add their own stat to the team display (server side). |
 | `resources/modinfo.json` | Mod id and **version** (exactly one `"version"` field). |
 | `resources/assets/shinobiarts/` | Assets: itemtypes, blocktypes, entities, shapes, textures, sounds, lang, recipes, patches, `config/` (handbook pages, clans, classes, traits). |
 | `resources/assets/shinobiarts/patches/compat/<modid>/` | Optional fixes for other mods, guarded by `dependsOn`. |

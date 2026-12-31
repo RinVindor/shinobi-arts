@@ -109,7 +109,7 @@ namespace ShinobiArts
                 sb.AppendLine(look.Text);
 
             UpdateHighlight(exact);
-            hud.Show(sb.ToString().TrimEnd());
+            hud.Show(sb.ToString().TrimEnd(), capi.ModLoader.GetModSystem<TeamHudSystem>()?.BottomBelowMiddle ?? 0);
 
             if (see != null && now - seeMs < 2500 && ChakraSenseSystem.SeesChakra(e)) SpawnSee(e);
         }
@@ -199,14 +199,25 @@ namespace ShinobiArts
     /// <summary>The text read-out for sensing, suppression and See Through Chakra (shown only when it has something to say).</summary>
     public class ChakraSenseHud : HudElement
     {
+        const double Height = 240;
         string shown;
+        /// <summary>How far below the middle of the screen the team display ends, 0 without one. The read-out sits below it.</summary>
+        double teamBottom;
+
         public override string ToggleKeyCombinationCode => null;
         public override bool Focusable => false;
 
         public ChakraSenseHud(ICoreClientAPI capi) : base(capi)
         {
-            var dlg = ElementBounds.Fixed(EnumDialogArea.RightMiddle, -20, -60, 420, 240);
-            var textBounds = ElementBounds.Fixed(0, 0, 420, 240);
+            Compose();
+        }
+
+        void Compose()
+        {
+            SingleComposer?.Dispose();
+            double middle = teamBottom > 0 ? teamBottom + 10 + Height / 2 : -60;
+            var dlg = ElementBounds.Fixed(EnumDialogArea.RightMiddle, -20, middle, 420, Height);
+            var textBounds = ElementBounds.Fixed(0, 0, 420, Height);
             dlg.WithChild(textBounds);
             SingleComposer = capi.Gui.CreateCompo("shinobiarts-chakrasense", dlg)
                 .AddDynamicText("", CairoFont.WhiteSmallText().WithOrientation(EnumTextOrientation.Right), textBounds, "text")
@@ -215,8 +226,14 @@ namespace ShinobiArts
 
         public override bool ShouldReceiveKeyboardEvents() => false;
 
-        public void Show(string text)
+        public void Show(string text, double teamBottom)
         {
+            if (teamBottom != this.teamBottom)
+            {
+                this.teamBottom = teamBottom;
+                Compose();
+                shown = null;
+            }
             if (text == shown) return;
             shown = text;
             if (string.IsNullOrEmpty(text)) { if (IsOpened()) TryClose(); return; }

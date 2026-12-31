@@ -16,7 +16,9 @@ namespace ShinobiArts.Tests
             ["shinobi"] = api => ShinobiConfig.Load(api, File),
             ["npc"] = NpcConfig.Load,
             ["learning"] = api => LearningConfig.Load(api, File),
-            ["villages"] = api => VillageConfig.Load(api, File)
+            ["villages"] = api => VillageConfig.Load(api, File),
+            ["teams"] = api => TeamConfig.Load(api, File),
+            ["teamhud"] = TeamHudConfig.Load
         };
 
         public static IEnumerable<object[]> LoaderNames => Loaders.Keys.Select(name => new object[] { name });
