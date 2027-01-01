@@ -15,7 +15,7 @@ namespace ShinobiArts
     /// to a maximum. Let go sooner for a shorter leap. If the player is sprinting,
     /// the leap also carries them forward.
     ///
-    /// Any other press in mid-air belongs to branch leaping (<see cref="BranchLeapSystem"/>).
+    /// A press on a wall kicks the player off it (<see cref="WallRunSystem"/>). Any other press in mid-air belongs to branch leaping (<see cref="BranchLeapSystem"/>).
     ///
     /// The local player's movement runs on their own client, so the push happens
     /// here; the chakra payment and XP go through the server.
@@ -25,6 +25,7 @@ namespace ShinobiArts
         ICoreClientAPI capi;
         ChakraSystem chakra;
         BranchLeapSystem branchLeaps;
+        WallRunSystem wallRun;
         ShinobiConfig Config => chakra.Config;
 
         // Normal jump speed in game motion units (blocks per 1/60 s), and gravity in blocks/s².
@@ -35,6 +36,10 @@ namespace ShinobiArts
 
         // Active leap
         bool boosting;
+
+        /// <summary>A charged leap is pushing the player up right now.</summary>
+        public bool IsBoosting => boosting;
+
         long boostStartMs;
         float boostMaxSeconds;      // how long this leap may push (limited by chakra)
         float fullBoostSeconds;     // push time for a full leap
@@ -49,6 +54,7 @@ namespace ShinobiArts
             capi = api;
             chakra = api.ModLoader.GetModSystem<ChakraSystem>();
             branchLeaps = api.ModLoader.GetModSystem<BranchLeapSystem>();
+            wallRun = api.ModLoader.GetModSystem<WallRunSystem>();
 
             api.Input.InWorldAction += OnInWorldAction;
             api.Event.RegisterGameTickListener(OnClientTick, 16);
@@ -74,6 +80,13 @@ namespace ShinobiArts
             if (!on)
             {
                 if (boosting) EndBoost(ep);   // released early: shorter leap
+                return;
+            }
+
+            if (wallRun.OnJumpPressed(ep))
+            {
+                // Kicked off a wall: a quick second press is a charged leap, as after a jump from the ground.
+                lastGroundJumpMs = now;
                 return;
             }
 

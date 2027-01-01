@@ -2,6 +2,15 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.115.0 (2027-01-01)
+
+- **Tree Climbing is now wall running.** Move into a wall or tree and you run up it as fast as on the ground, with Sprint and Chakra Running. Look at the wall: forward runs up, back runs down, left and right run along it. Let go of the keys and you stand still on the wall. Sneak lets go.
+- **Jump kicks off.** Jump throws you off the wall at once, the way you look; if you look at the wall, you bounce away from it. Press Jump again in the air for a charged leap or a branch leap. Jump no longer climbs.
+- **Keep your speed.** You run from the ground or from water straight up a wall, over the top edge, and back down onto ground or water without stopping.
+- **Walls leave you alone.** Walking past a wall or standing on a slab no longer slows you down or uses chakra. While walking, blocks one high still need a jump; while sprinting you run over them.
+- A hit of 3 or more damage knocks you off a wall. Running down a wall never counts as a fall.
+- New settings in `shinobiarts.json`: `WallRunSpeedMultiplier`, `WallKickSpeed`, `WallKickSprintMultiplier`, `WallKickHeightMultiplier` and `WallRunBreakDamage`. They replace the two Tree Climbing speed settings. `.wallrun` shows what the jutsu is doing.
+
 ## 0.114.1 (2026-12-31)
 
 - **Try the team display alone.** Admins can type `/hvadmin fake team Bob` to put a test player on their own team at once, without a village. `/hvadmin fake remove Bob` takes them away again.

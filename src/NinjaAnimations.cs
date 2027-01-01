@@ -472,7 +472,7 @@ namespace ShinobiArts
             }
             bool onFoot = OnFoot(e, controls);
             double height = onFoot ? HeightAboveGround(e) : 0;
-            bool grounded = !onFoot || (isSelf ? e.OnGround : height <= GroundProbe) || height <= GroundProbe * 0.5;
+            bool grounded = !onFoot || WallRunSystem.IsOnWall(e) || (isSelf ? e.OnGround : height <= GroundProbe) || height <= GroundProbe * 0.5;
             if (grounded)
             {
                 state.AirSeconds = 0f;
