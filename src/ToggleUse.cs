@@ -94,7 +94,7 @@ namespace ShinobiArts
                 case AbilitySystem.WaterWalking:
                     return OnWaterSurface(e);
                 case AbilitySystem.TreeClimbing:
-                    return e.Controls.IsClimbing;
+                    return WallRunSystem.IsOnWall(e);
                 case AbilitySystem.ChakraRunning:
                     return ChakraRunningPatch.Sprinting(e);
                 case TaijutsuTechniques.Shouja:
@@ -119,7 +119,7 @@ namespace ShinobiArts
 
         private bool OnWaterSurface(EntityPlayer e)
         {
-            if (!e.OnGround || e.Swimming || e.Controls.Sneak)
+            if (!e.OnGround || e.Swimming || e.Controls.Sneak || WallRunSystem.IsOnWall(e))
             {
                 return false;
             }

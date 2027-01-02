@@ -35,9 +35,9 @@ namespace ShinobiArts
                     Add("Lasts", "Until switched off or out of chakra");
                     break;
                 case AbilitySystem.TreeClimbing:
-                    Add("Chakra", N(drain) + " per second while climbing");
+                    Add("Chakra", N(drain) + " per second while on a wall");
                     Add("Target", "Self");
-                    Add("Effect", $"Climb walls at {N(cfg.TreeClimbingWalkSpeedMultiplier)}× ladder speed ({N(cfg.TreeClimbingRunSpeedMultiplier)}× sprinting)");
+                    Add("Effect", "Run up, down and along walls and trees as fast as on the ground. Jump kicks off");
                     Add("Lasts", "Until switched off or out of chakra");
                     break;
                 case AbilitySystem.ChakraRunning:

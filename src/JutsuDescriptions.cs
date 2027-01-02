@@ -50,7 +50,7 @@ namespace ShinobiArts
             [VisionJutsu.OwlEyes] = "Sharpens your sight in the dark, so night looks brighter.",
             [VisionJutsu.CatEyes] = "Gives you darkvision, like a cat seeing in the dark.",
             ["byakugan"] = "Sees the life force of creatures and the chakra of players around you, even through walls.",
-            [AbilitySystem.TreeClimbing] = "Sticks chakra to your feet so you can walk up trees and walls.",
+            [AbilitySystem.TreeClimbing] = "Sticks chakra to your feet so you can run up, down and along trees and walls, and kick off them with Jump.",
             [AbilitySystem.WaterWalking] = "Lets you stand and walk on the surface of water.",
             [ChakraSenseSystem.SenseCode] = "Feel for chakra around you: other shinobi's signatures and the traces their jutsu leave behind. The stronger a signature, the more you can tell about where it is.",
             [SwimmingJutsu.Code] = "Pushes chakra through the water so you swim much faster.",

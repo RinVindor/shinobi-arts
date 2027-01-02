@@ -175,7 +175,7 @@ namespace ShinobiArts
                 return code switch
                 {
                     AbilitySystem.WaterWalking => "lower chakra drain",
-                    AbilitySystem.TreeClimbing => "faster climbing, lower chakra drain",
+                    AbilitySystem.TreeClimbing => "faster wall running, stronger kicks off walls, lower chakra drain",
                     AbilitySystem.ChakraRunning => "faster sprinting, lower chakra drain",
                     AbilitySystem.Kawarimi => "stays ready longer, carries you further, cheaper; seals become automatic at Adept",
                     AbilitySystem.Bunshin => "more clones that last longer, cheaper; seals become automatic at Adept",

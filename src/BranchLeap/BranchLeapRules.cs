@@ -50,7 +50,7 @@ namespace ShinobiArts
             => cfg.BranchLeapEnabled && e.Alive && !IsRooted(e) && !ShinobiClass.IsLocked(e) && (TestMode.On(e) || JutsuLearning.Knows(e, ChakraLeaping.Code));
 
         /// <summary>Every jutsu that holds a player (Shadow Imitation, Terror, burial...) takes away their walk speed; leaping must not free them.</summary>
-        static bool IsRooted(Entity e) => e.Stats.GetBlended("walkspeed") <= RootedWalkSpeed;
+        public static bool IsRooted(Entity e) => e.Stats.GetBlended("walkspeed") <= RootedWalkSpeed;
 
         public static bool CanAfford(ShinobiConfig cfg, Entity e, bool fighting)
             => TestMode.On(e) || ChakraSystem.GetCurrent(e) >= Cost(cfg, e, fighting);

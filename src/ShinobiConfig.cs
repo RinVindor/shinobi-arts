@@ -132,9 +132,20 @@ namespace ShinobiArts
 
         public float TreeClimbingXpPerSecond = 0.35f;
 
-        public float TreeClimbingWalkSpeedMultiplier = 1.5f;
+        /// <summary>Tree Climbing: speed on walls compared with the same movement on flat ground (1 = the same). Mastery adds up to 25%.</summary>
+        public float WallRunSpeedMultiplier = 1f;
 
-        public float TreeClimbingRunSpeedMultiplier = 2.5f;
+        /// <summary>Tree Climbing: sideways speed of a kick off a wall, in blocks per 1/60 s (sprinting on the ground is about 0.11).</summary>
+        public float WallKickSpeed = 0.2f;
+
+        /// <summary>Tree Climbing: how much faster a kick off a wall is while sprinting.</summary>
+        public float WallKickSprintMultiplier = 1.25f;
+
+        /// <summary>Tree Climbing: upward speed of a kick off a wall compared with a normal jump.</summary>
+        public float WallKickHeightMultiplier = 1.2f;
+
+        /// <summary>Tree Climbing: a hit of at least this much damage knocks a player off a wall.</summary>
+        public float WallRunBreakDamage = 3f;
 
         public float ContinuousChakraGrowthPerSecond = 0.001f;
 
@@ -1341,6 +1352,10 @@ namespace ShinobiArts
             cfg.LeapDoubleTapSeconds = Math.Max(0.1f, cfg.LeapDoubleTapSeconds);
             cfg.LeapMaxHeightMultiplier = Math.Max(1f, cfg.LeapMaxHeightMultiplier);
             cfg.LeapFullChakraCost = Math.Max(0f, cfg.LeapFullChakraCost);
+            cfg.WallRunSpeedMultiplier = Math.Clamp(cfg.WallRunSpeedMultiplier, 0.1f, 3f);
+            cfg.WallKickSpeed = Math.Clamp(cfg.WallKickSpeed, 0.05f, 0.6f);
+            cfg.WallKickSprintMultiplier = Math.Clamp(cfg.WallKickSprintMultiplier, 1f, 2f);
+            cfg.WallKickHeightMultiplier = Math.Clamp(cfg.WallKickHeightMultiplier, 0.5f, 3f);
             cfg.BranchLeapSideways = Math.Clamp(cfg.BranchLeapSideways, 3f, 24f);
             cfg.BranchLeapSidewaysPerTier = Math.Clamp(cfg.BranchLeapSidewaysPerTier, 0f, 4f);
             cfg.BranchLeapUp = Math.Clamp(cfg.BranchLeapUp, 1f, 16f);

@@ -61,20 +61,8 @@ namespace ShinobiArts
             }
         }
 
-        /// <summary>What we changed for Tree Climbing during one physics step, so it can be put back.</summary>
-        public class ClimbState
+        static void SimPhysicsPrefix(EntityBehavior __instance, EntityPos pos)
         {
-            public EntityProperties Props;
-            public bool CanClimbAnywhere;
-            public float ClimbUpSpeed;
-            public float ClimbDownSpeed;
-        }
-
-        static System.Reflection.FieldInfo climbUpField, climbDownField;
-
-        static void SimPhysicsPrefix(EntityBehavior __instance, EntityPos pos, out ClimbState __state)
-        {
-            __state = null;
             var own = capi?.World?.Player?.Entity;
             var e = __instance.entity;
             bool isOwn = own != null && e == own;
@@ -90,44 +78,11 @@ namespace ShinobiArts
                 try { TryRise(own, pos); }
                 catch (Exception ex) { capi.Logger.Warning("[shinobiarts] Water Walking rise failed: {0}", ex.Message); }
             }
-
-            // Tree Climbing: for this step only, let the player climb any surface the
-            // way spiders do, and climb at walking or running pace.
-            if (isOwn && AbilitySystem.IsActive(e, AbilitySystem.TreeClimbing) && e.Properties != null)
-            {
-                climbUpField ??= AccessTools.Field(__instance.GetType(), "climbUpSpeed");
-                climbDownField ??= AccessTools.Field(__instance.GetType(), "climbDownSpeed");
-
-                __state = new ClimbState { Props = e.Properties, CanClimbAnywhere = e.Properties.CanClimbAnywhere };
-                e.Properties.CanClimbAnywhere = true;
-
-                var cfg = capi.ModLoader.GetModSystem<ChakraSystem>().Config;
-                float mul = (own.Controls.Sprint ? cfg.TreeClimbingRunSpeedMultiplier : cfg.TreeClimbingWalkSpeedMultiplier)
-                    * ProficiencySystem.Power(e, AbilitySystem.TreeClimbing); // faster as proficiency grows
-
-                if (climbUpField != null)
-                {
-                    __state.ClimbUpSpeed = (float)climbUpField.GetValue(__instance);
-                    climbUpField.SetValue(__instance, __state.ClimbUpSpeed * mul);
-                }
-                if (climbDownField != null)
-                {
-                    __state.ClimbDownSpeed = (float)climbDownField.GetValue(__instance);
-                    climbDownField.SetValue(__instance, __state.ClimbDownSpeed * mul);
-                }
-            }
         }
 
-        static Exception SimPhysicsFinalizer(EntityBehavior __instance, ClimbState __state, Exception __exception)
+        static Exception SimPhysicsFinalizer(Exception __exception)
         {
             walkingOnWater = false;
-
-            if (__state != null)
-            {
-                __state.Props.CanClimbAnywhere = __state.CanClimbAnywhere;
-                climbUpField?.SetValue(__instance, __state.ClimbUpSpeed);
-                climbDownField?.SetValue(__instance, __state.ClimbDownSpeed);
-            }
             return __exception;
         }
 
