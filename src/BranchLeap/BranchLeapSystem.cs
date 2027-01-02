@@ -141,6 +141,13 @@ namespace ShinobiArts
             return true;
         }
 
+        /// <summary>The player kicked off a wall. Off a tree, the second press may leap to the marked limb, as from a limb.</summary>
+        public void JumpedFromWall(bool tree)
+        {
+            jumpedFromLimb = tree;
+            keyUsed = false;
+        }
+
         void Ask()
         {
             askedUntilMs = capi.World.ElapsedMilliseconds + TapMs;

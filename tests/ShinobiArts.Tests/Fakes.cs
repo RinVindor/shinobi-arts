@@ -64,12 +64,37 @@ namespace ShinobiArts.Tests
         {
             var air = new Block { CollisionBoxes = null };
             var stone = new Block { CollisionBoxes = new[] { new Cuboidf(0, 0, 0, 1, 1, 1) } };
+            Block At(int x, int y, int z, int dimension) => solid.Contains((x, y, z, dimension)) ? stone : air;
             var blocks = Fake.Of<IBlockAccessor>((method, args) =>
-                method.Name == "GetBlock" && args[0] is BlockPos pos
-                    ? solid.Contains((pos.X, pos.Y, pos.Z, pos.dimension)) ? stone : air
-                    : null);
-            World = Fake.Of<IWorldAccessor>((method, args) => method.Name == "get_BlockAccessor" ? blocks : null);
+            {
+                switch (method.Name)
+                {
+                    // A second argument names the layer; there are no liquids.
+                    case "GetBlock" or "GetMostSolidBlock" when args[0] is BlockPos pos:
+                        return args.Length > 1 && args[1] is BlockLayersAccess.Fluid ? air : At(pos.X, pos.Y, pos.Z, pos.dimension);
+                    case "GetBlockRaw":
+                        return args[3] is BlockLayersAccess.Fluid ? air : At((int)args[0], (int)args[1], (int)args[2], 0);
+                    case "WalkBlocks":
+                        var (min, max, visit) = ((BlockPos)args[0], (BlockPos)args[1], (Action<Block, int, int, int>)args[2]);
+                        for (int x = min.X; x <= max.X; x++)
+                            for (int y = min.Y; y <= max.Y; y++)
+                                for (int z = min.Z; z <= max.Z; z++) visit(At(x, y, z, min.dimension), x, y, z);
+                        return null;
+                    default:
+                        return null;
+                }
+            });
+            World = Fake.Of<IWorldAccessor>((method, args) => method.Name switch
+            {
+                "get_BlockAccessor" => blocks,
+                // 1.23 also asks for moving things to bump into; there are none.
+                "get_CollisionScene" => NothingOf(method.ReturnType),
+                _ => null
+            });
         }
+
+        static object NothingOf(Type type)
+            => typeof(Fake).GetMethod(nameof(Fake.Of)).MakeGenericMethod(type).Invoke(null, new object[] { new System.Func<MethodInfo, object[], object>((method, args) => null) });
 
         public void Fill(int x0, int y0, int z0, int x1, int y1, int z1, int dimension = 0)
         {

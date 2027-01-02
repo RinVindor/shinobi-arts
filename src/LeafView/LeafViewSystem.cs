@@ -156,7 +156,7 @@ namespace ShinobiArts
                 at.Set((int)Math.Floor(feet.X), (int)Math.Floor(feet.Y + height), (int)Math.Floor(feet.Z));
                 if (PlantCutting.IsNaturalLeaves(blocks.GetBlock(at)) && !ep.OnGround) return true;
             }
-            if (ep.OnGround || !ep.Controls.IsClimbing) return false;
+            if (!WallRunSystem.IsOnWall(ep) && (ep.OnGround || !ep.Controls.IsClimbing)) return false;
             foreach (BlockFacing side in BlockFacing.HORIZONTALS)
             {
                 at.Set((int)Math.Floor(feet.X + side.Normali.X * ClimbReach), (int)Math.Floor(feet.Y + 0.5), (int)Math.Floor(feet.Z + side.Normali.Z * ClimbReach));
