@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 
@@ -8,8 +9,8 @@ namespace ShinobiArts
     /// <summary>
     /// Finds the places in natural trees a shinobi can land on: the top of a log, the top of branchy leaves next to a
     /// log, and the side of a trunk. It looks at blocks, not at a tree list, so it works for trees of any mod that
-    /// marks its logs the way the game does, slim and sloping branches included. The work is split into columns, so a caller can spread one scan over
-    /// several ticks with <see cref="Step"/>.
+    /// marks its logs the way the game does, slim and sloping branches included. A scan is slow enough to belong on a
+    /// background thread. The finder can be handed to another thread afterwards, but only one may use it at a time.
     /// </summary>
     public class PerchFinder
     {
@@ -80,18 +81,13 @@ namespace ShinobiArts
         readonly Dictionary<(int x, int y, int z), Cuboidf[]> shapes = new Dictionary<(int x, int y, int z), Cuboidf[]>();
         readonly Dictionary<BlockPos, Tree> treeByLog = new Dictionary<BlockPos, Tree>();
         readonly HashSet<Tree> trees = new HashSet<Tree>();
-        int column;
 
         public readonly List<Perch> Perches = new List<Perch>();
 
         /// <summary>Every tree with a log in the scanned space that is tall enough, with or without a landing spot.</summary>
         public IReadOnlyCollection<Tree> Trees => trees;
 
-        public bool Done => column >= Width * Width;
-
-        int Width => 2 * radius + 1;
-
-        /// <summary>Scans a round column of the given radius, from <paramref name="below"/> blocks under the centre to <paramref name="above"/> over it.</summary>
+        /// <summary>Prepares to scan a round column of the given radius, from <paramref name="below"/> blocks under the centre to <paramref name="above"/> over it.</summary>
         /// <param name="quick">Follow a tree only until it is known to be tall enough. Much cheaper for giant trees, but
         /// tree sizes are then lower limits and one tree can show up as several.</param>
         public PerchFinder(IBlockAccessor blocks, BlockPos centre, int radius, int below, int above, bool quick = false)
@@ -105,14 +101,17 @@ namespace ShinobiArts
             probe = centre.Copy();
         }
 
-        /// <summary>Scans the next column. Call until <see cref="Done"/>.</summary>
-        public void Step()
+        /// <summary>Finds every landing spot. Call it once, before anything else.</summary>
+        public void Scan(CancellationToken cancelled)
         {
-            if (Done) return;
-            int dx = column / Width - radius;
-            int dz = column % Width - radius;
-            column++;
-            if (dx * dx + dz * dz <= radius * radius) ScanColumn(centre.X + dx, centre.Z + dz);
+            for (int dx = -radius; dx <= radius; dx++)
+            {
+                cancelled.ThrowIfCancellationRequested();
+                for (int dz = -radius; dz <= radius; dz++)
+                {
+                    if (dx * dx + dz * dz <= radius * radius) ScanColumn(centre.X + dx, centre.Z + dz);
+                }
+            }
         }
 
         void ScanColumn(int x, int z)

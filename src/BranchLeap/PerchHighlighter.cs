@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
@@ -22,9 +21,6 @@ namespace ShinobiArts
         const int WatchRadius = 24;
         const int ScanBelow = 80;
         const int ScanAbove = 80;
-        /// <summary>Most milliseconds of one tick spent scanning, so a scan does not cause a hitch.</summary>
-        const int ScanBudgetMs = 4;
-        const int TickMs = 20;
         /// <summary>Pause between two scans while watching.</summary>
         const int WatchPauseMs = 1000;
         /// <summary>Most spots coloured at once; the closest are kept.</summary>
@@ -36,18 +32,16 @@ namespace ShinobiArts
         static readonly int TrunkColor = ColorUtil.ColorFromRgba(70, 150, 255, HighlightAlpha);
 
         ICoreClientAPI capi;
-        PerchFinder scan;
+        BackgroundJob<PerchFinder> scan;
         BlockPos scanCentre;
-        int scanRadius;
-        bool watching;
-        long nextWatchScanMs;
-        long tickListener;
+        long nextScan;
 
         public override bool ShouldLoad(EnumAppSide forSide) => forSide == EnumAppSide.Client;
 
         public override void StartClientSide(ICoreClientAPI api)
         {
             capi = api;
+            scan = new BackgroundJob<PerchFinder>(api, "shinobiarts-perches");
             api.ChatCommands.Create(CommandName)
                 .WithDescription($"Shinobi Arts test: .{CommandName} [radius {MinRadius}-{MaxRadius}] colours the places in nearby trees you could land on (green logs and slim branches, yellow branchy leaves, blue trunk sides) and counts how many trees connect; .{CommandName} watch keeps the colours around you as you move; .{CommandName} off clears them; .{CommandName} status shows your reach, chakra per leap, the marked limb and how the last leap ended.")
                 .WithArgs(api.ChatCommands.Parsers.OptionalWord("mode"))
@@ -81,49 +75,36 @@ namespace ShinobiArts
         void Start(int radius, bool watch)
         {
             Stop();
-            watching = watch;
-            scanRadius = radius;
-            BeginScan();
-            tickListener = capi.Event.RegisterGameTickListener(OnTick, TickMs);
+            scanCentre = capi.World.Player.Entity.Pos.AsBlockPos;
+            var finder = new PerchFinder(capi.World.BlockAccessor, scanCentre, radius, ScanBelow, ScanAbove);
+            scan.Start(cancelled =>
+            {
+                finder.Scan(cancelled);
+                return finder;
+            }, found => Show(found, radius, watch));
         }
 
         void Stop()
         {
-            if (tickListener != 0) capi.Event.UnregisterGameTickListener(tickListener);
-            tickListener = 0;
-            scan = null;
-            watching = false;
+            scan.Cancel();
+            if (nextScan != 0) capi.Event.UnregisterCallback(nextScan);
+            nextScan = 0;
         }
 
-        void BeginScan()
+        void Show(PerchFinder found, int radius, bool watch)
         {
-            scanCentre = capi.World.Player.Entity.Pos.AsBlockPos;
-            scan = new PerchFinder(capi.World.BlockAccessor, scanCentre, scanRadius, ScanBelow, ScanAbove);
-        }
-
-        void OnTick(float dt)
-        {
-            if (scan == null)
+            Highlight(found.Perches);
+            if (watch)
             {
-                if (capi.World.ElapsedMilliseconds >= nextWatchScanMs) BeginScan();
+                nextScan = capi.Event.RegisterCallback(_ =>
+                {
+                    nextScan = 0;
+                    Start(radius, true);
+                }, WatchPauseMs);
                 return;
             }
-
-            var spent = Stopwatch.StartNew();
-            while (!scan.Done && spent.ElapsedMilliseconds < ScanBudgetMs) scan.Step();
-            if (!scan.Done) return;
-
-            PerchFinder finished = scan;
-            Highlight(finished.Perches);
-            if (watching)
-            {
-                scan = null;
-                nextWatchScanMs = capi.World.ElapsedMilliseconds + WatchPauseMs;
-                return;
-            }
-            Stop();
             ShinobiConfig cfg = capi.ModLoader.GetModSystem<ChakraSystem>().Config;
-            capi.ShowChatMessage(PerchReport.Describe(finished, scanCentre, scanRadius, BranchLeapRules.ReachAt(cfg, 0), BranchLeapRules.ReachAt(cfg, ProficiencySystem.MaxTier)));
+            capi.ShowChatMessage(PerchReport.Describe(found, scanCentre, radius, BranchLeapRules.ReachAt(cfg, 0), BranchLeapRules.ReachAt(cfg, ProficiencySystem.MaxTier)));
         }
 
         void Highlight(List<PerchFinder.Perch> perches)

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
@@ -31,7 +30,6 @@ namespace ShinobiArts
         const int PlantMs = 100;
         /// <summary>The marked limb is chosen again this often; taking off always chooses afresh.</summary>
         const int AimMs = 48;
-        const double ScanBudgetMs = 2.5;
         const int ScanMaxAgeMs = 1000;
         const double ScanMoveBlocks = 3;
         const int ScanMargin = 3;
@@ -54,8 +52,9 @@ namespace ShinobiArts
         readonly LeapTargeter targeter = new LeapTargeter();
         bool available;
 
+        /// <summary>The limbs of the last finished scan.</summary>
         PerchFinder finder;
-        PerchFinder scan;
+        BackgroundJob<PerchFinder> scan;
         BlockPos scanCentre;
         long scanStartedMs;
 
@@ -108,6 +107,7 @@ namespace ShinobiArts
                 return;
             }
             marker = new LeapTargetMarker(api);
+            scan = new BackgroundJob<PerchFinder>(api, "shinobiarts-branchleap");
             api.Event.RegisterGameTickListener(OnTick, TickMs);
         }
 
@@ -221,33 +221,31 @@ namespace ShinobiArts
         void Rest()
         {
             finder = null;
-            scan = null;
+            scan.Cancel();
+            scanCentre = null;
             nextAimMs = 0;
             targeter.Clear();
             targeter.Forget();
             marker.Hide();
         }
 
-        /// <summary>Keeps the list of limbs around a point fresh, a few columns per tick.</summary>
+        /// <summary>Keeps the list of limbs around a point fresh. The scan itself runs on a background thread.</summary>
         void Look(Vec3d around, int dimension)
         {
+            if (scan.Running) return;
             long now = capi.World.ElapsedMilliseconds;
             bool moved = scanCentre == null || around.DistanceTo(scanCentre.X + 0.5, scanCentre.Y, scanCentre.Z + 0.5) > ScanMoveBlocks;
-            bool nothingYet = scan == null && finder == null;
-            if (nothingYet || scan == null && (moved || now - scanStartedMs > ScanMaxAgeMs))
+            if (!moved && now - scanStartedMs <= ScanMaxAgeMs) return;
+            BranchLeapRules.Reach reach = BranchLeapRules.ReachOf(cfg, capi.World.Player.Entity);
+            scanCentre = new BlockPos((int)Math.Floor(around.X), (int)Math.Floor(around.Y), (int)Math.Floor(around.Z), dimension);
+            scanStartedMs = now;
+            var next = new PerchFinder(capi.World.BlockAccessor, scanCentre, (int)Math.Ceiling(reach.Sideways) + ScanMargin,
+                (int)Math.Ceiling(reach.Down) + ScanMargin + PerchFinder.MinAboveGround, (int)Math.Ceiling(reach.Up) + ScanMargin, quick: true);
+            scan.Start(cancelled =>
             {
-                BranchLeapRules.Reach reach = BranchLeapRules.ReachOf(cfg, capi.World.Player.Entity);
-                scanCentre = new BlockPos((int)Math.Floor(around.X), (int)Math.Floor(around.Y), (int)Math.Floor(around.Z), dimension);
-                scan = new PerchFinder(capi.World.BlockAccessor, scanCentre, (int)Math.Ceiling(reach.Sideways) + ScanMargin,
-                    (int)Math.Ceiling(reach.Down) + ScanMargin + PerchFinder.MinAboveGround, (int)Math.Ceiling(reach.Up) + ScanMargin, quick: true);
-                scanStartedMs = now;
-            }
-            if (scan == null) return;
-            var spent = Stopwatch.StartNew();
-            while (!scan.Done && spent.Elapsed.TotalMilliseconds < ScanBudgetMs) scan.Step();
-            if (!scan.Done) return;
-            finder = scan;
-            scan = null;
+                next.Scan(cancelled);
+                return next;
+            }, found => finder = found);
         }
 
         void Aim(EntityPlayer ep)
@@ -404,6 +402,7 @@ namespace ShinobiArts
         {
             BranchLeapPhysics.Unpatch();
             marker?.Dispose();
+            scan?.Cancel();
             othersLeapUntilMs.Clear();
             instance = null;
         }

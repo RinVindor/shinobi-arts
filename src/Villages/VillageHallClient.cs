@@ -26,6 +26,7 @@ namespace ShinobiArts
         GuiDialogVillageHall dlg;
         internal HallSnapshot Snap;
         string snapHash;
+        BackgroundJob<string> comparing;
         bool pendingRecompose;
 
         string status = "";
@@ -82,6 +83,7 @@ namespace ShinobiArts
                 .RegisterMessageType<HallSnapshot>()
                 .SetMessageHandler<HallResultPacket>(OnResult)
                 .SetMessageHandler<HallSnapshot>(OnSnapshot);
+            comparing = new BackgroundJob<string>(api, "shinobiarts-villagehall");
             dlg = new GuiDialogVillageHall(api, this);
             outlines = new LandOutlineRenderer(api);
             api.Input.RegisterHotKey(HotkeyCode, "Open Village Hall", GlKeys.L, HotkeyType.GUIOrOtherControls);
@@ -94,6 +96,7 @@ namespace ShinobiArts
 
         public override void Dispose()
         {
+            comparing?.Cancel();
             dlg?.TryClose();
             dlg?.Dispose();
             dlg = null;
@@ -129,7 +132,11 @@ namespace ShinobiArts
 
         void OnSnapshot(HallSnapshot s)
         {
-            string hash = JsonConvert.SerializeObject(s);
+            comparing.Start(_ => JsonConvert.SerializeObject(s), hash => ShowSnapshot(s, hash));
+        }
+
+        void ShowSnapshot(HallSnapshot s, string hash)
+        {
             bool changed = hash != snapHash;
             Snap = s;
             snapHash = hash;

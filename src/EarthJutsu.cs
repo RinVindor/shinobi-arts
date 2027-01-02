@@ -106,7 +106,7 @@ namespace ShinobiArts
 
     /// <summary>
     /// Server: per-block chakra cost, XP and proficiency for bare-hand mining.
-    /// Client: the ore glow (rescanned once a second, only while Tremorsense is on, drawn
+    /// Client: the ore glow (rescanned once a second on a background thread, only while Tremorsense is on, drawn
     /// with the game's own block highlights: no render hook of ours) and the mining speed patch.
     /// </summary>
     public class EarthJutsuSystem : ModSystem
@@ -218,6 +218,8 @@ namespace ShinobiArts
         public override void StartClientSide(ICoreClientAPI api)
         {
             capi = api;
+            oreJob = new BackgroundJob<BlockOutlines>(api, "shinobiarts-tremorsense");
+            oreColors = new Lazy<int[]>(() => OreScan.ColorsOf(api.World.Blocks, cfg.OreSenseGlowAlpha));
             api.Event.RegisterGameTickListener(OreSenseTick, Math.Max(250, (int)(cfg.OreSenseScanSeconds * 1000)));
 
             // Breaking progress is worked out on the client, so the speed patch lives here.
@@ -320,8 +322,12 @@ namespace ShinobiArts
 
         // ---- Ore glow ----
 
-        bool highlighting;
-        readonly HashSet<long> shown = new();
+        BackgroundJob<BlockOutlines> oreJob;
+        /// <summary>Glow colours by block id, worked out by the first scan.</summary>
+        Lazy<int[]> oreColors;
+        /// <summary>What is highlighted now, or null.</summary>
+        BlockOutlines shownOre;
+        OreXrayRenderer xray;
 
         void OreSenseTick(float dt)
         {
@@ -331,81 +337,41 @@ namespace ShinobiArts
 
             if (!e.Alive || !AbilitySystem.IsActive(e, EarthJutsu.OreSense))
             {
-                if (highlighting) Clear(player);
+                oreJob.Cancel();
+                if (shownOre != null) Clear(player);
                 return;
             }
 
-            xray ??= new OreXrayRenderer(capi);
-            int r = (int)Math.Round(EarthJutsu.SenseRange(cfg, e));
-            var ba = capi.World.BlockAccessor;
-            var center = e.Pos.AsBlockPos;
-            var tmp = center.Copy();
-            var positions = new List<BlockPos>();
-            var colors = new List<int>();
-            var found = new HashSet<long>();
-            int r2 = r * r;
-
-            for (int dx = -r; dx <= r; dx++)
-                for (int dy = -r; dy <= r; dy++)
-                    for (int dz = -r; dz <= r; dz++)
-                    {
-                        if (dx * dx + dy * dy + dz * dz > r2) continue;
-                        tmp.Set(center.X + dx, center.Y + dy, center.Z + dz);
-                        var block = ba.GetBlock(tmp);
-                        if (block == null || block.Id == 0) continue;
-                        int color = OreColorOf(block);
-                        if (color == NotOre) continue;
-                        positions.Add(tmp.Copy());
-                        colors.Add(color);
-                        found.Add(((long)tmp.X << 36) ^ ((long)tmp.Y << 18) ^ tmp.Z);
-                    }
-
-            ToggleUseSystem.OreShowing = found.Count > 0;
-            // Only rebuild when what's in range changed.
-            if (highlighting && found.SetEquals(shown)) return;
-            shown.Clear();
-            shown.UnionWith(found);
-            // The game's highlight tints ore you can see; the outlines below show it through rock.
-            capi.World.HighlightBlocks(player, HighlightSlot, positions, colors, EnumHighlightBlocksMode.Absolute, EnumHighlightShape.Arbitrary);
-            xray.SetOres(positions, colors);
-            highlighting = true;
+            int range = (int)Math.Round(EarthJutsu.SenseRange(cfg, e));
+            IBlockAccessor blocks = capi.World.BlockAccessor;
+            BlockPos center = e.Pos.AsBlockPos;
+            BlockOutlines before = shownOre;
+            oreJob.Start(cancelled =>
+            {
+                BlockOutlines ore = OreScan.Around(blocks, oreColors.Value, center, range, cancelled);
+                // Only rebuild when what's in range changed.
+                if (ore.SameAs(before)) return before;
+                ore.Build();
+                return ore;
+            }, ShowOre);
         }
 
-        OreXrayRenderer xray;
-
-        // Per block id: its glow colour, or NotOre. A Tremorsense scan reads thousands of blocks;
-        // this saves a text comparison on each (the old check compared block names one by one).
-        const int NotOre = 0;
-        int[] oreColorById;
-        bool[] oreKnownById;
-
-        int OreColorOf(Block block)
+        void ShowOre(BlockOutlines ore)
         {
-            int id = block.Id;
-            if (id < 0) return NotOre;
-            if (oreColorById == null || id >= oreColorById.Length)
-            {
-                int n = Math.Max(id + 1, capi.World.Blocks.Count);
-                Array.Resize(ref oreColorById, n);
-                Array.Resize(ref oreKnownById, n);
-            }
-            if (!oreKnownById[id])
-            {
-                bool ore = block.BlockMaterial == EnumBlockMaterial.Ore || block.Code?.Path.StartsWith("ore-") == true;
-                int c = ore ? OreColor(block.Code?.Path ?? "") : NotOre;
-                if (ore && c == NotOre) c = 1; // keep an ore with a fully clear colour from reading as "not ore"
-                oreColorById[id] = c;
-                oreKnownById[id] = true;
-            }
-            return oreColorById[id];
+            ToggleUseSystem.OreShowing = ore.Positions.Count > 0;
+            if (ore == shownOre) return;
+            shownOre = ore;
+            // The game's highlight tints ore you can see; the outlines below show it through rock.
+            capi.World.HighlightBlocks(capi.World.Player, HighlightSlot, ore.Positions, ore.Colors, EnumHighlightBlocksMode.Absolute, EnumHighlightShape.Arbitrary);
+            xray ??= new OreXrayRenderer(capi);
+            xray.Show(ore);
         }
 
         void Clear(IPlayer player)
         {
             capi.World.HighlightBlocks(player, HighlightSlot, new List<BlockPos>(), new List<int>(), EnumHighlightBlocksMode.Absolute, EnumHighlightShape.Arbitrary);
-            xray?.SetOres(null, null);
-            shown.Clear();
-            highlighting = false;
+            xray?.Show(null);
+            shownOre = null;
             ToggleUseSystem.OreShowing = false;
         }
 
@@ -413,31 +379,9 @@ namespace ShinobiArts
         {
             if (harmony != null) { harmony.UnpatchAll(HarmonyId); patched = false; }
             if (serverHarmony != null) { serverHarmony.UnpatchAll(HarmonyId + ".server"); serverPatched = false; }
+            oreJob?.Cancel();
             xray?.Dispose();
             xray = null;
-        }
-
-        /// <summary>A glow colour that hints at what the ore is.</summary>
-        static int OreColor(string path)
-        {
-            (int r, int g, int b) c =
-                path.Contains("copper") || path.Contains("malachite") ? (240, 130, 50) :
-                path.Contains("cassiterite") ? (200, 200, 210) :
-                path.Contains("gold") ? (255, 215, 40) :
-                path.Contains("silver") ? (235, 240, 255) :
-                path.Contains("galena") ? (110, 120, 150) :
-                path.Contains("sphalerite") ? (90, 200, 180) :
-                path.Contains("bismuthinite") ? (230, 140, 200) :
-                path.Contains("hematite") || path.Contains("limonite") || path.Contains("magnetite") ? (200, 60, 50) :
-                path.Contains("pentlandite") ? (180, 220, 80) :
-                path.Contains("lignite") || path.Contains("bituminous") || path.Contains("anthracite") || path.Contains("coal") ? (70, 70, 70) :
-                path.Contains("quartz") ? (220, 240, 255) :
-                path.Contains("sulfur") ? (240, 240, 80) :
-                path.Contains("cinnabar") ? (230, 30, 60) :
-                path.Contains("lapis") ? (40, 80, 230) :
-                path.Contains("olivine") ? (120, 200, 60) :
-                (255, 170, 60);
-            return ColorUtil.ColorFromRgba(c.r, c.g, c.b, cfg?.OreSenseGlowAlpha ?? 110);
         }
     }
 
@@ -460,52 +404,23 @@ namespace ShinobiArts
         public double RenderOrder => 0.9;
         public int RenderRange => 99;
 
-        public void SetOres(List<BlockPos> positions, List<int> colors)
+        /// <summary>Draws these outlines from now on, or nothing when null.</summary>
+        public void Show(BlockOutlines outlines)
         {
             DisposeMeshes();
-            if (positions != null && positions.Count > 0)
+            if (outlines != null && outlines.Positions.Count > 0)
             {
-                origin = positions[0].Copy();
-                var byColor = new Dictionary<int, MeshData>();
-                for (int i = 0; i < positions.Count; i++)
+                origin = outlines.Positions[0];
+                foreach (var (c, outline) in outlines.Meshes)
                 {
-                    int c = colors[i];
-                    if (!byColor.TryGetValue(c, out var m))
-                    {
-                        m = new MeshData(64, 96, false, false, true, true);
-                        m.SetMode(EnumDrawMode.Lines);
-                        byColor[c] = m;
-                    }
-                    var p = positions[i];
-                    AddBox(m, p.X - origin.X, p.Y - origin.Y, p.Z - origin.Z);
-                }
-                foreach (var kv in byColor)
-                {
-                    var m = kv.Value;
-                    m.Flags = new int[m.VerticesCount];
-                    for (int i = 0; i < m.Flags.Length; i++) m.Flags[i] = 1 << 8;
-                    int c = kv.Key;
                     var color = new Vec4f(ColorUtil.ColorR(c) / 255f, ColorUtil.ColorG(c) / 255f, ColorUtil.ColorB(c) / 255f, 1f);
-                    groups.Add((capi.Render.UploadMesh(m), color));
+                    groups.Add((capi.Render.UploadMesh(outline), color));
                 }
             }
 
             bool want = groups.Count > 0;
             if (want && !registered) { capi.Event.RegisterRenderer(this, EnumRenderStage.AfterFinalComposition, "shinobiarts-tremorsense"); registered = true; }
             else if (!want && registered) { capi.Event.UnregisterRenderer(this, EnumRenderStage.AfterFinalComposition); registered = false; }
-        }
-
-        /// <summary>The 12 edges of a box slightly inside block (x, y, z), white (tinted by the shader colour).</summary>
-        static void AddBox(MeshData m, float x, float y, float z)
-        {
-            const float a = 0.03f, b = 0.97f;
-            int start = m.VerticesCount;
-            for (int i = 0; i < 8; i++)
-            {
-                m.AddVertexSkipTex(x + ((i & 1) == 0 ? a : b), y + ((i & 2) == 0 ? a : b), z + ((i & 4) == 0 ? a : b), -1);
-            }
-            int[] edges = { 0, 1, 2, 3, 4, 5, 6, 7, 0, 2, 1, 3, 4, 6, 5, 7, 0, 4, 1, 5, 2, 6, 3, 7 };
-            foreach (int k in edges) m.AddIndex(start + k);
         }
 
         public void OnRenderFrame(float deltaTime, EnumRenderStage stage)

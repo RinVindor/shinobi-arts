@@ -2,6 +2,13 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.116.0 (2027-01-02)
+
+- **Smoother play.** The heavier look-arounds now run in the background, so the game no longer waits for them: finding limbs for branch leaping (also `.branchleap`), sensing ore with Tremorsense, the red walls around you while burrowing, and looking for fire and water when you meditate for a new nature.
+- **No hitch from pictures.** Teammates' face pictures are saved and loaded in the background, and so are pictures you load to trace in the paint and carving windows. Those windows say "Loading the image..." until it is there.
+- **Quicker painted gear.** A painted, dyed or emblem texture is made in a fraction of the time when it is first shown.
+- **Village Hall.** Updates to the open window are compared in the background.
+
 ## 0.115.0 (2027-01-01)
 
 - **Tree Climbing is now wall running.** Move into a wall or tree and you run up it as fast as on the ground, with Sprint and Chakra Running. Look at the wall: forward runs up, back runs down, left and right run along it. Let go of the keys and you stand still on the wall. Sneak lets go.

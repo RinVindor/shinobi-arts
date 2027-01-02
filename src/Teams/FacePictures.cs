@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
+using System.Threading.Tasks;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
@@ -21,8 +22,10 @@ namespace ShinobiArts
         sealed class Picture
         {
             public LoadedTexture Texture;
-            public BitmapRef Bitmap;
-            public bool Unsaved;
+            /// <summary>A picture that is not on disk yet, or null.</summary>
+            public BitmapRef Unsaved;
+            /// <summary>Reads the picture of an earlier visit from disk.</summary>
+            public BackgroundJob<BitmapExternal> Loading;
             public long NextLookMs;
             public long NextSaveMs;
         }
@@ -46,6 +49,8 @@ namespace ShinobiArts
         readonly ICoreClientAPI capi;
         readonly Dictionary<string, Picture> pictures = new Dictionary<string, Picture>();
         FrameBufferRef target;
+        /// <summary>Writes picture files one after the other on a background thread.</summary>
+        Task saving = Task.CompletedTask;
 
         public FacePictures(ICoreClientAPI capi)
         {
@@ -89,8 +94,11 @@ namespace ShinobiArts
             try
             {
                 BitmapRef bitmap = Draw(shown);
-                Show(Of(uid), bitmap);
-                Of(uid).Unsaved = true;
+                Picture picture = Of(uid);
+                picture.Loading.Cancel();
+                Show(picture, bitmap);
+                picture.Unsaved?.Dispose();
+                picture.Unsaved = bitmap;
                 return true;
             }
             catch (Exception e)
@@ -106,7 +114,8 @@ namespace ShinobiArts
         {
             if (!pictures.Remove(uid, out Picture picture)) return;
             picture.Texture?.Dispose();
-            picture.Bitmap?.Dispose();
+            picture.Unsaved?.Dispose();
+            picture.Loading.Cancel();
         }
 
         // ================= What is seen =================
@@ -222,44 +231,62 @@ namespace ShinobiArts
 
         void Show(Picture picture, BitmapRef bitmap)
         {
-            picture.Bitmap?.Dispose();
-            picture.Bitmap = bitmap;
             picture.Texture ??= new LoadedTexture(capi);
             capi.Render.LoadTexture(bitmap, ref picture.Texture, true);
         }
 
         // ================= Files =================
 
-        /// <summary>The picture of a player, read from disk the first time it is asked for.</summary>
+        /// <summary>The picture of a player. The first time it is asked for, it is read from disk and shows a moment later.</summary>
         Picture Of(string uid)
         {
             if (pictures.TryGetValue(uid, out Picture picture)) return picture;
-            pictures[uid] = picture = new Picture();
+            pictures[uid] = picture = new Picture { Loading = new BackgroundJob<BitmapExternal>(capi, "shinobiarts-faces") };
+            picture.Loading.Start(_ => Read(uid), bitmap =>
+            {
+                if (bitmap == null) return;
+                using (bitmap) Show(picture, bitmap);
+            });
+            return picture;
+        }
+
+        BitmapExternal Read(string uid)
+        {
             try
             {
                 string file = FileOf(uid);
-                if (File.Exists(file)) Show(picture, capi.Render.BitmapCreateFromPng(File.ReadAllBytes(file)));
+                return File.Exists(file) ? capi.Render.BitmapCreateFromPng(File.ReadAllBytes(file)) : null;
             }
             catch (Exception e)
             {
                 capi.Logger.Warning("[shinobiarts] Could not read a team face picture: {0}", e.Message);
+                return null;
             }
-            return picture;
         }
 
         void Save(string uid, Picture picture)
         {
-            picture.Unsaved = false;
+            BitmapRef bitmap = picture.Unsaved;
+            picture.Unsaved = null;
+            saving = saving.ContinueWith(_ => Write(uid, bitmap), TaskScheduler.Default);
+        }
+
+        void Write(string uid, BitmapRef bitmap)
+        {
             try
             {
                 string file = FileOf(uid);
                 // The game writes over the start of an existing file, which would leave the end of a longer one behind.
                 File.Delete(file);
-                picture.Bitmap.Save(file);
+                bitmap.Save(file);
             }
             catch (Exception e)
             {
                 capi.Logger.Warning("[shinobiarts] Could not save a team face picture: {0}", e.Message);
+            }
+            finally
+            {
+                bitmap.Dispose();
             }
         }
 
@@ -269,10 +296,11 @@ namespace ShinobiArts
         /// <summary>A file name for any text; player ids contain characters that paths do not allow.</summary>
         internal static string SafeName(string anyText) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(anyText ?? "")))[..24];
 
-        /// <summary>Writes the pictures taken since the last save.</summary>
+        /// <summary>Writes the pictures taken since the last save, and waits until every file is complete.</summary>
         public void SaveAll()
         {
-            foreach (var (uid, picture) in pictures.Where(p => p.Value.Unsaved)) Save(uid, picture);
+            foreach (var (uid, picture) in pictures.Where(p => p.Value.Unsaved != null)) Save(uid, picture);
+            saving.Wait();
         }
 
         public void Dispose()

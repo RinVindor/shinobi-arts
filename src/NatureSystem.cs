@@ -167,6 +167,7 @@ namespace ShinobiArts
         {
             sapi = api;
             api.Network.GetChannel(ChakraSystem.ChannelName).SetMessageHandler<ChooseNaturePacket>(OnChoose);
+            surroundings = new BackgroundJob<List<Surroundings>>(api, "shinobiarts-attunement");
             api.Event.RegisterGameTickListener(OnAttunementTick, 1000);
         }
 
@@ -194,46 +195,57 @@ namespace ShinobiArts
 
         const int GlobalConstantsChat = 0; // general chat group
 
+        /// <summary>Elements in the blocks around a player.</summary>
+        readonly record struct Surroundings(bool Fire, bool Water);
+
+        BackgroundJob<List<Surroundings>> surroundings;
+
         /// <summary>
         /// Every second: a meditating player with a free nature slot attunes to the
         /// element around them. When attunement is full, they learn that nature.
         /// </summary>
         void OnAttunementTick(float dt)
         {
-            foreach (IPlayer p in sapi.World.AllOnlinePlayers)
+            List<EntityPlayer> attuning = sapi.World.AllOnlinePlayers.Select(p => p.Entity).Where(IsAttuning).ToList();
+            if (attuning.Count == 0) return;
+            List<BlockPos> centers = attuning.Select(e => e.Pos.AsBlockPos).ToList();
+            IBlockAccessor blocks = sapi.World.BlockAccessor;
+            surroundings.Start(_ => centers.Select(center => LookAround(blocks, center)).ToList(), found =>
             {
-                var e = p.Entity;
-                if (e == null || !e.Alive || !ChakraSystem.IsMeditating(e)) continue;
-                if (GetFirst(e) == null) continue;
-
-                var known = GetKnown(e);
-                if (SlotNatureCount(e) >= AllowedCount(e)) continue;
-
-                string element = DetectElement(e, known);
-                if (element == null) continue;
-
-                var tree = Tree(e);
-                float v = tree.GetFloat("attune-" + element) + dt;
-                tree.SetFloat("attune-" + element, v);
-
-                if (v >= Config.AttunementSecondsToLearn)
+                for (int i = 0; i < attuning.Count; i++)
                 {
-                    known.Add(element);
-                    tree.SetString("known", string.Join(",", known));
-                    (p as IServerPlayer)?.SendMessage(GlobalConstantsChat,
-                        $"You have attuned to {Get(element).Name}! Your {Get(element).Name} jutsu are now usable alongside your other natures.", EnumChatType.Notification);
+                    if (IsAttuning(attuning[i])) Attune(attuning[i], found[i], dt);
                 }
-                e.WatchedAttributes.MarkPathDirty(AttrKey);
-            }
+            });
         }
 
-        /// <summary>Which not-yet-known element the player's surroundings offer, if any.</summary>
-        string DetectElement(EntityPlayer e, List<string> known)
-        {
-            var ba = sapi.World.BlockAccessor;
-            var center = e.Pos.AsBlockPos;
-            bool fire = false, water = false;
+        bool IsAttuning(EntityPlayer e)
+            => e != null && e.Alive && ChakraSystem.IsMeditating(e) && GetFirst(e) != null && SlotNatureCount(e) < AllowedCount(e);
 
+        void Attune(EntityPlayer e, Surroundings around, float dt)
+        {
+            var known = GetKnown(e);
+            string element = DetectElement(e, known, around);
+            if (element == null) return;
+
+            var tree = Tree(e);
+            float v = tree.GetFloat("attune-" + element) + dt;
+            tree.SetFloat("attune-" + element, v);
+
+            if (v >= Config.AttunementSecondsToLearn)
+            {
+                known.Add(element);
+                tree.SetString("known", string.Join(",", known));
+                (e.Player as IServerPlayer)?.SendMessage(GlobalConstantsChat,
+                    $"You have attuned to {Get(element).Name}! Your {Get(element).Name} jutsu are now usable alongside your other natures.", EnumChatType.Notification);
+            }
+            e.WatchedAttributes.MarkPathDirty(AttrKey);
+        }
+
+        /// <summary>Looks for fire and water close to a spot. Runs on a background thread.</summary>
+        static Surroundings LookAround(IBlockAccessor ba, BlockPos center)
+        {
+            bool fire = false, water = false;
             var p = new BlockPos(center.dimension);
             for (int dx = -3; dx <= 3 && !(fire && water); dx++)
                 for (int dy = -2; dy <= 2; dy++)
@@ -254,7 +266,14 @@ namespace ShinobiArts
                             fire = true;
                         }
                     }
+            return new Surroundings(fire, water);
+        }
 
+        /// <summary>Which not-yet-known element the player's surroundings offer, if any.</summary>
+        string DetectElement(EntityPlayer e, List<string> known, Surroundings around)
+        {
+            var ba = sapi.World.BlockAccessor;
+            var center = e.Pos.AsBlockPos;
             int sun = ba.GetLightLevel(center, EnumLightLevelType.OnlySunLight);
             bool deepUnderground = sun <= 1 && center.Y < sapi.World.SeaLevel - 10;
             bool mountain = center.Y > sapi.World.SeaLevel + Config.WindAttuneHeightAboveSea;
@@ -265,8 +284,8 @@ namespace ShinobiArts
                 storm = climate != null && climate.Rainfall >= 0.7f;
             }
 
-            if (fire && !known.Contains(Fire)) return Fire;
-            if (water && !known.Contains(Water)) return Water;
+            if (around.Fire && !known.Contains(Fire)) return Fire;
+            if (around.Water && !known.Contains(Water)) return Water;
             if (deepUnderground && !known.Contains(Earth)) return Earth;
             if (storm && !known.Contains(Lightning)) return Lightning;
             if (mountain && !known.Contains(Wind)) return Wind;

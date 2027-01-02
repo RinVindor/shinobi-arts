@@ -371,9 +371,7 @@ namespace ShinobiArts
 
         bool OnLoadTrace()
         {
-            string err = Trace.Load();
-            if (err != null) SetTraceStatus(err);
-            else TraceChanged();
+            Trace.Load(this, SetTraceStatus, TraceChanged);
             return true;
         }
 
