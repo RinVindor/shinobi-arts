@@ -201,7 +201,7 @@ namespace ShinobiArts
             s.WriteByte((byte)(v >> 24)); s.WriteByte((byte)(v >> 16)); s.WriteByte((byte)(v >> 8)); s.WriteByte((byte)v);
         }
 
-        /// <summary>Encodes ARGB pixels as a PNG file.</summary>
+        /// <summary>Encodes ARGB pixels as a PNG file. Made for speed, not size: the textures drawn with it never leave memory.</summary>
         public static byte[] EncodePng(int[] argb, int w, int h)
         {
             using var ms = new MemoryStream();
@@ -225,7 +225,7 @@ namespace ShinobiArts
             }
             using (var z = new MemoryStream())
             {
-                using (var zs = new ZLibStream(z, CompressionLevel.Optimal, leaveOpen: true)) zs.Write(raw, 0, raw.Length);
+                using (var zs = new ZLibStream(z, CompressionLevel.Fastest, leaveOpen: true)) zs.Write(raw, 0, raw.Length);
                 Chunk(ms, "IDAT", z.ToArray());
             }
             Chunk(ms, "IEND", Array.Empty<byte>());

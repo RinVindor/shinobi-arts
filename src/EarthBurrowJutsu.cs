@@ -727,6 +727,9 @@ namespace ShinobiArts
         AmbientModifier fog;
         OreXrayRenderer senseOutline;
         OreXrayRenderer blockedOutline;
+        BackgroundJob<BlockOutlines> blockedJob;
+        /// <summary>The walls outlined now, or null.</summary>
+        BlockOutlines blockedShown;
         double goodX, goodY, goodZ;
         long clientGraceUntil;
         float senseAccum;
@@ -734,6 +737,7 @@ namespace ShinobiArts
         public override void StartClientSide(ICoreClientAPI api)
         {
             capi = api;
+            blockedJob = new BackgroundJob<BlockOutlines>(api, "shinobiarts-burrow");
             // Cheap check; the fast ticks run only while burrowing or buried.
             watchTickId = api.Event.RegisterGameTickListener(WatchTick, 200);
             api.Event.LeaveWorld += StopClientTicks;
@@ -754,8 +758,8 @@ namespace ShinobiArts
                 capi.Event.UnregisterGameTickListener(burrowTickId);
                 burrowTickId = 0;
                 capi.Ambient.CurrentModifiers.Remove(AmbientKey);
-                senseOutline?.SetOres(null, null);
-                blockedOutline?.SetOres(null, null);
+                senseOutline?.Show(null);
+                HideBlocked();
             }
 
             bool held = e != null && EarthBurrow.IsBuried(e);
@@ -803,6 +807,13 @@ namespace ShinobiArts
             if (senseAccum >= 0.25f) { senseAccum = 0; SenseAbove(e, cfg); ShowBlocked(e, cfg); }
         }
 
+        void HideBlocked()
+        {
+            blockedJob.Cancel();
+            blockedOutline?.Show(null);
+            blockedShown = null;
+        }
+
         /// <summary>
         /// Red outlines on the blocks close around you that you can't burrow through (rock before Master, anything
         /// built, the bottom of the world), so you can tell which ways are open. Only the faces of solid masses that
@@ -812,13 +823,31 @@ namespace ShinobiArts
         {
             blockedOutline ??= new OreXrayRenderer(capi);
             int range = cfg.BurrowBlockedRange;
-            if (range <= 0) { blockedOutline.SetOres(null, null); return; }
-            var ba = capi.World.BlockAccessor;
+            if (range <= 0) { HideBlocked(); return; }
+            IBlockAccessor ba = capi.World.BlockAccessor;
             bool stone = EarthBurrow.CanPassStone(cfg, e);
-            int cx = (int)Math.Floor(e.Pos.X), cy = (int)Math.Floor(e.Pos.Y), cz = (int)Math.Floor(e.Pos.Z);
-            var tmp = new BlockPos(0, 0, 0, e.Pos.Dimension);
-            var positions = new List<BlockPos>();
-            var colors = new List<int>();
+            BlockPos center = e.Pos.AsBlockPos;
+            BlockOutlines before = blockedShown;
+            blockedJob.Start(cancelled =>
+            {
+                BlockOutlines walls = FindBlocked(cfg, ba, center, range, stone);
+                if (walls.SameAs(before)) return before;
+                walls.Build();
+                return walls;
+            }, walls =>
+            {
+                if (walls == blockedShown) return;
+                blockedShown = walls;
+                blockedOutline.Show(walls);
+            });
+        }
+
+        /// <summary>The blocks to mark for <see cref="ShowBlocked"/>. Runs on a background thread.</summary>
+        static BlockOutlines FindBlocked(ShinobiConfig cfg, IBlockAccessor ba, BlockPos center, int range, bool stone)
+        {
+            int cx = center.X, cy = center.Y, cz = center.Z;
+            var tmp = new BlockPos(center.dimension);
+            var walls = new BlockOutlines();
             int red = ColorUtil.ColorFromRgba(235, 50, 40, 170);
             bool Blocked(int x, int y, int z)
             {
@@ -834,10 +863,10 @@ namespace ShinobiArts
                         // Only where it borders earth you could move through (or open space).
                         if (Blocked(x + 1, y, z) && Blocked(x - 1, y, z) && Blocked(x, y + 1, z)
                             && Blocked(x, y - 1, z) && Blocked(x, y, z + 1) && Blocked(x, y, z - 1)) continue;
-                        positions.Add(new BlockPos(x, y, z, e.Pos.Dimension));
-                        colors.Add(red);
+                        walls.Positions.Add(new BlockPos(x, y, z, center.dimension));
+                        walls.Colors.Add(red);
                     }
-            blockedOutline.SetOres(positions, colors);
+            return walls;
         }
 
         /// <summary>Near the surface, outlines of whoever stands above (gold if Headhunter can reach them).</summary>
@@ -846,13 +875,12 @@ namespace ShinobiArts
             senseOutline ??= new OreXrayRenderer(capi);
             var ba = capi.World.BlockAccessor;
             int depth = SurfaceDepth(e, ba, (int)Math.Ceiling(cfg.BurrowSenseDepth) + 1);
-            if (depth < 0 || depth > cfg.BurrowSenseDepth) { senseOutline.SetOres(null, null); return; }
+            if (depth < 0 || depth > cfg.BurrowSenseDepth) { senseOutline.Show(null); return; }
 
             float range = EarthBurrow.SenseRange(cfg, e);
             float reach = EarthBurrow.Reach(cfg, e);
             double headY = e.Pos.Y + (e.CollisionBox?.Y2 ?? 1.8);
-            var positions = new List<BlockPos>();
-            var colors = new List<int>();
+            var above = new BlockOutlines();
             foreach (var v in capi.World.GetEntitiesAround(e.Pos.XYZ, range, cfg.BurrowSenseDepth + 4,
                 v => v != e && v.Alive && v.IsCreature && v.Pos.Y > headY - 0.6))
             {
@@ -864,9 +892,10 @@ namespace ShinobiArts
                 EarthBurrow.Body(v, v.Pos.X, v.Pos.Y, v.Pos.Z, out int x0, out int x1, out int y0, out int y1, out int z0, out int z1);
                 for (int bx = x0; bx <= x1; bx++)
                     for (int by = y0; by <= y1; by++)
-                        for (int bz = z0; bz <= z1; bz++) { positions.Add(new BlockPos(bx, by, bz)); colors.Add(color); }
+                        for (int bz = z0; bz <= z1; bz++) { above.Positions.Add(new BlockPos(bx, by, bz)); above.Colors.Add(color); }
             }
-            senseOutline.SetOres(positions, colors);
+            above.Build();
+            senseOutline.Show(above);
         }
 
         /// <summary>Blocks of earth between the top of the head and open air above, or -1 beyond max.</summary>
@@ -903,6 +932,7 @@ namespace ShinobiArts
             capi.Ambient?.CurrentModifiers.Remove(AmbientKey);
             senseOutline?.Dispose();
             senseOutline = null;
+            HideBlocked();
             blockedOutline?.Dispose();
             blockedOutline = null;
         }

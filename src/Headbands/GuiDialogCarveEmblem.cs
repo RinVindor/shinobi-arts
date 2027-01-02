@@ -199,9 +199,7 @@ namespace ShinobiArts
 
         bool OnLoadOverlay()
         {
-            string err = Trace.Load();
-            if (err != null) SetOverlayStatus(err);
-            else OverlayChanged();
+            Trace.Load(this, SetOverlayStatus, OverlayChanged);
             return true;
         }
 

@@ -2,6 +2,13 @@
 
 Player-facing changes per version, newest first. Versions before 0.84.0 were built before this repository existed and are summarised.
 
+## 0.116.0 (2027-01-02)
+
+- **Smoother play.** The heavier look-arounds now run in the background, so the game no longer waits for them: finding limbs for branch leaping (also `.branchleap`), sensing ore with Tremorsense, the red walls around you while burrowing, and looking for fire and water when you meditate for a new nature.
+- **No hitch from pictures.** Teammates' face pictures are saved and loaded in the background, and so are pictures you load to trace in the paint and carving windows. Those windows say "Loading the image..." until it is there.
+- **Quicker painted gear.** A painted, dyed or emblem texture is made in a fraction of the time when it is first shown.
+- **Village Hall.** Updates to the open window are compared in the background.
+
 ## 0.114.1 (2026-12-31)
 
 - **Try the team display alone.** Admins can type `/hvadmin fake team Bob` to put a test player on their own team at once, without a village. `/hvadmin fake remove Bob` takes them away again.

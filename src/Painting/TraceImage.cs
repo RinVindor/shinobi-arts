@@ -28,7 +28,16 @@ namespace ShinobiArts
         readonly ICoreClientAPI capi;
         readonly int w, h;
         readonly string fillWord;
+        readonly BackgroundJob<Picture> loading;
         int[] pixels; int pw, ph;
+
+        /// <summary>A picture file that was read, or what went wrong.</summary>
+        sealed class Picture
+        {
+            public int[] Pixels;
+            public int Width, Height;
+            public string Name, Problem;
+        }
 
         public int Step;
         public bool Shown = true;
@@ -48,6 +57,7 @@ namespace ShinobiArts
             this.h = h;
             this.fillWord = fillWord;
             fitW = w; fitH = h;
+            loading = new BackgroundJob<Picture>(capi, "shinobiarts-traceimage");
         }
 
         // The area the picture is fitted to (in cells; default the whole grid), and the user's size/position
@@ -62,7 +72,7 @@ namespace ShinobiArts
         public void ToggleShown() => Shown = !Shown;
         /// <summary>Switches whole image / fill, and starts the size and position over from that fit.</summary>
         public void ToggleFit() { Fill = !Fill; SizePercent = 100; OffsetX = OffsetY = 0; Sample(); }
-        public void Remove() { Cells = null; pixels = null; Name = null; }
+        public void Remove() { loading.Cancel(); Cells = null; pixels = null; Name = null; }
 
         /// <summary>
         /// Fits the picture to this rectangle of cells instead of the whole grid (e.g. only the visible front of a
@@ -134,43 +144,62 @@ namespace ShinobiArts
             return System.Text.Encoding.UTF8.GetString(b, 0, n).Contains("<svg");
         }
 
-        /// <summary>Loads the picture named by <see cref="LastPath"/>. Returns null when loaded, else what went wrong.</summary>
-        public string Load()
+        /// <summary>
+        /// Loads the picture named by <see cref="LastPath"/> on a background thread, since a large one takes a while to
+        /// read. Nothing is reported to a window that was closed meanwhile.
+        /// </summary>
+        /// <param name="say">Shows a line of text: that it is loading, or what went wrong.</param>
+        /// <param name="loaded">Called when the picture is there.</param>
+        public void Load(GuiDialog window, Action<string> say, Action loaded)
+        {
+            string wanted = LastPath;
+            say("Loading the image...");
+            loading.Start(_ => Read(wanted), picture =>
+            {
+                if (!window.IsOpened()) return;
+                if (picture.Problem != null)
+                {
+                    say(picture.Problem);
+                    return;
+                }
+                pixels = picture.Pixels; pw = picture.Width; ph = picture.Height;
+                Name = picture.Name;
+                Shown = true;
+                SizePercent = 100; OffsetX = OffsetY = 0;
+                Sample();
+                loaded();
+            });
+        }
+
+        Picture Read(string wanted)
         {
             try
             {
                 Directory.CreateDirectory(Folder);
-                string path = Resolve(LastPath);
-                if (path == null) return "No such file. Paste a full path, or put the image in the Folder and type its name.";
-                if (new FileInfo(path).Length > MaxFileBytes) return "That image is too large (over 32 MB).";
+                string path = Resolve(wanted);
+                if (path == null) return Failed("No such file. Paste a full path, or put the image in the Folder and type its name.");
+                if (new FileInfo(path).Length > MaxFileBytes) return Failed("That image is too large (over 32 MB).");
                 var bytes = File.ReadAllBytes(path);
+                string name = Path.GetFileName(path);
                 if (path.EndsWith(".svg", StringComparison.OrdinalIgnoreCase) || LooksLikeSvg(bytes))
                 {
                     // The game can't read SVG, so it is drawn here.
                     var px = SvgRaster.Render(System.Text.Encoding.UTF8.GetString(bytes), SvgSize, out int sw, out int sh);
-                    if (px == null) return "Could not read that SVG file.";
-                    pixels = px; pw = sw; ph = sh;
+                    return px == null ? Failed("Could not read that SVG file.") : new Picture { Pixels = px, Width = sw, Height = sh, Name = name };
                 }
-                else
-                {
-                    var bmp = capi.Render.BitmapCreateFromPng(bytes);
-                    // On a file it can't read, the game hands back a 1 x 1 orange stand-in.
-                    if (bmp == null || bmp.Width <= 1 || bmp.Height <= 1) { bmp?.Dispose(); return "Could not read that image. Use PNG, JPG, BMP, WEBP or SVG."; }
-                    if ((long)bmp.Width * bmp.Height > MaxPixels) { bmp.Dispose(); return "That image is too large (over 16 megapixels)."; }
-                    pixels = bmp.Pixels; pw = bmp.Width; ph = bmp.Height;
-                    bmp.Dispose();
-                }
-                Name = Path.GetFileName(path);
-                Shown = true;
-                SizePercent = 100; OffsetX = OffsetY = 0;
-                Sample();
-                return null;
+                using var bmp = capi.Render.BitmapCreateFromPng(bytes);
+                // On a file it can't read, the game hands back a 1 x 1 orange stand-in.
+                if (bmp == null || bmp.Width <= 1 || bmp.Height <= 1) return Failed("Could not read that image. Use PNG, JPG, BMP, WEBP or SVG.");
+                if ((long)bmp.Width * bmp.Height > MaxPixels) return Failed("That image is too large (over 16 megapixels).");
+                return new Picture { Pixels = bmp.Pixels, Width = bmp.Width, Height = bmp.Height, Name = name };
             }
             catch (Exception e)
             {
-                return "Could not read that image: " + e.Message;
+                return Failed("Could not read that image: " + e.Message);
             }
         }
+
+        static Picture Failed(string problem) => new Picture { Problem = problem };
 
         /// <summary>Opens the image folder in the file browser; returns a status line naming it.</summary>
         public static string OpenFolder()
